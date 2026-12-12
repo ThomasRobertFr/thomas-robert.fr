@@ -1,0 +1,295 @@
+@use "sass:color";
+@use "variables" as *;
+
+// Home Assistant integration docs (layout ha-doc): a sub-bar, then sidebar | content | table of contents
+
+$ha-bar-height: 46px;
+$ha-sticky-top: calc(var(--ha-nav) + #{$ha-bar-height});
+$ha-border: #e6e9ee;
+
+// the site's fixed navbar: 65px + its border on desktop, 55px below 992px
+.layout-ha-doc {
+    --ha-nav: 66px;
+    @media (max-width: 991px) { --ha-nav: 56px; }
+    background: #fff;
+    &#main { padding-top: var(--ha-nav); }
+}
+
+.ha-doc-bar {
+    position: sticky;
+    top: var(--ha-nav);
+    z-index: 900;
+    background: color.adjust($color-1, $lightness: -12%);
+    color: #fff;
+    height: $ha-bar-height;
+
+    .ha-doc-bar-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    a { color: #fff; }
+    a:hover { color: $color-2; }
+
+    .ha-doc-crumb { opacity: .75; font-size: 15px; }
+    .ha-doc-crumb-name { opacity: 1; font-family: $font-family-pixel; font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .ha-doc-menu-toggle, .ha-doc-github { white-space: nowrap; flex-shrink: 0; }
+    .ha-doc-crumb-sep { opacity: .4; }
+    .ha-doc-github { margin-left: auto; font-size: 15px; .fa { font-size: 18px; } }
+
+    .ha-doc-menu-toggle {
+        display: none;
+        margin-left: auto;
+        background: none;
+        border: 1px solid rgba(255, 255, 255, .4);
+        border-radius: 4px;
+        color: #fff;
+        padding: 3px 10px;
+        font-size: 14px;
+    }
+}
+
+.ha-doc-grid {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 230px;
+    gap: 40px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+// --- sidebar
+.ha-doc-sidebar {
+    position: sticky;
+    top: $ha-sticky-top;
+    align-self: start;
+    z-index: 10;
+    padding: 24px 0 40px; // no overflow: the search results spill over the content
+}
+
+.ha-doc-pages {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+
+    li a {
+        display: block;
+        padding: 6px 12px;
+        border-left: 3px solid transparent;
+        color: $gray-dark;
+        font-size: 15px;
+        line-height: 1.35;
+    }
+    li a:hover { color: $color-1; background: #f4f7fa; }
+    li.active a {
+        border-left-color: $color-2;
+        color: $color-1;
+        font-weight: 500;
+        background: color.adjust($color-2, $lightness: 55%);
+    }
+}
+
+.ha-doc-search {
+    --pagefind-ui-scale: .72;
+    --pagefind-ui-primary: #{$color-1};
+    --pagefind-ui-text: #{$gray-dark};
+    --pagefind-ui-border: #{$ha-border};
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: #{$font-family-sans-serif};
+
+    // results can be long: let them overlay the content rather than push the page list down
+    .pagefind-ui__drawer {
+        position: absolute;
+        z-index: 950;
+        width: 520px;
+        max-width: calc(100vw - 48px);
+        max-height: 70vh;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid $ha-border;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        padding: 0 16px 16px;
+    }
+    .pagefind-ui__drawer:empty, .pagefind-ui__drawer:not(:has(*)) { display: none; }
+}
+
+// --- content
+.ha-doc-content {
+    padding: 32px 0 60px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #2b2f36;
+
+    h1.ha-doc-title {
+        font-family: $font-family-pixel;
+        font-weight: 300;
+        font-size: 44px;
+        line-height: 1.1;
+        color: #000;
+        margin: 0 0 24px;
+    }
+
+    h2, h3, h4 { scroll-margin-top: calc(var(--ha-nav) + #{$ha-bar-height + 16px}); color: #111; }
+    h2 { font-size: 28px; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid $ha-border; font-weight: 500; }
+    h3 { font-size: 21px; margin: 32px 0 12px; font-weight: 500; }
+
+    a { color: color.adjust($color-2, $lightness: -12%); text-decoration: underline; text-decoration-color: rgba($color-2, .35); text-underline-offset: 2px; }
+    a:hover { text-decoration-color: $color-2; }
+
+    img { max-width: 100%; height: auto; display: block; margin: 20px auto; }
+    a > img { display: inline-block; margin: 0 4px 0 0; vertical-align: middle; } // badges and buttons, in a row
+
+    p, ul, ol { margin-bottom: 14px; }
+    li { margin-bottom: 4px; }
+
+    // inline code and code blocks
+    :not(pre) > code {
+        background: #f1f3f6;
+        color: #8a2d5c;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: .86em;
+    }
+    div.highlighter-rouge {
+        margin: 16px 0;
+        pre.highlight {
+            background: #f6f8fa;
+            border: 1px solid $ha-border;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: auto;
+            code { white-space: pre; }
+        }
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 20px;
+        font-size: 15px;
+        display: block;
+        overflow-x: auto;
+        th, td { border: 1px solid $ha-border; padding: 7px 10px; vertical-align: top; }
+        th { background: #f6f8fa; font-weight: 500; text-align: left; }
+        tr:nth-child(even) td { background: #fbfcfd; }
+    }
+
+    blockquote {
+        border-left: 4px solid $color-2;
+        background: color.adjust($color-2, $lightness: 56%);
+        padding: 10px 16px;
+        margin: 16px 0;
+        font-size: inherit;
+    }
+
+    // "How it works" blocks
+    details {
+        margin: 18px 0 24px;
+        border: 1px solid $ha-border;
+        border-left: 4px solid $color-1;
+        border-radius: 6px;
+        background: #fafbfd;
+
+        > summary {
+            cursor: pointer;
+            padding: 10px 16px;
+            font-weight: 500;
+            color: $color-1;
+            list-style: none;
+            &::-webkit-details-marker { display: none; }
+            &::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .2s; }
+        }
+        &[open] > summary { border-bottom: 1px solid $ha-border; &::before { transform: rotate(90deg); } }
+        > :not(summary) { margin-left: 16px; margin-right: 16px; }
+        > :last-child { margin-bottom: 14px; }
+    }
+
+    pre.mermaid {
+        background: none;
+        border: none;
+        text-align: center;
+        margin: 20px 0;
+        color: transparent; // hide the source until it is drawn
+        svg { max-width: 100%; }
+    }
+}
+
+.ha-doc-footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid $ha-border;
+
+    .ha-doc-prevnext {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        a {
+            flex: 0 1 48%;
+            border: 1px solid $ha-border;
+            border-radius: 8px;
+            padding: 10px 16px;
+            text-decoration: none;
+            small { display: block; color: $gray-light; font-size: 13px; }
+        }
+        a:hover { border-color: $color-2; }
+        a.next { text-align: right; margin-left: auto; }
+    }
+    .ha-doc-source { margin-top: 20px; font-size: 14px; a { color: $gray-light; text-decoration: none; } }
+}
+
+// --- table of contents
+.ha-doc-toc {
+    position: sticky;
+    top: $ha-sticky-top;
+    align-self: start;
+    max-height: calc(100vh - #{$ha-sticky-top});
+    overflow-y: auto;
+    padding: 32px 0 40px;
+    font-size: 14px;
+
+    &.empty { visibility: hidden; }
+
+    .ha-doc-toc-title { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: $gray-light; margin-bottom: 8px; }
+    ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid $ha-border; }
+    li a { display: block; padding: 4px 12px; color: $gray; line-height: 1.35; margin-left: -1px; border-left: 2px solid transparent; }
+    li.toc-h3 a { padding-left: 24px; font-size: 13px; }
+    li a:hover { color: $color-1; }
+    li a.active { color: $color-1; border-left-color: $color-2; }
+}
+
+// --- smaller screens: no table of contents, then the page list becomes a drop-down
+@media (max-width: 1199px) {
+    .ha-doc-grid { grid-template-columns: 230px minmax(0, 1fr); gap: 32px; }
+    .ha-doc-toc { display: none; }
+}
+
+@media (max-width: 860px) {
+    .ha-doc-grid { display: block; padding: 0 18px; }
+    .ha-doc-bar .ha-doc-menu-toggle { display: inline-block; }
+    .ha-doc-bar .ha-doc-github { margin-left: 0; span { display: none; } }
+    .ha-doc-bar .ha-doc-crumb:first-child, .ha-doc-bar .ha-doc-crumb-sep { display: none; }
+    .ha-doc-bar .ha-doc-crumb-name { font-size: 19px; }
+
+    .ha-doc-sidebar {
+        display: none;
+        position: sticky;
+        top: $ha-sticky-top;
+        z-index: 800;
+        margin: 0 -18px;
+        padding: 12px 18px 16px;
+        background: #fff;
+        border-bottom: 1px solid $ha-border;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, .06);
+        &.open { display: block; }
+    }
+    .ha-doc-content { padding-top: 20px; font-size: 16px; h1.ha-doc-title { font-size: 34px; } h2 { font-size: 24px; } }
+}

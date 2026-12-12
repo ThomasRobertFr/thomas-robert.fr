@@ -33,6 +33,13 @@ Free PDF study notes in French (Terminale S / Bac S, INSA Rouen STPI and ASI cou
 - [{{ p.title }}]({{ p.url | prepend: site.baseurl | prepend: site.url }}): {{ p.description }}
 {%- endfor %}
 
+## Home Assistant integrations
+
+Open-source Home Assistant integrations by {{ site.author.name }}, with their documentation (copied from their GitHub repos).
+{% for entry in site.data.ha_docs %}{% assign doc = entry[1] %}
+- [{{ doc.name }}]({{ doc.pages[0].url | prepend: site.baseurl | prepend: site.url }}): {{ doc.tagline }} Pages:{% for p in doc.pages offset: 1 %} [{{ p.title }}]({{ p.url | prepend: site.baseurl | prepend: site.url }}){% unless forloop.last %},{% endunless %}{% endfor %}. Source: {{ doc.github }}
+{%- endfor %}
+
 ## Publications
 {% assign publications = site.data.publications-full | where_exp: "p", "p.type != 'website' and p.type != 'experiment'" %}
 {%- for publication in publications %}

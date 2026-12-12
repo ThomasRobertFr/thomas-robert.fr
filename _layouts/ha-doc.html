@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{% assign doc = site.data.ha_docs[page.integration] %}
+{% assign index = 0 %}
+{% for p in doc.pages %}{% if p.url == page.url %}{% assign index = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = index | minus: 1 %}
+{% assign next_i = index | plus: 1 %}
+
+<link rel="stylesheet" href="{{ "/pagefind/pagefind-ui.css" | prepend: site.baseurl }}">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="{{ "/ha/" | prepend: site.baseurl }}">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="{{ doc.pages[0].url | prepend: site.baseurl }}">{{ doc.name }}</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="ha-doc-github" href="{{ doc.github }}" title="{{ doc.name }} on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="{{ doc.name }} documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                {% for p in doc.pages %}
+                <li{% if p.url == page.url %} class="active"{% endif %}><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">{{ page.title }}</h1>
+            {{ content }}
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    {% if index > 0 %}{% assign p = doc.pages[prev_i] %}
+                    <a class="prev" href="{{ p.url | prepend: site.baseurl }}"><small>Previous</small>{{ p.title }}</a>
+                    {% else %}<span></span>{% endif %}
+                    {% if next_i < doc.pages.size %}{% assign p = doc.pages[next_i] %}
+                    <a class="next" href="{{ p.url | prepend: site.baseurl }}"><small>Next</small>{{ p.title }}</a>
+                    {% endif %}
+                </nav>
+                <p class="ha-doc-source"><a href="{{ page.source }}"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="{{ "/pagefind/pagefind-ui.js" | prepend: site.baseurl }}"></script>
+<script defer src="{{ "/assets/js/ha-docs.js" | prepend: site.baseurl }}?v={{ site.time | date: "%s" }}"></script>

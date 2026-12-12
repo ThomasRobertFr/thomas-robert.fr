@@ -1,0 +1,3 @@
+# Pagefind (search of the Home Assistant docs), run after the Jekyll build
+exclude_selectors:
+  - "code.language-mermaid"  # diagram sources, drawn in the browser

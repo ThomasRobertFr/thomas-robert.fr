@@ -15,12 +15,13 @@ This is the personal website of Thomas Robert, in French (main version) and Engl
 
 - [Home (en)](https://www.thomas-robert.fr/en/): Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.
 - [Accueil (fr)](https://www.thomas-robert.fr/): Thomas Robert, CTO d'Heuritech : IA de prévision des tendances mode par analyse d'images à grande échelle. Docteur en deep learning (Sorbonne Université).
-- [CV (fr)](https://www.thomas-robert.fr/fr/cv/): CV de Thomas Robert : CTO d'Heuritech, ex-responsable R&D IA, docteur en deep learning. Expériences, compétences et formation (INSA Rouen, Sorbonne Université).
 - [CV (en)](https://www.thomas-robert.fr/en/resume/): Resume of Thomas Robert: CTO of Heuritech, former AI R&D team lead, PhD in deep learning. Experience, skills and education (INSA Rouen, Sorbonne Université).
+- [CV (fr)](https://www.thomas-robert.fr/fr/cv/): CV de Thomas Robert : CTO d'Heuritech, ex-responsable R&D IA, docteur en deep learning. Expériences, compétences et formation (INSA Rouen, Sorbonne Université).
 - [Publications (fr)](https://www.thomas-robert.fr/fr/publications/): Publications scientifiques de Thomas Robert en deep learning et vision par ordinateur : thèse, articles de conférence (ECCV, ICIP) et preprints.
 - [Publications (en)](https://www.thomas-robert.fr/en/publications/): Scientific publications of Thomas Robert in deep learning and computer vision: PhD thesis, conference papers (ECCV, ICIP) and preprints.
 - [Fiches (fr)](https://www.thomas-robert.fr/fr/fiches/): Fiches de révision gratuites en PDF : Terminale S / Bac S et INSA Rouen (STPI, ASI), rédigées par Thomas Robert pendant ses études.
 - [Cours (fr)](https://www.thomas-robert.fr/fr/teaching/): Cours et TP donnés par Thomas Robert : deep learning et vision par ordinateur (M2), réseaux convolutionnels (M2) et Java (L2), avec sujets et code.
+- [Home Assistant (en)](https://www.thomas-robert.fr/ha/): Open-source Home Assistant integrations by Thomas Robert and their documentation.
 
 ## Revision notes (fiches de révision)
 
@@ -36,6 +37,12 @@ Free PDF study notes in French (Terminale S / Bac S, INSA Rouen STPI and ASI cou
 - [Fiches INSA Rouen - ASI 4 - Semestre 7](https://www.thomas-robert.fr/fr/fiches/insa-rouen-asi-4-1-semestre-7/): Fiches de révision gratuites en PDF pour l'INSA Rouen, ASI 4, semestre 7 : résumés de cours rédigés par Thomas Robert.
 - [Fiches INSA Rouen - ASI 4 - Semestre 8](https://www.thomas-robert.fr/fr/fiches/insa-rouen-asi-4-2-semestre-8/): Fiches de révision gratuites en PDF pour l'INSA Rouen, ASI 4, semestre 8 : résumés de cours rédigés par Thomas Robert.
 - [Fiches INSA Rouen - ASI 5 & STIM - Semestre 9](https://www.thomas-robert.fr/fr/fiches/insa-rouen-asi-5-1-stim-semestre-9/): Fiches de révision gratuites en PDF pour l'INSA Rouen, ASI 5 & STIM, semestre 9 : résumés de cours rédigés par Thomas Robert.
+
+## Home Assistant integrations
+
+Open-source Home Assistant integrations by Thomas Robert, with their documentation (copied from their GitHub repos).
+
+- [Climate Cruise PID](https://www.thomas-robert.fr/ha/climate-cruise-pid/): A Home Assistant integration that makes an air conditioner hold the temperature you want in the room, not at the unit. Pages: [Tuning guide](https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/), [Configuration](https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/), [Features](https://www.thomas-robert.fr/ha/climate-cruise-pid/features/), [How it behaves](https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/), [Design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/). Source: https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid
 
 ## Publications
 

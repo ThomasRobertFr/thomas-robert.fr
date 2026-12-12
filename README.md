@@ -4,19 +4,61 @@ This site is based on the chordettes-webpage template I made. Below is the doc o
 
 ## Build
 
-In case of errors saying Encoding::UndefinedConversionError, set the locales:
-
 ```bash
-export LANGUAGE=en_US.UTF-8
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
+tools/build.sh          # into docs/, the folder GitHub Pages serves: commit it with the sources
+tools/build.sh _site    # into _site/ (ignored by git), to look at it locally
 ```
+
+It runs `jekyll build`, then [Pagefind](https://pagefind.app) (`npx`, so Node is needed), which writes the search index of the Home Assistant docs into `<destination>/pagefind/`. A plain `jekyll build` leaves the previous index in place (`keep_files`), so the search may be out of date until `tools/build.sh` runs again.
+
+The script sets the locales; without them, Jekyll fails with `Encoding::UndefinedConversionError`.
+
+## Home Assistant integration docs
+
+`/ha/` lists my Home Assistant integrations, and `/ha/<integration>/` shows each one's documentation: its README and `docs/*.md`, with a page sidebar, an "On this page" list, search and mermaid diagrams.
+
+**The integration's public repo is the source.** The pages in `ha/<integration>/` are copies written by `tools/sync_ha_docs.py`: never edit them here, edit the docs where the integration is developed and publish it. The copy is taken from the public repo's clone in `../home-assistant/homeassistant_<integration>/`, so the site always shows the released docs, not work in progress.
+
+| Integration | Pages |
+|---|---|
+| `climate_cruise_pid` | `/ha/climate-cruise-pid/` |
+
+### Updating an integration's docs
+
+After publishing a new version of the integration to its public repo:
+
+1. Make sure the public repo's clone has what was published: right after `publish_integration.py` it does (the commit is made there); otherwise `git -C ../home-assistant/homeassistant_<integration> pull`.
+2. `tools/sync_ha_docs.py <integration>` (e.g. `climate_cruise_pid`): rewrites `ha/<slug>/` and `_data/ha_docs/<slug>.yml`.
+3. `tools/build.sh _site`, then `tools/check_ha_docs_links.py _site ha`: every link between pages and every `#anchor` must resolve. Have a look: `python3 -m http.server 4002 -d _site`, then http://localhost:4002/ha/.
+4. `tools/build.sh`, then commit the sources and `docs/` together, and push `master`: GitHub Pages serves it within a minute or two.
+
+### Adding an integration
+
+1. Add it to `INTEGRATIONS` in `tools/sync_ha_docs.py`: its public repo, its index page (the README) and its other pages in sidebar order, with their sidebar titles.
+2. Follow "Updating an integration's docs" above, and add it to the table above.
+3. Point the `documentation` URL of its `manifest.json` to `https://www.thomas-robert.fr/ha/<slug>/` (in the repo where it is developed), so Home Assistant and HACS link to these pages. Do it once the pages are online, and publish the integration again.
+
+### What the sync does to the markdown
+
+- Links between the docs (relative, or absolute GitHub links into the repo) become links to the site's pages, anchors kept. Images become `ha/<slug>/assets/`. Links to any other file of the repo go to that file on GitHub.
+- The page's `# title` moves to the layout. `<details>` gets `markdown="1"`, since kramdown leaves markdown inside HTML blocks as text otherwise.
+- A placeholder in prose like `<zone>` is shown as text, not read as an HTML tag.
+- The pages are rendered without Liquid (`render_with_liquid: false` in `_config.yml`), so Home Assistant templates (`{{ … }}`) show as written.
+
+Anchors follow kramdown's heading ids, which match GitHub's for these docs; the link check is what catches a difference. Mermaid diagrams are drawn in the browser by mermaid 10.9.1, the version the docs are written for (`assets/js/ha-docs.js`).
+
+### Where the pieces are
+
+- `_layouts/ha-doc.html`, `assets/css/_ha-docs.scss`, `assets/js/ha-docs.js`: the docs layout (sidebar, contents, mermaid, search).
+- `ha/index.md`: the `/ha/` page. `_data/ha_docs/*.yml`: each integration's sidebar, written by the sync.
+- `pagefind.yml`: what the search leaves out (the diagrams' source). Only the docs are indexed (`data-pagefind-body` in the layout).
+- `llms.txt` lists the integrations and their pages.
 
 ## Website deployment
 
 **GitHub Pages**
 
-* Built with `jekyll build` into the folder `/docs`
+* Built with `tools/build.sh` into the folder `/docs` (see Build)
 * Deployed on Github Pages from the folder `/docs` in the master branch
 * The file `CNAME` indicates to Github Pages that we want a custom domain
 

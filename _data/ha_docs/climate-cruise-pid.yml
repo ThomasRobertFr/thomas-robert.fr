@@ -1,0 +1,17 @@
+# Written by tools/sync_ha_docs.py
+name: "Climate Cruise PID"
+tagline: "A Home Assistant integration that makes an air conditioner hold the temperature you want in the room, not at the unit."
+github: "https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid"
+pages:
+  - title: "Overview"
+    url: "/ha/climate-cruise-pid/"
+  - title: "Tuning guide"
+    url: "/ha/climate-cruise-pid/tuning/"
+  - title: "Configuration"
+    url: "/ha/climate-cruise-pid/configuration/"
+  - title: "Features"
+    url: "/ha/climate-cruise-pid/features/"
+  - title: "How it behaves"
+    url: "/ha/climate-cruise-pid/behaviour/"
+  - title: "Design notes"
+    url: "/ha/climate-cruise-pid/design/"

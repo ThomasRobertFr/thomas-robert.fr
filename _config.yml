@@ -35,9 +35,10 @@ sass:
   style: compressed
 timezone: Europe/Paris
 include: ['CNAME']
-exclude: ['README.md']
+exclude: ['README.md', 'tools', 'node_modules', 'pagefind.yml']
 permalink: /:title/
 destination: docs/
+keep_files: ['.git', '.svn', 'pagefind'] # the search index, written by Pagefind after the build
 
 collections:
   - onepage_home_en
@@ -46,6 +47,16 @@ collections:
   - onepage_resume_fr
 
 defaults:
+  # Home Assistant integration docs, copied from their public repos by tools/sync_ha_docs.py.
+  # No Liquid: the docs may quote HA templates ({{ … }}).
+  - scope:
+      path: ha
+    values:
+      layout: ha-doc
+      lang: en
+      locale: en_US
+      no-navlink: true
+      render_with_liquid: false
   # social preview (jekyll-seo-tag): photo unless a page sets its own `image`,
   # square so the small "summary" card
   - scope:

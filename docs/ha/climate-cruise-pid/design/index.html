@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Design notes | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Design notes" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/climate-cruise-pid/design/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/climate-cruise-pid/design/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Design notes" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Design notes","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/climate-cruise-pid/design/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797071834">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/climate-cruise-pid/">Climate Cruise PID</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid" title="Climate Cruise PID on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Climate Cruise PID documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/climate-cruise-pid/">Overview</a></li>
+                
+                <li><a href="/ha/climate-cruise-pid/tuning/">Tuning guide</a></li>
+                
+                <li><a href="/ha/climate-cruise-pid/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/climate-cruise-pid/features/">Features</a></li>
+                
+                <li><a href="/ha/climate-cruise-pid/behaviour/">How it behaves</a></li>
+                
+                <li class="active"><a href="/ha/climate-cruise-pid/design/">Design notes</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Design notes</h1>
+            <p>Why the controller is shaped the way it is, the hardware behaviour it has to
+tolerate, and notes for people working on the code. None of this is needed to use
+the integration.</p>
+
+<h2 id="hardware-quirks">Hardware quirks</h2>
+
+<p>The first two points will not apply to every unit. They are the kind of thing the
+design has to tolerate.</p>
+
+<p><strong>The unit’s <code class="language-plaintext highlighter-rouge">current_temperature</code> can be only conditionally trustworthy.</strong> It
+nominally reports the room temperature, but it comes from a sensor in the indoor
+unit. On some units, in heating, once the unit is satisfied the fan stops while
+refrigerant keeps leaking into the indoor coil, by design according to the manual.
+The reading then climbs to nonsense: 35 °C with the room at 20 °C. Toshiba Shorai
+units do this. Consequences:</p>
+
+<ul>
+  <li>It is never used as the room temperature. A sensor in the room is required.</li>
+  <li>It <em>is</em> usable as an “is the unit doing anything” signal, because the failure
+reports high exactly when the unit has stopped, which is the conclusion we want
+(see <a href="/ha/climate-cruise-pid/behaviour/#the-units-response-band">the response band</a>).</li>
+  <li>Nothing equivalent happens in cooling. The band margins describe the unit’s
+modulating range, a separate matter, so they are the same in both modes.</li>
+</ul>
+
+<p><strong>Units generally report and accept whole degrees, some half degrees.</strong> Set
+<code class="language-plaintext highlighter-rouge">ac_modulation_lower_margin</code> and <code class="language-plaintext highlighter-rouge">ac_modulation_upper_margin</code> to the unit’s own
+resolution: whole degrees on a unit that reports whole degrees (a finer margin would
+be false precision), halves on one that reports halves.</p>
+
+<p><strong>The integral legitimately carries several degrees, and the amount moves.</strong> A
+modulating unit needs a standing gap between its internal reading and its setpoint to
+deliver steady output, and that gap grows with the heat load. The integral therefore
+absorbs a load term that varies with the outdoor temperature and solar gain, not just
+a fixed sensor bias. So <code class="language-plaintext highlighter-rouge">integral_min</code> / <code class="language-plaintext highlighter-rouge">integral_max</code> are a runaway backstop rather
+than a tuning knob, and windup prevention cannot be based on magnitude: it keys off
+whether the unit can actually act.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">offset</code> you measure (set the unit to a fixed command, wait for equilibrium, take
+<code class="language-plaintext highlighter-rouge">command − room</code>) is an equilibrium figure that bundles sensor bias and typical load.
+It is a feedforward, not a physical constant, equivalent to a fixed recalibration of
+the unit’s own sensor.</p>
+
+<p><strong>Some switches are linked.</strong> On a Toshiba Shorai, the low range (“8 °C mode”) and
+high power are two values of one field, so turning one on clears the other. Hence
+<a href="/ha/climate-cruise-pid/behaviour/#low-range"><code class="language-plaintext highlighter-rouge">low_range_excludes_boost</code></a>. Such units also engage high
+power by themselves when a mode starts, and can report it on without anyone asking.
+Hence the switch <a href="/ha/climate-cruise-pid/behaviour/#presets-eco-and-boost">only follows the preset</a> and is
+never read as a choice.</p>
+
+<h2 id="design-choices">Design choices</h2>
+
+<p><strong>Gating on what the unit does, not on output magnitude.</strong> The classic anti-windup
+freezes the integral when the controller’s own output hits a limit. For an AC that is
+the wrong signal. The interesting cases are the target being unreachable in this mode
+(cooling cannot warm a room), the unit sitting satisfied and idle, or the unit
+already flat out, and none of these show up as the output reaching a limit. The
+reading and setpoint the unit reports say what it is doing, so that is what gates the
+integral.</p>
+
+<p><strong>The integral is never reset on a target change.</strong> It carries learned bias and load,
+and neither changed because the target moved. Only the reset service, the button
+and <code class="language-plaintext highlighter-rouge">overheat_protection</code> reduce it. The hold after a target change exists to stop
+integration during the transient, not to forget anything.</p>
+
+<p><strong>Overheat protection is off by default.</strong> Crossing the target is the normal end of
+an approach, not evidence that the accumulated bias was wrong. Halving the integral
+there throws away something the loop must then earn back.</p>
+
+<p><strong>Release the hold early.</strong> <code class="language-plaintext highlighter-rouge">integral_hold_release_band</code> is what makes the generous
+per-degree hold safe: arriving at the target ends it at once. Unlike
+<code class="language-plaintext highlighter-rouge">integral_band</code>, it cannot misfire when the unit is working but underpowered and
+parked short of target.</p>
+
+<p><strong>One entity, two modes, separate state.</strong> A target good for heating is rarely
+good for cooling, and a mode unused for months must not integrate across the gap.
+Heat and cool therefore each keep their own gains, offset, integral, target and
+hold.</p>
+
+<p><strong>An outdoor sensor going missing keeps its last value.</strong> The room sensor is the
+feedback, so losing it stops control. The outdoor temperature moves slowly and only
+feeds <code class="language-plaintext highlighter-rouge">E</code>, so a stale value is better than dropping several degrees of command.</p>
+
+<p><strong>No state class on the diagnostic sensors.</strong> A <code class="language-plaintext highlighter-rouge">state_class</code> makes Home Assistant
+generate long-term statistics, and its history chart then plots 5-minute (later
+hourly) buckets instead of the raw states, which hides the sampling cadence these
+sensors exist to show. Without it every recorded point is plotted, at the cost of no
+long-term statistics. Note that Home Assistant only records a state when its value
+changes, so a flat <code class="language-plaintext highlighter-rouge">pid_i</code> produces no new points however often the loop runs.</p>
+
+<p><strong>Static configuration is not recorded.</strong> <code class="language-plaintext highlighter-rouge">config_heat</code> and <code class="language-plaintext highlighter-rouge">config_cool</code> never
+change at runtime, and writing about 15 static values per mode into every state row
+is wasted recorder space, so they are in <code class="language-plaintext highlighter-rouge">_unrecorded_attributes</code>.</p>
+
+<p><strong>Why not an existing PID thermostat.</strong> Both common ones are good; neither fits an
+AC directly.</p>
+
+<ul>
+  <li><a href="https://github.com/ScratMan/HASmartThermostat">HA Smart Thermostat</a> is a proper PID
+but drives a <em>switch</em>: its output is a percentage. An AC takes a target
+temperature, so you would add template sensors to rescale it and an automation to
+write it, per room and per mode, since one instance heats or cools. Its anti-windup
+also freezes the integral on output saturation, the wrong signal for an AC (above).</li>
+  <li><a href="https://github.com/jmcollin78/versatile_thermostat">Versatile Thermostat</a> drives
+climate entities directly and is far more featureful. In its Expert mode the PID
+coefficients are configured globally and shared, so rooms can’t be tuned
+independently, and there is no per-mode feedforward offset.</li>
+</ul>
+
+<h2 id="implementation-notes">Implementation notes</h2>
+
+<p>For contributors.</p>
+
+<p><strong>Two sources, one entry data.</strong> Home Assistant devices belong to config entries: the
+entity platform skips <code class="language-plaintext highlighter-rouge">device_info</code> when <code class="language-plaintext highlighter-rouge">config_entry</code> is None, which is always the
+case for a bare YAML platform. So each <code class="language-plaintext highlighter-rouge">climate:</code> block is pushed through a
+<code class="language-plaintext highlighter-rouge">SOURCE_IMPORT</code> flow, and the entities are created from the resulting entry. A room
+made in the UI (the <code class="language-plaintext highlighter-rouge">user</code> step) keeps a sparse block,
+the same keys as YAML with only what the user set, in the entry’s <strong>options</strong>;
+<code class="language-plaintext highlighter-rouge">async_setup_entry</code> rebuilds the entry’s <strong>data</strong> from it each time, through the same
+schema and <code class="language-plaintext highlighter-rouge">prepare_import</code> as YAML. The platforms only ever read <code class="language-plaintext highlighter-rouge">entry.data</code>.
+Keeping the block sparse lets the unit defaults follow Home Assistant’s unit, and lets
+<strong>Edit as YAML</strong> show a block that pastes into <code class="language-plaintext highlighter-rouge">climate.yaml</code>. <code class="language-plaintext highlighter-rouge">form.py</code> holds the
+form’s layout and the form ↔ block conversions, free of Home Assistant imports.</p>
+
+<p><strong>Ownership needs no state.</strong> A room belongs to YAML while a block has its
+<code class="language-plaintext highlighter-rouge">unique_id</code>, else to the UI. The import step always wins: it replaces the data and
+clears the options. The options flow reads <code class="language-plaintext highlighter-rouge">configuration.yaml</code> through Home
+Assistant’s loader when opened (<code class="language-plaintext highlighter-rouge">async_yaml_blocks</code>, includes and packages resolved)
+and stops if a block, even an invalid one, claims the room, or if the configuration
+can’t be read. A room whose block is gone and that has no options yet is shown from
+its data: <code class="language-plaintext highlighter-rouge">form.block_from_data</code> drops every value equal to its default
+(<code class="language-plaintext highlighter-rouge">climate.default_data</code>) and turns seconds back into <code class="language-plaintext highlighter-rouge">'HH:MM:SS'</code>; the first save
+writes the options. A UI room’s <code class="language-plaintext highlighter-rouge">unique_id</code> is a random hex string that the flow
+keeps: the YAML editor hides it and puts it back on save.</p>
+
+<p><strong>Durations in entry data.</strong> Config entries must be JSON-serialisable and
+<code class="language-plaintext highlighter-rouge">cv.time_period</code> yields <code class="language-plaintext highlighter-rouge">timedelta</code>, so every duration is converted to seconds on the
+way in and back to <code class="language-plaintext highlighter-rouge">timedelta</code> in the entity.</p>
+
+<p><strong>Import replaces, never merges.</strong> <code class="language-plaintext highlighter-rouge">_abort_if_unique_id_configured(updates=...)</code>
+merges into the existing entry data, so a key <em>deleted</em> from YAML would silently stay
+in effect (dropping <code class="language-plaintext highlighter-rouge">low_range_switch</code> from a block would leave it working). The
+import step replaces the entry’s data wholesale.</p>
+
+<p><strong>Platform setup order.</strong> The climate platform is forwarded and awaited on its own
+before the sensor and button platforms, because those read the controller object that
+the climate platform publishes into <code class="language-plaintext highlighter-rouge">hass.data</code>.</p>
+
+<p><strong>Entry versions.</strong> The entity is built from the stored entry data, and the YAML import
+that refreshes it can land afterwards, so stored data must always be readable by the
+running version. A change to the stored keys bumps the config flow’s <code class="language-plaintext highlighter-rouge">VERSION</code> and adds
+a step to <code class="language-plaintext highlighter-rouge">async_migrate_entry</code>. For a room made in the UI that step must rewrite the
+block in <code class="language-plaintext highlighter-rouge">options</code>: its <code class="language-plaintext highlighter-rouge">data</code> is rebuilt from the block at every setup.</p>
+
+<p><strong>Units.</strong> The unit-dependent defaults live in <code class="language-plaintext highlighter-rouge">units.py</code> and are applied by
+<code class="language-plaintext highlighter-rouge">prepare_import</code> with Home Assistant’s unit, which is stored in the entry
+(<code class="language-plaintext highlighter-rouge">temperature_unit</code>) and is the climate entity’s native unit.</p>
+
+<p><strong>The panel.</strong> <code class="language-plaintext highlighter-rouge">panel.py</code> registers the iframe panel, serves <code class="language-plaintext highlighter-rouge">www/panel.html</code> with
+<code class="language-plaintext highlighter-rouge">no-store</code> (editing the page needs only a reload), and adds the
+<code class="language-plaintext highlighter-rouge">climate_cruise_pid/rooms</code> websocket command that returns each room’s entities,
+intervals and tuning. The page borrows the frontend’s websocket connection, so it
+needs no token. Plotly is loaded from <code class="language-plaintext highlighter-rouge">cdn.jsdelivr.net</code> (pinned), so the charts need
+internet access.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/climate-cruise-pid/behaviour/"><small>Previous</small>How it behaves</a>
+                    
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/blob/main/custom_components/climate_cruise_pid/docs/design.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797071834"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797071834"></script>
+
+
+  </body>
+
+</html>

@@ -16,6 +16,7 @@
 @use "publis-projects";
 @use "custom";
 @use "timeline";
+@use "ha-docs";
 
 // Pixel font for titles on the one-page layouts only (not in posts / pages).
 // :where() keeps the specificity of a plain h1/h2 selector.
