@@ -32,6 +32,18 @@ INTEGRATIONS = {
             ("custom_components/climate_cruise_pid/docs/design.md", "Design notes"),
         ],
     },
+    "ambiance": {
+        "repo": "homeassistant_ambiance",
+        "github": "ThomasRobertFr/homeassistant_ambiance",
+        "index": "README.md",
+        "pages": [
+            ("custom_components/ambiance/docs/getting-started.md", "Getting started"),
+            ("custom_components/ambiance/docs/room-file.md", "Room file"),
+            ("custom_components/ambiance/docs/features.md", "Features"),
+            ("custom_components/ambiance/docs/behaviour.md", "How it behaves"),
+            ("custom_components/ambiance/docs/design.md", "Design notes"),
+        ],
+    },
     "vigie": {
         "repo": "homeassistant_vigie",
         "github": "ThomasRobertFr/homeassistant_vigie",

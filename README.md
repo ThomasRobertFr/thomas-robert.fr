@@ -21,6 +21,7 @@ The script sets the locales; without them, Jekyll fails with `Encoding::Undefine
 
 | Integration | Pages |
 |---|---|
+| `ambiance` | `/ha/ambiance/` |
 | `climate_cruise_pid` | `/ha/climate-cruise-pid/` |
 
 ### Updating an integration's docs

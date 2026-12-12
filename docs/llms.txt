@@ -42,6 +42,7 @@ Free PDF study notes in French (Terminale S / Bac S, INSA Rouen STPI and ASI cou
 
 Open-source Home Assistant integrations by Thomas Robert, with their documentation (copied from their GitHub repos).
 
+- [Ambiance](https://www.thomas-robert.fr/ha/ambiance/): Design how each room should feel at every moment of the day, and let Home Assistant play it. Pages: [Getting started](https://www.thomas-robert.fr/ha/ambiance/getting-started/), [Room file](https://www.thomas-robert.fr/ha/ambiance/room-file/), [Features](https://www.thomas-robert.fr/ha/ambiance/features/), [How it behaves](https://www.thomas-robert.fr/ha/ambiance/behaviour/), [Design notes](https://www.thomas-robert.fr/ha/ambiance/design/). Source: https://github.com/ThomasRobertFr/homeassistant_ambiance
 - [Climate Cruise PID](https://www.thomas-robert.fr/ha/climate-cruise-pid/): A Home Assistant integration that makes an air conditioner hold the temperature you want in the room, not at the unit. Pages: [Tuning guide](https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/), [Configuration](https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/), [Features](https://www.thomas-robert.fr/ha/climate-cruise-pid/features/), [How it behaves](https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/), [Design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/). Source: https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid
 
 ## Publications
