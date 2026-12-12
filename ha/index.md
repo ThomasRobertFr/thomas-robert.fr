@@ -11,10 +11,12 @@ intro: Open-source integrations I build for my own home, and their documentation
 description: Open-source Home Assistant integrations by Thomas Robert and their documentation.
 ---
 
-{% for entry in site.data.ha_docs %}{% assign doc = entry[1] %}
+{% for entry in site.data.ha_docs %}{% assign doc = entry[1] %}{% assign url = doc.pages[0].url | prepend: site.baseurl %}
 <div class="ha-hub-item">
-  <h2><a href="{{ doc.pages[0].url | prepend: site.baseurl }}">{{ doc.name }}</a></h2>
-  <p>{{ doc.tagline }}</p>
-  <p><a href="{{ doc.pages[0].url | prepend: site.baseurl }}">Documentation</a> · <a href="{{ doc.github }}">GitHub</a></p>
+  <h2><a href="{{ url }}">{{ doc.name }}</a></h2>
+  <p class="ha-hub-tagline">{{ doc.tagline }}</p>
+  {% if doc.hero %}<a href="{{ url }}"><img class="ha-hub-hero" src="{{ doc.hero | prepend: site.baseurl }}" alt="{{ doc.hero-alt }}" loading="lazy"></a>{% endif %}
+  {% if doc.summary != "" %}<div class="ha-hub-summary">{{ doc.summary | markdownify }}</div>{% endif %}
+  <p class="ha-hub-links"><a href="{{ url }}">Documentation</a>{% for p in doc.pages offset: 1 %} · <a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a>{% endfor %} · <a href="{{ doc.github }}">GitHub</a></p>
 </div>
 {% endfor %}

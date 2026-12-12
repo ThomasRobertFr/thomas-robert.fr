@@ -151,8 +151,9 @@ class Sync:
         if self.out.exists():
             shutil.rmtree(self.out)
         (self.out / "assets").mkdir(parents=True)
+        converted = {}
         for page in self.pages:
-            text = self.convert(page)
+            text = converted[page.src] = self.convert(page)
             front = {
                 "title": page.title,
                 "nav-title": page.nav_title,
@@ -165,15 +166,21 @@ class Sync:
         for src, name in self.assets.items():
             shutil.copy(self.repo / src, self.out / "assets" / name)
 
-        # the tagline for the hub page: the first sentence of the index's first paragraph of prose
-        intro = next(p for p in self.read(self.pages[0].src).split("\n\n") if p[:1].isalpha() or p.startswith("**"))
-        tagline = re.sub(r"\*\*(.+?)\*\*", r"\1", " ".join(intro.split())).split(". ")[0].rstrip(".") + "."
+        # for the hub page: the tagline is the first sentence of the index's first paragraph of
+        # prose, the summary its next paragraph (markdown), the hero its first image copied from the repo
+        prose = [p for p in self.read(self.pages[0].src).split("\n\n") if p[:1].isalpha() or p.startswith("**")]
+        tagline = re.sub(r"\*\*(.+?)\*\*", r"\1", " ".join(prose[0].split())).split(". ")[0].rstrip(".") + "."
+        summary = " ".join(prose[1].split()) if len(prose) > 1 else ""
+        hero = re.search(r"!\[([^\]]*)\]\((/[^)\s]+)", converted[self.pages[0].src])  # a repo image, not a badge
         data = SITE / "_data" / "ha_docs"
         data.mkdir(parents=True, exist_ok=True)
         nav = "\n".join(f"  - title: {yaml_str(p.nav_title)}\n    url: {yaml_str(self.page_url(p))}" for p in self.pages)
         (data / f"{self.slug}.yml").write_text(
             "# Written by tools/sync_ha_docs.py\n"
             f"name: {yaml_str(self.pages[0].title)}\ntagline: {yaml_str(tagline)}\n"
+            f"summary: {yaml_str(summary)}\n"
+            + (f"hero: {yaml_str(hero.group(2))}\nhero-alt: {yaml_str(hero.group(1))}\n" if hero else "")
+            + 
             f"github: {yaml_str('https://github.com/' + self.github)}\npages:\n{nav}\n"
         )
         print(f"{self.slug}: {len(self.pages)} pages, {len(self.assets)} images -> {self.out.relative_to(SITE)}/")

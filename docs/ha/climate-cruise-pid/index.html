@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797082830">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797083184">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -243,11 +243,11 @@ you want <strong>in the room</strong>, not at the unit.</p>
 </ul>
 
 <p><strong>Documentation:</strong>
-<a href="/ha/climate-cruise-pid/tuning/">Tuning guide</a> ·
-<a href="/ha/climate-cruise-pid/configuration/">Configuration</a> ·
-<a href="/ha/climate-cruise-pid/features/">Features</a> ·
-<a href="/ha/climate-cruise-pid/behaviour/">How it behaves</a> ·
-<a href="/ha/climate-cruise-pid/design/">Design notes</a></p>
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/">Tuning guide</a> ·
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/">Configuration</a> ·
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/features/">Features</a> ·
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/">How it behaves</a> ·
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/design/">Design notes</a></p>
 
 <h2 id="requirements">Requirements</h2>
 
@@ -262,7 +262,7 @@ and low-range (“8 °C”) modes.</li>
 </ul>
 
 <p>It is developed and used daily on Toshiba Shorai heat pumps, and copes with their
-quirks (see <a href="/ha/climate-cruise-pid/design/#hardware-quirks">Design notes</a>).
+quirks (see <a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/design/#hardware-quirks">Design notes</a>).
 Other units that take a target temperature should work, but only that one is tested.
 Reports from other units are welcome in the
 <a href="https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/issues">issues</a>.</p>
@@ -311,7 +311,7 @@ block and the room keeps running and becomes editable in the UI.</p>
 
 <p>Temperatures are in Home Assistant’s unit (°C or °F), and the defaults follow it.
 Every other option (outdoor sensor, <code class="language-plaintext highlighter-rouge">eco</code>, <code class="language-plaintext highlighter-rouge">boost</code>, low range, auto-off, holds, rate
-limits) is in <a href="/ha/climate-cruise-pid/configuration/">Configuration</a>.</p>
+limits) is in <a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/">Configuration</a>.</p>
 
 <h2 id="how-it-works-and-how-to-tune-it">How it works, and how to tune it</h2>
 
@@ -332,7 +332,7 @@ room temperature you get.</li>
 
 <p>To start: set <code class="language-plaintext highlighter-rouge">offset</code> if you know it (leave 0 otherwise), <code class="language-plaintext highlighter-rouge">kp</code> around 2, <code class="language-plaintext highlighter-rouge">ki</code>
 between 1 and 2, and watch the PID panel for a couple of days. The
-<a href="/ha/climate-cruise-pid/tuning/">tuning guide</a>
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/">tuning guide</a>
 explains each term with examples and has a table of what you see in the panel and
 what to change.</p>
 
@@ -372,13 +372,13 @@ its gentlest setting is too much.</li>
 </ul>
 
 <p>All hold reasons and failure behaviour are described in
-<a href="/ha/climate-cruise-pid/behaviour/">How it behaves</a>.</p>
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/">How it behaves</a>.</p>
 
 <h2 id="contributing">Contributing</h2>
 
 <p>Issues and pull requests are welcome. The tests run with
 <code class="language-plaintext highlighter-rouge">uv run --no-project --with pytest pytest -p no:cacheprovider tests -q</code>. The
-<a href="/ha/climate-cruise-pid/design/#implementation-notes">design notes</a>
+<a href="https://www.thomas-robert.fr/ha/climate-cruise-pid/design/#implementation-notes">design notes</a>
 explain how the code is organised.</p>
 
 <h2 id="license">License</h2>
@@ -407,12 +407,12 @@ explain how the code is organised.</p>
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797082830"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797083184"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797082830"></script>
+<script defer src="/assets/js/main.js?v=1797083184"></script>
 
 
   </body>

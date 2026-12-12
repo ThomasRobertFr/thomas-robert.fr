@@ -293,3 +293,23 @@ $ha-border: #e6e9ee;
     }
     .ha-doc-content { padding-top: 20px; font-size: 16px; h1.ha-doc-title { font-size: 34px; } h2 { font-size: 24px; } }
 }
+
+// The /ha/ page: one card per integration (layout page)
+.ha-hub-item {
+    margin: 0 0 2.5rem;
+    padding: 1.5rem 1.5rem 1rem;
+    border: 1px solid $ha-border;
+    border-radius: 12px;
+    background: #fff;
+    h2 { margin-top: 0; }
+    .ha-hub-tagline { font-size: 1.15em; font-weight: 600; }
+    .ha-hub-hero {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 1rem 0;
+        border: 1px solid $ha-border;
+        border-radius: 8px;
+    }
+    .ha-hub-links { font-size: .95em; }
+}

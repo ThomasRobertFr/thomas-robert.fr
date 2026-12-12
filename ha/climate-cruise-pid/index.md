@@ -29,11 +29,11 @@ you want **in the room**, not at the unit.
 - **A monitoring panel** charts every control cycle, with metrics and quick actions
 
 **Documentation:**
-[Tuning guide](/ha/climate-cruise-pid/tuning/) ·
-[Configuration](/ha/climate-cruise-pid/configuration/) ·
-[Features](/ha/climate-cruise-pid/features/) ·
-[How it behaves](/ha/climate-cruise-pid/behaviour/) ·
-[Design notes](/ha/climate-cruise-pid/design/)
+[Tuning guide](https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/) ·
+[Configuration](https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/) ·
+[Features](https://www.thomas-robert.fr/ha/climate-cruise-pid/features/) ·
+[How it behaves](https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/) ·
+[Design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/)
 
 ## Requirements
 
@@ -46,7 +46,7 @@ you want **in the room**, not at the unit.
   and low-range ("8 °C") modes.
 
 It is developed and used daily on Toshiba Shorai heat pumps, and copes with their
-quirks (see [Design notes](/ha/climate-cruise-pid/design/#hardware-quirks)).
+quirks (see [Design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/#hardware-quirks)).
 Other units that take a target temperature should work, but only that one is tested.
 Reports from other units are welcome in the
 [issues](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/issues).
@@ -96,7 +96,7 @@ block and the room keeps running and becomes editable in the UI.
 
 Temperatures are in Home Assistant's unit (°C or °F), and the defaults follow it.
 Every other option (outdoor sensor, `eco`, `boost`, low range, auto-off, holds, rate
-limits) is in [Configuration](/ha/climate-cruise-pid/configuration/).
+limits) is in [Configuration](https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/).
 
 ## How it works, and how to tune it
 
@@ -116,7 +116,7 @@ command = target + offset + P + I      (+ E, optional)
 
 To start: set `offset` if you know it (leave 0 otherwise), `kp` around 2, `ki`
 between 1 and 2, and watch the PID panel for a couple of days. The
-[tuning guide](/ha/climate-cruise-pid/tuning/)
+[tuning guide](https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/)
 explains each term with examples and has a table of what you see in the panel and
 what to change.
 
@@ -154,13 +154,13 @@ Open the PID panel first: `hold_reason` and `unit_state` usually tell the story.
   `climate_cruise_pid.set_integral`.
 
 All hold reasons and failure behaviour are described in
-[How it behaves](/ha/climate-cruise-pid/behaviour/).
+[How it behaves](https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/).
 
 ## Contributing
 
 Issues and pull requests are welcome. The tests run with
 `uv run --no-project --with pytest pytest -p no:cacheprovider tests -q`. The
-[design notes](/ha/climate-cruise-pid/design/#implementation-notes)
+[design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/#implementation-notes)
 explain how the code is organised.
 
 ## License

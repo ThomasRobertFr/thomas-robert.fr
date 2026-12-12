@@ -51,7 +51,7 @@ Anchors follow kramdown's heading ids, which match GitHub's for these docs; the 
 ### Where the pieces are
 
 - `_layouts/ha-doc.html`, `assets/css/_ha-docs.scss`, `assets/js/ha-docs.js`: the docs layout (sidebar, contents, mermaid, search).
-- `ha/index.md`: the `/ha/` page. `_data/ha_docs/*.yml`: each integration's sidebar, written by the sync.
+- `ha/index.md`: the `/ha/` page: a card per integration with its tagline, hero image and summary, which the sync takes from its README (the first sentence, the first image copied from the repo, the next paragraph). `_data/ha_docs/*.yml`: each integration's sidebar, written by the sync.
 - `pagefind.yml`: what the search leaves out (the diagrams' source). Only the docs are indexed (`data-pagefind-body` in the layout).
 - `llms.txt` lists the integrations and their pages.
 
