@@ -41,7 +41,7 @@ After publishing a new version of the integration to its public repo:
 
 ### What the sync does to the markdown
 
-- Links between the docs (relative, or absolute GitHub links into the repo) become links to the site's pages, anchors kept. Images become `ha/<slug>/assets/`. Links to any other file of the repo go to that file on GitHub.
+- Links between the docs (relative, or absolute GitHub links into the repo) become links to the site's pages, anchors kept. Images, markdown or `<img src>` (an image given a width), become `ha/<slug>/assets/`. Links to any other file of the repo go to that file on GitHub.
 - The page's `# title` moves to the layout. `<details>` gets `markdown="1"`, since kramdown leaves markdown inside HTML blocks as text otherwise.
 - A placeholder in prose like `<zone>` is shown as text, not read as an HTML tag.
 - The pages are rendered without Liquid (`render_with_liquid: false` in `_config.yml`), so Home Assistant templates (`{{ … }}`) show as written.

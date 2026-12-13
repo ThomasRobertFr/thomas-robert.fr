@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797164704">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -226,17 +226,17 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
-                
-                <li class="active"><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
-                
-                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
-                
                 <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
-                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li class="active"><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
                 <li><a href="/ha/vigie/development/">Development</a></li>
                 
@@ -287,7 +287,7 @@
     </tr>
     <tr>
       <td>A guest’s code</td>
-      <td><code class="language-plaintext highlighter-rouge">{name: Guest, code: !secret guest_code, visitor: true}</code>: « disarm » with it starts a visit (the house records, nothing rings) instead of disarming</td>
+      <td><code class="language-plaintext highlighter-rouge">{name: Guest, code: !secret guest_code, visitor: true}</code>: “disarm” with it starts a visit (the house records, nothing rings) instead of disarming</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">code_arm_required</code></td>
@@ -307,7 +307,7 @@
 <h2 id="steps">Steps</h2>
 
 <ol>
-  <li><strong>Plan the configuration</strong>, to write in <strong>Vigie tools › Settings › YAML</strong> at step 2 (start from the minimal example in the <a href="/ha/vigie/#quick-start">README</a>):
+  <li><strong>Plan the configuration</strong>, to write in <strong>Vigie tools › Settings › YAML</strong> at step 2 (start from <a href="/ha/vigie/configuration/#a-minimal-configuration">a minimal configuration</a>):
     <ul>
       <li>one zone per room, with its contacts (the entrance door <code class="language-plaintext highlighter-rouge">main: true</code>), sirens and speakers;</li>
       <li><code class="language-plaintext highlighter-rouge">alarm:</code> with your delays and codes;</li>
@@ -315,7 +315,7 @@
     </ul>
   </li>
   <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong> and restart. Fix any error the persistent notification reports there: Vigie starts only on a configuration it accepts.</li>
-  <li><strong>Replace the entity everywhere:</strong> <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarmo</code> (or your area’s entity) → <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, in dashboards, automations, scripts and voice assistants. Replace <code class="language-plaintext highlighter-rouge">alarmo-card</code> with HA’s <code class="language-plaintext highlighter-rouge">alarm-panel</code> card or a tile card.
+  <li><strong>Replace the entity everywhere:</strong> <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarmo</code> (or your area’s entity) → <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, in dashboards, automations, scripts and voice assistants. Replace <code class="language-plaintext highlighter-rouge">alarmo-card</code> with Vigie’s <a href="/ha/vigie/panel/#keypad">keypad card</a>.
     <ul>
       <li>Automations that called <code class="language-plaintext highlighter-rouge">alarmo.arm</code> with <code class="language-plaintext highlighter-rouge">force</code> or <code class="language-plaintext highlighter-rouge">skip_delay</code> use the standard <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_arm_away</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_night</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_vacation</code>.</li>
       <li>Automations that read Alarmo’s attributes: Vigie’s entity has <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">delay</code>, <code class="language-plaintext highlighter-rouge">open_sensors</code>, <code class="language-plaintext highlighter-rouge">bypassed_sensors</code> and <code class="language-plaintext highlighter-rouge">changed_by</code> too; <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_contacts_open</code> lists the open contacts before arming.</li>
@@ -333,10 +333,10 @@
             <footer class="ha-doc-footer" data-pagefind-ignore>
                 <nav class="ha-doc-prevnext">
                     
-                    <a class="prev" href="/ha/vigie/setup/"><small>Previous</small>Setup of external services</a>
+                    <a class="prev" href="/ha/vigie/how-it-works/"><small>Previous</small>How it works</a>
                     
                     
-                    <a class="next" href="/ha/vigie/how-it-works/"><small>Next</small>How it works</a>
+                    <a class="next" href="/ha/vigie/development/"><small>Next</small>Development</a>
                     
                 </nav>
                 <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/migrating-from-alarmo.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
@@ -353,12 +353,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797164704"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797162725"></script>
+<script defer src="/assets/js/main.js?v=1797164704"></script>
 
 
   </body>

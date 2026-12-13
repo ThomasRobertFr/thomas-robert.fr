@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797164704">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -226,17 +226,17 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
-                
-                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
-                
-                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
-                
                 <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
-                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
                 <li><a href="/ha/vigie/development/">Development</a></li>
                 
@@ -252,7 +252,7 @@
 
 <p><strong>A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.</strong> It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.</p>
 
-<p><img src="/ha/vigie/assets/panel.webp" alt="The Vigie panel on the demo house: live cameras, their timelines and the journal" /></p>
+<p><img src="/ha/vigie/assets/panel.png" alt="The Vigie panel on the demo house: live cameras, their timelines and the journal" /></p>
 
 <h2 id="why-i-made-vigie">Why I made Vigie</h2>
 
@@ -279,7 +279,7 @@
 
 <p>Optional: with reliable sensors and no pets, Vigie can trust them directly.</p>
 
-<p><img src="/ha/vigie/assets/llm-check.webp" alt="Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it" /></p>
+<p><img src="/ha/vigie/assets/llm-check.png" alt="Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -389,7 +389,7 @@
 
 <p>You get photos of each person seen and, every 2 minutes, a summary: a vision model looks at all the pictures together and says how likely a burglary is, and why. Family or neighbours in a WhatsApp group get the same, and can disarm the alarm from there.</p>
 
-<p><img src="/ha/vigie/assets/phone.webp" alt="Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo" /></p>
+<p><img src="/ha/vigie/assets/phone.png" alt="Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -428,7 +428,7 @@
 
 <p>The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.</p>
 
-<p><img src="/ha/vigie/assets/incident.webp" alt="The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing" /></p>
+<p><img src="/ha/vigie/assets/incident.png" alt="The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -520,47 +520,33 @@
 <h2 id="quick-start">Quick start</h2>
 
 <ol>
-  <li>Install Vigie: in HACS, add <code class="language-plaintext highlighter-rouge">https://github.com/ThomasRobertFr/vigie</code> as a custom repository (type <em>Integration</em>) and install it, or copy <code class="language-plaintext highlighter-rouge">custom_components/vigie/</code> into <code class="language-plaintext highlighter-rouge">/config/custom_components/</code>.</li>
-  <li>Put your codes in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then add the integration: <strong>Settings › Devices &amp; services › Add integration › Vigie</strong>. Its panels open, with a notification saying it has no configuration yet.</li>
-  <li>Write the configuration in <strong>Vigie tools › Settings › YAML</strong> (Check, then Save); Vigie keeps it itself:
-    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">alarm</span><span class="pi">:</span>
-  <span class="na">codes</span><span class="pi">:</span>
-    <span class="pi">-</span> <span class="pi">{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Me</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">alarm_code</span><span class="pi">}</span>
-<span class="na">notify</span><span class="pi">:</span>
-  <span class="na">targets</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notify.mobile_app_my_phone</span><span class="pi">]</span>
-<span class="na">language</span><span class="pi">:</span> <span class="s">en</span>                        <span class="c1"># en or fr</span>
-<span class="na">tts</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">tts.google_translate_en_com</span><span class="pi">}</span>
+  <li><strong>Install Vigie.</strong> In HACS, add <code class="language-plaintext highlighter-rouge">https://github.com/ThomasRobertFr/vigie</code> as a custom repository (type <em>Integration</em>) and install it. Or copy <code class="language-plaintext highlighter-rouge">custom_components/vigie/</code> into <code class="language-plaintext highlighter-rouge">/config/custom_components/</code>.</li>
+  <li><strong>Add it:</strong> <strong>Settings › Devices &amp; services › Add integration › Vigie</strong>. Two panels appear in the sidebar, <strong>Vigie</strong> and <strong>Vigie tools</strong>, and a notification says Vigie has no configuration yet.</li>
+  <li><strong>Fill in what Vigie needs</strong> in <strong>Vigie tools › Settings</strong>. Type <code class="language-plaintext highlighter-rouge">required</code> in the search box: only the settings that must be set are left.
+    <ul>
+      <li><strong>Codes</strong> (<code class="language-plaintext highlighter-rouge">alarm.codes</code>): a name and a code for each resident. Write <code class="language-plaintext highlighter-rouge">!secret alarm_code</code> to keep the code in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>.</li>
+      <li><strong>Phones</strong> (<code class="language-plaintext highlighter-rouge">notify.targets</code>): your phones’ <code class="language-plaintext highlighter-rouge">notify.mobile_app_…</code> services.</li>
+      <li><strong>Voice</strong> (<code class="language-plaintext highlighter-rouge">tts.entity</code>): the text-to-speech entity for the spoken messages.</li>
+      <li><strong>Zones</strong>: one per room. Pick the room’s area, and <strong>From the area</strong> adds its doors, windows, sirens and speakers. Mark the front door as a <strong>main</strong> door: it starts the countdown instead of the alarm.</li>
+      <li><strong>Entry zone</strong> (<code class="language-plaintext highlighter-rouge">entry.zone</code>): the zone of the front door. Its speaker greets whoever comes in.</li>
+    </ul>
 
-<span class="na">zones</span><span class="pi">:</span>
-  <span class="na">living_room</span><span class="pi">:</span>
-    <span class="na">contacts</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.front_door</span><span class="pi">,</span> <span class="nv">name</span><span class="pi">:</span> <span class="nv">Front door</span><span class="pi">,</span> <span class="nv">main</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>   <span class="c1"># countdown + welcome</span>
-      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_window</span><span class="pi">,</span> <span class="nv">name</span><span class="pi">:</span> <span class="nv">Window</span><span class="pi">}</span>          <span class="c1"># rings at once when away</span>
-    <span class="na">sirens</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">siren.living_room</span><span class="pi">]</span>
-    <span class="na">speakers</span><span class="pi">:</span> <span class="pi">[{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">media_player.living_room</span><span class="pi">,</span> <span class="nv">volume</span><span class="pi">:</span> <span class="nv">0.6</span><span class="pi">}]</span>
-  <span class="na">bedroom</span><span class="pi">:</span>
-    <span class="na">night</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span>                    <span class="c1"># someone sleeps here: no siren at night</span>
-    <span class="na">speakers</span><span class="pi">:</span> <span class="pi">[{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">media_player.bedroom</span><span class="pi">,</span> <span class="nv">volume</span><span class="pi">:</span> <span class="nv">0.4</span><span class="pi">}]</span>
-
-<span class="na">entry</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">zone</span><span class="pi">:</span> <span class="nv">living_room</span><span class="pi">}</span>
-<span class="na">night</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">zone</span><span class="pi">:</span> <span class="nv">bedroom</span><span class="pi">,</span> <span class="nv">at</span><span class="pi">:</span> <span class="s2">"</span><span class="s">22:00"</span><span class="pi">,</span> <span class="nv">wake_at</span><span class="pi">:</span> <span class="s2">"</span><span class="s">07:00"</span><span class="pi">}</span>
-<span class="na">arming</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">residents</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">person.me</span><span class="pi">]}</span>
-</code></pre></div>    </div>
+    <p><strong>Save</strong>: Vigie checks the configuration first and points at what is wrong.</p>
   </li>
-  <li>Restart. A configuration Vigie refuses stops it, with a notification saying what to fix; fix it in <strong>Vigie tools › Settings</strong>, which checks every save. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a></li>
+  <li><strong>Restart Home Assistant.</strong> The alarm starts with the configuration you saved.</li>
   <li>
-    <p>Open <strong>Vigie tools › Overview</strong>: each zone with its parts and their live state, what each does when you’re away or asleep, and what’s missing or unavailable. <a href="/ha/vigie/panel/#the-vigie-panels">The panel</a></p>
+    <p><strong>Check it</strong> in <strong>Vigie tools › Overview</strong>: each zone with its parts, what each one does when you’re away or asleep, and what is missing or unavailable. Then <strong>Vigie tools › Tests</strong> to hear the speakers and get a test notification.</p>
 
-    <p><img src="/ha/vigie/assets/overview.webp" alt="Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night" /></p>
+    <p><img src="/ha/vigie/assets/overview.png" alt="Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night" /></p>
   </li>
   <li>
-    <p>Add the cards to a dashboard: <code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code> and <code class="language-plaintext highlighter-rouge">custom:vigie-sensors-card</code>.</p>
+    <p><strong>Add the cards to a dashboard:</strong> <code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-row-card</code> and <code class="language-plaintext highlighter-rouge">custom:vigie-sensors-card</code>. <a href="/ha/vigie/panel/#dashboard-cards">The cards</a></p>
 
-    <p><img src="/ha/vigie/assets/cards.webp" alt="The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health" /></p>
+    <p><img src="/ha/vigie/assets/cards.png" width="560" alt="The dashboard cards: the keypad, armed away, with a kitchen window bypassed; the alarm in one row; a row of icons for the doors and windows of each zone, the kitchen window open, then the cameras, sirens and internet all working" /></p>
   </li>
 </ol>
 
-<p>Next: <a href="/ha/vigie/configuration/">cameras, sensors, sirens and notifications</a>, then the <a href="/ha/vigie/setup/">vision model and other services</a>. A fuller example: <a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml"><code class="language-plaintext highlighter-rouge">vigie.example.yaml</code></a>.</p>
+<p>Then: <a href="/ha/vigie/configuration/">cameras, presence sensors and notifications</a>, and the <a href="/ha/vigie/setup/#gemini-vision-model">vision model</a>. Prefer YAML? <strong>Settings › YAML</strong> takes <a href="/ha/vigie/configuration/#a-minimal-configuration">a minimal configuration</a> or the fuller <a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml"><code class="language-plaintext highlighter-rouge">vigie.example.yaml</code></a>.</p>
 
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
 
@@ -576,14 +562,23 @@
 
 <h2 id="documentation">Documentation</h2>
 
+<p><strong>Setting it up</strong>, in this order:</p>
+<ol>
+  <li><a href="/ha/vigie/configuration/">Configuration</a>: zones, cameras, presence sensors, sirens, notifications, disk use.</li>
+  <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a>: the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.</li>
+  <li><a href="/ha/vigie/setup/">External services</a>: the vision model, Google Drive, WhatsApp, Google Assistant.</li>
+</ol>
+
+<p><strong>Using it:</strong></p>
 <ul>
-  <li><a href="/ha/vigie/configuration/">Configuration</a>: cameras, sensors, sirens, notifications, disk use.</li>
-  <li><a href="/ha/vigie/setup/">Setup of external services</a>: the vision model, Google Drive, WhatsApp, Google Assistant.</li>
-  <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a>.</li>
-  <li><a href="/ha/vigie/how-it-works/">How it works</a>: what Vigie does for each event, in each alarm state.</li>
-  <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a>: sounds off, the silent alarm, visits, the rehearsal, presence simulation.</li>
+  <li><a href="/ha/vigie/panel/">The panel and the cards</a>: what each page shows, the dashboard cards, entities and services.</li>
   <li><a href="/ha/vigie/whatsapp/">WhatsApp</a>: alert groups, visitor chats, commands.</li>
-  <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a>.</li>
+</ul>
+
+<p><strong>Going further:</strong></p>
+<ul>
+  <li><a href="/ha/vigie/how-it-works/">How it works</a>: what Vigie does for each event, in each alarm state.</li>
+  <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a>.</li>
   <li><a href="/ha/vigie/development/">Development</a>: the code layout, checks and conventions. For AI agents: <a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/AGENTS.md">AGENTS.md</a>.</li>
 </ul>
 
@@ -613,12 +608,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797164704"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797162725"></script>
+<script defer src="/assets/js/main.js?v=1797164704"></script>
 
 
   </body>

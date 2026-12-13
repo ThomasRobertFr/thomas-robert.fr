@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797164704">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -226,17 +226,17 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
-                
-                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
-                
-                <li class="active"><a href="/ha/vigie/how-it-works/">How it works</a></li>
-                
                 <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
-                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                <li class="active"><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
                 <li><a href="/ha/vigie/development/">Development</a></li>
                 
@@ -433,7 +433,7 @@
 <ul>
   <li><strong>A main door</strong> starts the entry countdown. The entry zone’s speakers greet whoever came in, with a chime; then each of <code class="language-plaintext highlighter-rouge">entry.warnings</code> (by default one minute and 30 seconds before the end) is said, with the chime again.</li>
   <li><strong>Any other contact</strong>, while away, sets the alarm off at once, even during a main door’s countdown.</li>
-  <li><strong>At night, every contact</strong> starts the countdown (you may be the one opening a window), and the night zone’s speakers say which one opened.</li>
+  <li><strong>At night, every contact</strong> starts the countdown (you may be the one opening a window), and the night zone’s speakers, if one is set, say which one opened.</li>
   <li><strong>A contact open at arming</strong> is bypassed. When it closes, it is watched again, like any other. One that closed while Vigie was stopped (an HA restart) is watched again at the restart.</li>
   <li><strong>The countdown notification</strong> (“🚨 Alarm – countdown”, alarm level) names what opened and the time left. Its buttons: <strong>Disarm</strong>, and at night <strong>I’m leaving (away)</strong>, which disarms and arms away. It turns into “Alarm disarmed.” at the disarm and is cleared when the alarm goes off. Not sent when a contact sets the alarm off at once.</li>
   <li><strong>The entrance light</strong> (<code class="language-plaintext highlighter-rouge">entrance_light</code>): a main door opening after dark, while the alarm is on or was disarmed less than <code class="language-plaintext highlighter-rouge">after_disarm</code> (10 min) ago, turns it on. Not during the exit delay (you’re leaving), not while the alarm goes off.</li>
@@ -807,10 +807,10 @@
             <footer class="ha-doc-footer" data-pagefind-ignore>
                 <nav class="ha-doc-prevnext">
                     
-                    <a class="prev" href="/ha/vigie/migrating-from-alarmo/"><small>Previous</small>Migrating from Alarmo</a>
+                    <a class="prev" href="/ha/vigie/whatsapp/"><small>Previous</small>WhatsApp</a>
                     
                     
-                    <a class="next" href="/ha/vigie/modes/"><small>Next</small>Modes, visits and rehearsals</a>
+                    <a class="next" href="/ha/vigie/migrating-from-alarmo/"><small>Next</small>Migrating from Alarmo</a>
                     
                 </nav>
                 <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/how-it-works.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
@@ -827,12 +827,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797164704"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797162725"></script>
+<script defer src="/assets/js/main.js?v=1797164704"></script>
 
 
   </body>

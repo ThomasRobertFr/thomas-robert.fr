@@ -19,19 +19,19 @@ Vigie is a complete alarm panel (`alarm_control_panel.vigie`): it does not sit o
 | Sensors | Every contact of every zone is an alarm sensor in every mode. A zone's presence sensors (`sensors:`) count only away and on vacation, according to their `check:` |
 | Sensor groups, "use exit delay", "allow open" | No equivalent. A contact still open when the exit delay ends is bypassed (you are notified); if it opens again later it is a sensor again |
 | Users and their codes | `alarm.codes: [{name, code}]`, codes in `secrets.yaml` (4 to 8 digits). Alarmo stores its codes hashed: type them again |
-| A guest's code | `{name: Guest, code: !secret guest_code, visitor: true}`: « disarm » with it starts a visit (the house records, nothing rings) instead of disarming |
+| A guest's code | `{name: Guest, code: !secret guest_code, visitor: true}`: "disarm" with it starts a visit (the house records, nothing rings) instead of disarming |
 | `code_arm_required` | Arming never needs a code with Vigie; disarming and changing mode do |
 | Its notifications and actions | Built in (`notify.targets`): countdown, alarm, bypassed sensors, wrong codes. Remove Alarmo's notification automations |
 | MQTT keypads | Not supported. Use HA's alarm panel card, or call `alarm_control_panel.alarm_disarm` on `alarm_control_panel.vigie` from your own automation |
 
 ## Steps
 
-1. **Plan the configuration**, to write in **Vigie tools › Settings › YAML** at step 2 (start from the minimal example in the [README](/ha/vigie/#quick-start)):
+1. **Plan the configuration**, to write in **Vigie tools › Settings › YAML** at step 2 (start from [a minimal configuration](/ha/vigie/configuration/#a-minimal-configuration)):
    - one zone per room, with its contacts (the entrance door `main: true`), sirens and speakers;
    - `alarm:` with your delays and codes;
    - `arming.residents` and `night.at` if you used automations to arm Alarmo by presence or by time: Vigie does both itself.
 2. **Add the Vigie integration** (Settings › Devices & services), write the configuration in **Vigie tools › Settings › YAML** and restart. Fix any error the persistent notification reports there: Vigie starts only on a configuration it accepts.
-3. **Replace the entity everywhere:** `alarm_control_panel.alarmo` (or your area's entity) → `alarm_control_panel.vigie`, in dashboards, automations, scripts and voice assistants. Replace `alarmo-card` with HA's `alarm-panel` card or a tile card.
+3. **Replace the entity everywhere:** `alarm_control_panel.alarmo` (or your area's entity) → `alarm_control_panel.vigie`, in dashboards, automations, scripts and voice assistants. Replace `alarmo-card` with Vigie's [keypad card](/ha/vigie/panel/#keypad).
    - Automations that called `alarmo.arm` with `force` or `skip_delay` use the standard `alarm_control_panel.alarm_arm_away` / `alarm_arm_night` / `alarm_arm_vacation`.
    - Automations that read Alarmo's attributes: Vigie's entity has `arm_mode`, `delay`, `open_sensors`, `bypassed_sensors` and `changed_by` too; `binary_sensor.vigie_contacts_open` lists the open contacts before arming.
 4. **Test without noise.** The sirens start muted ("Sounds" off in **Vigie tools**). Arm, open the main door, disarm with your code; then try a wrong code and a window. The journal in the **Vigie** panel shows each step.

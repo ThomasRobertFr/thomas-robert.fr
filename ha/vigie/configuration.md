@@ -1,27 +1,89 @@
 ---
-title: "Configuring Vigie: cameras, sensors, sirens, notifications"
+title: "Configuring Vigie"
 nav-title: "Configuration"
 permalink: "/ha/vigie/configuration/"
 integration: "vigie"
 source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/configuration.md"
 ---
 
-The [README](/ha/vigie/#quick-start) has a minimal configuration (doors, sirens, voice). This page explains [how it's edited](#editing-the-configuration), adds the rest of the house, then lists the [other settings](#other-settings). What each setting changes in Vigie's behaviour: [how it works](/ha/vigie/how-it-works/).
+Vigie is configured in **Vigie tools › Settings**. The [Quick start](/ha/vigie/#quick-start) gets the alarm running with the few settings it needs. This page then adds the rest of the house, one part at a time.
+
+- [Editing the configuration](#editing-the-configuration)
+- [A minimal configuration](#a-minimal-configuration)
+- [Zones](#zones)
+- [Cameras](#cameras)
+- [Presence sensors](#presence-sensors)
+- [Sirens](#sirens)
+- [Notifications](#notifications)
+- [Night mode](#night-mode)
+- [Disk use](#disk-use)
+- [Other settings](#other-settings)
+
+What each setting changes in Vigie's behaviour: [How it works](/ha/vigie/how-it-works/).
 
 ## Editing the configuration
 
-Vigie keeps its configuration itself, in Home Assistant's storage (`.storage/vigie.config`), and edits it in **Vigie tools › Settings**:
+**Vigie tools › Settings** shows the configuration in two ways:
 
-- **Form:** a card per section, a field per key, each with its help, its default and its bounds. Simple values (numbers, texts, times, choices) have a field of their own, an entity a field to search that domain's entities by typing (named as Home Assistant names them: the entity, its device, its area, its id below; the field shows the id on hover). Lists of values or of records (the codes, the notify targets, the entry warnings, the residents, the model names, the chats…) are edited item by item, with buttons to add, remove and reorder. **Zones** are edited zone by zone (a zone card's ⚙ in the Overview tab opens it here): a zone's fields, its camera, contacts, presence sensors, sirens and speakers. Pick the zone's area first: each entity list then shows that area's entities first (those that fit the role on top), and **From the area** adds every one that fits. A new zone is added under its key, which can't change afterwards (it names the zone's entities and capture folder); a removed zone stays in the history. `messages` (a key picked among the messages, its default shown), `visitors.devices` and `tts.options` are edited key by key. The presence scenarios are a YAML box, and so is a value its fields can't show. A save writes back only what changed: an item written as a bare entity stays one, keys keep their order. A key left empty takes its default. An optional section (garden, WhatsApp, the vision model, Drive, Google Assistant, presence simulation, the `siren.*` chime) is turned on or off with its button; so is the Zigbee sirens' chime (`sounds.chime.zigbee`), which is on with its defaults until turned off (`zigbee: null`).
-- **YAML:** the whole configuration as one text, every key with its help as a comment; a commented-out key shows its default. **Check** says whether Vigie takes it, **Save** saves it.
+- **Form:** a card per section and a field per setting, with its help, default and limits. The search box keeps the settings whose name or help matches. Type `required` to see only the settings that must be set.
+- **YAML:** the whole configuration as one text, each setting with its help as a comment. **Check** tests it, **Save** saves it.
 
-Secrets stay in `secrets.yaml`: write `!secret <key>` as a value (a code, an API key, a chat id). Vigie stores and shows the reference, never the secret itself.
+When you save:
 
-Every save is checked as a start would check it: a configuration Vigie refuses is never saved, and the panel says which key is wrong. A save made from an older revision (another tab, another person saved meanwhile) is refused: reload, then make the change again. The settings marked **live** apply at once (a timer already running keeps its length); the others at the next restart, and the panel lists what waits for one with a **Restart** button. **History** keeps the last 20 versions to go back to.
+- **Vigie checks everything first.** A configuration it refuses is never saved, and the panel names the wrong setting.
+- **Settings marked *live* apply at once.** The others wait for the next restart, and a **Restart** button shows.
+- **History** keeps the last 20 versions, to go back to one.
 
-Vigie has no configuration file: with none saved yet, the alarm doesn't run and the editor opens empty, to write it. If Vigie refuses its configuration at startup (after an update, say), the alarm doesn't run, a notification says why, and the editor stays available to fix it.
+**Secrets:** write `!secret <key>` as a value (a code, an API key). The value stays in `secrets.yaml`; Vigie only stores and shows the reference.
 
-The same layout is used below: `zones:`, `alarm:`… are sections of the configuration.
+**If Vigie refuses its configuration at startup** (after an update, say), the alarm doesn't run. A notification says why, and Settings stays available to fix it.
+
+The examples below are YAML. The form has the same sections and names.
+
+## A minimal configuration
+
+One resident, two rooms. Paste it in **Settings › YAML**, adapt the entity ids, then **Check** and **Save**:
+
+```yaml
+alarm:
+  codes:
+    - {name: Me, code: !secret alarm_code}
+notify:
+  targets: [notify.mobile_app_my_phone]
+language: en                        # en or fr
+tts: {entity: tts.google_translate_en_com}
+
+zones:
+  living_room:
+    contacts:
+      - {entity: binary_sensor.front_door, name: Front door, main: true}   # starts the countdown
+      - {entity: binary_sensor.living_room_window, name: Window}          # rings at once when away
+    sirens: [siren.living_room]
+    speakers: [{entity: media_player.living_room, volume: 0.6}]
+  bedroom:
+    night: "off"                    # someone sleeps here: no siren at night
+
+entry: {zone: living_room}          # its speakers greet whoever comes in
+arming: {residents: [person.me]}    # arms when you leave, disarms when you're back
+```
+
+A fuller example: [`vigie.example.yaml`](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml).
+
+## Zones
+
+A zone is a place in the house, usually a room. Everything Vigie watches or controls belongs to a zone:
+
+| In a zone | What for |
+|---|---|
+| `area` | The Home Assistant area of the room. Its entities are suggested first, and its lights are turned off during an alarm |
+| `contacts` | Doors and windows. `name` is said in the messages. `main: true` marks a main door: it starts the countdown; the others ring at once while away |
+| `camera` | Where Vigie looks: [Cameras](#cameras) |
+| `sensors` | What detects someone: [Presence sensors](#presence-sensors) |
+| `sirens` | [Sirens](#sirens) |
+| `speakers` | Speakers for the spoken messages, each with its volume |
+| `night` | At night: `full` (sirens and checks, the default), `check` (checks only), `"off"` (someone sleeps here) |
+
+At least one contact in the house must be a main door. The zone's key (`living_room`) names its entities and its capture folder, so it can't be changed once the zone is added.
 
 ## Cameras
 
@@ -35,51 +97,49 @@ zones:
 ```
 
 - Only `image` is required. Without `hd`, the checks and the evidence use the still images.
-- The image timeouts were tuned on Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). For a slower or faster camera, set `timeouts: {direct, hd, hd_hold}` (seconds).
-- A camera that uploads its own clips by FTP (a doorbell): `recordings: /media/doorbell` reads a Reolink layout; `recordings: {path, folders, time}` describes another one.
+- **Slow or fast camera:** the timeouts suit Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). Change them with `timeouts: {direct, hd, hd_hold}`, in seconds.
+- **A camera that uploads its own clips by FTP** (a doorbell): `recordings: /media/doorbell` reads a Reolink layout; `recordings: {path, folders, time}` describes another one.
 
 ## Presence sensors
 
-A zone's `sensors` are whatever detects someone in it: a PIR motion sensor, a camera's own motion or person detection, a doorbell's. Any `binary_sensor` works. They belong to the zone, not to a camera: the zone's camera is only where Vigie looks when it checks.
+A zone's `sensors` detect someone in it: a PIR motion sensor, a camera's own motion or person detection, a doorbell. Any `binary_sensor` works.
 
 ```yaml
 zones:
   living_room:
     sensors:
-      - {entity: binary_sensor.living_room_pir, kind: motion, check: true}       # a PIR: the camera confirms
-      - {entity: binary_sensor.living_room_person, kind: person, check: trust}   # the camera's own person detection
+      - {entity: binary_sensor.living_room_pir, kind: motion, check: true}       # the camera confirms first
+      - {entity: binary_sensor.living_room_person, kind: person, check: trust}   # believed at once
 ```
 
-`kind` is `motion` (the default) or `person`. `event_only: true` marks a sensor that only reports detections (some cameras' ONVIF sensors stay `unavailable` until their first one): `unavailable` is then its off, whenever it happens: never a warning in the Overview, and an `on` after it is a detection like any `off` → `on`. `check:` decides what a detection does while you're away:
+`check` decides what a detection does while you're away:
 
-| `check:` | Does | Needs a vision model |
+| `check:` | A detection | Needs |
 |---|---|---|
-| `true` | The vision model confirms the person first, then the countdown | yes |
-| `trust` | The countdown at once. Cheap cameras fire on shadows, rain and pets: expect false alarms | no |
-| `record` | Pictures and a notification, never an alarm | no |
-| `false` (default) | Only a mark on the zone's timeline | no |
+| `true` | is confirmed on the zone's camera by the vision model, then starts the countdown | a camera and a vision model |
+| `trust` | starts the countdown at once. Cheap cameras fire on shadows, rain and pets: expect false alarms | a camera |
+| `record` | sends pictures and a notification, never an alarm | a camera |
+| `false` (default) | only leaves a mark on the zone's timeline | nothing |
 
-Every `check` except `false` needs a camera in the zone. Once the alarm is going off, a `kind: person` sensor counts as a sign that someone is inside; a `kind: motion` one is checked by the vision model first.
+- **`kind`:** `motion` (the default) or `person`. Once the alarm is going off, a `person` sensor counts as a sign that someone is inside; a `motion` one is checked by the vision model first.
+- **`event_only: true`:** for a sensor that is `unavailable` until its first detection (some cameras' ONVIF sensors). Vigie then treats `unavailable` as "nothing detected".
 
-With a vision model:
+With a vision model, add its section ([setup](/ha/vigie/setup/#gemini-vision-model)); a local model works too ([setup](/ha/vigie/setup/#an-openai-compatible-or-local-model)):
 
 ```yaml
-    sensors:
-      - {entity: binary_sensor.living_room_person, kind: person, check: true}
 gemini:
   api_key: !secret gemini_api_key
   fast: [gemini-3.5-flash-lite]
   strong: [gemini-3.5-flash]
 ```
 
-A local model works too: replace `gemini:` with an `openai:` section ([setup](/ha/vigie/setup/#an-openai-compatible-or-local-model)).
-
 ## Sirens
 
-Prefer `siren.*` entities: any HA siren works, with the tone, volume and duration of `sounds.alarm.siren`. Also supported:
+A zone's `sirens` can be:
 
-- **Zigbee2MQTT sirens with separate entities** (`switch.<id>_alarm`, `number.<id>_duration`, `select.<id>_melody`, `select.<id>_volume`). The NEO NAS-AB02B2 is found by its entity names. For another model, name its entities: `{entity: switch.…, duration: number.…, melody: select.…, volume: select.…}`.
-- **A speaker playing an alarm sound** (`media_player.*`): the sound files ship with Vigie. Useful for cameras with a speaker, whose own siren often can't be held on.
+- **`siren.*` entities** (the simplest): any Home Assistant siren. Their tone, volume and duration are in `sounds.alarm.siren`.
+- **Zigbee2MQTT sirens** exposed as separate entities: the NEO NAS-AB02B2 is found from `switch.<id>_alarm`. For another model, name its entities: `{entity: switch.…, duration: number.…, melody: select.…, volume: select.…}`.
+- **A speaker playing an alarm sound** (`media_player.*`), with the sound files that ship with Vigie. Useful for a camera with a speaker, whose own siren often can't be held on.
 
 ## Notifications
 
@@ -89,65 +149,75 @@ notify:
   critical: true      # iOS: alarm notifications ring through silent mode
 ```
 
-Every notification goes to each target, with the right fields for Android and iOS, so the same list works for both:
+Each notification goes to every target, with the right fields for Android and iOS, so one list works for both:
 
 | Level | For | Android | iOS |
 |---|---|---|---|
-| alarm | the countdown, a person seen, a likely burglary | alarm channel (loud, through Do Not Disturb) | critical alert with `critical: true`, else time-sensitive |
-| important | a camera or siren offline, the garden watch, sensors ignored at arming | high priority | time-sensitive |
+| alarm | the countdown, a person seen, a likely burglary | alarm channel: loud, through Do Not Disturb | critical alert with `critical: true`, else time-sensitive |
+| important | a camera or siren offline, the garden watch, contacts bypassed at arming | high priority | time-sensitive |
 | info | disarmed, the internet lost, a detection only recorded | default | default |
 | low | the sirens muted | low priority | passive |
 
 - **Android:** give the `alarm_stream` channel a loud sound in the Companion app's notification settings.
 - **iOS:** allow the app's critical alerts.
-- **A `script.*` target** receives `title`, `message` and `data` (with both platforms' fields), to route notifications your own way.
+- **A `script.*` target** receives `title`, `message` and `data`, to route notifications your own way.
+
+## Night mode
+
+```yaml
+night:
+  at: "22:00"        # armed night at this time if someone is home
+  wake_at: "07:00"   # disarmed in the morning
+  zone: bedroom      # optional: where someone sleeps
+```
+
+At night every contact starts the countdown, since you may be the one opening a window.
+
+- **`night.zone`** is where the night messages are said ("Kitchen window open, night alarm"), on its speakers. Without one, nobody hears a warning at night: the phones still get the countdown notification.
+- **A zone's `night`** decides whether its sirens ring at night: `"off"` where someone sleeps.
 
 ## Disk use
 
-The capture runs all the time, on purpose: an incident gets the pictures from before the countdown.
+The cameras are captured all the time, so an incident has the pictures from before the countdown.
 
-- At the default rate (an image every 10 s, an HD frame every 20 s), each camera writes about 50 MB an hour (with HD frames of ~180 KB). At an image every 3.3 s and an HD frame every 10 s, about 140 MB an hour.
-- By default every image is kept 1 h, then one per camera per 30 min up to 24 h: about 60 MB per camera in all. The pictures of an event or an incident are kept 45 days, a visit's capture 15 days (`capture`, `retention`).
-- Longer windows cost disk fast: `retention.full: 86400` (a day of every image) is about 1.2 GB per camera at the default rate.
-- To use less disk, shorten `retention` or lower the rate.
-- To stop capturing a camera at some moments, use its privacy settings (`camera.privacy`): a camera whose shutter is closed is not captured.
+| | Default | Disk |
+|---|---|---|
+| Capture | an image every 10 s, an HD frame every 20 s | about 50 MB an hour per camera |
+| Kept | every image for 1 h, then one per 30 min up to 24 h | about 60 MB per camera in all |
+| Events and incidents | their pictures, 45 days | depends on how many |
+| Visits | their capture, 15 days | |
 
-Check the free space before adding cameras. The Vigie panel shows what each category takes.
+- **More costs disk fast:** a day of every image (`retention.full: 86400`) is about 1.2 GB per camera.
+- **To use less:** shorten `retention`, or capture less often (`capture`).
+- **To stop capturing a camera at some moments,** use its privacy settings (`camera.privacy`): a camera with its shutter closed isn't captured.
+
+The **Monitoring** tab of Vigie tools shows what each category takes.
 
 ## Other settings
 
-Unknown keys are refused at startup, so a typo can't go unnoticed.
+Each one has its help and default in the editor. Unknown keys are refused, so a typo never goes unnoticed.
 
-**Required:** `alarm` (with at least one resident's code), `zones` (at least one main door), `notify.targets`, `tts.entity`, `entry.zone` and `night.zone` (each with speakers).
-
-- **`alarm`:** `exit: {away, night, vacation}` (90, 0, 90 s), `entry` (120 s), `trigger_time` (1800 s), `codes`.
-  - A code is `{name, code}`, 4 to 8 digits, from `secrets.yaml`. `name` is who armed or disarmed in the journal.
-  - `visitor: true` (or a number of seconds, the visit's minimum length) makes it a visitor's code: it starts a [visit](/ha/vigie/modes/#visits) and never disarms.
-  - At most one `{name, google: true}`: Google Assistant's code, which works only through Google ([Google Assistant](/ha/vigie/modes/#google-assistant)).
-- **`language`:** `en` (default) or `fr`. Notifications, WhatsApp texts and commands, entity names, the journal, the spoken messages' defaults and the language of the summaries.
-- **`messages`:** overrides any spoken message. A placeholder Vigie doesn't know stops it at startup.
-- **`entry`:** `zone` (required) and `warnings`: what the entry zone's speakers say, with the chime, before the end of an away countdown. Each is `{before: seconds, message: text}`; a warning whose `before` doesn't fit in the countdown is skipped. Without `warnings`, one minute and 30 seconds before the end, in the house's language; `warnings: []` for none.
-
-  ```yaml
-  entry:
-    zone: living_room
-    warnings:
-      - {before: 60, message: "The alarm is on. One minute before the siren."}
-      - {before: 30, message: "Thirty seconds before the siren. You are being filmed."}
-  ```
-- **`prompts`:** the vision model's prompts, as `str.format` templates. `household` tells the model about your home (who may come in, pets); a zone's `note` is added to its camera's checks and to the summaries; `garden_note` to the garden's. The defaults know nothing about any house.
-- **`entrance_light`:** `light`, `dark_below` (the sun's elevation), `after_disarm` (10 min).
-- **`lights`:** `exclude` (lights never turned off during an alarm: floodlights, decorations), `ignore_automations`.
-- **`garden`:** `zone`, `light` (the floodlight), `spots` and `spots_name`, the watch's timings (`level2_after`, `alarm_after`, `end_after`, `warn_every`, `siren_long`, `warning_volume`). Without a `garden:` section there is no garden watch.
-- **`arming`:** `residents`, `leave_after` (60 s). **`night`:** `zone`, `at`, `wake_at`, `sirens_for` (180 s). A zone's `night: full` or `"off"` says whether its sirens ring at night.
-- **`visitors`:** `devices`, `off_after` (900 s), `idle` (20 min), `max` (4 h), `card`.
-- **`tamper`:** `lost_after` (60 s), `internet_ping`, `internet_lost_after` (60 s).
-- **`storage.root`** (default `/media/cameras`): a folder of Vigie's own under `/media`. The capture is in `<root>/capture`.
-- **`retention`:** `full` (1 h), `thin_every` (30 min), `thin_until` (24 h), `keep` (45 days), `recordings` (7 days), `visit` (15 days). The purge runs every hour; `vigie.purge` without `apply: true` is a dry run that lists what would go in the journal.
-- **`drive`:** `credentials`, `folder`, `backfill` (1800 s), `cleanup` (off by default) and `cleanup_at` ("04:10"). Setup: [setup.md](/ha/vigie/setup/#google-drive-off-site-copies).
-- **`gemini`** or **`openai`** (one of them): the vision model, needed only by `check: true` sensors. Without it, cameras still capture and sensors use `trust` or `record`, but there are no camera checks, summaries or garden checks. Setup: [setup.md](/ha/vigie/setup/#gemini-vision-model).
-- **`whatsapp`**, **`google_assistant`:** off unless set ([WhatsApp](/ha/vigie/whatsapp/), [Google Assistant](/ha/vigie/modes/#google-assistant)).
-- **`vacation`:** the [presence simulation](/ha/vigie/modes/#presence-simulation).
-- **`panel`:** `timeline_hours` (3), `on_save` (an action called with `{message}` after each save of the configuration, e.g. to commit a versioned copy).
-
-**Applied at once** (marked live in the editor): `triggered.sustain` and `message_every`, `alarm.entry` and `trigger_time`, `arming.leave_after`, `summary.first_after`, `every` and `max_images`, `capture.every` and `hd_every`, `person_check.confirm_threshold`, `escalate_threshold` and `lock`, `garden.warn_every`, `level2_after`, `alarm_after` and `end_after`, `visitors.idle` and `max`, `tamper.lost_after` and `internet_lost_after`, `whatsapp.start_after`. Every other change applies at the next restart.
+| Section | What it sets | More |
+|---|---|---|
+| `alarm` | Exit and entry delays, how long the alarm rings, the codes. A code with `visitor: true` starts a visit instead of disarming | [Visits](/ha/vigie/modes/#visits) |
+| `language` | `en` or `fr`: notifications, WhatsApp, entity names, the journal, the spoken messages' defaults | |
+| `messages` | Any spoken message, reworded | |
+| `entry` | The entry zone and its `warnings` before the end of the countdown (one minute and 30 s by default) | |
+| `sounds` | How each kind of siren sounds for the alarm, and the entry chime | [Sirens](#sirens) |
+| `triggered` | The alarm going off: how long the sirens last after the last sign, the voice message's rhythm | [The alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off) |
+| `blinds` | A cover closed when the alarm goes off | |
+| `arming` | `residents`: arms when the last one leaves, disarms when one comes back | [Arming](/ha/vigie/how-it-works/#arming-and-disarming) |
+| `visitors` | Visitors' devices, how long a visit lasts, the visitor card | [Visits](/ha/vigie/modes/#visits) |
+| `garden` | The garden watch: its zone, floodlight and delays. No section, no garden watch | [The garden](/ha/vigie/how-it-works/#the-garden) |
+| `lights` | Lights never turned off during an alarm (floodlights, decorations) | |
+| `entrance_light` | A light turned on when someone comes in after dark | |
+| `prompts` | What the vision model is told: `household` (who may come in, pets) and each zone's `note` | |
+| `gemini` or `openai` | The vision model | [Setup](/ha/vigie/setup/#gemini-vision-model) |
+| `person_check`, `summary` | How sure the vision model must be, and how often the incident summaries come | [The person check](/ha/vigie/how-it-works/#the-person-check) |
+| `drive` | Off-site copies on Google Drive | [Setup](/ha/vigie/setup/#google-drive-off-site-copies) |
+| `whatsapp` | Alert groups and visitor chats | [WhatsApp](/ha/vigie/whatsapp/) |
+| `google_assistant` | Arming and disarming by voice | [Google Assistant](/ha/vigie/modes/#google-assistant) |
+| `vacation` | The presence simulation | [Presence simulation](/ha/vigie/modes/#presence-simulation) |
+| `tamper` | When a lost camera or internet counts as tampering | [Tampering](/ha/vigie/how-it-works/#tampering) |
+| `capture`, `retention`, `storage` | How often cameras are captured, how long pictures are kept, where | [Disk use](#disk-use) |
+| `panel` | The timelines' default length, an action called after each save | |

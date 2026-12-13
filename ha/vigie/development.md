@@ -105,5 +105,5 @@ doesn't answer: a new websocket command or Home Assistant call in `www/js` needs
 
 ## Docs
 
-- Images in `docs/images/` are linked relatively. The panel's screenshots (`panel`, `llm-check`, `incident`, `overview`, WebP) come from the demo: with `serve.py` running, `uv run tools/vigie_ui/screenshots.py` takes them again (Playwright, the installed Chrome). `phone.webp` is two screenshots of an Android phone, sent Vigie's notifications with the demo's texts and pictures. `cards.webp` is the keypad and sensors cards on a dashboard with Bubble Card. The drawings are SVG.
+- Images in `docs/images/` are linked relatively. Screenshots are PNG. Those of the panel (`panel`, `llm-check`, `incident`, `overview`) and of the cards (`cards`, from `tools/vigie_ui/web/cards.html`: the cards without Bubble Card, on a fake `hass`) come from the demo: with `serve.py` running, `uv run tools/vigie_ui/screenshots.py` takes them again (Playwright, the installed Chrome). `phone.png` is two notifications from an Android phone, sent Vigie's notifications with the demo's texts and pictures, cut out of the phone's wallpaper. The drawings are SVG.
 - Don't write settings' values as numbers in a diagram: name the setting.

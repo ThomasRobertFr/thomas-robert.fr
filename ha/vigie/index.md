@@ -13,7 +13,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/README.
 
 **A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.** It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.
 
-![The Vigie panel on the demo house: live cameras, their timelines and the journal](/ha/vigie/assets/panel.webp)
+![The Vigie panel on the demo house: live cameras, their timelines and the journal](/ha/vigie/assets/panel.png)
 
 ## Why I made Vigie
 
@@ -38,7 +38,7 @@ When a sensor detects someone (motion, person), Vigie confirms it on the camera 
 
 Optional: with reliable sensors and no pets, Vigie can trust them directly.
 
-![Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it](/ha/vigie/assets/llm-check.webp)
+![Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it](/ha/vigie/assets/llm-check.png)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -146,7 +146,7 @@ Details: [the alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off), [ta
 
 You get photos of each person seen and, every 2 minutes, a summary: a vision model looks at all the pictures together and says how likely a burglary is, and why. Family or neighbours in a WhatsApp group get the same, and can disarm the alarm from there.
 
-![Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo](/ha/vigie/assets/phone.webp)
+![Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo](/ha/vigie/assets/phone.png)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -184,7 +184,7 @@ Details: [notifications](/ha/vigie/how-it-works/#notifications), [WhatsApp](/ha/
 
 The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.
 
-![The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing](/ha/vigie/assets/incident.webp)
+![The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing](/ha/vigie/assets/incident.png)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -247,42 +247,25 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
 
 ## Quick start
 
-1. Install Vigie: in HACS, add `https://github.com/ThomasRobertFr/vigie` as a custom repository (type *Integration*) and install it, or copy `custom_components/vigie/` into `/config/custom_components/`.
-2. Put your codes in `secrets.yaml`, then add the integration: **Settings › Devices & services › Add integration › Vigie**. Its panels open, with a notification saying it has no configuration yet.
-3. Write the configuration in **Vigie tools › Settings › YAML** (Check, then Save); Vigie keeps it itself:
-   ```yaml
-   alarm:
-     codes:
-       - {name: Me, code: !secret alarm_code}
-   notify:
-     targets: [notify.mobile_app_my_phone]
-   language: en                        # en or fr
-   tts: {entity: tts.google_translate_en_com}
+1. **Install Vigie.** In HACS, add `https://github.com/ThomasRobertFr/vigie` as a custom repository (type *Integration*) and install it. Or copy `custom_components/vigie/` into `/config/custom_components/`.
+2. **Add it:** **Settings › Devices & services › Add integration › Vigie**. Two panels appear in the sidebar, **Vigie** and **Vigie tools**, and a notification says Vigie has no configuration yet.
+3. **Fill in what Vigie needs** in **Vigie tools › Settings**. Type `required` in the search box: only the settings that must be set are left.
+   - **Codes** (`alarm.codes`): a name and a code for each resident. Write `!secret alarm_code` to keep the code in `secrets.yaml`.
+   - **Phones** (`notify.targets`): your phones' `notify.mobile_app_…` services.
+   - **Voice** (`tts.entity`): the text-to-speech entity for the spoken messages.
+   - **Zones**: one per room. Pick the room's area, and **From the area** adds its doors, windows, sirens and speakers. Mark the front door as a **main** door: it starts the countdown instead of the alarm.
+   - **Entry zone** (`entry.zone`): the zone of the front door. Its speaker greets whoever comes in.
 
-   zones:
-     living_room:
-       contacts:
-         - {entity: binary_sensor.front_door, name: Front door, main: true}   # countdown + welcome
-         - {entity: binary_sensor.living_room_window, name: Window}          # rings at once when away
-       sirens: [siren.living_room]
-       speakers: [{entity: media_player.living_room, volume: 0.6}]
-     bedroom:
-       night: "off"                    # someone sleeps here: no siren at night
-       speakers: [{entity: media_player.bedroom, volume: 0.4}]
+   **Save**: Vigie checks the configuration first and points at what is wrong.
+4. **Restart Home Assistant.** The alarm starts with the configuration you saved.
+5. **Check it** in **Vigie tools › Overview**: each zone with its parts, what each one does when you're away or asleep, and what is missing or unavailable. Then **Vigie tools › Tests** to hear the speakers and get a test notification.
 
-   entry: {zone: living_room}
-   night: {zone: bedroom, at: "22:00", wake_at: "07:00"}
-   arming: {residents: [person.me]}
-   ```
-4. Restart. A configuration Vigie refuses stops it, with a notification saying what to fix; fix it in **Vigie tools › Settings**, which checks every save. [Editing the configuration](/ha/vigie/configuration/#editing-the-configuration)
-5. Open **Vigie tools › Overview**: each zone with its parts and their live state, what each does when you're away or asleep, and what's missing or unavailable. [The panel](/ha/vigie/panel/#the-vigie-panels)
+   ![Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night](/ha/vigie/assets/overview.png)
+6. **Add the cards to a dashboard:** `custom:vigie-keypad-card`, `custom:vigie-row-card` and `custom:vigie-sensors-card`. [The cards](/ha/vigie/panel/#dashboard-cards)
 
-   ![Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night](/ha/vigie/assets/overview.webp)
-6. Add the cards to a dashboard: `custom:vigie-keypad-card` and `custom:vigie-sensors-card`.
+   <img src="/ha/vigie/assets/cards.png" width="560" alt="The dashboard cards: the keypad, armed away, with a kitchen window bypassed; the alarm in one row; a row of icons for the doors and windows of each zone, the kitchen window open, then the cameras, sirens and internet all working">
 
-   ![The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health](/ha/vigie/assets/cards.webp)
-
-Next: [cameras, sensors, sirens and notifications](/ha/vigie/configuration/), then the [vision model and other services](/ha/vigie/setup/). A fuller example: [`vigie.example.yaml`](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml).
+Then: [cameras, presence sensors and notifications](/ha/vigie/configuration/), and the [vision model](/ha/vigie/setup/#gemini-vision-model). Prefer YAML? **Settings › YAML** takes [a minimal configuration](/ha/vigie/configuration/#a-minimal-configuration) or the fuller [`vigie.example.yaml`](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml).
 
 ## Before you rely on it
 
@@ -296,13 +279,18 @@ Tested with Tapo cameras, a Reolink doorbell, NEO Zigbee sirens, Google and Nest
 
 ## Documentation
 
-- [Configuration](/ha/vigie/configuration/): cameras, sensors, sirens, notifications, disk use.
-- [Setup of external services](/ha/vigie/setup/): the vision model, Google Drive, WhatsApp, Google Assistant.
-- [Migrating from Alarmo](/ha/vigie/migrating-from-alarmo/).
-- [How it works](/ha/vigie/how-it-works/): what Vigie does for each event, in each alarm state.
-- [Modes, visits and rehearsals](/ha/vigie/modes/): sounds off, the silent alarm, visits, the rehearsal, presence simulation.
+**Setting it up**, in this order:
+1. [Configuration](/ha/vigie/configuration/): zones, cameras, presence sensors, sirens, notifications, disk use.
+2. [Modes, visits and rehearsals](/ha/vigie/modes/): the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.
+3. [External services](/ha/vigie/setup/): the vision model, Google Drive, WhatsApp, Google Assistant.
+
+**Using it:**
+- [The panel and the cards](/ha/vigie/panel/): what each page shows, the dashboard cards, entities and services.
 - [WhatsApp](/ha/vigie/whatsapp/): alert groups, visitor chats, commands.
-- [The panel, cards, entities and services](/ha/vigie/panel/).
+
+**Going further:**
+- [How it works](/ha/vigie/how-it-works/): what Vigie does for each event, in each alarm state.
+- [Migrating from Alarmo](/ha/vigie/migrating-from-alarmo/).
 - [Development](/ha/vigie/development/): the code layout, checks and conventions. For AI agents: [AGENTS.md](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/AGENTS.md).
 
 ## Licence

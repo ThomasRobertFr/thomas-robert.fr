@@ -81,7 +81,7 @@ Contacts are listed per zone; `main: true` marks a door you come in through.
 
 - **A main door** starts the entry countdown. The entry zone's speakers greet whoever came in, with a chime; then each of `entry.warnings` (by default one minute and 30 seconds before the end) is said, with the chime again.
 - **Any other contact**, while away, sets the alarm off at once, even during a main door's countdown.
-- **At night, every contact** starts the countdown (you may be the one opening a window), and the night zone's speakers say which one opened.
+- **At night, every contact** starts the countdown (you may be the one opening a window), and the night zone's speakers, if one is set, say which one opened.
 - **A contact open at arming** is bypassed. When it closes, it is watched again, like any other. One that closed while Vigie was stopped (an HA restart) is watched again at the restart.
 - **The countdown notification** ("🚨 Alarm – countdown", alarm level) names what opened and the time left. Its buttons: **Disarm**, and at night **I'm leaving (away)**, which disarms and arms away. It turns into "Alarm disarmed." at the disarm and is cleared when the alarm goes off. Not sent when a contact sets the alarm off at once.
 - **The entrance light** (`entrance_light`): a main door opening after dark, while the alarm is on or was disarmed less than `after_disarm` (10 min) ago, turns it on. Not during the exit delay (you're leaving), not while the alarm goes off.

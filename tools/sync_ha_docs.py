@@ -53,12 +53,12 @@ INTEGRATIONS = {
         "index": "README.md",
         "pages": [
             ("custom_components/vigie/docs/configuration.md", "Configuration"),
-            ("custom_components/vigie/docs/setup.md", "Setup of external services"),
-            ("custom_components/vigie/docs/migrating-from-alarmo.md", "Migrating from Alarmo"),
-            ("custom_components/vigie/docs/how-it-works.md", "How it works"),
             ("custom_components/vigie/docs/modes.md", "Modes, visits and rehearsals"),
+            ("custom_components/vigie/docs/setup.md", "External services"),
+            ("custom_components/vigie/docs/panel.md", "The panel and the cards"),
             ("custom_components/vigie/docs/whatsapp.md", "WhatsApp"),
-            ("custom_components/vigie/docs/panel.md", "The panel, cards, entities and services"),
+            ("custom_components/vigie/docs/how-it-works.md", "How it works"),
+            ("custom_components/vigie/docs/migrating-from-alarmo.md", "Migrating from Alarmo"),
             ("custom_components/vigie/docs/development.md", "Development"),
         ],
     },
@@ -71,6 +71,7 @@ HTML_TAGS = {
 }
 LINK_RE = re.compile(r"(!?\[[^\]]*\])\(([^)\s]+)\)")
 FAKE_TAG_RE = re.compile(r"<(/?)([A-Za-z_][\w-]*)>")
+IMG_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")')  # an HTML image (one given a width): its src
 
 
 @dataclass
@@ -145,9 +146,16 @@ class Sync:
             return f"{label}({self.base_url}assets/{dest.name})"
         return f"{label}({blob}{dest}{anchor})"  # anything else: the file on GitHub
 
+    def rewrite_img(self, page, m):
+        """An `<img src="…">`'s src, rewritten as a markdown image's link would be."""
+        link = self.rewrite_link(page, LINK_RE.match(f"![]({m.group(2)})"))
+        return m.group(1) + link[len("![]("):-1] + m.group(3)
+
     def convert(self, page):
         text = self.read(page.src)
-        text = map_lines(text, lambda line: LINK_RE.sub(lambda m: self.rewrite_link(page, m), line), escape_fake_tags)
+        text = map_lines(text, lambda line: IMG_RE.sub(lambda m: self.rewrite_img(page, m),
+                                                       LINK_RE.sub(lambda m: self.rewrite_link(page, m), line)),
+                         escape_fake_tags)
         text = re.sub(r"^# .+\n+", "", text, count=1, flags=re.M)  # the layout shows the title
         return text.replace("<details>", '<details markdown="1">')  # kramdown reads markdown inside only when asked
 

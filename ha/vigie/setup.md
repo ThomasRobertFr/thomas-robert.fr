@@ -1,6 +1,6 @@
 ---
 title: "Setting up Vigie's external services"
-nav-title: "Setup of external services"
+nav-title: "External services"
 permalink: "/ha/vigie/setup/"
 integration: "vigie"
 source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/setup.md"
