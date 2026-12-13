@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -252,7 +252,7 @@
 
 <p><strong>A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.</strong> It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.</p>
 
-<p><img src="/ha/vigie/assets/panel.svg" alt="The Vigie panel: live cameras, their timelines and the journal (mockup)" /></p>
+<p><img src="/ha/vigie/assets/panel.webp" alt="The Vigie panel on the demo house: live cameras, their timelines and the journal" /></p>
 
 <h2 id="why-i-made-vigie">Why I made Vigie</h2>
 
@@ -269,19 +269,7 @@
 
 <p>Armed away, with the default settings:</p>
 
-<pre><code class="language-mermaid">timeline
-  0 s     : The front door opens
-          : "Welcome. You have two minutes to disarm the alarm." + chime
-          : On your phone, a notification with a Disarm button
-          : Pictures start going to Drive, with the 30 min before
-  1 min   : "One minute left."
-  2 min   : Sirens, blinds close, lights off
-          : Every camera checked, a photo of each person seen on your phone
-  2 min 30 : Your family's WhatsApp group is told
-          : First summary - "burglary likely, 80 %"
-  Then    : Sirens on while someone is inside, off 5 min after the last sign
-          : A new summary every 2 min, until someone disarms
-</code></pre>
+<p><img src="/ha/vigie/assets/breakin.svg" alt="A break-in, armed away. 0 s: the front door opens, the speaker says &quot;Welcome. You have two minutes to disarm.&quot;, your phone gets a notification with a Disarm button, and the last 30 minutes of pictures go to Drive. 1 min: &quot;One minute left.&quot; 1 min 30: &quot;Thirty seconds left.&quot; 2 min: sirens ring, blinds close, lights go off and stay off, every camera is checked and photos reach your phone. 2 min 30: your family's WhatsApp group is told, and the first summary says &quot;burglary likely, 80 %&quot;. Then, until someone disarms: sirens while someone is inside, off 5 min after the last sign, and a new summary every 2 min" /></p>
 
 <h2 id="what-makes-it-smart">What makes it smart</h2>
 
@@ -291,7 +279,7 @@
 
 <p>Optional: with reliable sensors and no pets, Vigie can trust them directly.</p>
 
-<p><img src="/ha/vigie/assets/llm-check.svg" alt="A person check in the panel: the pictures and both models' answers (mockup)" /></p>
+<p><img src="/ha/vigie/assets/llm-check.webp" alt="Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -401,7 +389,7 @@
 
 <p>You get photos of each person seen and, every 2 minutes, a summary: a vision model looks at all the pictures together and says how likely a burglary is, and why. Family or neighbours in a WhatsApp group get the same, and can disarm the alarm from there.</p>
 
-<p><img src="/ha/vigie/assets/phone.svg" alt="Phone notifications: a person seen, then a summary (mockup)" /></p>
+<p><img src="/ha/vigie/assets/phone.webp" alt="Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -440,7 +428,7 @@
 
 <p>The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.</p>
 
-<p><img src="/ha/vigie/assets/timeline.svg" alt="A camera's timeline: the capture, the events, the incident and its Drive copies (mockup)" /></p>
+<p><img src="/ha/vigie/assets/incident.webp" alt="The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing" /></p>
 
 <details>
   <summary>How it works</summary>
@@ -519,7 +507,7 @@
 
 <h2 id="what-you-need">What you need</h2>
 
-<p><img src="/ha/vigie/assets/setup.svg" alt="The base setup: doors, a speaker, sirens, cameras. Plus a vision model if your sensors give false alarms" /></p>
+<p><img src="/ha/vigie/assets/setup.svg" alt="The base: contacts, a speaker, sirens, cameras and your phone. Plus a vision model, if your sensors give false alarms: it ignores a cat and raises the alarm for a person" /></p>
 
 <ul>
   <li><strong>The base:</strong> door and window contacts, a speaker with TTS, sirens, cameras, and the HA Companion app on your phones. Your presence sensors (PIRs, the cameras’ own detection) are trusted, or only recorded, sensor by sensor.</li>
@@ -560,11 +548,15 @@
 </code></pre></div>    </div>
   </li>
   <li>Restart. A configuration Vigie refuses stops it, with a notification saying what to fix; fix it in <strong>Vigie tools › Settings</strong>, which checks every save. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a></li>
-  <li>Open <strong>Vigie tools › Overview</strong>: each zone with its parts and their live state, what each does when you’re away or asleep, and what’s missing or unavailable. <a href="/ha/vigie/panel/#the-vigie-panels">The panel</a></li>
+  <li>
+    <p>Open <strong>Vigie tools › Overview</strong>: each zone with its parts and their live state, what each does when you’re away or asleep, and what’s missing or unavailable. <a href="/ha/vigie/panel/#the-vigie-panels">The panel</a></p>
+
+    <p><img src="/ha/vigie/assets/overview.webp" alt="Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night" /></p>
+  </li>
   <li>
     <p>Add the cards to a dashboard: <code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code> and <code class="language-plaintext highlighter-rouge">custom:vigie-sensors-card</code>.</p>
 
-    <p><img src="/ha/vigie/assets/keypad.svg" alt="The keypad and sensors cards (mockup)" /></p>
+    <p><img src="/ha/vigie/assets/cards.webp" alt="The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health" /></p>
   </li>
 </ol>
 
@@ -621,12 +613,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797156622"></script>
+<script defer src="/assets/js/main.js?v=1797162725"></script>
 
 
   </body>

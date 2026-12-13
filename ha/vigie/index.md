@@ -13,7 +13,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/README.
 
 **A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.** It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.
 
-![The Vigie panel: live cameras, their timelines and the journal (mockup)](/ha/vigie/assets/panel.svg)
+![The Vigie panel on the demo house: live cameras, their timelines and the journal](/ha/vigie/assets/panel.webp)
 
 ## Why I made Vigie
 
@@ -28,20 +28,7 @@ The result is one integration centralizing everything.
 
 Armed away, with the default settings:
 
-```mermaid
-timeline
-  0 s     : The front door opens
-          : "Welcome. You have two minutes to disarm the alarm." + chime
-          : On your phone, a notification with a Disarm button
-          : Pictures start going to Drive, with the 30 min before
-  1 min   : "One minute left."
-  2 min   : Sirens, blinds close, lights off
-          : Every camera checked, a photo of each person seen on your phone
-  2 min 30 : Your family's WhatsApp group is told
-          : First summary - "burglary likely, 80 %"
-  Then    : Sirens on while someone is inside, off 5 min after the last sign
-          : A new summary every 2 min, until someone disarms
-```
+![A break-in, armed away. 0 s: the front door opens, the speaker says "Welcome. You have two minutes to disarm.", your phone gets a notification with a Disarm button, and the last 30 minutes of pictures go to Drive. 1 min: "One minute left." 1 min 30: "Thirty seconds left." 2 min: sirens ring, blinds close, lights go off and stay off, every camera is checked and photos reach your phone. 2 min 30: your family's WhatsApp group is told, and the first summary says "burglary likely, 80 %". Then, until someone disarms: sirens while someone is inside, off 5 min after the last sign, and a new summary every 2 min](/ha/vigie/assets/breakin.svg)
 
 ## What makes it smart
 
@@ -51,7 +38,7 @@ When a sensor detects someone (motion, person), Vigie confirms it on the camera 
 
 Optional: with reliable sensors and no pets, Vigie can trust them directly.
 
-![A person check in the panel: the pictures and both models' answers (mockup)](/ha/vigie/assets/llm-check.svg)
+![Person checks in the journal: nobody in the living room or the kitchen; in the garden, the fast model leans to a person (89 %) and the strong model confirms it](/ha/vigie/assets/llm-check.webp)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -159,7 +146,7 @@ Details: [the alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off), [ta
 
 You get photos of each person seen and, every 2 minutes, a summary: a vision model looks at all the pictures together and says how likely a burglary is, and why. Family or neighbours in a WhatsApp group get the same, and can disarm the alarm from there.
 
-![Phone notifications: a person seen, then a summary (mockup)](/ha/vigie/assets/phone.svg)
+![Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo](/ha/vigie/assets/phone.webp)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -197,7 +184,7 @@ Details: [notifications](/ha/vigie/how-it-works/#notifications), [WhatsApp](/ha/
 
 The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.
 
-![A camera's timeline: the capture, the events, the incident and its Drive copies (mockup)](/ha/vigie/assets/timeline.svg)
+![The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing](/ha/vigie/assets/incident.webp)
 
 <details markdown="1">
 <summary>How it works</summary>
@@ -250,7 +237,7 @@ Details: [arming](/ha/vigie/how-it-works/#arming-and-disarming), [visits](/ha/vi
 
 ## What you need
 
-![The base setup: doors, a speaker, sirens, cameras. Plus a vision model if your sensors give false alarms](/ha/vigie/assets/setup.svg)
+![The base: contacts, a speaker, sirens, cameras and your phone. Plus a vision model, if your sensors give false alarms: it ignores a cat and raises the alarm for a person](/ha/vigie/assets/setup.svg)
 
 - **The base:** door and window contacts, a speaker with TTS, sirens, cameras, and the HA Companion app on your phones. Your presence sensors (PIRs, the cameras' own detection) are trusted, or only recorded, sensor by sensor.
 - **A vision model, if your sensors give false alarms** (pets, cheap cameras, shadows, rain). It also watches the cameras during an alarm and writes the summaries. A cloud model (Gemini, OpenAI) costs a few euros at most; a [local model](/ha/vigie/setup/#an-openai-compatible-or-local-model) keeps the pictures at home.
@@ -289,9 +276,11 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
    ```
 4. Restart. A configuration Vigie refuses stops it, with a notification saying what to fix; fix it in **Vigie tools › Settings**, which checks every save. [Editing the configuration](/ha/vigie/configuration/#editing-the-configuration)
 5. Open **Vigie tools › Overview**: each zone with its parts and their live state, what each does when you're away or asleep, and what's missing or unavailable. [The panel](/ha/vigie/panel/#the-vigie-panels)
+
+   ![Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night](/ha/vigie/assets/overview.webp)
 6. Add the cards to a dashboard: `custom:vigie-keypad-card` and `custom:vigie-sensors-card`.
 
-   ![The keypad and sensors cards (mockup)](/ha/vigie/assets/keypad.svg)
+   ![The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health](/ha/vigie/assets/cards.webp)
 
 Next: [cameras, sensors, sirens and notifications](/ha/vigie/configuration/), then the [vision model and other services](/ha/vigie/setup/). A fuller example: [`vigie.example.yaml`](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/vigie.example.yaml).
 

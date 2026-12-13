@@ -2,8 +2,8 @@
 name: "Vigie"
 tagline: "A Home Assistant alarm that understands what is happening, acts on it and keeps evidence."
 summary: "The result is one integration centralizing everything."
-hero: "/ha/vigie/assets/panel.svg"
-hero-alt: "The Vigie panel: live cameras, their timelines and the journal (mockup)"
+hero: "/ha/vigie/assets/panel.webp"
+hero-alt: "The Vigie panel on the demo house: live cameras, their timelines and the journal"
 demo: "vigie"
 github: "https://github.com/ThomasRobertFr/homeassistant_vigie"
 pages:

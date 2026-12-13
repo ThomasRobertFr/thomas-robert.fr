@@ -15,6 +15,8 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 
 Two sidebar pages, for admins only.
 
+![The Vigie panel on the demo house: the top bar, the period bar, the cameras with their timelines, the journal](/ha/vigie/assets/panel.webp)
+
 **Vigie** is for watching:
 - **The top bar:** the alarm state, home or away, internet, and while they apply: the countdown, the incident (sirens, time left), tampering, the silent alarm, the latest summary's burglary likelihood, the garden watch, bypassed contacts. **?** links to the documentation on the website.
 - **The cameras**, in the configuration's zone order: the live picture, the zone's sirens and contacts, and a **timeline** of the zone's events (person checks coloured by verdict, doors, the presence sensors' pulses, tampering, Vigie's actions; a camera going private or active stays in the journal). A click anywhere on the timeline shows the capture at that moment; a click on the picture opens the viewer, with the event's pictures, its clip and the vision model's answer. In the viewer, pinch or double-tap the picture to zoom into it (with a mouse: double-click, ctrl + wheel or a trackpad pinch), drag to move around (on a phone held upright, the picture's box then grows taller with the zoom, down to the bottom of the screen); the zoom stays on the same spot while you step through that camera's pictures, and the ×N button above the picture goes back to the whole picture. The cameras' own pictures zoom too, with a pinch (or ctrl + wheel) and a drag: no double-tap there, since a tap opens the viewer; each card keeps its zoom until its ×N button. While a picture is zoomed, a swipe moves it instead of stepping (the arrow buttons still step). The **period bar** above the cameras picks the time shown (live by default, the last `panel.timeline_hours`); ▶ plays the capture as a film. On it and on every timeline, each arm session is a band; where something happened in it (a countdown, the alarm, the garden watch, a visit), that part of the band takes its colour, icon and name. A click on a session's band selects it and shows the whole session; a click on one of these parts shows that part alone. Zones without a camera show their timeline only.
@@ -29,6 +31,8 @@ Two sidebar pages, for admins only.
 - **Monitoring:** the engine (its level, then one line per stage: the countdown, the garden watch, the alarm going off, the vision-model checks, the last camera check, the capture; a stage that isn't running says what starts it, with its settings), today's vision-model and Drive use, each camera's image requests (success rate, timings), disk use by category, WhatsApp, and the last 60 vision-model calls, loaded when the tab opens (**refresh** reloads them): open one for its prompt, pictures and answer (the pictures are fetched then).
 - **Tests:** what to check before relying on the alarm, by question. The [rehearsal](/ha/vigie/modes/#rehearsal) runs the whole chain. **Can I hear it?** has a row per zone (chime, voice, alarm sound, at a low volume). **Will I be told?** sends a sample phone notification and a WhatsApp test. **Do the cameras see?** has a row per camera (an AI check, a test capture) and one for all of them (with the Drive upload). **Advanced**, folded: simulated events, any message on any speaker, an incident summary, WhatsApp replays, camera privacy. Tests for what the configuration doesn't set up are left out, and each asks before it runs.
 
+![Vigie tools › Overview: the house, then a card per zone with what each part does in the mode picked](/ha/vigie/assets/overview.webp)
+
 **The glow** on each camera, contact and siren:
 
 | Glow | When |
@@ -41,6 +45,8 @@ Two sidebar pages, for admins only.
 ## Dashboard cards
 
 Added to every dashboard automatically: no Lovelace resource to add. They look like Bubble Card rows when it's installed, and have their own lookalike otherwise (`bubble: false` forces it). They only read entity states and call `alarm_control_panel.*`, so they work for non-admin users, such as a wall tablet. French or English, from the user's HA language.
+
+![The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health](/ha/vigie/assets/cards.webp)
 
 **`custom:vigie-keypad-card`** (`entity`, default `alarm_control_panel.vigie`; `modes`, default `[armed_night, armed_away, armed_vacation]`). One screen per state:
 

@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -426,6 +426,10 @@ generator or the house changes. Writes (settings, actions) stay in the page.</p>
       <td>The local server; <code class="language-plaintext highlighter-rouge">--out &lt;dir&gt;</code> writes the same as static files (a hosted demo).</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">screenshots.py</code></td>
+      <td>The docs’ screenshots of the panel, taken from the running demo into <code class="language-plaintext highlighter-rouge">docs/images/</code>.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">web/</code></td>
       <td>The demo page (moment picker, light / dark switch), the fake Home Assistant, the demo clock.</td>
     </tr>
@@ -451,7 +455,7 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
 <h2 id="docs">Docs</h2>
 
 <ul>
-  <li>Images in <code class="language-plaintext highlighter-rouge">docs/images/</code> are linked relatively.</li>
+  <li>Images in <code class="language-plaintext highlighter-rouge">docs/images/</code> are linked relatively. The panel’s screenshots (<code class="language-plaintext highlighter-rouge">panel</code>, <code class="language-plaintext highlighter-rouge">llm-check</code>, <code class="language-plaintext highlighter-rouge">incident</code>, <code class="language-plaintext highlighter-rouge">overview</code>, WebP) come from the demo: with <code class="language-plaintext highlighter-rouge">serve.py</code> running, <code class="language-plaintext highlighter-rouge">uv run tools/vigie_ui/screenshots.py</code> takes them again (Playwright, the installed Chrome). <code class="language-plaintext highlighter-rouge">phone.webp</code> is two screenshots of an Android phone, sent Vigie’s notifications with the demo’s texts and pictures. <code class="language-plaintext highlighter-rouge">cards.webp</code> is the keypad and sensors cards on a dashboard with Bubble Card. The drawings are SVG.</li>
   <li>Don’t write settings’ values as numbers in a diagram: name the setting.</li>
 </ul>
 
@@ -477,12 +481,12 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797156622"></script>
+<script defer src="/assets/js/main.js?v=1797162725"></script>
 
 
   </body>

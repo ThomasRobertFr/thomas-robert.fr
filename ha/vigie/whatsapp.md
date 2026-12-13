@@ -24,6 +24,10 @@ Being in a chat is the permission: there is no list of people. `alert_chats` and
 
 **Held** while the sounds are off (a false alarm must not reach the groups) and while the silent alarm or a visit is on. What they would have got goes to the test chat. A whole incident or none of it: once one post is held, the rest of that incident is too, so turning the sounds on mid-alarm never starts a feed of pictures without its first message.
 
+## Keeping WhatsApp Business alive
+
+WhatsApp Business on the phone can be put to sleep when it stays idle. With `whatsapp.keepalive: true` (needs `test_chat`), Vigie, **every Monday at 19:00** (fixed), sends a short message to the test chat (a failure is journalled) and a phone notification whose tap opens WhatsApp Business (Android). The notification is the useful part: Vigie sends through the Business number, so the Business app sees its own messages as sent by itself and is neither notified nor opened by them.
+
 ## Commands
 
 Accents and case are ignored. Only a message that is just the command (at most 4 words) acts, so a conversation never does. A chat that isn't configured is ignored (journalled, its id masked).

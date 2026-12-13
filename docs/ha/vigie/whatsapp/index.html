@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -267,6 +267,10 @@
 
 <p><strong>Held</strong> while the sounds are off (a false alarm must not reach the groups) and while the silent alarm or a visit is on. What they would have got goes to the test chat. A whole incident or none of it: once one post is held, the rest of that incident is too, so turning the sounds on mid-alarm never starts a feed of pictures without its first message.</p>
 
+<h2 id="keeping-whatsapp-business-alive">Keeping WhatsApp Business alive</h2>
+
+<p>WhatsApp Business on the phone can be put to sleep when it stays idle. With <code class="language-plaintext highlighter-rouge">whatsapp.keepalive: true</code> (needs <code class="language-plaintext highlighter-rouge">test_chat</code>), Vigie, <strong>every Monday at 19:00</strong> (fixed), sends a short message to the test chat (a failure is journalled) and a phone notification whose tap opens WhatsApp Business (Android). The notification is the useful part: Vigie sends through the Business number, so the Business app sees its own messages as sent by itself and is neither notified nor opened by them.</p>
+
 <h2 id="commands">Commands</h2>
 
 <p>Accents and case are ignored. Only a message that is just the command (at most 4 words) acts, so a conversation never does. A chat that isn’t configured is ignored (journalled, its id masked).</p>
@@ -352,12 +356,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797156622"></script>
+<script defer src="/assets/js/main.js?v=1797162725"></script>
 
 
   </body>

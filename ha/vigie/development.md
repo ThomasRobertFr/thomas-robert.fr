@@ -86,6 +86,7 @@ generator or the house changes. Writes (settings, actions) stay in the page.
 | `sim.py`, `texts.py` | The week's script and its simulator: inputs fed to `core/engine.py` and `core/sessions.py` with a fake clock, the commands carried out as the HA layer would (camera events, vision model calls with Vigie's prompts, journal lines, motion sensors). `texts.py`: what the vision model answers. `sim.keep()` keeps the week as it stood at a moment. |
 | `generate.py` | The week turned into what the panel asks, by `core/panel_state.py` and `core/setup.py`; only the running Vigie's counters (requests, storage, uploads, WhatsApp) are made up. |
 | `serve.py` | The local server; `--out <dir>` writes the same as static files (a hosted demo). |
+| `screenshots.py` | The docs' screenshots of the panel, taken from the running demo into `docs/images/`. |
 | `web/` | The demo page (moment picker, light / dark switch), the fake Home Assistant, the demo clock. |
 
 `tests/vigie/test_ui_demo.py` generates the week and fails when the panel sends a message the fake Home Assistant
@@ -104,5 +105,5 @@ doesn't answer: a new websocket command or Home Assistant call in `www/js` needs
 
 ## Docs
 
-- Images in `docs/images/` are linked relatively.
+- Images in `docs/images/` are linked relatively. The panel's screenshots (`panel`, `llm-check`, `incident`, `overview`, WebP) come from the demo: with `serve.py` running, `uv run tools/vigie_ui/screenshots.py` takes them again (Playwright, the installed Chrome). `phone.webp` is two screenshots of an Android phone, sent Vigie's notifications with the demo's texts and pictures. `cards.webp` is the keypad and sensors cards on a dashboard with Bubble Card. The drawings are SVG.
 - Don't write settings' values as numbers in a diagram: name the setting.

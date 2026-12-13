@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="860" height="540" viewBox="0 0 860 540" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <defs>
+    <!-- icons, drawn around 0,0 (about 28 px) -->
+    <g id="i-door"><rect x="-8" y="-13" width="16" height="26" rx="2" fill="#8a6a4f"/><rect x="-5.5" y="-10.5" width="11" height="22" rx="1" fill="#a5856a"/><circle cx="3" cy="1" r="1.6" fill="#f2d27a"/></g>
+    <g id="i-speaker"><rect x="-12" y="-12" width="16" height="24" rx="5" fill="#556274"/><circle cx="-4" cy="4" r="5" fill="#8796aa"/><circle cx="-4" cy="-6" r="2" fill="#8796aa"/><path d="M8 -5 a7 7 0 0 1 0 10 M11.5 -8.5 a12 12 0 0 1 0 17" stroke="#2f6fde" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <g id="i-phone"><rect x="-7.5" y="-13" width="15" height="26" rx="3.5" fill="#1f2937"/><rect x="-5" y="-10" width="10" height="17" rx="1" fill="#dfe5ee"/><rect x="-4" y="-8" width="8" height="5" rx="1" fill="#2f6fde"/><circle cx="0" cy="10" r="1.2" fill="#8796aa"/></g>
+    <g id="i-cloud"><path d="M-9 8 a6 6 0 0 1 -0.5 -12 a8.5 8.5 0 0 1 16 -1.5 a6.8 6.8 0 0 1 3 13.5 z" fill="#8796aa"/><path d="M0 5 v-9 M-3.5 -0.5 l3.5 -3.5 l3.5 3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-siren"><path d="M-8 8 v-8 a8 8 0 0 1 16 0 v8z" fill="#d64545"/><rect x="-11" y="8" width="22" height="4.5" rx="1.5" fill="#7a2a2a"/><g stroke="#d64545" stroke-width="2" stroke-linecap="round"><line x1="-12" y1="-6" x2="-15" y2="-9"/><line x1="12" y1="-6" x2="15" y2="-9"/><line x1="0" y1="-12" x2="0" y2="-15"/></g></g>
+    <g id="i-blinds"><rect x="-12" y="-13" width="24" height="3" rx="1.5" fill="#2b3442"/><rect x="-10" y="-10" width="20" height="21" fill="#5b6b80"/><g stroke="#8797ab" stroke-width="1.2"><line x1="-10" y1="-5" x2="10" y2="-5"/><line x1="-10" y1="0" x2="10" y2="0"/><line x1="-10" y1="5" x2="10" y2="5"/></g><rect x="-11" y="10" width="22" height="2.5" rx="1" fill="#2b3442"/></g>
+    <g id="i-bulb"><path d="M0 -13 a8 8 0 0 1 5 14.2 v2.8 h-10 v-2.8 a8 8 0 0 1 5 -14.2z" fill="#2b3442"/><rect x="-4.5" y="5.5" width="9" height="2.5" rx="1" fill="#8796aa"/><rect x="-4.5" y="9" width="9" height="2.5" rx="1" fill="#8796aa"/><path d="M-11 -11 l22 22" stroke="#d64545" stroke-width="2.2" stroke-linecap="round"/></g>
+    <g id="i-camera"><rect x="-13" y="-10" width="26" height="17" rx="4" fill="#556274"/><circle cx="0" cy="-1.5" r="5.5" fill="#2b3442"/><circle cx="0" cy="-1.5" r="2.3" fill="#8796aa"/><rect x="-3" y="7" width="6" height="5" fill="#556274"/><circle cx="9" cy="-6" r="1.4" fill="#d64545"/></g>
+    <g id="i-group"><g transform="translate(0 -2.5) scale(0.82)"><path d="M-13 -11 h15 a3.5 3.5 0 0 1 3.5 3.5 v7 a3.5 3.5 0 0 1 -3.5 3.5 h-9 l-4.5 4 v-4 h-1.5 a3.5 3.5 0 0 1 -3.5 -3.5 v-7 a3.5 3.5 0 0 1 3.5 -3.5z" fill="#8796aa"/><path d="M-3 -3 h13 a3.5 3.5 0 0 1 3.5 3.5 v7 a3.5 3.5 0 0 1 -3.5 3.5 h-1 v4 l-4.5 -4 h-7.5 a3.5 3.5 0 0 1 -3.5 -3.5 v-7 a3.5 3.5 0 0 1 3.5 -3.5z" fill="#25a95b" stroke="#fff" stroke-width="1.5"/><g fill="#fff"><circle cx="0" cy="4" r="1.3"/><circle cx="4" cy="4" r="1.3"/><circle cx="8" cy="4" r="1.3"/></g></g></g>
+    <g id="i-summary"><rect x="-10" y="-13" width="20" height="26" rx="2.5" fill="#f6f7f9" stroke="#556274" stroke-width="1.6"/><g stroke="#9aa3af" stroke-width="1.6" stroke-linecap="round"><line x1="-6" y1="-7" x2="6" y2="-7"/><line x1="-6" y1="-2.5" x2="6" y2="-2.5"/><line x1="-6" y1="2" x2="2" y2="2"/></g><rect x="-6" y="6.5" width="12" height="3.5" rx="1.75" fill="#e5e8ed"/><rect x="-6" y="6.5" width="9.6" height="3.5" rx="1.75" fill="#d64545"/></g>
+    <circle id="bg" r="19" fill="#fff"/>
+  </defs>
+  <rect width="860" height="540" rx="16" fill="#eef1f5"/>
+
+  <!-- rail -->
+  <line x1="120" y1="78" x2="120" y2="264" stroke="#2f6fde" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="276" x2="120" y2="436" stroke="#d64545" stroke-width="4" stroke-linecap="round"/>
+  <line x1="120" y1="452" x2="120" y2="520" stroke="#9aa3af" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>
+
+  <!-- phases -->
+  <g font-size="11" font-weight="700" letter-spacing="1">
+    <text x="150" y="48" fill="#2f6fde">COUNTDOWN</text>
+    <text x="150" y="276" fill="#d64545">ALARM</text>
+    <text x="150" y="452" fill="#556274">UNTIL SOMEONE DISARMS</text>
+  </g>
+
+  <!-- times -->
+  <g font-size="14" font-weight="700" text-anchor="end">
+    <text x="100" y="83" fill="#2f6fde">0 s</text>
+    <text x="100" y="183" fill="#2f6fde">1 min</text>
+    <text x="100" y="233" fill="#2f6fde">1 min 30</text>
+    <text x="100" y="311" fill="#d64545">2 min</text>
+    <text x="100" y="407" fill="#d64545">2 min 30</text>
+    <text x="100" y="489" fill="#556274">Then</text>
+  </g>
+  <g stroke="#eef1f5" stroke-width="3">
+    <circle cx="120" cy="78" r="7" fill="#2f6fde"/>
+    <circle cx="120" cy="178" r="7" fill="#2f6fde"/>
+    <circle cx="120" cy="228" r="7" fill="#2f6fde"/>
+    <circle cx="120" cy="306" r="7" fill="#d64545"/>
+    <circle cx="120" cy="402" r="7" fill="#d64545"/>
+    <circle cx="120" cy="484" r="7" fill="#556274"/>
+  </g>
+
+  <!-- events -->
+  <g font-size="13.5" fill="#1f2937">
+    <!-- 0 s -->
+    <use xlink:href="#bg" href="#bg" x="168" y="78"/><use xlink:href="#i-door" href="#i-door" x="168" y="78"/>
+    <text x="198" y="83">The front door opens</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="78"/><use xlink:href="#i-speaker" href="#i-speaker" x="478" y="78"/>
+    <text x="508" y="83" font-style="italic">"Welcome. You have two minutes to disarm."</text>
+    <use xlink:href="#bg" href="#bg" x="168" y="126"/><use xlink:href="#i-phone" href="#i-phone" x="168" y="126"/>
+    <text x="198" y="131">A notification with a Disarm button</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="126"/><use xlink:href="#i-cloud" href="#i-cloud" x="478" y="126"/>
+    <text x="508" y="131">The last 30 min of pictures go to Drive</text>
+    <!-- 1 min, 1 min 30 -->
+    <use xlink:href="#bg" href="#bg" x="168" y="178"/><use xlink:href="#i-speaker" href="#i-speaker" x="168" y="178"/>
+    <text x="198" y="183" font-style="italic">"One minute left."</text>
+    <use xlink:href="#bg" href="#bg" x="168" y="228"/><use xlink:href="#i-speaker" href="#i-speaker" x="168" y="228"/>
+    <text x="198" y="233" font-style="italic">"Thirty seconds left."</text>
+    <!-- 2 min -->
+    <use xlink:href="#bg" href="#bg" x="168" y="306"/><use xlink:href="#i-siren" href="#i-siren" x="168" y="306"/>
+    <text x="198" y="311">Sirens ring</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="306"/><use xlink:href="#i-blinds" href="#i-blinds" x="478" y="306"/>
+    <text x="508" y="311">Blinds close</text>
+    <use xlink:href="#bg" href="#bg" x="168" y="354"/><use xlink:href="#i-bulb" href="#i-bulb" x="168" y="354"/>
+    <text x="198" y="359">Lights off, and kept off</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="354"/><use xlink:href="#i-camera" href="#i-camera" x="478" y="354"/>
+    <text x="508" y="359">Every camera checked, photos on your phone</text>
+    <!-- 2 min 30 -->
+    <use xlink:href="#bg" href="#bg" x="168" y="402"/><use xlink:href="#i-group" href="#i-group" x="168" y="402"/>
+    <text x="198" y="407">Your family's WhatsApp group is told</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="402"/><use xlink:href="#i-summary" href="#i-summary" x="478" y="402"/>
+    <text x="508" y="407">First summary: <tspan font-style="italic">"burglary likely, 80 %"</tspan></text>
+    <!-- then -->
+    <use xlink:href="#bg" href="#bg" x="168" y="484"/><use xlink:href="#i-siren" href="#i-siren" x="168" y="484"/>
+    <text x="198" y="480">Sirens while someone is inside,</text>
+    <text x="198" y="498">off 5 min after the last sign</text>
+    <use xlink:href="#bg" href="#bg" x="478" y="484"/><use xlink:href="#i-summary" href="#i-summary" x="478" y="484"/>
+    <text x="508" y="480">A new summary every 2 min,</text>
+    <text x="508" y="498">until someone disarms</text>
+  </g>
+  <text x="846" y="532" font-size="10" fill="#9aa3af" text-anchor="end">illustration, armed away, default settings</text>
+</svg>

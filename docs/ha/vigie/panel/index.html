@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797162725">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -256,6 +256,8 @@
 
 <p>Two sidebar pages, for admins only.</p>
 
+<p><img src="/ha/vigie/assets/panel.webp" alt="The Vigie panel on the demo house: the top bar, the period bar, the cameras with their timelines, the journal" /></p>
+
 <p><strong>Vigie</strong> is for watching:</p>
 <ul>
   <li><strong>The top bar:</strong> the alarm state, home or away, internet, and while they apply: the countdown, the incident (sirens, time left), tampering, the silent alarm, the latest summary’s burglary likelihood, the garden watch, bypassed contacts. <strong>?</strong> links to the documentation on the website.</li>
@@ -276,6 +278,8 @@
   <li><strong>Monitoring:</strong> the engine (its level, then one line per stage: the countdown, the garden watch, the alarm going off, the vision-model checks, the last camera check, the capture; a stage that isn’t running says what starts it, with its settings), today’s vision-model and Drive use, each camera’s image requests (success rate, timings), disk use by category, WhatsApp, and the last 60 vision-model calls, loaded when the tab opens (<strong>refresh</strong> reloads them): open one for its prompt, pictures and answer (the pictures are fetched then).</li>
   <li><strong>Tests:</strong> what to check before relying on the alarm, by question. The <a href="/ha/vigie/modes/#rehearsal">rehearsal</a> runs the whole chain. <strong>Can I hear it?</strong> has a row per zone (chime, voice, alarm sound, at a low volume). <strong>Will I be told?</strong> sends a sample phone notification and a WhatsApp test. <strong>Do the cameras see?</strong> has a row per camera (an AI check, a test capture) and one for all of them (with the Drive upload). <strong>Advanced</strong>, folded: simulated events, any message on any speaker, an incident summary, WhatsApp replays, camera privacy. Tests for what the configuration doesn’t set up are left out, and each asks before it runs.</li>
 </ul>
+
+<p><img src="/ha/vigie/assets/overview.webp" alt="Vigie tools › Overview: the house, then a card per zone with what each part does in the mode picked" /></p>
 
 <p><strong>The glow</strong> on each camera, contact and siren:</p>
 
@@ -309,6 +313,8 @@
 <h2 id="dashboard-cards">Dashboard cards</h2>
 
 <p>Added to every dashboard automatically: no Lovelace resource to add. They look like Bubble Card rows when it’s installed, and have their own lookalike otherwise (<code class="language-plaintext highlighter-rouge">bubble: false</code> forces it). They only read entity states and call <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code>, so they work for non-admin users, such as a wall tablet. French or English, from the user’s HA language.</p>
+
+<p><img src="/ha/vigie/assets/cards.webp" alt="The keypad and sensors cards with Bubble Card: disarmed, the arm buttons, a row per zone with its doors and windows, a kitchen window open, and the system health" /></p>
 
 <p><strong><code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code></strong> (<code class="language-plaintext highlighter-rouge">entity</code>, default <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>; <code class="language-plaintext highlighter-rouge">modes</code>, default <code class="language-plaintext highlighter-rouge">[armed_night, armed_away, armed_vacation]</code>). One screen per state:</p>
 
@@ -519,12 +525,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797162725"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797156622"></script>
+<script defer src="/assets/js/main.js?v=1797162725"></script>
 
 
   </body>
