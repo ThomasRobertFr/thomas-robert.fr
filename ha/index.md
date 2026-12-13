@@ -11,7 +11,8 @@ intro: Open-source integrations I build for my own home, and their documentation
 description: Open-source Home Assistant integrations by Thomas Robert and their documentation.
 ---
 
-{% for entry in site.data.ha_docs %}{% assign doc = entry[1] %}{% assign url = doc.pages[0].url | prepend: site.baseurl %}
+{% comment %}vigie first, the others in alphabetical order{% endcomment %}{% assign ordered = "" | split: "" | push: site.data.ha_docs.vigie %}{% for entry in site.data.ha_docs %}{% unless entry[0] == "vigie" %}{% assign ordered = ordered | push: entry[1] %}{% endunless %}{% endfor %}
+{% for doc in ordered %}{% assign url = doc.pages[0].url | prepend: site.baseurl %}
 <div class="ha-hub-item">
   <div class="ha-hub-head">
     <h2><a href="{{ url }}">{{ doc.name }}</a></h2>
