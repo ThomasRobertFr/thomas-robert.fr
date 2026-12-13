@@ -13,7 +13,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/README.
 
 **A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.** It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.
 
-<p align="center"><a href="https://www.thomas-robert.fr/ha/demo/#vigie"><img src="/ha/vigie/assets/panel.png" alt="The Vigie panel on the demo house: live cameras, their timelines and the journal"></a></p>
+[![The Vigie panel on the demo house: live cameras, their timelines and the journal](/ha/vigie/assets/panel.png)](https://www.thomas-robert.fr/ha/demo/#vigie)
 
 ## Why I made Vigie
 

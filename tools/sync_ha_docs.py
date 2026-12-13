@@ -71,7 +71,7 @@ HTML_TAGS = {
 }
 LINK_RE = re.compile(r"(!?\[[^\]]*\])\(([^)\s]+)\)")
 FAKE_TAG_RE = re.compile(r"<(/?)([A-Za-z_][\w-]*)>")
-DEMO_BUTTON_RE = re.compile(r"^\[!\[[^\]]*\]\([^)]*\)\]\(https://www\.thomas-robert\.fr/ha/demo/[^)]*\)\n+", re.M)
+DEMO_BUTTON_RE = re.compile(r"^\[!\[[^\]]*\]\([^)]*live-demo\.svg\)\]\(https://www\.thomas-robert\.fr/ha/demo/[^)]*\)\n+", re.M)
 IMG_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")')  # an HTML image (one given a width): its src
 
 
