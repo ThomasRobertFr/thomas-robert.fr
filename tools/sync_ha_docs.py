@@ -71,6 +71,7 @@ HTML_TAGS = {
 }
 LINK_RE = re.compile(r"(!?\[[^\]]*\])\(([^)\s]+)\)")
 FAKE_TAG_RE = re.compile(r"<(/?)([A-Za-z_][\w-]*)>")
+DEMO_BUTTON_RE = re.compile(r"^\[!\[[^\]]*\]\([^)]*\)\]\(https://www\.thomas-robert\.fr/ha/demo/[^)]*\)\n+", re.M)
 IMG_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")')  # an HTML image (one given a width): its src
 
 
@@ -152,7 +153,7 @@ class Sync:
         return m.group(1) + link[len("![]("):-1] + m.group(3)
 
     def convert(self, page):
-        text = self.read(page.src)
+        text = DEMO_BUTTON_RE.sub("", self.read(page.src))  # the README's demo button: the layout has its own
         text = map_lines(text, lambda line: IMG_RE.sub(lambda m: self.rewrite_img(page, m),
                                                        LINK_RE.sub(lambda m: self.rewrite_link(page, m), line)),
                          escape_fake_tags)

@@ -146,7 +146,7 @@ Details: [the alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off), [ta
 
 You get photos of each person seen and, every 2 minutes, a summary: a vision model looks at all the pictures together and says how likely a burglary is, and why. Family or neighbours in a WhatsApp group get the same, and can disarm the alarm from there.
 
-![Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo](/ha/vigie/assets/phone.png)
+<img src="/ha/vigie/assets/phone.png" width="640" alt="Two notifications on an Android phone: a person seen in the kitchen, with the vision model's description and the photo; then a summary, likely burglary (90 %), with its key photo">
 
 <details markdown="1">
 <summary>How it works</summary>
