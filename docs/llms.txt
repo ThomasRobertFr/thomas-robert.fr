@@ -21,6 +21,7 @@ This is the personal website of Thomas Robert, in French (main version) and Engl
 - [Publications (fr)](https://www.thomas-robert.fr/fr/publications/): Publications scientifiques de Thomas Robert en deep learning et vision par ordinateur : thèse, articles de conférence (ECCV, ICIP) et preprints.
 - [Publications (en)](https://www.thomas-robert.fr/en/publications/): Scientific publications of Thomas Robert in deep learning and computer vision: PhD thesis, conference papers (ECCV, ICIP) and preprints.
 - [Fiches (fr)](https://www.thomas-robert.fr/fr/fiches/): Fiches de révision gratuites en PDF : Terminale S / Bac S et INSA Rouen (STPI, ASI), rédigées par Thomas Robert pendant ses études.
+- [Teaching (en)](https://www.thomas-robert.fr/en/teaching/): Courses and practical sessions taught by Thomas Robert: deep learning and computer vision (M2), convolutional networks (M2) and Java (L2), with assignments and code.
 - [Cours (fr)](https://www.thomas-robert.fr/fr/teaching/): Cours et TP donnés par Thomas Robert : deep learning et vision par ordinateur (M2), réseaux convolutionnels (M2) et Java (L2), avec sujets et code.
 - [Home Assistant (en)](https://www.thomas-robert.fr/ha/): Open-source Home Assistant integrations by Thomas Robert and their documentation.
 

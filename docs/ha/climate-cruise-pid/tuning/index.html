@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
   <title>How a PI controller works, and how to tune it | Thomas Robert</title>
   <!-- Begin Jekyll SEO tag v2.9.1 -->
 <meta name="generator" content="Jekyll v4.4.1" />
@@ -37,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797171507">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797195506">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -65,19 +68,28 @@
         
 
 
-
-
-
-<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+<a href="#" data-set-lang="fr" title="Français">
 
   <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
 </a>
 
 
-<a class="current-lang">
+<a href="#" data-set-lang="en" title="English" class="current-lang">
 
   <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
 </a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
 
       </div>
       <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
@@ -86,7 +98,7 @@
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="/en/">
+      <a class="navbar-brand" href="/en/" data-href-fr="/" data-href-en="/en/">
         <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
       </a>
     </div>
@@ -96,34 +108,124 @@
 
         
         
+        
+        
+        
+          
+        
+          
+          
+          
+        
+          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
-            <li ><a href="/en/">Home</a></li>
+            <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
             
           
+          
         
+          
+        
+          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
-            <li ><a href="/en/resume/">CV</a></li>
+            <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
           
+          
         
+          
+          
+          
+        
+          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
-            <li ><a href="/en/publications/">Publications</a></li>
+            <li  data-nav-lang="fr" hidden><a href="/fr/publications/">Publications</a></li>
             
           
+          
         
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
-            <li ><a href="/ha/">Home Assistant</a></li>
+            <li  data-nav-lang="fr" hidden><a href="/fr/fiches/">Fiches</a></li>
             
           
+          
         
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
           
         
           
@@ -167,6 +269,301 @@
           
         
           
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+        
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/">Home</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
         
 
         
@@ -175,19 +572,28 @@
           
 
 
-
-
-
-<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+<a href="#" data-set-lang="fr" title="Français">
 
   <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
 </a>
 
 
-<a class="current-lang">
+<a href="#" data-set-lang="en" title="English" class="current-lang">
 
   <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
 </a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
 
         </li>
       </ul>
@@ -422,12 +828,12 @@ changes) turn “looks better” into a number. After editing, run
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797171507"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797195506"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797171507"></script>
+<script defer src="/assets/js/main.js?v=1797195506"></script>
 
 
   </body>

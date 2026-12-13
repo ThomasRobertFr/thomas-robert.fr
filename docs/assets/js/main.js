@@ -404,7 +404,85 @@ function initTimelineControls() {
   });
 }
 
+// LANGUAGE: pages offered in both languages (the Home Assistant docs, English only) have no
+// translation to go to: their flags switch the menu language in place, and the choice is
+// remembered from the pages that do have a language.
+function initLanguage() {
+  var KEY = "site-lang", stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var flags = $all("[data-set-lang]");
+  if (!flags.length) {
+    try { localStorage.setItem(KEY, document.documentElement.lang); } catch (e) {}
+    return;
+  }
+  function apply(lang) {
+    $all("[data-nav-lang]").forEach(function (li) { li.hidden = li.getAttribute("data-nav-lang") !== lang; });
+    flags.forEach(function (a) { a.classList.toggle("current-lang", a.getAttribute("data-set-lang") === lang); });
+    $all("[data-href-" + lang + "]").forEach(function (a) { a.href = a.getAttribute("data-href-" + lang); });
+  }
+  flags.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var lang = a.getAttribute("data-set-lang");
+      try { localStorage.setItem(KEY, lang); } catch (err) {}
+      apply(lang);
+    });
+  });
+  apply(stored === "fr" || stored === "en" ? stored : document.documentElement.lang);
+}
+
+// THEME: automatic (the system's), light or dark, chosen with the three buttons of the menu. Only an explicit
+// light / dark is kept (localStorage "site-theme"): automatic follows the system, also while the page is open.
+// The Home Assistant demo page passes the theme on to its iframe (themechange).
+function initTheme() {
+  var KEY = "site-theme", root = document.documentElement, buttons = $all("[data-theme-choice]");
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+  function apply(choice, save) {
+    if (save) {
+      try { if (choice === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, choice); } catch (e) {}
+    }
+    var theme = choice === "auto" ? (system.matches ? "dark" : "light") : choice;
+    var changed = root.dataset.theme !== theme;
+    root.dataset.themeChoice = choice;
+    root.dataset.theme = theme;
+    buttons.forEach(function (b) {
+      var on = b.getAttribute("data-theme-choice") === choice;
+      b.classList.toggle("current", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    if (changed) document.dispatchEvent(new CustomEvent("themechange", { detail: { dark: theme === "dark" } }));
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-theme-choice"), true); });
+  });
+  // the drop-down: the round button opens it, a choice / a click elsewhere / Escape closes it
+  var switches = $all(".theme-switch");
+  function closeMenus(except) {
+    switches.forEach(function (sw) {
+      if (sw === except) return;
+      sw.querySelector(".theme-menu").hidden = true;
+      sw.querySelector(".theme-current").setAttribute("aria-expanded", "false");
+    });
+  }
+  switches.forEach(function (sw) {
+    var menu = sw.querySelector(".theme-menu"), trigger = sw.querySelector(".theme-current");
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeMenus(sw);
+      menu.hidden = !menu.hidden;
+      trigger.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    menu.addEventListener("click", function () { closeMenus(); });
+  });
+  document.addEventListener("click", function () { closeMenus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+  system.addEventListener("change", function () { if (root.dataset.themeChoice === "auto") apply("auto", false); });
+  apply(root.dataset.themeChoice || "auto", false);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  initTheme();
+  initLanguage();
   initTooltips();
   initCollapse();
   initDropdowns();

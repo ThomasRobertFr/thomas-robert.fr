@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
+  <title>Teaching | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Teaching" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Courses and practical sessions taught by Thomas Robert: deep learning and computer vision (M2), convolutional networks (M2) and Java (L2), with assignments and code." />
+<meta name="twitter:description" property="og:description" content="Courses and practical sessions taught by Thomas Robert: deep learning and computer vision (M2), convolutional networks (M2) and Java (L2), with assignments and code." />
+<link rel="canonical" href="https://www.thomas-robert.fr/en/teaching/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/en/teaching/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Teaching" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Courses and practical sessions taught by Thomas Robert: deep learning and computer vision (M2), convolutional networks (M2) and Java (L2), with assignments and code.","headline":"Teaching","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/en/teaching/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+    
+    
+    
+      
+  <link rel="alternate" hreflang="fr" href="https://www.thomas-robert.fr/fr/teaching/">
+        
+  <link rel="alternate" hreflang="x-default" href="https://www.thomas-robert.fr/fr/teaching/">
+        
+      
+  <link rel="alternate" hreflang="en" href="https://www.thomas-robert.fr/en/teaching/">
+        
+      
+    
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797195506">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+<a href="/fr/teaching/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+        
+        
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+<a href="/fr/teaching/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-page">
+        <article>
+    <header class="post-header trianglify">
+        <div class="background" ></div>
+        <div class="container-fluid">
+            <h1 class="post-title">Teaching</h1>
+            <div class="post-intro color-emph-light">
+                
+            </div>
+        </div>
+    </header>
+
+    <div class="post-content">
+        <div class="container-fluid">
+            <p>The course material below was written in French: the assignment PDFs (and the notebooks’ comments) are in French.</p>
+<h2>Deep Learning and Computer Vision (M2)</h2>
+<p>Part of the RDFIA course (Pattern Recognition and Artificial Intelligence) taught by Matthieu Cord for the IMA and DAC masters at Sorbonne Université. Teaching assistant: I designed the practical sessions on getting started with convolutional neural networks, several of their uses, and understanding how they work.</p>
+<h3>Practical sessions</h3>
+<p><strong>Practical 1-2: SIFT and Bag of Words</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme1-2.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme1-2.zip">Code and data <i class="fa fa-download fa-margin-left"></i></a></p>
+<p><strong>Practical 3: Image classification with SVMs</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme3.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/15_scenes_Xy.npz">Data <i class="fa fa-database fa-margin-left"></i></a></p>
+<p><strong>Practical 4-5: Introduction to neural networks</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme4-5.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme4-5_supp.pdf">Supplement on gradients (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme5.zip">Code and data <i class="fa fa-download fa-margin-left"></i></a></p>
+<p><strong>Practical 6-7: Convolutional networks for images</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme6-7.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme6.zip">Provided code <i class="fa fa-download fa-margin-left"></i></a></p>
+<p><strong>Practical 8: Large convolutional networks and <em>transfer learning</em></strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme8.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme8.zip">Code and data <i class="fa fa-download fa-margin-left"></i></a></p>
+<p><strong>Practical 9: Visualizing neural networks</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme9.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme9.zip">Code and data <i class="fa fa-download fa-margin-left"></i></a></p>
+<p><strong>Practical 10-11: Generative Adversarial Networks</strong><br />
+<a class="btn btn-primary btn-sm" href="/data/cours/rdfia/tme10-11.pdf">Assignment (PDF, in French) <i class="fa fa-file-pdf-o fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme10.ipynb">GAN code <i class="fa fa-code fa-margin-left"></i></a> <a class="btn btn-default btn-sm" href="/data/cours/rdfia/tme11.ipynb">cGAN code <i class="fa fa-code fa-margin-left"></i></a></p>
+<h2>Introduction to Convolutional Networks (M2)</h2>
+<p>Part of an elective course at the end of the master’s at Polytech: an introduction to neural networks for vision, given to electronics students. I designed a practical session on getting started with and understanding a neural network for classification, and on fine-tuning for transfer learning.</p>
+<h2>Java (L2)</h2>
+<p>Teaching assistant for Java lectures-tutorials and lab sessions, for second-year computer science undergraduates.</p>
+
+            
+        </div>
+    </div>
+</article>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797195506"></script>
+
+
+  </body>
+
+</html>
