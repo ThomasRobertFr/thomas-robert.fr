@@ -309,7 +309,7 @@ $ha-border: #e6e9ee;
         display: block;
         width: 100%;
         height: auto;
-        margin: 1rem 0;
+        margin: 1rem auto;  // centred: .post-content img caps its width at 75%
         border: 1px solid $ha-border;
         border-radius: 8px;
     }
