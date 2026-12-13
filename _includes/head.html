@@ -2,6 +2,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
   <title>{% if page.head-title %}{{ page.head-title | escape }}{% unless page.no-site-title %} | {% endunless %}{% elsif page.title %}{% unless page.url == "/" or page.url == "/index.html" %}{{ page.title | escape }}{% unless page.no-site-title %} | {% endunless %}{% endunless %}{% endif %}{% unless page.no-site-title %}{{ site.title | escape }}{% endunless %}</title>
   {% seo title=false %}
   {% if page.lang-ref == "home" %}{% include person-jsonld.html %}{% endif %}

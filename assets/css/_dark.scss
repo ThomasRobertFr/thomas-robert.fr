@@ -1,0 +1,206 @@
+@use "sass:color";
+@use "variables" as *;
+
+// DARK THEME: html[data-theme="dark"], set by the script in head.html (the visitor's choice, else their
+// system's) and switched by the moon/sun button of the menu. A separate attribute because `.dark` already
+// means "dark section" in _styles.scss. The light theme is the stylesheets above, this only overrides them.
+
+$dk-bg:        #14161a;
+$dk-surface:   #1d2025;
+$dk-surface-2: #262a30;
+$dk-border:    #343941;
+$dk-text:      #d9dde3;
+$dk-muted:     #9aa1ab;
+$dk-heading:   #f0f2f5;
+$dk-link:      $color-2;
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    body { background-color: $dk-bg; color: $dk-text; }
+    a:not(.btn) { color: $dk-link; }
+    a:not(.btn):hover, a:not(.btn):focus { color: color.adjust($dk-link, $lightness: 10%); }
+    hr { border-top-color: $dk-border; }
+    blockquote { border-left-color: $dk-border; }
+    code { color: #f08fb0; background-color: $dk-surface-2; }
+    pre { color: $dk-text; background-color: $dk-surface; border-color: $dk-border; }
+    pre code { color: inherit; background-color: transparent; }
+    .well { background-color: $dk-surface; border-color: $dk-border; box-shadow: none; }
+    img { opacity: .92; }
+    img[src$=".svg"], .navbar img { opacity: 1; }
+
+    // menu
+    .navbar-default { background-color: $dk-surface; border-color: $dk-border; }
+    .navbar-default .navbar-brand { color: $dk-heading; }
+    .navbar-default .navbar-nav {
+        >li > a { color: $dk-muted; &:hover, &:focus { color: $dk-heading; background-color: transparent; } }
+        >li.active > a, >li.active > a:hover, >li.active > a:focus,
+        .dropdown-menu > li.active > a { color: $color-2; background: rgba($color-2, .12); }
+        >.open > a, >.open > a:hover, >.open > a:focus { color: $dk-heading; background-color: $dk-surface-2; }
+    }
+    .navbar-default .navbar-collapse, .navbar-default .navbar-nav .dropdown-menu > li > a { border-color: $dk-border; }
+    .navbar-default .navbar-toggle { border-color: $dk-border; &:hover, &:focus { background-color: $dk-surface-2; } .icon-bar { background-color: $dk-muted; } }
+    .navbar-default .lang-selector > a.current-lang .flag { box-shadow: 0 0 0 2px $dk-surface, 0 0 0 3.5px $color-2; }
+    .dropdown-menu { background-color: $dk-surface; border-color: $dk-border; box-shadow: 0 6px 12px rgba(0, 0, 0, .5); }
+    .dropdown-menu > li > a { color: $dk-text; &:hover, &:focus { color: $dk-heading; background-color: $dk-surface-2; } }
+    .navbar-default .navbar-nav .dropdown-menu > li > a { color: $dk-text; }
+
+    // buttons: the default grey goes dark, the coloured ones stay
+    .btn-default { color: $dk-text; background-color: $dk-surface-2; border-color: $dk-border;
+        &:hover, &:focus, &:active { color: $dk-heading; background-color: color.adjust($dk-surface-2, $lightness: 6%); border-color: $dk-border; } }
+
+    // pages
+    .post-content, .layout-page, .layout-publications, .layout-projects { color: $dk-text; }
+    h1, h2, h3, h4, h5, h6, .onepage-block h2 { color: $dk-heading; }
+    // light blocks only: the dark ones (.dark, covers) have their own colours
+    :not(.dark) > .color-emph, :not(.dark) > * > .color-emph { color: $dk-heading; }
+    :not(.dark) > .color-emph-light, :not(.dark) > * > .color-emph-light, :not(.dark) > * > * > .color-emph-light { color: $dk-muted; }
+    .layout-publications h2 { color: $color-2; }
+    .layout-publications .publication {
+        .icon, .publi-title { color: $color-2; }
+        .color-emph-light { color: color.adjust($color-2, $lightness: 15%); }
+        .small { color: $dk-muted; }
+    }
+    .onepage-block { box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .06); }
+    .onepage-block.style-gray { background-color: $dk-surface; color: $dk-text;
+        h1, h2, h3, h4, h5, .color-emph { color: $dk-heading; } .color-emph-light { color: $dk-muted; } }
+    .onepage-block.style-color-2:not(.dark) { background-color: color.adjust($color-2-dark, $lightness: -22%); color: $dk-text;
+        h1, h2, h3, h4, h5, .color-emph { color: $color-2-light; } .color-emph-light { color: $dk-muted; } }
+
+    // timeline (CV)
+    #cd-timeline::before, .cd-timeline-dot::before { background: $dk-border; }
+    .cd-timeline-content { background: $dk-surface; box-shadow: 0 4px 3px -1px rgba(0, 0, 0, .4);
+        h3, p.subtitle { color: $dk-heading; }
+        &::before { border-right-color: $dk-surface; } }
+    .cd-center .cd-timeline-content::before { border-right-color: transparent; border-left-color: $dk-surface; }
+    .cd-center .cd-timeline-block:nth-child(even) .cd-timeline-content::before { border-left-color: transparent; border-right-color: $dk-surface; }
+    .cd-timeline-content .cd-read-more { background: $dk-surface-2; color: $dk-text; }
+    .cd-timeline-content .cd-tags span { background: $dk-surface-2; color: $dk-text; border-right-color: $dk-border; }
+}
+
+// Home Assistant docs
+html[data-theme="dark"] .ha-doc {
+    background: $dk-bg;
+    --pagefind-ui-primary: #{$color-2};
+    --pagefind-ui-text: #{$dk-text};
+    --pagefind-ui-background: #{$dk-surface};
+    --pagefind-ui-border: #{$dk-border};
+    --pagefind-ui-tag: #{$dk-surface-2};
+
+    .ha-doc-bar { background: color.adjust($color-1, $lightness: -22%); }
+    .ha-doc-pages li a { color: $dk-text; }
+    .ha-doc-pages li a:hover { color: $color-2; background: $dk-surface-2; }
+    .ha-doc-pages li.active a { color: $color-2; background: rgba($color-2, .12); }
+    .ha-doc-content { color: $dk-text;
+        h1, h2, h3, h4 { color: $dk-heading; }
+        h2 { border-bottom-color: $dk-border; }
+        a { color: $color-2-light; }
+        code { background: $dk-surface-2; color: #f08fb0; }
+        pre, .highlight { background: $dk-surface; border-color: $dk-border; }
+        table th, table td { border-color: $dk-border; }
+        table th { background: $dk-surface; }
+        table tr:nth-child(even) td { background: color.adjust($dk-bg, $lightness: 2%); }
+        blockquote { background: rgba($color-2, .1); color: $dk-text; }
+        details { background: $dk-surface; border-color: $dk-border; summary { color: $color-2-light; } }
+        // the docs' own diagrams are drawn for a light page: dark text on nothing
+        img[src^="/ha/"][src$=".svg"] { background: #fff; border-radius: 8px; padding: 8px; opacity: 1; }
+    }
+    .ha-doc-footer { border-top-color: $dk-border; .ha-doc-prevnext a { border-color: $dk-border; small { color: $dk-muted; } } .ha-doc-source a { color: $dk-muted; } }
+    .ha-doc-toc li a { color: $dk-muted; &:hover, &.active { color: $color-2; } }
+    .ha-doc-toc ul { border-left-color: $dk-border; }
+    .ha-doc-toc-title { color: $dk-muted; }
+}
+html[data-theme="dark"] .ha-hub-item { background: $dk-surface; border-color: $dk-border; }
+@media (max-width: 991px) {
+    html[data-theme="dark"] .ha-doc-sidebar { background: $dk-surface; border-bottom-color: $dk-border; }
+}
+// Pagefind's results pop-up (built by its own script, with the --pagefind-ui-* variables above)
+html[data-theme="dark"] .ha-doc-search { color: $dk-text; }
+
+// The menu's theme choice: a round button showing the current one (automatic / light / dark), like the
+// language flags beside it, opening a small list of the three
+.theme-switch {
+    position: relative;
+    display: inline-flex;
+    margin-left: 4px;
+    .theme-current {
+        display: block;
+        width: 22px;
+        height: 22px;
+        padding: 3px;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: $gray;
+        cursor: pointer;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px $color-2;
+        opacity: .85;
+        transition: opacity $transition-time;
+        &:hover, &:focus-visible, &[aria-expanded="true"] { opacity: 1; outline: none; }
+        .ti { display: none; width: 100%; height: 100%; }
+    }
+    svg { display: block; width: 100%; height: 100%; }
+    .theme-menu {
+        position: absolute;
+        top: calc(100% + 14px);
+        right: -8px;
+        z-index: 1100;
+        min-width: 150px;
+        margin: 0;
+        padding: 5px;
+        list-style: none;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, .15);
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+        &[hidden] { display: none; }
+        button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 5px 10px 5px 6px;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            color: $text-color;
+            font: inherit;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            &:hover, &:focus-visible { background: #f2f4f6; outline: none; }
+            .ti { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; color: $gray; background: #f2f4f6; }
+            &.current { color: $color-2-dark; font-weight: 600; .ti { color: #fff; background: $color-2; } }
+        }
+    }
+}
+// the button shows the icon of the current choice
+html[data-theme-choice="auto"] .theme-current .ti-auto,
+html[data-theme-choice="light"] .theme-current .ti-light,
+html[data-theme-choice="dark"] .theme-current .ti-dark { display: block; }
+// on phones the switch sits at the right of the bar, its list opens leftwards under it
+@media (max-width: 767px) { .theme-switch .theme-menu { top: calc(100% + 16px); } }
+
+html[data-theme="dark"] .theme-switch {
+    .theme-current { color: $dk-heading; box-shadow: 0 0 0 2px $dk-surface, 0 0 0 3.5px $color-2; }
+    .theme-menu { background: $dk-surface; border-color: $dk-border; box-shadow: 0 6px 16px rgba(0, 0, 0, .5);
+        button { color: $dk-text; &:hover, &:focus-visible { background: $dk-surface-2; } .ti { background: $dk-surface-2; color: $dk-muted; }
+            &.current { color: $color-2-light; .ti { background: $color-2-dark; color: #fff; } } } }
+}
+
+// code highlighting (rouge, _syntax-highlighting.scss): lighter tokens on the dark code background
+html[data-theme="dark"] .highlight {
+    .c, .cm, .c1, .cp, .cs { color: #8b949e; }
+    .na, .no, .nv, .vc, .vg, .vi { color: #5fd0d0; }
+    .nb { color: #6cb6ff; }
+    .kt, .nc { color: #9db4ff; }
+    .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1 { color: #f2a0b0; }
+    .sr { color: #6fdc8c; }
+    .ss, .ni { color: #d79bff; }
+    .m, .mf, .mh, .mi, .mo, .il { color: #7ad7c8; }
+    .nf, .ne { color: #ff9ba5; }
+    .nn, .gp { color: #aab1ba; }
+    .nt { color: #8aa8ff; }
+    .bp, .w { color: #7d8590; }
+}
+html[data-theme="dark"] .pagefind-ui__search-clear { color: $dk-muted; }

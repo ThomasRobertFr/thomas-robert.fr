@@ -15,27 +15,43 @@
       var pre = document.createElement('pre');
       pre.className = 'mermaid';
       pre.textContent = block.textContent;
+      pre.setAttribute('data-source', block.textContent); // to draw it again when the theme changes
       block.parentNode.replaceChild(pre, block);
       return pre;
     });
-    var script = document.createElement('script');
-    script.src = MERMAID;
-    script.onload = function () {
+    var LIGHT = {
+      primaryColor: '#e3f6f6', primaryBorderColor: '#00a3a3', primaryTextColor: '#333',
+      lineColor: '#2b5b95', secondaryColor: '#e8eef6', tertiaryColor: '#f6f6f6',
+    };
+    var DARK = {
+      darkMode: true, background: '#1d2025', textColor: '#d9dde3',
+      primaryColor: '#1d4a4d', primaryBorderColor: '#00c3c3', primaryTextColor: '#e8eaed',
+      lineColor: '#8fb0d8', secondaryColor: '#25354f', tertiaryColor: '#262a30',
+      edgeLabelBackground: '#1d2025', noteBkgColor: '#3a3520', noteTextColor: '#e8eaed',
+      actorBkg: '#1d4a4d', actorBorder: '#00c3c3', actorTextColor: '#e8eaed', signalColor: '#8fb0d8', signalTextColor: '#d9dde3',
+    };
+    var drawn = false;
+    var draw = function () {
       window.mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
         fontFamily: "'Chakra Petch', 'Helvetica Neue', sans-serif",
-        themeVariables: {
-          primaryColor: '#e3f6f6', primaryBorderColor: '#00a3a3', primaryTextColor: '#333',
-          lineColor: '#2b5b95', secondaryColor: '#e8eef6', tertiaryColor: '#f6f6f6',
-        },
+        themeVariables: document.documentElement.dataset.theme === 'dark' ? DARK : LIGHT,
       });
+      if (drawn) diagrams.forEach(function (pre) { pre.removeAttribute('data-processed'); pre.textContent = pre.getAttribute('data-source'); });
+      drawn = true;
       // a diagram in a closed <details> has no size: open it while drawing, then close it again
       var closed = Array.prototype.slice.call(content.querySelectorAll('details:not([open])'));
       closed.forEach(function (d) { d.open = true; });
       window.mermaid.run({ nodes: diagrams }).finally(function () {
         closed.forEach(function (d) { d.open = false; });
       });
+    };
+    var script = document.createElement('script');
+    script.src = MERMAID;
+    script.onload = function () {
+      draw();
+      document.addEventListener('themechange', draw);
     };
     document.head.appendChild(script);
   }

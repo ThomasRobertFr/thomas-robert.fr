@@ -9,6 +9,11 @@
 }
 
 .navbar-default .navbar-nav {
+	// the menu of the other language, on pages offered in both (main.js, initLanguage): `hidden` loses to the display below
+	>li[hidden] {
+		display: none;
+	}
+
 	.dropdown-menu {
 		border-radius: 0;
 	}
