@@ -55,6 +55,8 @@ defaults:
       layout: ha-doc
       lang: en
       locale: en_US
+      # English only, offered in both languages without translation (nav entry + language flags)
+      langs: [fr, en]
       no-navlink: true
       render_with_liquid: false
   # social preview (jekyll-seo-tag): photo unless a page sets its own `image`,

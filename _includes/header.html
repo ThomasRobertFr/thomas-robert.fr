@@ -10,7 +10,7 @@
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="{{ "/" | prepend: site.baseurl }}{% if page.lang == 'en' %}en/{% endif %}">
+      <a class="navbar-brand" href="{{ "/" | prepend: site.baseurl }}{% if page.lang == 'en' %}en/{% endif %}"{% if page.langs %} data-href-fr="{{ "/" | prepend: site.baseurl }}" data-href-en="{{ "/en/" | prepend: site.baseurl }}"{% endif %}>
         <span class="navbar-brand-title" aria-label="{{ site.author.name }}"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
       </a>
     </div>
@@ -41,14 +41,20 @@
 
         {% endif %}
 
-        {% assign pages = site.pages | where: "lang", page.lang | sort:"order", "last" %}
+        {% assign pages = site.pages | sort:"order", "last" %}
+        {% comment %}Pages offered in both languages (page.langs) get the menu of each language, JS shows the chosen one (main.js){% endcomment %}
+        {% if page.langs %}{% assign nav_langs = page.langs %}{% else %}{% assign nav_langs = page.lang | split: "," %}{% endif %}
+        {% for nav_lang in nav_langs %}
         {% for a_page in pages %}
+          {% if a_page.lang == nav_lang or a_page.langs contains nav_lang %}
           {% if a_page.title and a_page.no-title != true and a_page.no-navlink != true %}
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             {% unless a_page.parent %}
-            <li {% if page.url == a_page.url %}class="active"{% endif %}><a href="{{ a_page.url | prepend: site.baseurl }}">{{ a_page.nav-title | default: a_page.title | escape }}</a></li>
+            <li {% if page.url == a_page.url %}class="active"{% endif %}{% if page.langs %} data-nav-lang="{{ nav_lang }}"{% if nav_lang != page.lang %} hidden{% endif %}{% endif %}><a href="{{ a_page.url | prepend: site.baseurl }}">{{ a_page.nav-title | default: a_page.title | escape }}</a></li>
             {% endunless %}
           {% endif %}
+          {% endif %}
+        {% endfor %}
         {% endfor %}
 
         {% if page.layout == "onepage" or page.demo-tabs %}

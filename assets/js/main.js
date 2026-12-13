@@ -404,7 +404,35 @@ function initTimelineControls() {
   });
 }
 
+// LANGUAGE: pages offered in both languages (the Home Assistant docs, English only) have no
+// translation to go to: their flags switch the menu language in place, and the choice is
+// remembered from the pages that do have a language.
+function initLanguage() {
+  var KEY = "site-lang", stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var flags = $all("[data-set-lang]");
+  if (!flags.length) {
+    try { localStorage.setItem(KEY, document.documentElement.lang); } catch (e) {}
+    return;
+  }
+  function apply(lang) {
+    $all("[data-nav-lang]").forEach(function (li) { li.hidden = li.getAttribute("data-nav-lang") !== lang; });
+    flags.forEach(function (a) { a.classList.toggle("current-lang", a.getAttribute("data-set-lang") === lang); });
+    $all("[data-href-" + lang + "]").forEach(function (a) { a.href = a.getAttribute("data-href-" + lang); });
+  }
+  flags.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var lang = a.getAttribute("data-set-lang");
+      try { localStorage.setItem(KEY, lang); } catch (err) {}
+      apply(lang);
+    });
+  });
+  apply(stored === "fr" || stored === "en" ? stored : document.documentElement.lang);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  initLanguage();
   initTooltips();
   initCollapse();
   initDropdowns();

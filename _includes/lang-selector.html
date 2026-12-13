@@ -1,3 +1,4 @@
+{% if page.lang-ref %}
 {% assign post_fr=site.posts | where:"lang-ref", page.lang-ref | where: "lang", "fr" %}
 {% assign post_en=site.posts | where:"lang-ref", page.lang-ref | where: "lang", "en" %}
 {% if post_fr.size == 0 %}
@@ -6,8 +7,11 @@
 {% if post_en.size == 0 %}
   {% assign post_en=site.pages | where:"lang-ref", page.lang-ref | where: "lang", "en" %}
 {% endif %}
+{% endif %}
 
-{% if page.lang == "fr" %}
+{% if page.langs contains "fr" %}
+<a href="#" data-set-lang="fr" title="Français"{% if page.lang == "fr" %} class="current-lang"{% endif %}>
+{% elsif page.lang == "fr" %}
 <a class="current-lang">
 {% elsif post_fr.size > 0 %}
 <a href="{{ site.base-url }}{{ post_fr[0].url }}">
@@ -17,7 +21,9 @@
   <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
 </a>
 
-{% if page.lang == "en" %}
+{% if page.langs contains "en" %}
+<a href="#" data-set-lang="en" title="English"{% if page.lang == "en" %} class="current-lang"{% endif %}>
+{% elsif page.lang == "en" %}
 <a class="current-lang">
 {% elsif post_en.size > 0 %}
 <a href="{{ site.base-url }}{{ post_en[0].url }}">
