@@ -817,7 +817,7 @@
       <span class="tg-for"><button data-silent="60">1 h</button><button data-silent="120">2 h</button><button data-silent="180">3 h</button></span>
       <input type="checkbox" class="switch" id="h-silent"></div>
     <div class="tg-row"><span class="tg-ic"><span data-ic="account"></span></span>
-      <span class="tg-t" data-tip="Someone expected is in the house (the NFC card, Google Home, a visitor's code and the visitor chats' « visite » start one; only while armed). The alarm stays armed, but doors and people are recorded, never a countdown; the cameras record into the visit's own Drive folder; no LLM check or alert. A session of its own. « On » has no end; 1 / 2 / 3 h at least, then while someone moves."><b>Visitor mode</b> <span id="h-visitor-until" class="small"></span><span class="muted small">Someone expected: recorded, never a countdown</span></span>
+      <span class="tg-t" data-tip="Someone expected is in the house (the NFC card, Google Home, a visitor's code and the visitor chats' 'visite' start one; only while armed). The alarm stays armed, but doors and people are recorded, never a countdown; the cameras record into the visit's own Drive folder; no LLM check or alert. A session of its own. 'On' has no end; 1 / 2 / 3 h at least, then while someone moves."><b>Visitor mode</b> <span id="h-visitor-until" class="small"></span><span class="muted small">Someone expected: recorded, never a countdown</span></span>
       <span class="tg-for"><button data-visitor="60">1 h</button><button data-visitor="120">2 h</button><button data-visitor="180">3 h</button></span>
       <input type="checkbox" class="switch" id="h-visitor"></div>
   </div>
@@ -1009,8 +1009,11 @@ function ago(t) {
   if (s < 86400) return `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min ago`;
   return when(t);
 }
-const dur = (s) => s <= 0 ? "0 s" : s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`
-  : `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}`;
+const dur = (s) => {
+  s = Math.round(s);  // first, or 1799.6 s reads "29 min 60 s"
+  return s <= 0 ? "0 s" : s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`
+    : `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}`;
+};
 function toast(msg, isErr) {
   const t = $("toast"); t.textContent = msg; t.hidden = false; t.style.color = isErr ? "var(--bad)" : "";
   clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), 4000);
@@ -1076,7 +1079,7 @@ const SESSION_MODES = {
   armed_night: "Night",
   arming: "Arming",
 };
-// A session's name: its mode, « Visit (Away) » for a visit's own session; its icon likewise
+// A session's name: its mode, "Visit (Away)" for a visit's own session; its icon likewise
 const sessionName = (s) => SESSION_MODES[s?.mode] || "Armed";
 const sessionIcon = (s) => modeIcon(s?.mode);
 const camRank = (r) => { const zs = S && S.zone_info || [], i = zs.findIndex((z) => z.key === r); return i < 0 ? zs.length : i; };
@@ -2454,7 +2457,7 @@ $("p-live").onclick = () => {
 let journalTab = "sessions";  // "sessions" | "system"
 let selectedSession = null;   // session id currently expanded, or null
 let selectedSpan = null;      // in it, the incident span shown alone (its t0), or null: the whole session
-let allSessions = false;       // the journal shows the last JOURNAL_SHOWN sessions, or all of them
+let allSessions = false;       // the journal shows the newest JOURNAL_SHOWN cards (sessions and spans), or all of them
 const JOURNAL_SHOWN = 6;
 let sessionFilter = "all";    // "all" | "alerts" | "pets" | "fp"
 let showActions = false;      // show detail action logs in timeline
@@ -2698,6 +2701,19 @@ function sessionSpan(s) {
     : `Started ${when(s.started)} · ${dur(Date.now() / 1000 - s.started)}`;
 }
 
+// Every card of the journal, newest start first: sessions and their incident spans together (a span starting with its
+// session after it). JOURNAL_SHOWN caps the cards, not the sessions.
+function journalItems(list) {
+  return list.flatMap((s) => [{ t: s.started, k: 1, sid: s.id, html: sessionCardHtml(s) },
+    ...(s.incidents || []).map((i) => ({ t: i.t0, k: 0, sid: s.id, span: i.t0, html: spanCardHtml(s, i) }))])
+    .sort((p, q) => q.t - p.t || q.k - p.k);
+}
+// Index of the selected session or span card among the items (-1: none, or the system bubble).
+function selectedCardIdx(items) {
+  if (journalTab !== "sessions" || !selectedSession) return -1;
+  return items.findIndex((x) => x.sid === selectedSession && (selectedSpan == null ? x.k === 1 : x.span === selectedSpan));
+}
+
 // The journal: one bubble per arm session (newest first) and one for the events outside sessions. A click opens
 // its events below the list (#sess-detail) and, for a session, makes every camera timeline cover it. journalTab "system"
 // or selectedSession say which one is selected (highlighted); a second click, or the ✕, unselects it.
@@ -2707,17 +2723,14 @@ function renderJournal() {
     s.ended == null ? Math.floor(Date.now() / 60000) : 0]), S.system_count, selectedSession, selectedSpan, journalTab, allSessions]);
   if ($("journal").dataset.listKey !== listKey) {
     $("journal").dataset.listKey = listKey;
-    const selIdx = list.findIndex((s) => journalTab === "sessions" && s.id === selectedSession);
-    const shown = allSessions || selIdx >= JOURNAL_SHOWN ? list : list.slice(0, JOURNAL_SHOWN);
-    const items = shown.flatMap((s) => [{ t: s.started, k: 1, html: sessionCardHtml(s) },
-      ...(s.incidents || []).map((i) => ({ t: i.t0, k: 0, html: spanCardHtml(s, i) }))]);
-    // newest start first, sessions and spans together; a span starting with its session after it
-    const bubbles = items.sort((p, q) => q.t - p.t || q.k - p.k).map((x) => x.html);
-    if (list.length > JOURNAL_SHOWN) {
-      const more = list.length - JOURNAL_SHOWN;
-      bubbles.push(`<button class="sess more" data-more="1"><span class="ico">${ic(shown.length > JOURNAL_SHOWN ? "chevron-up" : "chevron-down")}</span><span class="sess-main">
-        <span class="sess-top"><b>${shown.length > JOURNAL_SHOWN ? "Show fewer" : `${more} older session${more === 1 ? "" : "s"}`}</b></span>
-        <span class="small muted">${shown.length > JOURNAL_SHOWN ? `back to the last ${JOURNAL_SHOWN}` : `since ${esc(sessionDay(list[list.length - 1].started))}`}</span></span></button>`);
+    const items = journalItems(list), selIdx = selectedCardIdx(items);
+    const shown = allSessions || selIdx >= JOURNAL_SHOWN ? items : items.slice(0, JOURNAL_SHOWN), expanded = shown.length > JOURNAL_SHOWN;
+    const bubbles = shown.map((x) => x.html);
+    if (items.length > JOURNAL_SHOWN) {
+      const more = items.slice(JOURNAL_SHOWN).filter((x) => x.k === 1).length;  // the oldest card is always a session's
+      bubbles.push(`<button class="sess more" data-more="1" data-expanded="${expanded ? 1 : 0}"><span class="ico">${ic(expanded ? "chevron-up" : "chevron-down")}</span><span class="sess-main">
+        <span class="sess-top"><b>${expanded ? "Show fewer" : `${more} older session${more === 1 ? "" : "s"}`}</b></span>
+        <span class="small muted">${expanded ? `back to the last ${JOURNAL_SHOWN} cards` : `since ${esc(sessionDay(list[list.length - 1].started))}`}</span></span></button>`);
     }
     bubbles.push(`<button class="sess${journalTab === "system" ? " sel" : ""}" data-sess="system"><span class="ico">${ic("cog")}</span><span class="sess-main">
       <span class="sess-top"><b>System / Disarmed</b></span>
@@ -2791,7 +2804,7 @@ function renderSessionDialog() {
 }
 
 function openJournal(id, toggle = false, scroll = true) {
-  if (toggle && (id === "system" ? journalTab === "system" : journalTab === "sessions" && selectedSession === id)) return closeJournal();
+  if (toggle && (id === "system" ? journalTab === "system" : journalTab === "sessions" && selectedSession === id && selectedSpan == null)) return closeJournal();  // a span of it selected: its session card opens the whole session
   selectedSpan = null;
   if (id === "system") { journalTab = "system"; selectedSession = null; }
   else {  // a session: the camera timelines cover it (period mode)
@@ -3334,10 +3347,9 @@ document.addEventListener("click", (ev) => {
   if (t.matches(".tl-imgs img, .calls .imgs img")) { openZoom(t); return; }
   const sh = t.closest(".sess");
   if (sh && sh.dataset.more) {  // expand / collapse; collapsing unselects a session that would be hidden
-    const expanded = $("journal").querySelectorAll('.sess[data-sess]:not([data-sess="system"])').length > JOURNAL_SHOWN;
+    const expanded = sh.dataset.expanded === "1";  // not a count of cards: incident spans are cards too
     allSessions = !expanded;
-    const idx = [...(S.sessions || [])].reverse().findIndex((x) => x.id === selectedSession);
-    if (expanded && journalTab === "sessions" && idx >= JOURNAL_SHOWN) closeJournal();
+    if (expanded && selectedCardIdx(journalItems([...(S.sessions || [])].reverse())) >= JOURNAL_SHOWN) closeJournal();
     renderJournal(); return;
   }
   if (sh) { if (sh.dataset.span) openSpan(sh.dataset.sess, +sh.dataset.span, true); else openJournal(sh.dataset.sess, true); return; }
@@ -4095,7 +4107,7 @@ function renderConfig(note = "") {
     : CFG.schema.map((n) => cfgSection(n, true)).join("");
   host.innerHTML = banner + `<div class="cfg-bar cfg-top">
       <span class="seg"><button data-cfg-mode="form" aria-pressed="${cfgMode === "form"}">Form</button><button data-cfg-mode="yaml" aria-pressed="${cfgMode === "yaml"}">YAML</button></span>
-      ${cfgMode === "form" ? `<input type="search" id="cfg-q" placeholder="Search settings" value="${esc(cfgQuery)}" spellcheck="false">` : ""}
+      ${cfgMode === "form" ? `<input type="search" id="cfg-q" placeholder="Search settings (&quot;required&quot;: what must be set)" value="${esc(cfgQuery)}" spellcheck="false">` : ""}
       ${cfgMode === "form" ? `<button id="cfg-chg" aria-pressed="false" hidden data-tip="Show only the settings changed and not saved yet"></button>` : ""}
       <button id="cfg-save" class="primary" disabled>Save</button><button id="cfg-undo" disabled>Undo</button>
       ${cfgMode === "yaml" ? `<button id="cfg-check">Check</button>` : ""}
@@ -4120,7 +4132,8 @@ function renderConfig(note = "") {
 }
 
 // The search box and the "changed" button: show the settings whose key (with its path) or help holds every word
-// typed, and/or only those changed and not saved yet, opening the cards that have one (a card it opened closes
+// typed ("required" also matches the settings that must be set), and/or only those changed and not saved yet,
+// opening the cards that have one (a card it opened closes
 // again when the filter is off). A card holding an unsaved change carries a dot. Zones' fields (drawn when a zone
 // is opened) and the keys of a section that is off are not searched: only their section's name and help.
 let cfgQuery = "", cfgOnlyChanged = false;
@@ -4131,7 +4144,7 @@ function cfgSearch() {
   const has = (text) => words.every((w) => text.toLowerCase().includes(w));
   body.querySelectorAll(".cf-row").forEach((r) => {
     const n = cfgNode(r.dataset.path);
-    r.classList.toggle("cf-nomatch", (words.length > 0 && !has(`${n.path} ${n.help || ""}`))
+    r.classList.toggle("cf-nomatch", (words.length > 0 && !has(`${n.path} ${n.help || ""}${n.required ? " required" : ""}`))
       || (cfgOnlyChanged && !r.classList.contains("changed")));
   });
   body.querySelectorAll(".cf-entry").forEach((e) => e.classList.toggle("cf-nomatch", cfgOnlyChanged && !e.classList.contains("has-changes")));
@@ -4440,7 +4453,7 @@ const MODE_HELP = {
     const n = SETUP.house.night, zn = (k) => SETUP.zones.find((z) => z.key === k)?.name || k;
     return "Someone sleeps here. If the alarm goes off: "
       + (n.ringing.length ? `sirens for ${secs(n.sirens_for)} in ${n.ringing.map(zn).join(", ")}, once` : "no siren rings")
-      + `, and a message in ${zn(n.zone)}.`;
+      + (n.zone ? `, and a message in ${zn(n.zone)}.` : ", and no message (no night zone set).");
   },
 };
 // [words, colour] per effect code (core/setup.py EFFECTS)
@@ -4537,7 +4550,7 @@ function renderHouse(h) {
     chip("timer-sand", "Delays", `exit ${secs(ex.away ?? 0)} · entry ${secs(h.delays.entry)} · alarm ${secs(h.delays.trigger_time)}`,
       `Exit delay: away ${secs(ex.away ?? 0)}, vacation ${secs(ex.vacation ?? 0)}, night ${secs(ex.night ?? 0)}.`, "alarm"),
     chip("weather-night", "Night", h.night.at ? `${esc(h.night.at)} → ${esc(h.night.wake_at || "?")}` : `<span class="muted">by hand</span>`,
-      `Night mode arms at this time if someone's home, and disarms in the morning. Messages in ${SETUP.zones.find((z) => z.key === h.night.zone)?.name || h.night.zone}; the night alarm rings ${secs(h.night.sirens_for)}, in the zones with night: full, once.`, "night"),
+      `Night mode arms at this time if someone's home, and disarms in the morning. ${h.night.zone ? `Messages in ${SETUP.zones.find((z) => z.key === h.night.zone)?.name || h.night.zone}` : "No night messages (no night zone): only the phone notifications"}; the night alarm rings ${secs(h.night.sirens_for)}, in the zones with night: full, once.`, "night"),
     chip("door", "Entry", zn(h.entry_zone), "Its speakers greet whoever came in and its sirens chime during the countdown.", "entry"),
     h.garden ? chip("tree", "Garden", `${zn(h.garden.zone)}${h.garden.light ? ` · ${entityName(h.garden.light)}` : ""}`,
       `A person confirmed there while armed: a spoken warning, the alarm sound after ${secs(h.garden.level2_after)}, the full alarm after ${secs(h.garden.alarm_after)}.`, "garden") : chip("tree", "Garden", `<span class="muted">no garden watch</span>`, "", "garden"),
