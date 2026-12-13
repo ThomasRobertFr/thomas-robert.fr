@@ -10,7 +10,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_ambiance/blob/main/READ
 [![Validate](https://github.com/ThomasRobertFr/homeassistant_ambiance/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/homeassistant_ambiance/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/homeassistant_ambiance)](https://github.com/ThomasRobertFr/homeassistant_ambiance/blob/main/LICENSE)
 
-![A bedroom's day in Ambiance's editor: the ceiling, bedside and dome lamps each follow their own brightness, colour and effect from keyframe to keyframe](/ha/ambiance/assets/timeline.svg)
+<p align="center"><a href="https://www.thomas-robert.fr/ha/demo/#ambiance"><img src="/ha/ambiance/assets/timeline.svg" alt="A bedroom's day in Ambiance's editor: the ceiling, bedside and dome lamps each follow their own brightness, colour and effect from keyframe to keyframe"></a></p>
 
 **Design how each room should feel at every moment of the day, and let Home
 Assistant play it.**

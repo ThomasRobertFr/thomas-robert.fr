@@ -11,7 +11,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/blob
 [![Validate](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/homeassistant_climate_cruise_pid)](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/blob/main/LICENSE)
 
-![Three days of a living room held at 19 °C while the command sent to the AC moves between 16 and 22 °C](/ha/climate-cruise-pid/assets/real-room-19c.svg)
+<p align="center"><a href="https://www.thomas-robert.fr/ha/demo/#pid"><img src="/ha/climate-cruise-pid/assets/real-room-19c.svg" alt="Three days of a living room held at 19 °C while the command sent to the AC moves between 16 and 22 °C"></a></p>
 
 *Three days of heating a real living room at 19 °C. The room barely moves; the
 command written to the AC does the moving.*

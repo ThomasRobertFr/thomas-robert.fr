@@ -184,7 +184,14 @@ class Sync:
         prose = [p for p in self.read(self.pages[0].src).split("\n\n") if p[:1].isalpha() or p.startswith("**")]
         tagline = re.sub(r"\*\*(.+?)\*\*", r"\1", " ".join(prose[0].split())).split(". ")[0].rstrip(".") + "."
         summary = " ".join(prose[1].split()) if len(prose) > 1 else ""
-        hero = re.search(r"!\[([^\]]*)\]\((/[^)\s]+)", converted[self.pages[0].src])  # a repo image, not a badge
+        # the first repo image (not a badge), markdown or a centred HTML <img>
+        imgs = re.finditer(r'!\[([^\]]*)\]\((/[^)\s]+)|<img\b[^>]*\bsrc="(/[^"]+)"[^>]*>', converted[self.pages[0].src])
+        first = next(imgs, None)
+        if first and first.group(3):
+            alt = re.search(r'\balt="([^"]*)"', first.group(0))
+            hero = (alt.group(1) if alt else "", first.group(3))
+        else:
+            hero = first and (first.group(1), first.group(2))
         data = SITE / "_data" / "ha_docs"
         data.mkdir(parents=True, exist_ok=True)
         nav = "\n".join(f"  - title: {yaml_str(p.nav_title)}\n    url: {yaml_str(self.page_url(p))}" for p in self.pages)
@@ -192,7 +199,7 @@ class Sync:
             "# Written by tools/sync_ha_docs.py\n"
             f"name: {yaml_str(self.pages[0].title)}\ntagline: {yaml_str(tagline)}\n"
             f"summary: {yaml_str(summary)}\n"
-            + (f"hero: {yaml_str(hero.group(2))}\nhero-alt: {yaml_str(hero.group(1))}\n" if hero else "")
+            + (f"hero: {yaml_str(hero[1])}\nhero-alt: {yaml_str(hero[0])}\n" if hero else "")
             + f"demo: {yaml_str(self.demo)}\n"
             f"github: {yaml_str('https://github.com/' + self.github)}\npages:\n{nav}\n"
         )

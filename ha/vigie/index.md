@@ -7,13 +7,13 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/README.
 ---
 
 [![HACS: custom repository](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
-[![Release](https://img.shields.io/github/v/release/ThomasRobertFr/vigie)](https://github.com/ThomasRobertFr/vigie/releases)
-[![Validate](https://github.com/ThomasRobertFr/vigie/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/vigie/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/vigie)](https://github.com/ThomasRobertFr/vigie/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/ThomasRobertFr/homeassistant_vigie)](https://github.com/ThomasRobertFr/homeassistant_vigie/releases)
+[![Validate](https://github.com/ThomasRobertFr/homeassistant_vigie/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/homeassistant_vigie/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/homeassistant_vigie)](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/LICENSE)
 
 **A Home Assistant alarm that understands what is happening, acts on it and keeps evidence.** It talks to whoever comes in, rings for as long as someone is inside, and tells you what the cameras see.
 
-![The Vigie panel on the demo house: live cameras, their timelines and the journal](/ha/vigie/assets/panel.png)
+<p align="center"><a href="https://www.thomas-robert.fr/ha/demo/#vigie"><img src="/ha/vigie/assets/panel.png" alt="The Vigie panel on the demo house: live cameras, their timelines and the journal"></a></p>
 
 ## Why I made Vigie
 
@@ -247,7 +247,7 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
 
 ## Quick start
 
-1. **Install Vigie.** In HACS, add `https://github.com/ThomasRobertFr/vigie` as a custom repository (type *Integration*) and install it. Or copy `custom_components/vigie/` into `/config/custom_components/`.
+1. **Install Vigie.** In HACS, add `https://github.com/ThomasRobertFr/homeassistant_vigie` as a custom repository (type *Integration*) and install it. Or copy `custom_components/vigie/` into `/config/custom_components/`.
 2. **Add it:** **Settings › Devices & services › Add integration › Vigie**. Two panels appear in the sidebar, **Vigie** and **Vigie tools**, and a notification says Vigie has no configuration yet.
 3. **Fill in what Vigie needs** in **Vigie tools › Settings**. Type `required` in the search box: only the settings that must be set are left.
    - **Codes** (`alarm.codes`): a name and a code for each resident. Write `!secret alarm_code` to keep the code in `secrets.yaml`.
@@ -278,6 +278,8 @@ Then: [cameras, presence sensors and notifications](/ha/vigie/configuration/), a
 Tested with Tapo cameras, a Reolink doorbell, NEO Zigbee sirens, Google and Nest speakers, and Android phones.
 
 ## Documentation
+
+The full documentation is on [www.thomas-robert.fr/ha/vigie](https://www.thomas-robert.fr/ha/vigie/), with a [live demo](https://www.thomas-robert.fr/ha/demo/#vigie). The same pages are in this repository:
 
 **Setting it up**, in this order:
 1. [Configuration](/ha/vigie/configuration/): zones, cameras, presence sensors, sirens, notifications, disk use.
