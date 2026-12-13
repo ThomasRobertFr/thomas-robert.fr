@@ -4,6 +4,7 @@ tagline: "A Home Assistant integration that makes an air conditioner hold the te
 summary: "**The problem:** your AC tries to regulate on a sensor placed inside the unit: against the wall, close to the ceiling, in a box, next to electronics and thermal fluid. Ideally, you should be able to place a temperature sensor in the room and have the AC adapt to it. For some reason, manufacturers don't offer that on residential split units."
 hero: "/ha/climate-cruise-pid/assets/real-room-19c.svg"
 hero-alt: "Three days of a living room held at 19 °C while the command sent to the AC moves between 16 and 22 °C"
+demo: "pid"
 github: "https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid"
 pages:
   - title: "Overview"

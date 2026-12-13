@@ -4,6 +4,7 @@ tagline: "Design how each room should feel at every moment of the day, and let H
 summary: "Circadian tools such as Adaptive Lighting move every lamp along the same curve of brightness and colour temperature. Ambiance works with **ambiances**: for each moment of the day, which lamps are on, how bright, in which colour or effect. The room fades smoothly from one ambiance to the next, and your wall switch always turns it on in the right one. A dimmer moves through ambiances you designed as well (movie watching setup, reading light, nightlight), not just darker or brighter."
 hero: "/ha/ambiance/assets/timeline.svg"
 hero-alt: "A bedroom's day in Ambiance's editor: the ceiling, bedside and dome lamps each follow their own brightness, colour and effect from keyframe to keyframe"
+demo: "ambiance"
 github: "https://github.com/ThomasRobertFr/homeassistant_ambiance"
 pages:
   - title: "Overview"

@@ -13,7 +13,10 @@ description: Open-source Home Assistant integrations by Thomas Robert and their 
 
 {% for entry in site.data.ha_docs %}{% assign doc = entry[1] %}{% assign url = doc.pages[0].url | prepend: site.baseurl %}
 <div class="ha-hub-item">
-  <h2><a href="{{ url }}">{{ doc.name }}</a></h2>
+  <div class="ha-hub-head">
+    <h2><a href="{{ url }}">{{ doc.name }}</a></h2>
+    {% if doc.demo %}<a class="btn btn-primary btn-sm" href="{{ '/ha/demo/' | prepend: site.baseurl }}#{{ doc.demo }}"><i class="fa fa-play-circle"></i> Live demo</a>{% endif %}
+  </div>
   <p class="ha-hub-tagline">{{ doc.tagline }}</p>
   {% if doc.hero %}<a href="{{ url }}"><img class="ha-hub-hero" src="{{ doc.hero | prepend: site.baseurl }}" alt="{{ doc.hero-alt }}" loading="lazy"></a>{% endif %}
   {% if doc.summary != "" %}<div class="ha-hub-summary">{{ doc.summary | markdownify }}</div>{% endif %}

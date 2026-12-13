@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style>html:not(.pictures) h1 { display: none; }</style>
+<script>
+// The demo's clock: Date starts at the recorded moment and ticks on from there. demo.html sets DEMO_OFFSET (ms) before
+// loading the panel; the panel's iframe takes its parent's, so both windows show the same time.
+(function () {
+  let off = window.DEMO_OFFSET;
+  try { if (off == null && window.parent !== window) off = window.parent.DEMO_OFFSET; } catch (_) {}
+  if (!off) return;
+  const Real = Date;
+  class DemoDate extends Real {
+    constructor(...a) { if (a.length === 0) super(Real.now() + off); else super(...a); }
+    static now() { return Real.now() + off; }
+  }
+  window.Date = DemoDate;
+})();
+try { const p = parent.document.documentElement.classList; document.documentElement.classList.toggle("dark", p.contains("dark")); document.documentElement.classList.toggle("pictures", !!parent.DEMO_PICTURES); } catch (_) {}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiance editor</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd6;
+    --accent: #2f6fdb; --accent-soft: #e4edfc; --danger: #c43d2f; --warn: #b8860b; --now: #d33;
+  }
+  :root.dark { --bg: #161615; --panel: #212120; --text: #ecece8; --muted: #9a9a93; --line: #3a3a37;
+      --accent: #6b9bf0; --accent-soft: #23314d; --danger: #ef6a5a; --warn: #e0b040; --now: #f55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px;
+    background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  .tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button, select, input { font: inherit; color: inherit; }
+  button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.danger { color: var(--danger); }
+  button:disabled { opacity: .45; cursor: default; }
+  select, input[type=text], input[type=number], input[type=time], input[type=date] {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 5px; padding: 3px 6px; }
+  input[type=number] { width: 4.5em; }
+  .grow { flex: 1; }
+  .status { color: var(--muted); font-size: 13px; }
+  .status.dirty { color: var(--warn); }
+  main { padding: 12px 16px 40px; max-width: 1400px; margin: 0 auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .err { color: var(--danger); white-space: pre-wrap; font-size: 13px; margin: 6px 0; }
+  .warnbox { color: var(--warn); font-size: 13px; }
+  /* The timeline keeps a readable minimum size (set inline from its viewBox) and scrolls sideways on narrow screens. */
+  #tsvg { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  #tsvg .tl { position: relative; }
+  /* Copy of the lamp-name column that stays put while the timeline is scrolled sideways. */
+  #tsvg .pin { position: sticky; left: 0; height: 0; z-index: 1; pointer-events: none; visibility: hidden; }
+  #tsvg .pin svg { position: absolute; top: 0; left: 0; }
+  #tsvg.scrolled .pin { visibility: visible; }
+  #timeline svg { width: 100%; height: auto; display: block; user-select: none; touch-action: pan-x pan-y; }
+  #timeline svg .kfh { touch-action: none; }
+  .lbl { font-size: 12px; fill: var(--text); }
+  .ax { font-size: 11px; fill: var(--muted); }
+  .kf { font-size: 11px; fill: var(--accent); cursor: grab; }
+  .kf.sel { font-weight: 700; }
+  .pname { font-size: 11px; fill: var(--muted); }
+  .pname.sel { fill: var(--accent); font-weight: 700; }
+  .padd { font-size: 20px; fill: var(--muted); }
+  .onl { font-size: 10.5px; fill: var(--muted); font-style: italic; }
+  .fx { font-size: 10.5px; fill: #fff; paint-order: stroke; stroke: #000; stroke-width: 2.5px; stroke-opacity: .55; }
+  .readout { min-height: 1.5em; font-size: 13px; color: var(--muted); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; border: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  h2 { font-size: 14px; margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  h2 select { max-width: 100%; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
+  .row > label:first-child { min-width: 92px; color: var(--muted); }
+  table.lamps { width: 100%; border-collapse: collapse; }
+  table.lamps td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+  table.lamps td.name { width: 110px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  input[type=range] { width: 120px; vertical-align: middle; }
+  input.k { background: linear-gradient(90deg, #ff8a12, #ffd2a1, #fff, #cfe0ff); border-radius: 4px; height: 8px; appearance: none; -webkit-appearance: none; }
+  input.k::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 16px; border-radius: 3px; background: var(--text); }
+  .ease { display: inline-flex; gap: 8px; align-items: flex-start; margin-right: 14px; }
+  .ease svg { width: 110px; height: 110px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; touch-action: none; }
+  .ease .h { cursor: grab; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+  .lights td { padding: 4px 3px; }
+  .lights input[type=text] { width: 100%; }
+  .empty { color: var(--muted); padding: 20px; text-align: center; }
+  .playbar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 8px 0 0; }
+  .playbar .t { font-variant-numeric: tabular-nums; min-width: 3.2em; font-weight: 600; }
+  button.live.on { background: var(--now); border-color: var(--now); color: #fff; }
+  #dimView.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  #liveStatus.err { color: var(--danger); }
+  .lvl { display: inline-flex; gap: 4px; align-items: center; }
+  .lvl input[type=range] { width: 110px; }
+  #levelLbl { min-width: 9em; }
+  #levelLbl.moved { color: var(--warn); font-weight: 600; }
+  .rhd { font-size: 11px; fill: var(--muted); font-weight: 600; }
+  .lvwarn { font-size: 11px; fill: var(--warn); font-weight: 600; }
+  .lad { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+  .lad .row > label:first-child { min-width: 64px; }
+  .lad select { max-width: 9.5em; }
+  .chip { display: inline-flex; align-items: center; gap: 1px; border: 1px solid var(--line); border-radius: 12px; padding: 0 2px 0 8px; font-size: 12.5px; background: var(--panel); }
+  .chip.inl { border-style: dashed; }
+  .chip.spc { color: var(--muted); font-style: italic; }
+  .chip.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .chip a { cursor: pointer; margin-right: 3px; }
+  .chip button { border: 0; padding: 0 4px; background: transparent; color: var(--muted); }
+  .chip button:hover { color: var(--accent); }
+  .chip input.span { width: 3.2em; padding: 0 2px; font-size: 11.5px; border-color: transparent; background: transparent; color: var(--muted); }
+  .chip input.span:hover, .chip input.span:focus { border-color: var(--line); }
+  .sep { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ambiance</h1>
+  <div class="tabs" id="tabs"></div>
+  <div>
+    <button id="dPrev" title="Previous day">‹</button>
+    <input type="date" id="date">
+    <button id="dNext" title="Next day">›</button>
+    <button id="dToday">Today</button>
+    <button id="dDec">Dec 21</button>
+    <button id="dJun">Jun 21</button>
+  </div>
+  <span class="grow"></span>
+  <span class="status" id="status"></span>
+  <button id="undo" title="Undo (⌘Z)">↶</button>
+  <button id="save" class="primary" title="Save the changed room files and apply them (⌘S)">Save</button>
+</header>
+
+<main>
+  <div class="card" id="timeline">
+    <div class="err" id="err"></div>
+    <div id="tsvg"></div>
+    <div class="readout" id="readout"></div>
+    <div class="playbar">
+      <button id="play" title="Play the day (space)">▶ Play</button>
+      <input type="range" id="speedR" min="1" max="120" step="1" value="60" title="Playback speed">
+      <label class="small muted"><input type="number" id="speed" min="1" max="240" step="1" value="60" title="Playback speed"> min / s</label>
+      <span class="t" id="curTime">--:--</span>
+      <span class="lvl" title="Dimmer position the timeline (and Show in room) uses. Each step is one dimmer press. Keys: [ and ]">
+        <span class="small muted">Dimmer</span>
+        <button id="lvDown" title="One press down ([)">−</button>
+        <input type="range" id="level" min="-1" max="1" step="0.5" value="0">
+        <button id="lvUp" title="One press up (])">+</button>
+        <span id="levelLbl" class="small">0 · Auto</span>
+      </span>
+      <button id="dimView" title="Show the dimmer view beside the timeline: the room at the cursor for every dimmer position, and the steps written in the ladders">Dimmer view</button>
+      <span class="grow"></span>
+      <button id="live" class="live" title="Show the cursor moment, or the selected preset, on the room's real lamps">● Show in room</button>
+      <span id="liveStatus" class="small muted"></span>
+    </div>
+    <div class="row small muted" style="margin:6px 0 0">
+      Click a keyframe marker to edit it, drag it to move it. Click elsewhere on the timeline to place the cursor, then
+      <button id="addKf" disabled>+ Add keyframe at …</button>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card" id="kfPanel"></div>
+    <div>
+      <div class="card" id="roomPanel"></div>
+      <div class="card" id="lightsPanel"></div>
+    </div>
+  </div>
+</main>
+
+<datalist id="haLights"></datalist>
+
+<script>
+// ------------------------------------------------------------------ helpers
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const hhmm = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+const parseHHMM = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
+const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const lstar = (pct) => { const y = Math.max(0, pct) / 100; return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const KF_KEYS = ["at", "name", "fade", "ease"];
+const EASES = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
+const EASE_PTS = { linear: [0, 0, 1, 1], ease: [0.25, 0.1, 0.25, 1], "ease-in": [0.42, 0, 1, 1],
+  "ease-out": [0, 0, 0.58, 1], "ease-in-out": [0.42, 0, 0.58, 1] };
+const toHex = (rgb) => "#" + rgb.map((c) => pad(Math.round(c).toString(16))).join("");
+const fromHex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^(\d)/, "l_$1") || "lamp";
+
+// The page runs in HA's iframe panel and borrows the frontend's websocket
+// connection: commands are `ambiance/editor/<name>` (admin only), no token needed.
+let connP = null;
+function hassConn() {
+  if (!connP) connP = (async () => {
+    let hc = null;
+    try { hc = window.parent !== window ? window.parent.hassConnection : null; } catch (_) { /* not HA */ }
+    if (!hc) throw new Error("Open this page from Home Assistant's sidebar (Ambiance).");
+    return (await hc).conn;
+  })();
+  connP.catch(() => { connP = null; });
+  return connP;
+}
+async function api(path, body) {
+  const conn = await hassConn();
+  const msg = { type: "ambiance/editor/" + path.replace(/^\/api\//, "") };
+  for (const [k, v] of Object.entries(body || {})) if (v !== undefined) msg[k] = v;
+  try { return await conn.sendMessagePromise(msg); }
+  catch (e) { const err = new Error(e?.message || String(e)); err.code = e?.code; throw err; }
+}
+
+// `at` strings <-> structure
+const AT_RE = /^\s*(?:(sunrise|sunset)\s*(?:([+-])\s*(\d{1,2}):(\d{2}))?|(\d{1,2}):(\d{2}))(?:\s+in\s+(\d{1,2}):(\d{2})\s*\.\.\s*(\d{1,2}):(\d{2}))?\s*$/;
+function parseAt(s) {
+  const m = AT_RE.exec(String(s ?? ""));
+  if (!m) return { kind: "fixed", minute: 0, offset: 0, clamp: null, bad: true };
+  const clamp = m[7] != null ? [ +m[7] * 60 + +m[8], +m[9] * 60 + +m[10] ] : null;
+  if (m[1]) return { kind: m[1], offset: m[2] ? (m[2] === "-" ? -1 : 1) * (+m[3] * 60 + +m[4]) : 0, clamp };
+  return { kind: "fixed", minute: +m[5] * 60 + +m[6], clamp };
+}
+function formatAt(a) {
+  let s;
+  if (a.kind === "fixed") s = hhmm(a.minute);
+  else {
+    const o = Math.round(a.offset || 0);
+    s = a.kind + (o ? (o < 0 ? "-" : "+") + hhmm(Math.abs(o)) : "");
+  }
+  if (a.clamp && a.kind !== "fixed") s += ` in ${hhmm(a.clamp[0])}..${hhmm(a.clamp[1])}`;
+  return s;
+}
+function resolveAt(a, pv) {
+  let t = a.kind === "fixed" ? a.minute : ((a.kind === "sunrise" ? pv?.sunrise : pv?.sunset) ?? 0) + (a.offset || 0);
+  if (a.clamp) t = Math.min(a.clamp[1], Math.max(a.clamp[0], t));
+  return t;
+}
+// fade: undefined | "full" | number(min) | "HH:MM"
+function fadeMin(f) {
+  if (f === undefined || f === null) return null;
+  if (f === "full") return "full";
+  if (typeof f === "number") return f;
+  const p = String(f).split(":").map(Number);
+  return p.length >= 2 ? p[0] * 60 + p[1] + (p[2] || 0) / 60 : Number(f);
+}
+// ease: undefined | string | {b, colour}
+const easeOf = (kf, ch) => (kf.ease && typeof kf.ease === "object" ? kf.ease[ch] : kf.ease) || "linear";
+function setEase(kf, b, c) {
+  if (b === c) { if (b === "linear") delete kf.ease; else kf.ease = b; }
+  else kf.ease = { b, colour: c };
+}
+const ptsOf = (e) => {
+  if (EASE_PTS[e]) return EASE_PTS[e].slice();
+  const m = /bezier\(([^)]*)\)/.exec(e || "");
+  return m ? m[1].split(",").map(Number) : [0, 0, 1, 1];
+};
+const easeName = (p) => {
+  for (const [k, v] of Object.entries(EASE_PTS)) if (v.every((x, i) => Math.abs(x - p[i]) < 1e-3)) return k;
+  return `bezier(${p.map((x) => +x.toFixed(2)).join(", ")})`;
+};
+
+// ------------------------------------------------------------------ state
+const S = {
+  selPreset: null,
+  cfg: null, mtime: {}, names: {}, room: null, date: null, sel: 0, cursor: null, dirty: false,
+  pv: null, lights: {}, undo: [], defaultFade: 45,
+  playing: false, live: false, liveSrc: "cursor", hovering: false,
+  level: 0, range: null, selRung: null, dimView: false,  // dimmer level shown; positions at the cursor; selected inline ladder step
+};
+const room = () => S.cfg[S.room];
+const lampKeys = () => Object.keys(room().lights || {});
+
+function pushUndo() {
+  S.undo.push(JSON.stringify(S.cfg));
+  if (S.undo.length > 100) S.undo.shift();
+}
+function changed({ render = true } = {}) {
+  S.dirty = true;
+  updateStatus();
+  schedulePreview();
+  if (render) renderPanels();
+}
+function updateStatus(msg) {
+  const el = $("status");
+  el.className = "status" + (S.dirty ? " dirty" : "");
+  el.textContent = msg || (S.dirty ? "Unsaved changes" : "Saved");
+  $("undo").disabled = !S.undo.length;
+}
+
+// ------------------------------------------------------------------ load / save
+async function load() {
+  const j = await api("/api/config");
+  S.cfg = j.config; S.mtime = j.mtime; S.names = j.names || {}; S.defaultFade = j.default_fade;
+  if (j.ha_error) $("err").textContent = "HA is running the previous config: " + j.ha_error;
+  S.room = S.room && S.cfg[S.room] ? S.room : Object.keys(S.cfg)[0];
+  if (!S.room) {
+    $("err").textContent = "No room yet: add one in Settings > Devices & services > Add integration > Ambiance, then reload this page.";
+    return;
+  }
+  S.dirty = false; S.undo = [];
+  renderTabs(); updateStatus(); await refreshPreview(); renderPanels();
+  api("/api/lights").then((r) => {
+    for (const l of r.lights || []) S.lights[l.entity_id] = l;
+    $("haLights").innerHTML = (r.lights || []).map((l) => `<option value="${l.entity_id}">${esc(l.name)}</option>`).join("");
+    if (r.error) console.warn("HA lights:", r.error);
+    renderPanels(); drawTimeline();
+  });
+}
+
+async function save() {
+  try {
+    const r = await api("/api/save", { config: S.cfg, mtime: S.mtime });
+    S.mtime = r.mtime; S.dirty = false;
+    if (r.reload_error) { $("err").textContent = "Saved, but HA kept the previous config: " + r.reload_error; updateStatus("Saved, not applied"); }
+    else updateStatus("Saved and applied");
+  } catch (e) {
+    $("err").textContent = e.message;
+    updateStatus("Not saved");
+  }
+}
+
+// ------------------------------------------------------------------ preview
+let pvTimer = null, pvSeq = 0;
+function schedulePreview() { clearTimeout(pvTimer); pvTimer = setTimeout(refreshPreview, 120); liveRequest(); }
+async function refreshPreview() {
+  const seq = ++pvSeq;
+  const r = await api("/api/preview", { room: S.room, body: room(), date: S.date, level: S.level }).catch((e) => ({ error: e.message }));
+  if (seq !== pvSeq) return;
+  if (r.error) { $("err").textContent = r.error; }
+  else { S.pv = r; $("err").textContent = r.year_error ? "Over the year: " + r.year_error : ""; showLadWarn(); }
+  drawTimeline();
+  refreshRange();
+  // refresh the computed bits of the keyframe panel without re-rendering inputs
+  const pvk = S.pv?.keyframes?.[S.sel];
+  if (pvk && $("rampInfo")) $("rampInfo").textContent = `ramp ${hhmm(pvk.ramp_start)} → ${hhmm(pvk.minute)}`;
+  if (pvk && $("atResolved")) $("atResolved").textContent = `→ ${hhmm(pvk.minute)} on that day`;
+}
+
+// ------------------------------------------------------------------ timeline
+const G = { W: 1200, L: 120, R0: 1185, R: 1185, top: 46, laneH: 40, gap: 10 };  // R shrinks when the dimmer view is shown
+const P = { gap: 22, w: 34, step: 44 };  // preset columns, right of the timeline
+const presetNames = () => Object.keys(room().presets || {});
+const PX = (i) => G.R + P.gap + i * P.step;
+const X = (m) => G.L + ((G.R - G.L) * m) / 1440;
+const M = (x) => ((x - G.L) / (G.R - G.L)) * 1440;
+
+function lampName(lamp) {
+  const ent = room().lights[lamp];
+  return S.lights[ent]?.name || lamp;
+}
+
+// One lamp's lane: shapes as tall as the perceived brightness, coloured with a gradient,
+// hatched for effects, dashed for "on" without a brightness. xAt(j): x of sample j.
+function laneSvg(samples, xAt, x0, x1, base, gid, labels = true) {
+  const stops = samples.map((s, j) => `<stop offset="${((xAt(j) - x0) / (x1 - x0)).toFixed(4)}" stop-color="${s ? s[1] : "#000"}"/>`).join("");
+  const defs = `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}" y1="0" y2="0">${stops}</linearGradient>`;
+  let body = "", run = [], fx = null, nob = false;  // nob: on without a brightness
+  const flush = () => {
+    if (!run.length) return;
+    const pts = run.map(([x, b]) => `${x.toFixed(1)},${(base - (G.laneH * lstar(b)) / 100).toFixed(1)}`);
+    const xa = run[0][0], xz = run[run.length - 1][0];
+    const poly = `${xa.toFixed(1)},${base} ${pts.join(" ")} ${xz.toFixed(1)},${base}`;
+    body += `<polygon points="${poly}" fill="url(#${gid})" fill-opacity="${nob ? .45 : 1}" stroke="var(--text)" stroke-opacity="${nob ? .6 : .25}" stroke-width="${nob ? 1 : .6}" stroke-dasharray="${nob ? "4 3" : ""}"/>`;
+    if (labels && nob && !fx && xz - xa > 40) body += `<text x="${(xa + xz) / 2}" y="${base - 4}" text-anchor="middle" class="onl">on · brightness unchanged</text>`;
+    if (fx) {
+      body += `<polygon points="${poly}" fill="url(#hatch)"/>`;
+      if (labels && xz - xa > 40) body += `<text x="${(xa + xz) / 2}" y="${base - 4}" text-anchor="middle" class="fx">✦ ${esc(fx)}</text>`;
+    }
+    run = [];
+  };
+  samples.forEach((s, j) => {
+    const e = s ? s[2] || null : null, nb = !!s && s[0] == null;
+    if (!s || e !== fx || nb !== nob) { flush(); fx = e; nob = nb; }
+    if (s) run.push([xAt(j), s[0] ?? 100]);
+  });
+  flush();
+  return { defs, body };
+}
+
+function drawTimeline() {
+  const d = S.pv;
+  if (!d) { $("tsvg").innerHTML = '<div class="empty">Loading…</div>'; return; }
+  const lamps = Object.keys(d.lanes);
+  const bottom = G.top + lamps.length * (G.laneH + G.gap) - G.gap;
+  const H = bottom + 40;
+  const inl = S.dimView ? inlineSteps() : [];
+  // The dimmer view takes its room from the time axis: the whole picture keeps its size.
+  G.R = G.R0 - (S.dimView ? (inl.length ? P.gap / 2 + inl.length * (R.iw + 10) : 0) + P.gap / 2 + R.vw + R.pad : 0);
+  let defs = "", body = "", pin = "";
+  // ramp bands (top strip)
+  d.keyframes.forEach((k, i) => {
+    let a = k.ramp_start, z = k.minute;
+    if (z - a < 0.5) return;
+    const segs = a < 0 ? [[a + 1440, 1440], [0, z]] : [[a, z]];
+    for (const [s, e] of segs)
+      body += `<rect x="${X(s)}" y="${G.top - 12}" width="${Math.max(1, X(e) - X(s))}" height="6" rx="3" fill="var(--accent)" opacity="${i === S.sel ? .9 : .35}"/>`;
+  });
+  lamps.forEach((lamp, i) => {
+    const y0 = G.top + i * (G.laneH + G.gap), base = y0 + G.laneH;
+    const ln = laneSvg(d.lanes[lamp], (j) => X(j * d.step), G.L, G.R, base, `g${i}`);
+    defs += ln.defs; body += ln.body;
+    body += `<line x1="${G.L}" x2="${G.R}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    const lbl = `<text x="${G.L - 8}" y="${base - G.laneH / 2 + 4}" text-anchor="end" class="lbl">${esc(lampName(lamp))}</text>`;
+    body += lbl; pin += lbl;
+  });
+  for (let h = 0; h <= 24; h += 2) {
+    body += `<line x1="${X(h * 60)}" x2="${X(h * 60)}" y1="${G.top - 4}" y2="${bottom}" stroke="var(--line)" stroke-opacity=".6"/>`;
+    body += `<text x="${X(h * 60)}" y="${bottom + 16}" text-anchor="middle" class="ax">${pad(h)}h</text>`;
+  }
+  for (const [m, sym] of [[d.sunrise, "☀↑"], [d.sunset, "☀↓"]])
+    if (m != null) body += `<line x1="${X(m)}" x2="${X(m)}" y1="${bottom}" y2="${bottom + 22}" stroke="var(--warn)"/><text x="${X(m)}" y="${bottom + 34}" text-anchor="middle" class="ax">${sym} ${hhmm(m)}</text>`;
+  d.keyframes.forEach((k, i) => {
+    const x = X(k.minute), sel = i === S.sel;
+    body += `<line x1="${x}" x2="${x}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--accent)" stroke-width="${sel ? 2 : 1}" stroke-dasharray="${sel ? "" : "3 3"}"/>`;
+    body += `<g class="kfh" data-i="${i}" style="cursor:grab"><rect x="${x - 40}" y="${i % 2 ? 0 : 14}" width="80" height="16" fill="transparent"/>`
+      + `<text x="${x}" y="${i % 2 ? 11 : 25}" text-anchor="middle" class="kf${sel ? " sel" : ""}">${esc(k.name)} ${hhmm(k.minute)}</text></g>`;
+  });
+  if (d.now != null) body += `<line x1="${X(d.now)}" x2="${X(d.now)}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--now)" stroke-width="1.5"/>`;
+  body += `<line id="cur" x1="${X(S.cursor ?? 0)}" x2="${X(S.cursor ?? 0)}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--text)" stroke-width="1.5" stroke-dasharray="1 3" visibility="${S.cursor == null ? "hidden" : "visible"}"/>`;
+  body += `<line id="hv" x1="0" x2="0" y1="${G.top}" y2="${bottom}" stroke="var(--text)" stroke-opacity=".5" visibility="hidden"/>`;
+  defs += `<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#000" stroke-opacity=".28" stroke-width="2.5"/></pattern>`;
+  // preset columns: each lamp's swatch on its lane's row, height = brightness
+  const names = presetNames();
+  const pd = d.presets || {};
+  body += `<line x1="${G.R + P.gap / 2}" x2="${G.R + P.gap / 2}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--line)"/>`;
+  names.forEach((name, pi) => {
+    const x0 = PX(pi), sel = name === S.selPreset;
+    body += `<g class="pcol" data-p="${esc(name)}" style="cursor:pointer">`;
+    body += `<rect x="${x0 - 4}" y="${G.top - 6}" width="${P.w + 8}" height="${bottom - G.top + 12}" rx="5" fill="${sel ? "var(--accent-soft)" : "transparent"}" stroke="${sel ? "var(--accent)" : "transparent"}"/>`;
+    body += `<text x="${x0 + 6}" y="${bottom + 12}" transform="rotate(40 ${x0 + 6} ${bottom + 12})" class="pname${sel ? " sel" : ""}">${esc(name)}</text>`;
+    lamps.forEach((lamp, i) => {
+      const base = G.top + i * (G.laneH + G.gap) + G.laneH;
+      const sw = (pd[name] || {})[lamp];
+      body += `<rect x="${x0}" y="${base - G.laneH}" width="${P.w}" height="${G.laneH}" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="${sw ? "" : "3 3"}"/>`;
+      if (sw) {
+        const h = Math.max(2, (G.laneH * lstar(sw[0] ?? 100)) / 100);
+        body += `<rect x="${x0}" y="${base - h}" width="${P.w}" height="${h}" rx="3" fill="${sw[1]}" fill-opacity="${sw[0] == null ? .45 : 1}" stroke="var(--text)" stroke-opacity="${sw[0] == null ? .6 : .25}" stroke-width=".6" stroke-dasharray="${sw[0] == null ? "4 3" : ""}"/>`;
+        if (sw[2]) body += `<rect x="${x0}" y="${base - h}" width="${P.w}" height="${h}" rx="3" fill="url(#hatch)"/>`;
+      }
+    });
+    body += `</g>`;
+  });
+  const ax = PX(names.length);
+  body += `<g id="padd" style="cursor:pointer"><rect x="${ax}" y="${G.top}" width="${P.w}" height="${bottom - G.top}" rx="5" fill="transparent" stroke="var(--line)" stroke-dasharray="4 4"/>`
+    + `<text x="${ax + P.w / 2}" y="${(G.top + bottom) / 2 + 5}" text-anchor="middle" class="padd">+</text>`
+    + `<text x="${ax + 6}" y="${bottom + 12}" transform="rotate(40 ${ax + 6} ${bottom + 12})" class="pname">new</text></g>`;
+  let xr = ax + P.w + 8;
+  // dimmer view (optional): steps written inside a ladder, then the room at every dimmer position
+  if (inl.length) {
+    xr += P.gap / 2;
+    body += `<line x1="${xr - P.gap / 4}" x2="${xr - P.gap / 4}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--line)"/>`;
+    body += `<text x="${xr}" y="${G.top - 18}" class="rhd">Dimmer steps</text>`;
+  }
+  inl.forEach((st) => {
+    const sel = S.selRung && st.lad === S.selRung.lad && st.side === S.selRung.side && st.i === S.selRung.i;
+    body += `<g class="icol" data-k="${esc(st.key)}" style="cursor:pointer">`;
+    body += `<rect x="${xr - 3}" y="${G.top - 6}" width="${R.iw + 6}" height="${bottom - G.top + 12}" rx="5" fill="${sel ? "var(--accent-soft)" : "transparent"}" stroke="${sel ? "var(--accent)" : "transparent"}"/>`;
+    body += swatchCol(xr, R.iw, lamps, (d.rungs || {})[st.key] || {}, true);
+    body += `<text x="${xr + 4}" y="${bottom + 12}" transform="rotate(40 ${xr + 4} ${bottom + 12})" class="pname${sel ? " sel" : ""}">${esc(st.name)}</text></g>`;
+    xr += R.iw + 10;
+  });
+  if (S.dimView) {
+    xr += P.gap / 2;
+    body += `<line x1="${xr - P.gap / 4}" x2="${xr - P.gap / 4}" y1="${G.top - 14}" y2="${bottom}" stroke="var(--line)"/>`;
+    G.RX = xr; G.bottom = bottom;
+    body += `<text id="rangeHd" x="${xr}" y="${G.top - 18}" class="rhd"></text><g id="rangeG"></g>`;
+    xr += R.vw + R.pad;
+  }
+  G.Wcur = xr;
+  if (d.level) body += `<text x="4" y="12" class="lvwarn">Shown at dimmer ${levelText(d.level)}</text>`;
+  const longest = Math.max(7, ...names.map((n) => n.length), ...inl.map((x) => x.name.length), 12);
+  const Hp = Math.max(H, bottom + 18 + longest * 4.6);
+  // Never below 75 % of the viewBox width: on a phone the wrapper scrolls instead of shrinking the text to nothing.
+  const t = $("tsvg");
+  if (!t.dataset.wired) {
+    t.dataset.wired = 1;
+    t.addEventListener("scroll", () => t.classList.toggle("scrolled", t.scrollLeft > 4), { passive: true });
+  }
+  pin = `<rect x="0" y="${G.top - 8}" width="${G.L - 2}" height="${bottom - G.top + 12}" fill="var(--panel)" fill-opacity=".92"/>`
+    + `<line x1="${G.L - 2}" x2="${G.L - 2}" y1="${G.top - 8}" y2="${bottom + 4}" stroke="var(--line)"/>` + pin;
+  t.innerHTML = `<div class="tl" style="min-width:${Math.round(G.Wcur * 0.75)}px">`
+    + `<div class="pin" style="width:${(G.L / G.Wcur) * 100}%"><svg viewBox="0 0 ${G.L} ${Hp}">${pin}</svg></div>`
+    + `<svg class="main" viewBox="0 0 ${G.Wcur} ${Hp}"><defs>${defs}</defs>${body}</svg></div>`;
+  wireTimeline(lamps);
+  updateCursorBits();
+  drawRange();
+  renderLevelCtl();
+}
+
+// One column of lamp swatches (same look as the preset columns).
+function swatchCol(x0, w, lamps, sws, dashed) {
+  let out = "";
+  lamps.forEach((lamp, i) => {
+    const base = G.top + i * (G.laneH + G.gap) + G.laneH, sw = sws[lamp];
+    out += `<rect x="${x0}" y="${base - G.laneH}" width="${w}" height="${G.laneH}" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="${sw && !dashed ? "" : "3 3"}"/>`;
+    if (sw) {
+      const h = Math.max(2, (G.laneH * lstar(sw[0] ?? 100)) / 100);
+      out += `<rect x="${x0}" y="${base - h}" width="${w}" height="${h}" rx="3" fill="${sw[1]}" fill-opacity="${sw[0] == null ? .45 : 1}" stroke="var(--text)" stroke-opacity="${sw[0] == null ? .6 : .25}" stroke-width=".6" stroke-dasharray="${sw[0] == null ? "4 3" : ""}"/>`;
+      if (sw[2]) out += `<rect x="${x0}" y="${base - h}" width="${w}" height="${h}" rx="3" fill="url(#hatch)"/>`;
+    }
+  });
+  return out;
+}
+
+// ------------------------------------------------------------------ dimmer view
+// The room at the cursor for every dimmer position, drawn like the timeline with the
+// dimmer level as the horizontal axis (−2 … +3 at least). Filled by drawRange().
+const R = { vw: 250, pad: 56, iw: 24 };  // view width, room for its labels; inline-step columns
+const LX = (lv) => { const [a, z] = S.range.axis; return G.RX + ((lv - a) / (z - a)) * R.vw; };
+const levelAtX = (x) => { const [a, z] = S.range.axis; return a + ((x - G.RX) / R.vw) * (z - a); };
+function drawRange() {
+  const g = document.getElementById("rangeG"), hd = document.getElementById("rangeHd");
+  if (!g || !S.pv) { renderLevelCtl(); return; }
+  const r = S.range, lamps = Object.keys(S.pv.lanes), b = G.bottom;
+  if (!r) { g.innerHTML = ""; hd.textContent = "Dimmer"; return; }
+  hd.innerHTML = `${esc(`Dimmer at ${hhmm(Math.floor(r.minute))}${S.cursor == null ? " (now)" : ""}`)}<title>The room at the cursor for every dimmer position (one press = ½). Ladder: ${esc(r.ladders.join(" → "))} (keyframe ${esc(r.keyframe)}${r.next_keyframe ? ", ramping to " + esc(r.next_keyframe) : ""}). Click to show the whole day at that position.</title>`;
+  const [a, z] = r.axis, x0 = LX(a), x1 = LX(z);
+  let out = `<g class="rarea" style="cursor:pointer"><rect x="${x0}" y="${G.top - 6}" width="${R.vw}" height="${b - G.top + 30}" fill="transparent"/>`;
+  for (let lv = Math.ceil(a); lv <= z; lv++)
+    out += `<line x1="${LX(lv)}" x2="${LX(lv)}" y1="${G.top - 4}" y2="${b + 4}" stroke="var(--line)" stroke-opacity="${lv ? .6 : 1}" stroke-width="${lv ? 1 : 1.5}"/>`
+      + `<text x="${LX(lv)}" y="${b + 14}" text-anchor="middle" class="ax">${levelText(lv)}</text>`;
+  lamps.forEach((lamp, i) => {
+    const base = G.top + i * (G.laneH + G.gap) + G.laneH;
+    const ln = laneSvg(r.lanes[lamp], (j) => LX(r.levels[j]), x0, x1, base, `rg${i}`, false);
+    out += `<defs>${ln.defs}</defs>${ln.body}<line x1="${x0}" x2="${x1}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  });
+  // beyond what the dimmer reaches at this moment, it stays on the last step
+  const [lo, hi] = r.bounds, top = G.top - 4, h = b - G.top + 8;
+  if (lo > a) out += `<rect x="${x0}" y="${top}" width="${LX(lo) - x0}" height="${h}" fill="var(--panel)" fill-opacity=".7"><title>The dimmer stops at ${levelText(lo)} here</title></rect>`;
+  if (hi < z) out += `<rect x="${LX(hi)}" y="${top}" width="${x1 - LX(hi)}" height="${h}" fill="var(--panel)" fill-opacity=".7"><title>The dimmer stops at ${levelText(hi)} here</title></rect>`;
+  // where each step is reached, and the level the timeline shows
+  for (const m of r.marks) {
+    const x = LX(m.level);
+    out += `<line x1="${x}" x2="${x}" y1="${b + 17}" y2="${b + 22}" stroke="var(--muted)"/>`
+      + `<text x="${x + 2}" y="${b + 26}" transform="rotate(40 ${x + 2} ${b + 26})" class="pname${m.level === S.level ? " sel" : ""}">${esc(m.name)}</text>`;
+  }
+  out += `<line x1="${LX(S.level)}" x2="${LX(S.level)}" y1="${G.top - 8}" y2="${b + 6}" stroke="var(--accent)" stroke-width="2"/>`;
+  g.innerHTML = out + "</g>";
+  renderLevelCtl();
+}
+function rangeReadout(lv) {
+  const r = S.range, lamps = Object.keys(S.pv.lanes);
+  const j = Math.max(0, Math.min(r.levels.length - 1, Math.round((lv - r.axis[0]) / r.step)));
+  const half = Math.round(r.levels[j] * 2) / 2;
+  const lab = (r.labels.find((l) => l.level === half) || {}).label || "";
+  return `<b>Dimmer ${levelText(Math.round(r.levels[j] * 10) / 10)} · ${esc(lab)} at ${hhmm(Math.floor(r.minute))}</b>` + lamps.map((l) => {
+    const s = r.lanes[l][j];
+    return `<span><span class="sw" style="background:${s ? s[1] : "transparent"}"></span>${esc(lampName(l))} ${s ? (s[0] == null ? "on" : Math.round(s[0]) + " %") + (s[2] ? " ✦ " + esc(s[2]) : "") : "off"}</span>`;
+  }).join("");
+}
+let rgBusy = false, rgPending = false;
+function refreshRange() {
+  if (!S.cfg || !S.pv) return;
+  if (rgBusy) { rgPending = true; return; }
+  rgBusy = true; rgPending = false;
+  const minute = S.cursor ?? S.pv.now ?? 720, key = S.room;
+  api("/api/range", { room: key, body: room(), date: S.date, minute })
+    .then((r) => { if (key === S.room) { S.range = r; drawRange(); } })
+    .catch(() => { S.range = null; drawRange(); })
+    .finally(() => { rgBusy = false; if (rgPending) setTimeout(refreshRange, 60); });
+}
+
+// ------------------------------------------------------------------ dimmer level shown
+function renderLevelCtl() {
+  const lo = -Math.max(2, maxSteps("down")), hi = Math.max(3, maxSteps("up")), el = $("level");
+  el.min = lo; el.max = hi;
+  if (S.level < lo || S.level > hi) { S.level = Math.max(lo, Math.min(hi, S.level)); }
+  el.value = S.level;
+  const hit = S.range?.labels?.find((l) => l.level === S.level);
+  const lbl = $("levelLbl");
+  lbl.textContent = S.level === 0 ? "0 · Auto (timeline)" : `${levelText(S.level)} · ${hit?.label || "beyond this moment's ladder"}`;
+  lbl.className = "small" + (S.level ? " moved" : "");
+  $("lvDown").disabled = S.level <= lo; $("lvUp").disabled = S.level >= hi;
+}
+function setLevel(v) {
+  v = Math.round(Number(v) * 2) / 2;
+  if (v === S.level) return;
+  S.level = v;
+  renderLevelCtl(); drawRange();
+  refreshPreview();
+  S.liveSrc = "cursor"; liveRequest();
+}
+
+// The bits that follow the cursor, updated in place (playback moves it every frame).
+function updateCursorBits() {
+  const line = document.getElementById("cur");
+  if (line) {
+    const x = X(S.cursor ?? 0);
+    line.setAttribute("x1", x); line.setAttribute("x2", x);
+    line.setAttribute("visibility", S.cursor == null ? "hidden" : "visible");
+  }
+  const add = $("addKf"), c = S.cursor == null ? null : Math.round(S.cursor / 5) * 5;
+  add.disabled = c == null || S.playing;
+  add.textContent = c == null ? "+ Add keyframe at cursor" : `+ Add keyframe at ${hhmm(c)}`;
+  $("curTime").textContent = S.cursor == null ? "--:--" : hhmm(Math.floor(S.cursor));
+  if (!S.hovering) $("readout").innerHTML = S.cursor == null || !S.pv ? "" : readoutAt(S.cursor);
+}
+
+function readoutAt(m) {
+  const lamps = Object.keys(S.pv.lanes);
+  const j = Math.min(Math.round(m / S.pv.step), S.pv.lanes[lamps[0]]?.length - 1 || 0);
+  return `<b>${hhmm(j * S.pv.step)}</b>` + lamps.map((l) => {
+    const s = S.pv.lanes[l][j];
+    return `<span><span class="sw" style="background:${s ? s[1] : "transparent"}"></span>${esc(lampName(l))} ${s ? (s[0] == null ? "on" : Math.round(s[0]) + " %") + (s[2] ? " ✦ " + esc(s[2]) : "") : "off"}</span>`;
+  }).join("");
+}
+
+function setCursor(m, { live = true } = {}) {
+  S.cursor = m == null ? null : ((m % 1440) + 1440) % 1440;
+  updateCursorBits();
+  refreshRange();
+  if (live && S.cursor != null) { S.liveSrc = "cursor"; liveRequest(); }
+}
+
+function wireTimeline(lamps) {
+  const svg = $("tsvg").querySelector("svg.main"), hv = svg.querySelector("#hv"), ro = $("readout");
+  const xOf = (ev) => { const r = svg.getBoundingClientRect(); return ((ev.clientX - r.left) / r.width) * G.Wcur; };
+  const minuteOf = (ev) => Math.max(0, Math.min(1439, M(xOf(ev))));
+  let drag = null;
+  svg.addEventListener("pointermove", (ev) => {
+    const m = minuteOf(ev);
+    if (drag) { dragTo(drag, m); return; }
+    const rc = ev.target.closest && ev.target.closest(".rarea");
+    if (rc && S.range) { hv.setAttribute("visibility", "hidden"); S.hovering = true; ro.innerHTML = rangeReadout(levelAtX(xOf(ev))); return; }
+    const ic = ev.target.closest && ev.target.closest(".icol");
+    if (ic) {
+      hv.setAttribute("visibility", "hidden");
+      const st = inlineSteps().find((x) => x.key === ic.dataset.k);
+      const title = st ? `${st.name} (ladder ${st.lad}, ${st.side})` : "", sw = (S.pv.rungs || {})[ic.dataset.k] || {};
+      ro.innerHTML = `<b>${esc(title)}</b>` + lamps.map((l) => {
+        const s = sw[l];
+        return `<span><span class="sw" style="background:${s ? s[1] : "transparent"}"></span>${esc(lampName(l))} ${s ? (s[0] == null ? "on" : Math.round(s[0]) + " %") + (s[2] ? " ✦ " + esc(s[2]) : "") : "off"}</span>`;
+      }).join("");
+      return;
+    }
+    const pc = ev.target.closest && ev.target.closest(".pcol");
+    if (pc) {
+      hv.setAttribute("visibility", "hidden");
+      const sw = (S.pv.presets || {})[pc.dataset.p] || {};
+      ro.innerHTML = `<b>${esc(pc.dataset.p)}</b>` + lamps.map((l) => {
+        const s = sw[l];
+        return `<span><span class="sw" style="background:${s ? s[1] : "transparent"}"></span>${esc(lampName(l))} ${s ? (s[0] == null ? "on" : Math.round(s[0]) + " %") + (s[2] ? " ✦ " + esc(s[2]) : "") : "off"}</span>`;
+      }).join("");
+      return;
+    }
+    if (xOf(ev) > G.R + 2) { hv.setAttribute("visibility", "hidden"); return; }
+    hv.setAttribute("x1", X(m)); hv.setAttribute("x2", X(m)); hv.setAttribute("visibility", "visible");
+    S.hovering = true;
+    ro.innerHTML = readoutAt(m);
+  });
+  svg.addEventListener("pointerleave", () => { if (!drag) { hv.setAttribute("visibility", "hidden"); S.hovering = false; updateCursorBits(); } });
+  // Dragging a keyframe on a touch screen must not scroll the timeline instead (touch-action alone isn't honoured on SVG children everywhere).
+  svg.querySelectorAll(".kfh").forEach((g) => g.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false }));
+  svg.querySelectorAll(".kfh").forEach((g) => g.addEventListener("pointerdown", (ev) => {
+    ev.stopPropagation();
+    const i = +g.dataset.i;
+    S.sel = i; S.selRung = null; S.selPreset = null; renderPanels();
+    if (S.live && !S.playing) setCursor(S.pv.keyframes[i].minute);
+    pushUndo();
+    drag = { i, moved: false };
+    svg.setPointerCapture(ev.pointerId);
+  }));
+  // Mouse clicks act on press. Touch taps act on release, and only if the finger didn't pan the
+  // timeline, so scrolling it on a phone doesn't move the cursor or select what the swipe started on.
+  let pending = null;
+  const tap = (fn) => (ev) => { if (ev.pointerType === "touch") pending = { fn, ev }; else fn(ev); };
+  svg.addEventListener("pointercancel", () => { pending = null; });
+  svg.addEventListener("pointerup", (ev) => {
+    const p = pending; pending = null;
+    if (p && Math.hypot(ev.clientX - p.ev.clientX, ev.clientY - p.ev.clientY) < 10) p.fn(p.ev);
+  });
+  svg.querySelectorAll(".pcol").forEach((g) => g.addEventListener("pointerdown", (ev) => {
+    ev.stopPropagation();
+    tap(() => {
+      S.selRung = null; S.selPreset = g.dataset.p; renderPanels(); drawTimeline();
+      S.liveSrc = "preset"; liveRequest();
+    })(ev);
+  }));
+  const padd = svg.querySelector("#padd");
+  if (padd) padd.addEventListener("pointerdown", (ev) => { ev.stopPropagation(); tap(addPreset)(ev); });
+  svg.addEventListener("pointerdown", (ev) => { if (!drag) tap(onPress)(ev); });
+  function onPress(ev) {
+    const rc = ev.target.closest && ev.target.closest(".rarea");
+    if (rc && S.range) { const [a, z] = S.range.axis; setLevel(Math.max(a, Math.min(z, Math.round(levelAtX(xOf(ev)) * 2) / 2))); return; }
+    const ic = ev.target.closest && ev.target.closest(".icol");
+    if (ic) {
+      const st = inlineSteps().find((x) => x.key === ic.dataset.k);
+      if (st) { S.selPreset = null; S.selRung = { lad: st.lad, side: st.side, i: st.i }; renderPanels(); drawTimeline(); S.liveSrc = "rung"; liveRequest(); }
+      return;
+    }
+    if (xOf(ev) > G.R + 2) return;
+    setCursor(Math.round(minuteOf(ev) / 5) * 5);
+  }
+  svg.addEventListener("pointerup", () => {
+    if (!drag) return;
+    if (!drag.moved) { S.undo.pop(); drag = null; drawTimeline(); return; }  // a click: show the selection
+    else { sortTimeline(); changed(); }
+    drag = null;
+  });
+}
+
+function dragTo(drag, m) {
+  const kf = room().timeline[drag.i];
+  const a = parseAt(kf.at);
+  const snapped = Math.round(m / 5) * 5;
+  if (a.kind === "fixed") a.minute = snapped;
+  else a.offset = Math.round((m - (a.kind === "sunrise" ? S.pv.sunrise : S.pv.sunset)) / 5) * 5;
+  const s = formatAt(a);
+  if (s !== kf.at) { kf.at = s; drag.moved = true; S.dirty = true; updateStatus(); schedulePreview(); renderPanels(); }
+  if (S.live && !S.playing) setCursor(snapped);
+}
+
+function sortTimeline() {
+  const tl = room().timeline, selKf = tl[S.sel];
+  tl.sort((x, y) => resolveAt(parseAt(x.at), S.pv) - resolveAt(parseAt(y.at), S.pv));
+  S.sel = Math.max(0, tl.indexOf(selKf));
+}
+
+// ------------------------------------------------------------------ keyframe actions
+async function addKeyframe() {
+  if (S.cursor == null) return;
+  S.cursor = Math.round(S.cursor / 5) * 5;
+  const st = await api("/api/state_at", { room: S.room, body: room(), date: S.date, minute: S.cursor }).catch((e) => { $("err").textContent = e.message; });
+  if (!st) return;
+  pushUndo();
+  const names = new Set(room().timeline.map((k) => k.name));
+  let name = `Key ${hhmm(S.cursor)}`, n = 2;
+  while (names.has(name)) name = `Key ${hhmm(S.cursor)} (${n++})`;
+  const kf = { at: hhmm(S.cursor), name };
+  for (const [lamp, t] of Object.entries(st.state)) kf[lamp] = roundTarget(t);
+  room().timeline.push(kf);
+  S.sel = room().timeline.length - 1;
+  S.selRung = null; S.selPreset = null;
+  sortTimeline();
+  S.cursor = null;
+  changed();
+}
+function roundTarget(t) {
+  if (typeof t === "string") return t;
+  const o = { b: Math.max(1, Math.round(t.b)) };
+  if (t.k != null) o.k = Math.round(t.k / 10) * 10;
+  if (t.rgb) o.rgb = t.rgb.map(Math.round);
+  if (t.effect) o.effect = t.effect;
+  return o;
+}
+function deleteKeyframe() {
+  const tl = room().timeline;
+  if (tl.length <= 2) return alert("A room needs at least two keyframes.");
+  const refs = ladderRefs(tl[S.sel].name);
+  if (!confirm(`Delete keyframe "${tl[S.sel].name}"?` + (refs.length ? ` It is also a dimmer step of ${refs.join(", ")}; it will be removed from there.` : ""))) return;
+  pushUndo(); renameLadderRefs(tl[S.sel].name, null); tl.splice(S.sel, 1); S.sel = Math.min(S.sel, tl.length - 1); changed();
+}
+function duplicateKeyframe() {
+  pushUndo();
+  const tl = room().timeline, kf = clone(tl[S.sel]);
+  const a = parseAt(kf.at);
+  if (a.kind === "fixed") a.minute = (a.minute + 60) % 1440; else a.offset = (a.offset || 0) + 60;
+  kf.at = formatAt(a); kf.name = kf.name + " (copy)";
+  tl.splice(S.sel + 1, 0, kf); S.sel += 1; sortTimeline(); changed();
+}
+
+// ------------------------------------------------------------------ panels
+function renderTabs() {
+  $("tabs").innerHTML = Object.keys(S.cfg).map((k) =>
+    `<button data-k="${k}" class="${k === S.room ? "on" : ""}">${esc(S.names[k] || k)}</button>`).join(" ");
+  $("tabs").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    if (b.dataset.k === S.room) return;
+    stopPlay(); setLive(false);
+    S.room = b.dataset.k; S.sel = 0; S.selRung = null; S.selPreset = null; S.cursor = null; S.level = 0; S.range = null; renderTabs(); refreshPreview(); renderPanels();
+  });
+}
+
+function renderPanels() { renderKf(); renderRoom(); renderLights(); }
+
+function capsOf(lamp) {
+  const info = S.lights[room().lights[lamp]];
+  if (!info) return { dim: true, ct: true, col: true, kmin: 2000, kmax: 6500, known: false, effects: [] };
+  const m = new Set(info.modes);
+  const col = ["rgb", "rgbw", "rgbww", "hs", "xy"].some((x) => m.has(x));
+  return { dim: !(m.size === 1 && m.has("onoff")), ct: m.has("color_temp"), col,
+    kmin: info.kmin || 2000, kmax: info.kmax || 6500, known: true, effects: info.effects || [] };
+}
+
+function renderKf() {
+  if (S.selRung && rungObj(S.selRung)) return renderRung();
+  S.selRung = null;
+  if (S.selPreset && (room().presets || {})[S.selPreset]) return renderPreset();
+  S.selRung = null; S.selPreset = null;
+  const el = $("kfPanel"), tl = room().timeline;
+  if (!tl || !tl.length) { el.innerHTML = '<div class="empty">No keyframe</div>'; return; }
+  S.sel = Math.min(S.sel, tl.length - 1);
+  const kf = tl[S.sel], a = parseAt(kf.at), f = fadeMin(kf.fade);
+  const resolved = S.pv ? resolveAt(a, S.pv) : null;
+  const pvk = S.pv?.keyframes?.[S.sel];
+  const fadeSel = f === null ? "default" : f === "full" ? "full" : f === 0 ? "zero" : "custom";
+  const offAbs = Math.abs(a.offset || 0), sign = (a.offset || 0) < 0 ? "-" : "+";
+  el.innerHTML = `
+    <h2>Keyframe ${pickerHtml()}
+      <span class="grow"></span>
+      <button id="kfDup">Duplicate</button><button id="kfDel" class="danger">Delete</button></h2>
+    <div class="row"><label>Name</label><input type="text" id="kfName" value="${esc(kf.name || "")}"></div>
+    <div class="row"><label>Time</label>
+      <select id="atKind">
+        <option value="fixed" ${a.kind === "fixed" ? "selected" : ""}>Fixed time</option>
+        <option value="sunrise" ${a.kind === "sunrise" ? "selected" : ""}>Sunrise</option>
+        <option value="sunset" ${a.kind === "sunset" ? "selected" : ""}>Sunset</option>
+      </select>
+      ${a.kind === "fixed"
+        ? `<input type="time" id="atFixed" step="300" value="${hhmm(a.minute)}">`
+        : `<select id="atSign"><option ${sign === "-" ? "selected" : ""}>-</option><option ${sign === "+" ? "selected" : ""}>+</option></select>
+           <input type="time" id="atOffset" step="300" value="${hhmm(offAbs)}" title="offset (hh:mm)">
+           <label><input type="checkbox" id="atClampOn" ${a.clamp ? "checked" : ""}> clamped between</label>
+           <input type="time" id="atLo" step="300" value="${hhmm(a.clamp ? a.clamp[0] : 16 * 60)}" ${a.clamp ? "" : "disabled"}>
+           and <input type="time" id="atHi" step="300" value="${hhmm(a.clamp ? a.clamp[1] : 21 * 60)}" ${a.clamp ? "" : "disabled"}>`}
+      <span class="pill" id="atResolved" title="${esc(kf.at)}">${resolved != null ? "→ " + hhmm(resolved) + " on that day" : ""}</span>
+    </div>
+    <div class="row"><label>Transition</label>
+      <select id="fadeKind">
+        <option value="default" ${fadeSel === "default" ? "selected" : ""}>Default (${fadeDefault()} min)</option>
+        <option value="custom" ${fadeSel === "custom" ? "selected" : ""}>Duration…</option>
+        <option value="full" ${fadeSel === "full" ? "selected" : ""}>From the previous keyframe</option>
+        <option value="zero" ${fadeSel === "zero" ? "selected" : ""}>Instant</option>
+      </select>
+      ${fadeSel === "custom" ? `<input type="number" id="fadeMin" min="1" max="1440" value="${Math.round(f)}"> min` : ""}
+      <span class="muted small" id="rampInfo">${pvk ? `ramp ${hhmm(pvk.ramp_start)} → ${hhmm(pvk.minute)}` : ""}</span>
+    </div>
+    <div class="row"><label>Dimmer</label>
+      <select id="kfLadder" title="Which ladder the dimmer walks during this keyframe (and its ramp in)">${ladderNames().map((n) => `<option ${n === (kf.ladder || "default") ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
+      <span class="small muted">${ladderSummary(kf.ladder || "default")}</span>
+      <button id="kfLadEdit" class="small" title="Edit the room's ladders">Edit ladders</button>
+    </div>
+    <div class="row"><label>Curve</label>
+      <label><input type="checkbox" id="easeSplit" ${easeOf(kf, "b") !== easeOf(kf, "colour") ? "checked" : ""}> separate brightness and colour</label>
+    </div>
+    <div class="row" id="easeEditors"></div>
+    <table class="lamps" id="lampTable"></table>`;
+
+  wirePicker();
+  $("kfDup").onclick = duplicateKeyframe;
+  $("kfDel").onclick = deleteKeyframe;
+  $("kfName").onchange = (e) => {
+    const v = e.target.value.trim();
+    if (!v || tl.some((k, i) => i !== S.sel && k.name === v)) { alert("Empty or already used name"); e.target.value = kf.name; return; }
+    pushUndo(); renameLadderRefs(kf.name, v); kf.name = v; changed();
+  };
+  const setAt = (fn) => { pushUndo(); const x = parseAt(kf.at); fn(x); kf.at = formatAt(x); sortTimeline(); changed(); };
+  $("atKind").onchange = (e) => setAt((x) => {
+    const was = S.pv ? resolveAt(x, S.pv) : 0;
+    x.kind = e.target.value;
+    if (x.kind === "fixed") { x.minute = Math.round(was / 5) * 5; x.clamp = null; }
+    else { x.offset = Math.round((was - (x.kind === "sunrise" ? S.pv.sunrise : S.pv.sunset)) / 5) * 5; }
+  });
+  if (a.kind === "fixed") $("atFixed").onchange = (e) => e.target.value && setAt((x) => { x.minute = parseHHMM(e.target.value); });
+  else {
+    const off = () => setAt((x) => { x.offset = ($("atSign").value === "-" ? -1 : 1) * parseHHMM($("atOffset").value || "00:00"); });
+    $("atSign").onchange = off; $("atOffset").onchange = off;
+    $("atClampOn").onchange = (e) => setAt((x) => { x.clamp = e.target.checked ? [parseHHMM($("atLo").value), parseHHMM($("atHi").value)] : null; });
+    const cl = () => setAt((x) => { x.clamp = [parseHHMM($("atLo").value), parseHHMM($("atHi").value)]; });
+    $("atLo").onchange = cl; $("atHi").onchange = cl;
+  }
+  $("fadeKind").onchange = (e) => {
+    pushUndo();
+    const v = e.target.value;
+    if (v === "default") delete kf.fade;
+    else if (v === "full") kf.fade = "full";
+    else if (v === "zero") kf.fade = 0;
+    else kf.fade = hhmm(fadeDefault()).replace(/^/, "");
+    changed();
+  };
+  if (fadeSel === "custom") $("fadeMin").onchange = (e) => {
+    const n = Math.max(1, Math.round(+e.target.value || 1)); pushUndo();
+    kf.fade = `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; changed();
+  };
+  $("kfLadder").onchange = (e) => {
+    pushUndo();
+    if (e.target.value === "default") delete kf.ladder; else kf.ladder = e.target.value;
+    changed();
+  };
+  $("kfLadEdit").onclick = () => $("ladders")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("easeSplit").onchange = (e) => {
+    pushUndo();
+    const b = easeOf(kf, "b");
+    setEase(kf, b, e.target.checked ? (b === "linear" ? "ease-in-out" : "linear") : b);
+    changed();
+  };
+  renderEaseEditors(kf);
+  renderLampTable(kf);
+}
+const fadeDefault = () => Math.round(fadeMin(room().default_fade) ?? S.defaultFade);
+
+function renderEaseEditors(kf) {
+  const host = $("easeEditors"); host.innerHTML = "";
+  const split = easeOf(kf, "b") !== easeOf(kf, "colour");
+  const chans = split ? [["b", "Brightness"], ["colour", "Colour"]] : [["both", "Brightness and colour"]];
+  for (const [ch, label] of chans) {
+    const cur = easeOf(kf, ch === "both" ? "b" : ch);
+    const box = document.createElement("div");
+    box.className = "ease";
+    host.appendChild(box);
+    bezierEditor(box, label, cur, (val, final) => {
+      if (final) pushUndo();
+      if (ch === "both") setEase(kf, val, val);
+      else setEase(kf, ch === "b" ? val : easeOf(kf, "b"), ch === "colour" ? val : easeOf(kf, "colour"));
+      S.dirty = true; updateStatus(); schedulePreview();
+      if (final) renderKf();
+    });
+  }
+}
+
+function bezierEditor(box, label, value, onChange) {
+  let p = ptsOf(value);
+  const name = easeName(p);
+  box.innerHTML = `<svg viewBox="-0.15 -0.45 1.3 1.9"></svg>
+    <div><div class="small muted">${label}</div>
+    <select>${EASES.map((e) => `<option ${e === name ? "selected" : ""}>${e}</option>`).join("")}
+      <option value="custom" ${EASES.includes(name) ? "" : "selected"}>custom</option></select>
+    <div class="small muted" style="margin-top:4px;max-width:150px">Drag the handles.<br>Left = start of the ramp.</div></div>`;
+  const svg = box.querySelector("svg"), sel = box.querySelector("select");
+  const draw = () => {
+    const [x1, y1, x2, y2] = p, Y = (y) => 1 - y;
+    svg.innerHTML = `<rect x="0" y="0" width="1" height="1" fill="none" stroke="var(--line)" stroke-width=".01"/>
+      <line x1="0" y1="1" x2="${x1}" y2="${Y(y1)}" stroke="var(--muted)" stroke-width=".012"/>
+      <line x1="1" y1="0" x2="${x2}" y2="${Y(y2)}" stroke="var(--muted)" stroke-width=".012"/>
+      <path d="M0,1 C${x1},${Y(y1)} ${x2},${Y(y2)} 1,0" fill="none" stroke="var(--accent)" stroke-width=".03"/>
+      <circle class="h" data-h="0" cx="${x1}" cy="${Y(y1)}" r=".06" fill="var(--accent)"/>
+      <circle class="h" data-h="1" cx="${x2}" cy="${Y(y2)}" r=".06" fill="var(--accent)"/>`;
+  };
+  draw();
+  let h = null;
+  svg.addEventListener("pointerdown", (ev) => { if (ev.target.dataset.h != null) { h = +ev.target.dataset.h; svg.setPointerCapture(ev.pointerId); } });
+  svg.addEventListener("pointermove", (ev) => {
+    if (h == null) return;
+    const r = svg.getBoundingClientRect();
+    const x = -0.15 + ((ev.clientX - r.left) / r.width) * 1.3, y = -0.45 + ((ev.clientY - r.top) / r.height) * 1.9;
+    p[h * 2] = Math.max(0, Math.min(1, +x.toFixed(2)));
+    p[h * 2 + 1] = Math.max(-0.4, Math.min(1.4, +(1 - y).toFixed(2)));
+    draw();
+    const n = easeName(p);
+    sel.value = EASES.includes(n) ? n : "custom";
+    onChange(n, false);
+  });
+  svg.addEventListener("pointerup", () => { if (h != null) { h = null; onChange(easeName(p), true); } });
+  sel.onchange = () => { if (sel.value !== "custom") { p = ptsOf(sel.value); draw(); onChange(sel.value, true); } };
+}
+
+function renderLampTable(kf) {
+  const rows = lampKeys().map((lamp) => {
+    const t = kf[lamp], caps = capsOf(lamp);
+    const on = !(t === "off" || t === false || t === undefined);
+    const obj = typeof t === "object" && t ? t : null;
+    const b = obj ? obj.b : 100;
+    const mode = obj?.effect ? "fx" : obj?.rgb ? "rgb" : obj?.k != null ? "k" : "none";
+    let ctl = "";
+    if (on && caps.dim) {
+      ctl += `<input type="range" min="1" max="100" value="${Math.round(b)}" data-l="${lamp}" data-f="b">
+              <input type="number" min="1" max="100" value="${Math.round(b)}" data-l="${lamp}" data-f="bn"> %`;
+      if (caps.ct || caps.col || !caps.known) {
+        ctl += ` <select data-l="${lamp}" data-f="mode">
+          <option value="none" ${mode === "none" ? "selected" : ""}>—</option>
+          ${caps.ct || !caps.known ? `<option value="k" ${mode === "k" ? "selected" : ""}>White</option>` : ""}
+          ${caps.col || !caps.known ? `<option value="rgb" ${mode === "rgb" ? "selected" : ""}>Colour</option>` : ""}
+          ${caps.effects.length || mode === "fx" ? `<option value="fx" ${mode === "fx" ? "selected" : ""}>Effect</option>` : ""}</select>`;
+      }
+      if (mode === "k") ctl += ` <input class="k" type="range" min="${caps.kmin}" max="${caps.kmax}" step="10" value="${obj.k}" data-l="${lamp}" data-f="k"> <span class="small">${obj.k} K</span>`;
+      if (mode === "rgb") ctl += ` <input type="color" value="${toHex(obj.rgb)}" data-l="${lamp}" data-f="rgb">`;
+      if (mode === "fx") {
+        const list = caps.effects.includes(obj.effect) || !obj.effect ? caps.effects : [obj.effect, ...caps.effects];
+        ctl += ` <select data-l="${lamp}" data-f="fx">${list.map((e) => `<option ${e === obj.effect ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`
+          + (caps.known && obj.effect && !caps.effects.includes(obj.effect) ? ' <span class="warnbox small">unknown to the lamp</span>' : "");
+      }
+    } else if (on) ctl = '<span class="muted small">on (on/off)</span>';
+    return `<tr><td class="name">${esc(lampName(lamp))}<div class="small muted">${lamp}</div></td>
+      <td><label><input type="checkbox" data-l="${lamp}" data-f="on" ${on ? "checked" : ""}> on</label></td><td>${ctl}</td></tr>`;
+  });
+  $("lampTable").innerHTML = rows.join("");
+  $("lampTable").querySelectorAll("[data-f]").forEach((inp) => {
+    const lamp = inp.dataset.l, f = inp.dataset.f, caps = capsOf(lamp);
+    const live = f === "b" || f === "k";
+    inp.addEventListener(live ? "input" : "change", () => {
+      if (!live) pushUndo();
+      let t = kf[lamp];
+      const obj = typeof t === "object" && t ? t : { b: 100 };
+      if (f === "on") {
+        if (!inp.checked) kf[lamp] = "off";
+        else kf[lamp] = caps.dim ? (caps.ct ? { b: 100, k: Math.min(caps.kmax, Math.max(caps.kmin, 2700)) } : { b: 100 }) : "on";
+      } else if (f === "b" || f === "bn") { obj.b = Math.max(1, Math.min(100, Math.round(+inp.value))); kf[lamp] = obj; }
+      else if (f === "mode") {
+        delete obj.k; delete obj.rgb; delete obj.effect;
+        if (inp.value === "k") obj.k = Math.min(caps.kmax, Math.max(caps.kmin, 2700));
+        if (inp.value === "rgb") obj.rgb = [255, 127, 0];
+        if (inp.value === "fx") obj.effect = caps.effects[0] || "Sunset";
+        kf[lamp] = obj;
+      } else if (f === "k") { obj.k = Math.round(+inp.value); kf[lamp] = obj; inp.nextElementSibling.textContent = `${obj.k} K`; }
+      else if (f === "rgb") { obj.rgb = fromHex(inp.value); kf[lamp] = obj; }
+      else if (f === "fx") { obj.effect = inp.value; kf[lamp] = obj; }
+      S.dirty = true; updateStatus(); schedulePreview();
+      if (!live) renderKf();
+    });
+    if (live) inp.addEventListener("change", () => { pushUndo(); renderKf(); });
+  });
+}
+
+function renderRoom() {
+  const r = room();
+  $("roomPanel").innerHTML = `
+    <h2>Room · ${esc(r.name || S.room)}</h2>
+    <div class="row"><label>Active</label>
+      <label><input type="checkbox" id="rEnabled" ${r.enabled !== false ? "checked" : ""}> really drives the lamps</label></div>
+    ${r.enabled === false ? '<div class="small muted" style="margin:-4px 0 8px">Test mode: HA computes everything but sends no command.</div>' : ""}
+    <div class="row"><label>Default transition</label><input type="number" id="rFade" min="0" max="600" value="${fadeDefault()}"> min</div>
+    <div id="ladders"></div>`;
+  renderLadders();
+  $("rEnabled").onchange = (e) => { pushUndo(); if (e.target.checked) delete r.enabled; else r.enabled = false; changed(); };
+  $("rFade").onchange = (e) => {
+    pushUndo(); const n = Math.max(0, Math.round(+e.target.value));
+    if (n === S.defaultFade) delete r.default_fade; else r.default_fade = `${pad(Math.floor(n / 60))}:${pad(n % 60)}`;
+    changed();
+  };
+}
+
+function renderLights() {
+  const r = room();
+  const rows = lampKeys().map((lamp) => `<tr>
+      <td style="width:30%"><input type="text" value="${lamp}" data-ren="${lamp}" title="short name (used in the YAML)"></td>
+      <td><input type="text" list="haLights" value="${esc(r.lights[lamp])}" data-ent="${lamp}"><div class="small muted">${esc(S.lights[r.lights[lamp]]?.name || (Object.keys(S.lights).length ? "⚠ unknown in HA" : ""))}</div></td>
+      <td><button class="danger" data-rm="${lamp}" title="Remove from the room">✕</button></td></tr>`).join("");
+  $("lightsPanel").innerHTML = `<h2>Lamps</h2>
+    <table class="lights" style="width:100%">${rows}</table>
+    <div class="row" style="margin-top:8px"><input type="text" list="haLights" id="newLight" placeholder="light.… to add" style="flex:1"><button id="addLight">Add</button></div>
+    <div class="small muted">A new lamp is "off" in every keyframe; then set it keyframe by keyframe.</div>`;
+  $("lightsPanel").querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => {
+    const lamp = b.dataset.rm;
+    if (lampKeys().length <= 1) return alert("A room needs at least one lamp.");
+    if (!confirm(`Remove "${lampName(lamp)}" from the room (and from every keyframe)?`)) return;
+    pushUndo(); removeLamp(lamp); changed(); drawTimeline();
+  });
+  $("lightsPanel").querySelectorAll("[data-ent]").forEach((i) => i.onchange = () => {
+    const v = i.value.trim();
+    if (!v.startsWith("light.")) { alert("A light.… entity is expected"); i.value = r.lights[i.dataset.ent]; return; }
+    pushUndo(); r.lights[i.dataset.ent] = v; changed();
+  });
+  $("lightsPanel").querySelectorAll("[data-ren]").forEach((i) => i.onchange = () => {
+    const old = i.dataset.ren, nu = slug(i.value);
+    if (nu === old) { i.value = old; return; }
+    if (r.lights[nu]) { alert("Name already used"); i.value = old; return; }
+    pushUndo(); renameLamp(old, nu); changed();
+  });
+  $("addLight").onclick = () => {
+    const ent = $("newLight").value.trim();
+    if (!ent.startsWith("light.")) return alert("Pick a light.… entity");
+    if (Object.values(r.lights).includes(ent)) return alert("Already in the room");
+    let base = slug(S.lights[ent]?.name || ent.slice(6)), key = base, n = 2;
+    while (r.lights[key]) key = `${base}_${n++}`;
+    pushUndo();
+    r.lights[key] = ent;
+    for (const kf of r.timeline) kf[key] = "off";
+    changed(); drawTimeline();
+  };
+}
+
+function removeLamp(lamp) {
+  const r = room();
+  delete r.lights[lamp];
+  for (const kf of r.timeline) delete kf[lamp];
+  for (const p of Object.values(r.presets || {})) delete p[lamp];
+  if (r.wake?.start) delete r.wake.start[lamp];
+  if (r.wake?.order) r.wake.order = r.wake.order.filter((x) => x !== lamp);
+  for (const rung of inlineRungs(r)) delete rung[lamp];
+}
+function inlineRungs(r) {
+  const out = [];
+  for (const lad of Object.values(r.ladders || {}))
+    for (const side of ["up", "down"])
+      for (const it of lad?.[side] || []) if (isInline(it)) out.push(it);
+  return out;
+}
+function renameLamp(old, nu) {
+  const r = room();
+  const ren = (obj) => { if (obj && old in obj) { const out = {}; for (const [k, v] of Object.entries(obj)) out[k === old ? nu : k] = v; return out; } return obj; };
+  r.lights = ren(r.lights);
+  r.timeline = r.timeline.map(ren);
+  if (r.presets) for (const k of Object.keys(r.presets)) r.presets[k] = ren(r.presets[k]);
+  if (r.wake?.start) r.wake.start = ren(r.wake.start);
+  if (r.wake?.order) r.wake.order = r.wake.order.map((x) => (x === old ? nu : x));
+  for (const lad of Object.values(r.ladders || {}))
+    for (const side of ["up", "down"])
+      if (lad?.[side]) lad[side] = lad[side].map((it) => (isInline(it) ? ren(it) : it));
+}
+
+// ------------------------------------------------------------------ presets
+function pickerHtml() {
+  const tl = room().timeline, ps = presetNames();
+  const cur = S.selPreset ? "p:" + S.selPreset : "k:" + S.sel;
+  const rs = inlineSteps(), curR = S.selRung ? `r:${S.selRung.lad}/${S.selRung.side}/${S.selRung.i}` : null;
+  return `<select id="kfPick"><optgroup label="Keyframes">${tl.map((k, i) => `<option value="k:${i}" ${cur === "k:" + i && !curR ? "selected" : ""}>${esc(k.name)}</option>`).join("")}</optgroup>`
+    + `<optgroup label="Presets">${ps.map((n) => `<option value="p:${esc(n)}" ${cur === "p:" + n ? "selected" : ""}>${esc(n)}</option>`).join("")}</optgroup>`
+    + (rs.length ? `<optgroup label="Dimmer steps">${rs.map((x) => `<option value="r:${esc(x.key)}" ${curR === "r:" + x.key ? "selected" : ""}>${esc(x.lad)} ${x.side === "up" ? "↑" : "↓"} ${esc(x.name)}</option>`).join("")}</optgroup>` : "")
+    + `</select>`;
+}
+function wirePicker() {
+  $("kfPick").onchange = (e) => {
+    const v = e.target.value;
+    S.selRung = null;
+    if (v.startsWith("r:")) { const [lad, side, i] = v.slice(2).split("/"); S.selPreset = null; S.selRung = { lad, side, i: +i }; }
+    else if (v.startsWith("p:")) S.selPreset = v.slice(2);
+    else { S.sel = +v.slice(2); S.selPreset = null; }
+    renderPanels(); drawTimeline();
+  };
+}
+function ladderRefs(name) {
+  const refs = [];
+  for (const [ln, lad] of Object.entries(room().ladders || {}))
+    for (const side of ["up", "down"])
+      if ((lad?.[side] || []).some((it) => stepRef(it) === name)) refs.push(`${ln} (${side})`);
+  return refs;
+}
+function renameLadderRefs(old, nu) {
+  for (const lad of Object.values(room().ladders || {}))
+    for (const side of ["up", "down"])
+      if (lad?.[side]) lad[side] = lad[side]
+        .map((it) => (stepRef(it) !== old ? it : nu === null ? null : typeof it === "string" ? nu : { ...it, step: nu }))
+        .filter((it) => it !== null);
+}
+function uniquePresetName(base) {
+  const taken = new Set([...presetNames(), ...room().timeline.map((k) => k.name)]);
+  let n = base, i = 2;
+  while (taken.has(n)) n = `${base} ${i++}`;
+  return n;
+}
+async function addPreset() {
+  // start from the state at the cursor, else from the selected keyframe
+  let state = null;
+  if (S.cursor != null) {
+    const st = await api("/api/state_at", { room: S.room, body: room(), date: S.date, minute: S.cursor }).catch(() => null);
+    if (st) state = Object.fromEntries(Object.entries(st.state).map(([l, t]) => [l, roundTarget(t)]));
+  }
+  if (!state) {
+    const kf = room().timeline[S.sel];
+    state = Object.fromEntries(lampKeys().map((l) => [l, clone(kf[l] ?? "off")]));
+  }
+  pushUndo();
+  const name = uniquePresetName(S.cursor != null ? `Preset ${hhmm(S.cursor)}` : `${room().timeline[S.sel].name} (preset)`);
+  room().presets = room().presets || {};
+  room().presets[name] = state;
+  S.selRung = null; S.selPreset = name;
+  changed(); drawTimeline();
+}
+function renderPreset() {
+  const el = $("kfPanel"), name = S.selPreset, pr = room().presets[name];
+  const refs = ladderRefs(name);
+  el.innerHTML = `
+    <h2>Preset ${pickerHtml()}
+      <span class="grow"></span>
+      <button id="pDup">Duplicate</button><button id="pDel" class="danger">Delete</button></h2>
+    <div class="row"><label>Name</label><input type="text" id="pName" value="${esc(name)}"></div>
+    <div class="row"><label>Dimmer</label><span class="small ${refs.length ? "" : "muted"}">${refs.length ? "step of ladders " + refs.map(esc).join(", ") : "not used by any ladder"}</span></div>
+    <div class="row small muted" style="margin-top:-4px">A preset has no time and no transition: it applies as is (from the room's menu in HA, or as a dimmer step). Lamps not listed are off.</div>
+    <table class="lamps" id="lampTable"></table>`;
+  wirePicker();
+  $("pName").onchange = (e) => {
+    const v = e.target.value.trim();
+    if (!v || v === name) { e.target.value = name; return; }
+    if (presetNames().includes(v) || room().timeline.some((k) => k.name === v)) { alert("Name already used (preset or keyframe)"); e.target.value = name; return; }
+    pushUndo();
+    const out = {};
+    for (const [k, val] of Object.entries(room().presets)) out[k === name ? v : k] = val;  // keep order
+    room().presets = out;
+    renameLadderRefs(name, v);
+    S.selRung = null; S.selPreset = v;
+    changed(); drawTimeline();
+  };
+  $("pDup").onclick = () => {
+    pushUndo();
+    const v = uniquePresetName(name + " (copy)");
+    room().presets[v] = clone(pr);
+    S.selRung = null; S.selPreset = v; changed(); drawTimeline();
+  };
+  $("pDel").onclick = () => {
+    const msg = refs.length
+      ? `"${name}" is a step of ladders ${refs.join(", ")}. Deleting it also removes it from them. Continue?`
+      : `Delete preset "${name}"?`;
+    if (!confirm(msg)) return;
+    pushUndo();
+    delete room().presets[name];
+    renameLadderRefs(name, null);
+    S.selRung = null; S.selPreset = null; changed(); drawTimeline();
+  };
+  renderLampTable(pr);
+}
+
+// ------------------------------------------------------------------ dimmer ladders
+// A room without `ladders` (or without `default`) gets the built-in default ladder.
+const BUILTIN_LADDER = { up: ["bright"], down: [{ step: "dim", span: 2 }] };
+const SPECIAL_STEPS = { dim: "every lit lamp at its minimum", bright: "every lit lamp at 100 %" };
+function ladderNames() {
+  const own = Object.keys(room().ladders || {});
+  return own.includes("default") ? own : ["default", ...own];
+}
+function ladderOf(name) {
+  const l = (room().ladders || {})[name];
+  return l ? { up: l.up || [], down: l.down || [] } : name === "default" ? BUILTIN_LADDER : { up: [], down: [] };
+}
+function ownLadder(name) {  // the ladder as stored, created (from the built-in one for default) before an edit
+  const r = room();
+  r.ladders = r.ladders || {};
+  if (!r.ladders[name]) r.ladders[name] = clone(name === "default" ? BUILTIN_LADDER : { up: [], down: [] });
+  for (const side of ["up", "down"]) if (!Array.isArray(r.ladders[name][side])) r.ladders[name][side] = [];
+  return r.ladders[name];
+}
+// A step is a name (preset, keyframe, dim, bright), {step: name, span: n}, or an inline
+// {name, span?, lamp: target…}. `span`: presses from the previous step (default 1).
+const isInline = (it) => !!it && typeof it === "object" && !("step" in it);
+const stepRef = (it) => (typeof it === "string" ? it : it && "step" in it ? String(it.step) : null);
+const stepSpan = (it) => (it && typeof it === "object" && +it.span) || 1;
+const reach = (items) => items.reduce((n, it) => n + stepSpan(it), 0);
+const maxSteps = (side) => Math.max(0, ...ladderNames().map((n) => reach(ladderOf(n)[side])));
+const rungName = (it, i) => stepRef(it) ?? (it?.name || `#${i + 1}`);
+function rungObj(sel) {
+  const it = sel && ((room().ladders || {})[sel.lad]?.[sel.side] || [])[sel.i];
+  return isInline(it) ? it : null;
+}
+function setSpan(list, i, v) {
+  v = Math.max(0.5, Math.min(10, Math.round((+v || 1) * 2) / 2));
+  const it = list[i];
+  if (isInline(it)) { if (v === 1) delete it.span; else it.span = v; }
+  else { const name = stepRef(it); list[i] = v === 1 ? name : { step: name, span: v }; }
+}
+function inlineSteps() {
+  const out = [];
+  for (const [lad, l] of Object.entries(room().ladders || {}))
+    for (const side of ["up", "down"])
+      (l?.[side] || []).forEach((it, i) => { if (isInline(it)) out.push({ lad, side, i, key: `${lad}/${side}/${i}`, name: rungName(it, i) }); });
+  return out;
+}
+function levelText(lv) {
+  if (!lv) return "0";
+  const a = Math.abs(lv), whole = Math.floor(a);
+  return (lv > 0 ? "+" : "−") + (a % 1 ? (whole || "") + "½" : a);
+}
+function ladderSummary(name) {
+  const l = ladderOf(name), f = (xs) => xs.map((it, i) => esc(rungName(it, i)) + (stepSpan(it) !== 1 ? ` ×${stepSpan(it)}` : "")).join(" › ") || "—";
+  return `↑ ${f(l.up)} · ↓ ${f(l.down)}`;
+}
+const ladderUsers = (name) => room().timeline.filter((k) => (k.ladder || "default") === name).map((k) => k.name);
+
+function showLadWarn() {  // steps out of order (the room still loads)
+  const el = $("ladWarn"); if (!el) return;
+  const w = S.pv?.ladder_warnings || [];
+  el.textContent = w.length ? "⚠ Steps out of order:\n" + w.join("\n") : "";
+  el.style.whiteSpace = "pre-wrap";
+}
+
+function renderLadders() {
+  const box = $("ladders"); if (!box) return;
+  const r = room(), ps = presetNames(), kfs = r.timeline.map((k) => k.name);
+  const addSel = (lad, side) => `<select data-add="${esc(lad)}|${side}" title="Add a step at the end (the last one is the furthest from the timeline)">
+      <option value="">+ step…</option>
+      ${ps.length ? `<optgroup label="Presets">${ps.map((n) => `<option value="s:${esc(n)}">${esc(n)}</option>`).join("")}</optgroup>` : ""}
+      <optgroup label="Keyframes">${kfs.map((n) => `<option value="s:${esc(n)}">${esc(n)}</option>`).join("")}</optgroup>
+      <optgroup label="Special">${Object.entries(SPECIAL_STEPS).map(([k, v]) => `<option value="s:${k}">${k} (${v})</option>`).join("")}</optgroup>
+      <option value="new">New step from the timeline at ${hhmm(Math.floor(S.cursor ?? S.pv?.now ?? 720))}${S.level ? " (dimmer " + levelText(S.level) + ")" : ""}…</option></select>`;
+  const chips = (lad, side) => {
+    const items = ladderOf(lad)[side];
+    return items.map((it, i) => {
+      const inline = isInline(it), name = rungName(it, i), special = !inline && name in SPECIAL_STEPS;
+      const sel = inline && S.selRung && S.selRung.lad === lad && S.selRung.side === side && S.selRung.i === i;
+      const k = `${esc(lad)}|${side}|${i}`;
+      const tip = special ? SPECIAL_STEPS[name] : inline ? "Step written in the ladder: click to edit it" : ps.includes(name) ? "Preset: click to edit it" : "Keyframe: click to edit it";
+      return `<span class="chip${inline ? " inl" : ""}${special ? " spc" : ""}${sel ? " sel" : ""}" title="${esc(tip)}"><a data-open="${k}">${esc(name)}</a>`
+        + `<input type="number" class="span" data-span="${k}" min="0.5" max="10" step="0.5" value="${stepSpan(it)}" title="Presses to get here from the previous step (1 press = 2 half presses of the dimmer)">`
+        + `<button data-mv="${k}|-1" title="Closer to the timeline" ${i ? "" : "disabled"}>‹</button><button data-mv="${k}|1" title="Further" ${i < items.length - 1 ? "" : "disabled"}>›</button>`
+        + `<button data-rm="${k}" title="Remove this step">✕</button></span>`;
+    }).join('<span class="sep">›</span>') || '<span class="small muted">none</span>';
+  };
+  const reachTxt = (lad, side) => {
+    const n = reach(ladderOf(lad)[side]);
+    return n ? `<span class="small muted" title="Presses to the last step">(${side === "up" ? "+" : "−"}${n})</span>` : "";
+  };
+  box.innerHTML = `<h2 style="margin-top:14px">Dimmer ladders <span class="grow"></span><button id="ladAdd" title="A new ladder, for keyframes that need their own dimmer steps">+ Ladder</button></h2>
+    <div class="small muted">Each dimmer press moves half a step. <b>Up</b> lists the steps above the timeline, closest first; <b>down</b> the steps below. Each keyframe picks its ladder (Dimmer row). Steps should get brighter going up: a step up that only dims gets a warning below. Check steps that swap lamps in the Dimmer view.</div>
+    <div id="ladWarn" class="warnbox"></div>
+    ${ladderNames().map((lad) => {
+      const own = !!(r.ladders || {})[lad], users = ladderUsers(lad);
+      return `<div class="lad">
+        <div class="row">${lad === "default" ? "<b>default</b>" : `<input type="text" value="${esc(lad)}" data-ren="${esc(lad)}" title="Ladder name" style="width:9em">`}
+          <span class="small muted">${users.length ? "used by " + users.map(esc).join(", ") : "not used by any keyframe"}${lad === "default" && !own ? " · built-in" : ""}</span>
+          <span class="grow"></span>
+          ${lad === "default" ? (own ? `<button data-reset="1" class="small" title="Back to the built-in ladder: up bright, down dim">↺ built-in</button>` : "") : `<button data-del="${esc(lad)}" class="danger small" title="Delete this ladder">✕</button>`}</div>
+        <div class="row"><label>↑ Up</label>${chips(lad, "up")} ${reachTxt(lad, "up")} ${addSel(lad, "up")}</div>
+        <div class="row"><label>↓ Down</label>${chips(lad, "down")} ${reachTxt(lad, "down")} ${addSel(lad, "down")}</div></div>`;
+    }).join("")}`;
+  showLadWarn();
+
+  const sel = rungObj(S.selRung);
+  const keepSel = () => {  // indices move: follow the selected inline step by identity
+    if (!sel) return;
+    for (const x of inlineSteps()) if (rungObj(x) === sel) { S.selRung = { lad: x.lad, side: x.side, i: x.i }; return; }
+    S.selRung = null;
+  };
+  const parse = (k) => { const [lad, side, i] = k.split("|"); return { lad, side, i: +i }; };
+  box.querySelector("#ladAdd").onclick = () => {
+    let name = prompt("Name of the new ladder (e.g. movie, night):", "");
+    if (name == null) return;
+    name = name.trim();
+    if (!name) return;
+    if (ladderNames().includes(name)) return alert("A ladder with that name exists.");
+    pushUndo(); ownLadder(name); changed();
+  };
+  box.querySelectorAll("[data-ren]").forEach((inp) => inp.onchange = () => {
+    const old = inp.dataset.ren, nu = inp.value.trim();
+    if (!nu || nu === old || nu === "default" || ladderNames().includes(nu)) { if (nu !== old) alert("Empty or already used name"); inp.value = old; return; }
+    pushUndo();
+    const out = {};
+    for (const [k, v] of Object.entries(r.ladders)) out[k === old ? nu : k] = v;  // keep order
+    r.ladders = out;
+    for (const k of r.timeline) if (k.ladder === old) k.ladder = nu;
+    if (S.selRung?.lad === old) S.selRung.lad = nu;
+    changed();
+  });
+  box.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
+    const lad = b.dataset.del, users = ladderUsers(lad);
+    if (!confirm(`Delete ladder "${lad}"?` + (users.length ? ` ${users.join(", ")} will use the default ladder.` : ""))) return;
+    pushUndo();
+    delete r.ladders[lad];
+    for (const k of r.timeline) if (k.ladder === lad) delete k.ladder;
+    if (!Object.keys(r.ladders).length) delete r.ladders;
+    if (S.selRung?.lad === lad) S.selRung = null;
+    changed();
+  });
+  box.querySelectorAll("[data-reset]").forEach((b) => b.onclick = () => {
+    if (!confirm("Put the default ladder back to the built-in one (up: bright, down: dim)?")) return;
+    pushUndo();
+    delete r.ladders.default;
+    if (!Object.keys(r.ladders).length) delete r.ladders;
+    if (S.selRung?.lad === "default") S.selRung = null;
+    changed();
+  });
+  box.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => {
+    const [lad, side, i, dir] = b.dataset.mv.split("|"), a = +i, z = a + +dir;
+    pushUndo();
+    const list = ownLadder(lad)[side];
+    [list[a], list[z]] = [list[z], list[a]];
+    keepSel(); changed();
+  });
+  box.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => {
+    const { lad, side, i } = parse(b.dataset.rm);
+    pushUndo();
+    ownLadder(lad)[side].splice(i, 1);
+    keepSel(); changed();
+  });
+  box.querySelectorAll("[data-span]").forEach((inp) => inp.onchange = () => {
+    const { lad, side, i } = parse(inp.dataset.span);
+    pushUndo(); setSpan(ownLadder(lad)[side], i, inp.value); keepSel(); changed();
+  });
+  box.querySelectorAll("[data-open]").forEach((a) => a.onclick = () => {
+    const { lad, side, i } = parse(a.dataset.open), it = ladderOf(lad)[side][i], name = stepRef(it);
+    if (isInline(it)) { S.selPreset = null; S.selRung = { lad, side, i }; S.liveSrc = "rung"; }
+    else if (ps.includes(name)) { S.selRung = null; S.selPreset = name; S.liveSrc = "preset"; }
+    else if (kfs.includes(name)) { S.selRung = null; S.selPreset = null; S.sel = kfs.indexOf(name); S.liveSrc = "cursor"; }
+    else return;
+    renderPanels(); drawTimeline(); liveRequest();
+    $("kfPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  box.querySelectorAll("[data-add]").forEach((s) => s.onchange = async () => {
+    const [lad, side] = s.dataset.add.split("|"), v = s.value;
+    if (!v) return;
+    if (v === "new") {
+      const minute = S.cursor ?? S.pv?.now ?? 720;
+      const st = await api("/api/state_at", { room: S.room, body: room(), date: S.date, minute, level: S.level }).catch((e) => { $("err").textContent = e.message; });
+      if (!st) { s.value = ""; return; }
+      const step = { name: `Step ${hhmm(Math.floor(minute))}` };
+      for (const [l, t] of Object.entries(st.state)) if (t !== "off") step[l] = roundTarget(t);  // unlisted lamps are off
+      pushUndo();
+      const list = ownLadder(lad)[side];
+      list.push(step);
+      S.selPreset = null; S.selRung = { lad, side, i: list.length - 1 }; S.liveSrc = "rung";
+    } else {
+      pushUndo();
+      ownLadder(lad)[side].push(v.slice(2));
+      keepSel();
+    }
+    changed();
+  });
+}
+
+function renderRung() {
+  const el = $("kfPanel"), at = S.selRung, step = rungObj(at);
+  el.innerHTML = `
+    <h2>Dimmer step ${pickerHtml()}
+      <span class="grow"></span>
+      <button id="rToPreset" title="Turn it into a named preset (usable elsewhere too)">Make preset</button><button id="rDel" class="danger">Remove</button></h2>
+    <div class="row"><label>Name</label><input type="text" id="rName" value="${esc(step.name || "")}"></div>
+    <div class="row"><label>Ladder</label><span class="small">${esc(at.lad)} · ${at.side === "up" ? "↑ up" : "↓ down"}, step ${at.i + 1} of ${ladderOf(at.lad)[at.side].length}</span></div>
+    <div class="row"><label>Presses</label><input type="number" id="rSpan" min="0.5" max="10" step="0.5" value="${stepSpan(step)}"> <span class="small muted">from the previous step · reached at ${at.side === "up" ? "+" : "−"}${reach(ladderOf(at.lad)[at.side].slice(0, at.i + 1))}</span></div>
+    <div class="row small muted" style="margin-top:-4px">A step written inside the ladder, with no time. One dimmer press moves ½. Lamps not listed are off.</div>
+    <table class="lamps" id="lampTable"></table>`;
+  wirePicker();
+  $("rName").onchange = (e) => {
+    const v = e.target.value.trim();
+    if (!v) { e.target.value = step.name || ""; return; }
+    pushUndo(); step.name = v; changed(); drawTimeline();
+  };
+  $("rSpan").onchange = (e) => { pushUndo(); setSpan(ownLadder(at.lad)[at.side], at.i, e.target.value); changed(); };
+  $("rDel").onclick = () => {
+    if (!confirm(`Remove step "${step.name || ""}" from ladder ${at.lad}?`)) return;
+    pushUndo(); ownLadder(at.lad)[at.side].splice(at.i, 1); S.selRung = null; changed(); drawTimeline();
+  };
+  $("rToPreset").onclick = () => {
+    pushUndo();
+    const name = uniquePresetName(step.name || "Step");
+    const { name: _n, span, ...lamps } = step;
+    room().presets = room().presets || {};
+    room().presets[name] = Object.fromEntries(lampKeys().map((l) => [l, lamps[l] ?? "off"]));
+    ownLadder(at.lad)[at.side][at.i] = span && span !== 1 ? { step: name, span } : name;
+    S.selRung = null; S.selPreset = name; S.liveSrc = "preset";
+    changed(); drawTimeline();
+  };
+  renderLampTable(step);
+}
+
+// ------------------------------------------------------------------ playback
+let raf = null, lastT = 0;
+function startPlay() {
+  if (S.playing) return;
+  S.playing = true;
+  if (S.cursor == null) S.cursor = S.pv?.now ?? 0;
+  S.liveSrc = "cursor";
+  $("play").textContent = "⏸ Pause";
+  lastT = performance.now();
+  const step = (t) => {
+    if (!S.playing) return;
+    const dt = Math.min(0.1, (t - lastT) / 1000);  // s; capped so a hidden tab doesn't jump
+    lastT = t;
+    setCursor(S.cursor + dt * Math.max(1, Number($("speed").value) || 60));
+    raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+  updateCursorBits();
+}
+function stopPlay() {
+  if (!S.playing) return;
+  S.playing = false;
+  cancelAnimationFrame(raf);
+  $("play").textContent = "▶ Play";
+  S.cursor = Math.round(S.cursor);
+  updateCursorBits();
+  liveRequest();
+}
+
+// ------------------------------------------------------------------ show in the real room
+// One request in flight, the latest state queued behind it. While playing, at most one
+// update a second with a 1 s transition, so the lamps glide instead of stepping.
+let liveBusy = false, livePending = false, liveLast = 0, liveTimer = null;
+function liveStatus(msg, err = false) { const el = $("liveStatus"); el.textContent = msg; el.className = "small " + (err ? "err" : "muted"); }
+function liveRequest() {
+  if (!S.live) return;
+  if (liveBusy) { livePending = true; return; }
+  const gap = S.playing ? 1000 : 250;
+  const wait = liveLast + gap - performance.now();
+  if (wait > 0) { clearTimeout(liveTimer); liveTimer = setTimeout(liveRequest, wait); return; }
+  const preset = S.liveSrc === "preset" && S.selPreset ? S.selPreset : null;
+  const rung = S.liveSrc === "rung" ? rungObj(S.selRung) : null;
+  if (!preset && !rung && S.cursor == null) S.cursor = S.pv?.now ?? 720;
+  const body = { room: S.room, body: room(), date: S.date, transition: S.playing ? 1 : 0.6 };
+  let what;
+  if (rung) { body.state = rung; what = `step ${rung.name || ""}`; }
+  else if (preset) { body.preset = preset; what = preset; }
+  else { body.minute = S.cursor; body.level = S.level; what = hhmm(Math.floor(body.minute)) + (S.level ? `, dimmer ${levelText(S.level)}` : ""); }
+  liveBusy = true; livePending = false; liveLast = performance.now();
+  api("/api/live", body)
+    .then(() => liveStatus(`${S.names[S.room] || S.room}: ${what}`))
+    .catch((e) => { liveStatus(e.message, true); if (!S.playing) setLive(false, { end: false }); })
+    .finally(() => { liveBusy = false; if (livePending) liveRequest(); });
+}
+async function setLive(on, { end = true } = {}) {
+  if (on === S.live) return;
+  S.live = on;
+  $("live").classList.toggle("on", on);
+  $("live").textContent = on ? "■ Stop showing" : "● Show in room";
+  if (on) { if (S.cursor == null) setCursor(S.pv?.now ?? 720, { live: false }); liveStatus("…"); liveRequest(); return; }
+  clearTimeout(liveTimer);
+  if (!end) return;
+  const key = S.room;
+  try { await api("/api/live_end", { room: key }); liveStatus("lamps back to the room's mode"); }
+  catch (e) { liveStatus(e.message, true); }
+}
+
+// ------------------------------------------------------------------ wiring
+function setDate(d) {
+  const today = isoDate(new Date());
+  S.date = d && d !== today ? d : null;
+  $("date").value = S.date || today;
+  refreshPreview(); renderKf();
+}
+$("date").onchange = (e) => setDate(e.target.value);
+$("dToday").onclick = () => setDate(null);
+$("dDec").onclick = () => setDate(`${new Date().getFullYear()}-12-21`);
+$("dJun").onclick = () => setDate(`${new Date().getFullYear()}-06-21`);
+const shift = (n) => { const d = new Date((S.date || isoDate(new Date())) + "T12:00"); d.setDate(d.getDate() + n); setDate(isoDate(d)); };
+$("dPrev").onclick = () => shift(-1);
+$("dNext").onclick = () => shift(1);
+$("addKf").onclick = addKeyframe;
+$("play").onclick = () => (S.playing ? stopPlay() : startPlay());
+$("level").oninput = (e) => setLevel(e.target.value);
+function setDimView(on) {
+  S.dimView = on;
+  $("dimView").classList.toggle("on", on);
+  try { localStorage.setItem("ambianceDimView", on ? "1" : ""); } catch (_) { /* private mode */ }
+  if (S.pv) drawTimeline();
+}
+$("dimView").onclick = () => setDimView(!S.dimView);
+try { setDimView(localStorage.getItem("ambianceDimView") === "1"); } catch (_) { /* default: hidden */ }
+$("lvDown").onclick = () => setLevel(S.level - 0.5);
+$("lvUp").onclick = () => setLevel(S.level + 0.5);
+// Playback speed: slider and box stay in sync; remembered in this browser.
+function setSpeed(v, from) {
+  v = Math.max(1, Math.min(240, Math.round(Number(v) || 60)));
+  if (from !== "box") $("speed").value = v;
+  if (from !== "slider") $("speedR").value = Math.min(120, v);
+  try { localStorage.setItem("ambianceSpeed", v); } catch (_) { /* private mode */ }
+}
+$("speedR").oninput = (e) => setSpeed(e.target.value, "slider");
+$("speed").oninput = (e) => { if (e.target.value !== "") setSpeed(e.target.value, "box"); };
+$("speed").onchange = (e) => setSpeed(e.target.value);
+try { setSpeed(localStorage.getItem("ambianceSpeed") || 60); } catch (_) { setSpeed(60); }
+$("live").onclick = () => setLive(!S.live);
+window.addEventListener("pagehide", () => {
+  if (S.live) api("/api/live_end", { room: S.room }).catch(() => {});  // the parent's connection outlives this page
+});
+$("save").onclick = save;
+$("undo").onclick = () => {
+  if (!S.undo.length) return;
+  S.cfg = JSON.parse(S.undo.pop()); S.dirty = true; updateStatus(); refreshPreview(); renderPanels();
+};
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "z" && !["INPUT", "SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); $("undo").click(); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(); }
+  if ((e.key === "[" || e.key === "]") && !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+    e.preventDefault(); setLevel(S.level + (e.key === "]" ? 0.5 : -0.5));
+  }
+  if (e.key === " " && !["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(document.activeElement.tagName)) {
+    e.preventDefault(); S.playing ? stopPlay() : startPlay();
+  }
+});
+window.addEventListener("beforeunload", (e) => { if (S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+$("date").value = isoDate(new Date());
+load().catch((e) => { $("err").textContent = "Loading: " + e.message; });
+</script>
+</body>
+</html>

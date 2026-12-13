@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Moving from Alarmo to Vigie | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Moving from Alarmo to Vigie" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/migrating-from-alarmo/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/migrating-from-alarmo/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Moving from Alarmo to Vigie" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Moving from Alarmo to Vigie","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/migrating-from-alarmo/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
+                
+                <li class="active"><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Moving from Alarmo to Vigie</h1>
+            <p>Vigie is a complete alarm panel (<code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>): it does not sit on top of Alarmo, and the two should not run together. This guide moves an Alarmo setup over. Plan for one restart, and keep Alarmo installed until Vigie has been armed and disarmed once.</p>
+
+<h2 id="what-maps-to-what">What maps to what</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Alarmo</th>
+      <th>Vigie (its configuration)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Modes: away, home / night, vacation</td>
+      <td><code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_night</code> (Vigie’s night mode: someone is home), <code class="language-plaintext highlighter-rouge">armed_vacation</code>. There is no <code class="language-plaintext highlighter-rouge">armed_home</code> and no custom mode: an Alarmo “home” setup becomes <code class="language-plaintext highlighter-rouge">armed_night</code>.</td>
+    </tr>
+    <tr>
+      <td>Exit time per mode</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.exit: {away, night, vacation}</code> (seconds; defaults 90 / 0 / 90)</td>
+    </tr>
+    <tr>
+      <td>Entry time</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.entry</code> (default 120 s). Only a door with <code class="language-plaintext highlighter-rouge">main: true</code> gets the countdown when away; any other contact triggers at once. At night every contact gets the countdown.</td>
+    </tr>
+    <tr>
+      <td>Trigger time, then back to armed</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.trigger_time</code> (default 1800 s); Vigie always returns to the armed mode</td>
+    </tr>
+    <tr>
+      <td>Sensors</td>
+      <td>Every contact of every zone is an alarm sensor in every mode. A zone’s presence sensors (<code class="language-plaintext highlighter-rouge">sensors:</code>) count only away and on vacation, according to their <code class="language-plaintext highlighter-rouge">check:</code></td>
+    </tr>
+    <tr>
+      <td>Sensor groups, “use exit delay”, “allow open”</td>
+      <td>No equivalent. A contact still open when the exit delay ends is bypassed (you are notified); if it opens again later it is a sensor again</td>
+    </tr>
+    <tr>
+      <td>Users and their codes</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.codes: [{name, code}]</code>, codes in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (4 to 8 digits). Alarmo stores its codes hashed: type them again</td>
+    </tr>
+    <tr>
+      <td>A guest’s code</td>
+      <td><code class="language-plaintext highlighter-rouge">{name: Guest, code: !secret guest_code, visitor: true}</code>: « disarm » with it starts a visit (the house records, nothing rings) instead of disarming</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code_arm_required</code></td>
+      <td>Arming never needs a code with Vigie; disarming and changing mode do</td>
+    </tr>
+    <tr>
+      <td>Its notifications and actions</td>
+      <td>Built in (<code class="language-plaintext highlighter-rouge">notify.targets</code>): countdown, alarm, bypassed sensors, wrong codes. Remove Alarmo’s notification automations</td>
+    </tr>
+    <tr>
+      <td>MQTT keypads</td>
+      <td>Not supported. Use HA’s alarm panel card, or call <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_disarm</code> on <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> from your own automation</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="steps">Steps</h2>
+
+<ol>
+  <li><strong>Plan the configuration</strong>, to write in <strong>Vigie tools › Settings › YAML</strong> at step 2 (start from the minimal example in the <a href="/ha/vigie/#quick-start">README</a>):
+    <ul>
+      <li>one zone per room, with its contacts (the entrance door <code class="language-plaintext highlighter-rouge">main: true</code>), sirens and speakers;</li>
+      <li><code class="language-plaintext highlighter-rouge">alarm:</code> with your delays and codes;</li>
+      <li><code class="language-plaintext highlighter-rouge">arming.residents</code> and <code class="language-plaintext highlighter-rouge">night.at</code> if you used automations to arm Alarmo by presence or by time: Vigie does both itself.</li>
+    </ul>
+  </li>
+  <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong> and restart. Fix any error the persistent notification reports there: Vigie starts only on a configuration it accepts.</li>
+  <li><strong>Replace the entity everywhere:</strong> <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarmo</code> (or your area’s entity) → <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, in dashboards, automations, scripts and voice assistants. Replace <code class="language-plaintext highlighter-rouge">alarmo-card</code> with HA’s <code class="language-plaintext highlighter-rouge">alarm-panel</code> card or a tile card.
+    <ul>
+      <li>Automations that called <code class="language-plaintext highlighter-rouge">alarmo.arm</code> with <code class="language-plaintext highlighter-rouge">force</code> or <code class="language-plaintext highlighter-rouge">skip_delay</code> use the standard <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_arm_away</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_night</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_vacation</code>.</li>
+      <li>Automations that read Alarmo’s attributes: Vigie’s entity has <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">delay</code>, <code class="language-plaintext highlighter-rouge">open_sensors</code>, <code class="language-plaintext highlighter-rouge">bypassed_sensors</code> and <code class="language-plaintext highlighter-rouge">changed_by</code> too; <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_contacts_open</code> lists the open contacts before arming.</li>
+    </ul>
+  </li>
+  <li><strong>Test without noise.</strong> The sirens start muted (“Sounds” off in <strong>Vigie tools</strong>). Arm, open the main door, disarm with your code; then try a wrong code and a window. The journal in the <strong>Vigie</strong> panel shows each step.</li>
+  <li><strong>Remove Alarmo:</strong> delete its integration entry, then the files (HACS) and the <code class="language-plaintext highlighter-rouge">alarmo-card</code> resource. Turn <strong>Sounds</strong> on in Vigie tools.</li>
+</ol>
+
+<h2 id="google-assistant">Google Assistant</h2>
+
+<p>Do not expose <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> to Google. Add a <code class="language-plaintext highlighter-rouge">google_assistant:</code> section: Vigie then creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, on which “disarm” starts a visit and never disarms (<a href="/ha/vigie/setup/#google-assistant">setup</a>).</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/setup/"><small>Previous</small>Setup of external services</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/how-it-works/"><small>Next</small>How it works</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/migrating-from-alarmo.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

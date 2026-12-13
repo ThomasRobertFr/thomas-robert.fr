@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Developing Vigie | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Developing Vigie" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/development/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/development/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Developing Vigie" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Developing Vigie","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/development/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                
+                <li class="active"><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Developing Vigie</h1>
+            <p>How the code is laid out, how to check a change, and the conventions. <strong>Each module’s docstring explains how its part works</strong> (the camera queue, the capture, sirens, uploads, the purge…): read it before changing that part. What Vigie does, as a user sees it: <a href="/ha/vigie/how-it-works/">how it works</a>. For AI agents: <a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/AGENTS.md">AGENTS.md</a>, with which page to update for each kind of change.</p>
+
+<h2 id="the-pieces">The pieces</h2>
+
+<p>The engine has no Home Assistant code: events in, commands out. The HA layer feeds it, filters its commands, and runs them.</p>
+
+<pre><code class="language-mermaid">flowchart LR
+  IN["&lt;b&gt;Events&lt;/b&gt;&lt;br/&gt;arm and disarm requests · contacts · presence sensors&lt;br/&gt;camera pings · siren availability · internet&lt;br/&gt;lights · residents · visitors' phones&lt;br/&gt;night times · sun · notification buttons"] --&gt; E["&lt;b&gt;Engine&lt;/b&gt;&lt;br/&gt;core/engine.py"]
+  E --&gt; F["&lt;b&gt;Filters&lt;/b&gt;&lt;br/&gt;rehearsal · silent alarm and visits&lt;br/&gt;alert groups' gate · sounds off"]
+  MODE["&lt;b&gt;Modes&lt;/b&gt;&lt;br/&gt;panel · card · Google · WhatsApp"] --&gt; F
+  F --&gt; OUT["&lt;b&gt;Outputs&lt;/b&gt;&lt;br/&gt;speech · sirens · lights · blinds · LEDs · privacy&lt;br/&gt;capture, Drive during an incident&lt;br/&gt;vision model · notifications · WhatsApp"]
+  OUT -. "vision model verdicts" .-&gt; E
+</code></pre>
+
+<h2 id="where-things-are">Where things are</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Path</th>
+      <th>What it is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/</code></td>
+      <td><strong>Everything without Home Assistant</strong>, unit-tested. No <code class="language-plaintext highlighter-rouge">homeassistant</code> import is allowed here.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/config.py</code></td>
+      <td>The configuration → <code class="language-plaintext highlighter-rouge">Config</code> (one sub-object per section), every startup check, and each key’s help, unit and apply tier (<code class="language-plaintext highlighter-rouge">_opt</code>).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/engine.py</code></td>
+      <td>The state machine. <strong>The decisions are here.</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/commands.py</code>, <code class="language-plaintext highlighter-rouge">core/const.py</code></td>
+      <td>The commands (<code class="language-plaintext highlighter-rouge">Say</code>, <code class="language-plaintext highlighter-rouge">SirensOn</code>, <code class="language-plaintext highlighter-rouge">CheckCameras</code>…), the mute and silent-alarm splits; alarm states, timers, tags.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/prompts.py</code>, <code class="language-plaintext highlighter-rouge">core/summary.py</code></td>
+      <td>The vision model’s prompts, schemas and answers; the incident summary.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/capture_plan.py</code>, <code class="language-plaintext highlighter-rouge">core/capstore.py</code>, <code class="language-plaintext highlighter-rouge">core/camqueue.py</code>, <code class="language-plaintext highlighter-rouge">core/retention.py</code></td>
+      <td>The capture’s timing, its files and index, one camera’s request queue, how long things are kept.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/clients.py</code></td>
+      <td>The vision model’s and Google Drive’s HTTP clients.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/sessions.py</code>, <code class="language-plaintext highlighter-rouge">core/area.py</code></td>
+      <td>Arm sessions, event statuses, the panel’s glow; which zone timeline an event goes on.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/visit.py</code>, <code class="language-plaintext highlighter-rouge">core/presence.py</code>, <code class="language-plaintext highlighter-rouge">core/vacation.py</code>, <code class="language-plaintext highlighter-rouge">core/doors.py</code>, <code class="language-plaintext highlighter-rouge">core/recordings.py</code>, <code class="language-plaintext highlighter-rouge">core/whatsapp.py</code></td>
+      <td>The rules of each feature, apart from their HA side.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/schema.py</code></td>
+      <td>The configuration’s layout for the editor: sections and keys, from <code class="language-plaintext highlighter-rouge">config.py</code>’s declarations (plus the keys parsers read by hand).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/document.py</code></td>
+      <td>The configuration as a document: YAML in and out (<code class="language-plaintext highlighter-rouge">!secret</code> kept as references), the commented YAML, changes by path.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/settings.py</code></td>
+      <td>Applying a save’s live settings to the running Config.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">config_store.py</code>, <code class="language-plaintext highlighter-rouge">config_panel.py</code></td>
+      <td>The Store (<code class="language-plaintext highlighter-rouge">.storage/vigie.config</code>: revisions, history) and the editor’s websocket commands.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/setup.py</code></td>
+      <td>The tools panel’s Overview tab: each zone’s parts, what they do per mode (asked to a throwaway <code class="language-plaintext highlighter-rouge">Engine</code>, not restated), and the problems seen now. <code class="language-plaintext highlighter-rouge">panel.py</code> builds it from the saved configuration while a change waits for a restart.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/lang/</code></td>
+      <td>Every text, <code class="language-plaintext highlighter-rouge">FR</code> and <code class="language-plaintext highlighter-rouge">EN</code> with the same keys.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/page.py</code></td>
+      <td>Assembles the panel page from <code class="language-plaintext highlighter-rouge">www/panel.html</code>, <code class="language-plaintext highlighter-rouge">www/panel.css</code> and <code class="language-plaintext highlighter-rouge">www/js/*.js</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/panel_state.py</code></td>
+      <td>The panel’s <code class="language-plaintext highlighter-rouge">vigie/state</code> and <code class="language-plaintext highlighter-rouge">vigie/config</code> answers, built from plain data: <code class="language-plaintext highlighter-rouge">panel.py</code> and <code class="language-plaintext highlighter-rouge">config_panel.py</code> give them Home Assistant’s states, the UI demo its generated week’s.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">__init__.py</code>, <code class="language-plaintext highlighter-rouge">services.py</code></td>
+      <td>Setup and the services (all admin-only; their choices from <code class="language-plaintext highlighter-rouge">core/service_options.py</code>).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie.py</code></td>
+      <td>The <code class="language-plaintext highlighter-rouge">Vigie</code> class: start, stop, <code class="language-plaintext highlighter-rouge">handle()</code> (the filters) and <code class="language-plaintext highlighter-rouge">_execute()</code> (one branch per command).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">listeners.py</code>, <code class="language-plaintext highlighter-rouge">journal.py</code>, <code class="language-plaintext highlighter-rouge">sirens.py</code>, <code class="language-plaintext highlighter-rouge">leds.py</code>, <code class="language-plaintext highlighter-rouge">capture.py</code>, <code class="language-plaintext highlighter-rouge">cameras.py</code>, <code class="language-plaintext highlighter-rouge">cloud.py</code>, <code class="language-plaintext highlighter-rouge">incident.py</code>, <code class="language-plaintext highlighter-rouge">privacy.py</code>, <code class="language-plaintext highlighter-rouge">tts.py</code>, <code class="language-plaintext highlighter-rouge">doors.py</code>, <code class="language-plaintext highlighter-rouge">recordings.py</code>, <code class="language-plaintext highlighter-rouge">purge.py</code>, <code class="language-plaintext highlighter-rouge">whatsapp.py</code>, <code class="language-plaintext highlighter-rouge">household.py</code>, <code class="language-plaintext highlighter-rouge">vacation.py</code>, <code class="language-plaintext highlighter-rouge">card.py</code>, <code class="language-plaintext highlighter-rouge">drill.py</code>, <code class="language-plaintext highlighter-rouge">testing.py</code></td>
+      <td>One mixin of <code class="language-plaintext highlighter-rouge">Vigie</code> each, named after its topic.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">base.py</code></td>
+      <td>Typing only: the attributes and methods one mixin calls on another, for pyright.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.py</code>, <code class="language-plaintext highlighter-rouge">binary_sensor.py</code>, <code class="language-plaintext highlighter-rouge">sensor.py</code>, <code class="language-plaintext highlighter-rouge">switch.py</code></td>
+      <td>The entities: no polling, written at every Vigie update.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">panel.py</code>, <code class="language-plaintext highlighter-rouge">www/</code></td>
+      <td>The two sidebar panels and their websocket commands.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cards/vigie-cards.js</code></td>
+      <td>The dashboard cards, loaded on every dashboard by <code class="language-plaintext highlighter-rouge">__init__.py</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tools/vigie_ui/</code></td>
+      <td>The panel without Home Assistant, to work on it: see <a href="#working-on-the-panel">Working on the panel</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tests/vigie/</code></td>
+      <td>One test file per feature; <code class="language-plaintext highlighter-rouge">test_example_config.py</code> checks that <code class="language-plaintext highlighter-rouge">vigie.example.yaml</code> (repository root) is accepted. <code class="language-plaintext highlighter-rouge">test_optional_backends.py</code> runs a house with no camera, vision model, Drive or WhatsApp; <code class="language-plaintext highlighter-rouge">test_no_llm.py</code> one with cameras and no vision model.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="checking-a-change">Checking a change</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./tools/vigie_check.sh
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">tests/vigie/test_config_store.py</code> runs the configuration’s Store and editor commands inside a real Home Assistant; <code class="language-plaintext highlighter-rouge">vigie_check.sh</code> skips it. To run it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run <span class="nt">-p</span> 3.14 <span class="nt">--no-project</span> <span class="nt">--with</span> pytest-homeassistant-custom-component <span class="nt">--with</span> home-assistant-frontend <span class="nt">--with</span> pyyaml <span class="se">\</span>
+  <span class="nt">--with</span> mutagen <span class="nt">--with</span> ha-ffmpeg <span class="nt">--with</span> pymicro-vad <span class="nt">--with</span> pyspeex-noise <span class="nt">--with</span> numpy <span class="se">\</span>
+  pytest <span class="nt">-p</span> no:cacheprovider <span class="nt">-p</span> pytest_homeassistant_custom_component <span class="nt">-o</span> <span class="nv">asyncio_mode</span><span class="o">=</span>auto tests/vigie/test_config_store.py <span class="nt">-q</span>
+</code></pre></div></div>
+
+<p>It runs the unit tests, ruff and pyright (against Home Assistant from PyPI, <code class="language-plaintext highlighter-rouge">pyrightconfig.json</code>). <strong>All must pass with nothing reported</strong>: pyright’s 0 errors is the rule, not a goal. Then restart HA and check its log for <code class="language-plaintext highlighter-rouge">vigie</code> errors.</p>
+
+<h2 id="working-on-the-panel">Working on the panel</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run tools/vigie_ui/serve.py      <span class="c"># http://127.0.0.1:4014</span>
+</code></pre></div></div>
+
+<p>The real page (<code class="language-plaintext highlighter-rouge">www/</code>) in a fake Home Assistant (<code class="language-plaintext highlighter-rouge">tools/vigie_ui/web/fake_ha.js</code>), on a week of a demo house made
+by Vigie’s own engine: nights, away days with pets and false alarms, a visit, a garden watch, a break-in with a
+camera unplugged. <code class="language-plaintext highlighter-rouge">?moment=alarm</code> opens the week at the break-in’s alarm; <code class="language-plaintext highlighter-rouge">?view=tools</code>, Vigie tools. The page is
+assembled again at each load (edit <code class="language-plaintext highlighter-rouge">www/</code> and reload) and the week is generated again when <code class="language-plaintext highlighter-rouge">core/</code>, the
+generator or the house changes. Writes (settings, actions) stay in the page.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Path in <code class="language-plaintext highlighter-rouge">tools/vigie_ui/</code></th>
+      <th>What it is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">house/</code></td>
+      <td>The demo house: its Vigie configuration (<code class="language-plaintext highlighter-rouge">vigie.yaml</code>), its entities (<code class="language-plaintext highlighter-rouge">entities.yaml</code>: names, areas, devices, states at the start), its cameras’ pictures by hour (<code class="language-plaintext highlighter-rouge">pictures/&lt;zone&gt;/HH_i.jpg</code>, blurred).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sim.py</code>, <code class="language-plaintext highlighter-rouge">texts.py</code></td>
+      <td>The week’s script and its simulator: inputs fed to <code class="language-plaintext highlighter-rouge">core/engine.py</code> and <code class="language-plaintext highlighter-rouge">core/sessions.py</code> with a fake clock, the commands carried out as the HA layer would (camera events, vision model calls with Vigie’s prompts, journal lines, motion sensors). <code class="language-plaintext highlighter-rouge">texts.py</code>: what the vision model answers. <code class="language-plaintext highlighter-rouge">sim.keep()</code> keeps the week as it stood at a moment.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">generate.py</code></td>
+      <td>The week turned into what the panel asks, by <code class="language-plaintext highlighter-rouge">core/panel_state.py</code> and <code class="language-plaintext highlighter-rouge">core/setup.py</code>; only the running Vigie’s counters (requests, storage, uploads, WhatsApp) are made up.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">serve.py</code></td>
+      <td>The local server; <code class="language-plaintext highlighter-rouge">--out &lt;dir&gt;</code> writes the same as static files (a hosted demo).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">web/</code></td>
+      <td>The demo page (moment picker, light / dark switch), the fake Home Assistant, the demo clock.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">tests/vigie/test_ui_demo.py</code> generates the week and fails when the panel sends a message the fake Home Assistant
+doesn’t answer: a new websocket command or Home Assistant call in <code class="language-plaintext highlighter-rouge">www/js</code> needs its answer in <code class="language-plaintext highlighter-rouge">web/fake_ha.js</code>.</p>
+
+<h2 id="conventions">Conventions</h2>
+
+<ul>
+  <li><strong>Nothing about a particular house in the code.</strong> Zones, entities, wording and habits are in the configuration; the prompts’ defaults know nothing about any house.</li>
+  <li><strong>Logic goes in <code class="language-plaintext highlighter-rouge">core/</code></strong>, with a test. The HA side only translates events and runs commands.</li>
+  <li><strong>Entities</strong> set <code class="language-plaintext highlighter-rouge">_attr_*</code> values (in <code class="language-plaintext highlighter-rouge">VigieEntity._read()</code>, before each write), and never override HA’s cached properties (<code class="language-plaintext highlighter-rouge">is_on</code>, <code class="language-plaintext highlighter-rouge">native_value</code>, <code class="language-plaintext highlighter-rouge">available</code>…).</li>
+  <li><strong>State-change handlers</strong> take <code class="language-plaintext highlighter-rouge">Event[EventStateChangedData]</code>.</li>
+  <li><strong>Schemas</strong> use <code class="language-plaintext highlighter-rouge">probatio</code> (<code class="language-plaintext highlighter-rouge">import probatio as vol</code>): HA’s own voluptuous, which it also installs under the <code class="language-plaintext highlighter-rouge">voluptuous</code> name at runtime.</li>
+  <li><strong>A new setting:</strong> a field in its <code class="language-plaintext highlighter-rouge">core/config.py</code> section (unknown keys are refused) with its default, its <code class="language-plaintext highlighter-rouge">help</code> (the editor and the commented YAML show it) and <code class="language-plaintext highlighter-rouge">unit</code>, and a line in <a href="/ha/vigie/configuration/#other-settings">configuration.md</a>. A key read by a parser by hand is declared in <code class="language-plaintext highlighter-rouge">core/schema.py</code>; <code class="language-plaintext highlighter-rouge">tests/vigie/test_settings.py</code> checks the layout against the parsers. A list setting gets its item (a field, or a record’s fields) in <code class="language-plaintext highlighter-rouge">core/schema.py</code>’s <code class="language-plaintext highlighter-rouge">_ITEMS</code>, so the editor edits it item by item; a new key of a zone goes in <code class="language-plaintext highlighter-rouge">_ZONE</code> (<code class="language-plaintext highlighter-rouge">test_a_zone_has_every_key_its_parser_reads</code> checks it). Mark it <code class="language-plaintext highlighter-rouge">apply="live"</code> only after checking that every reader takes it from the running Config (<code class="language-plaintext highlighter-rouge">vigie.cfg</code>, <code class="language-plaintext highlighter-rouge">engine.cfg</code>), not a copy made at startup.</li>
+  <li><strong>A new command type</strong> is held back by the rehearsal by default (<code class="language-plaintext highlighter-rouge">core.DRILL_ALLOWED</code>).</li>
+  <li><strong>A new language:</strong> a dict per module in <code class="language-plaintext highlighter-rouge">core/lang/</code>, a word list in <code class="language-plaintext highlighter-rouge">core/lang/whatsapp.py</code>, its name in <code class="language-plaintext highlighter-rouge">prompts.LANGUAGES</code>. <code class="language-plaintext highlighter-rouge">tests/vigie/test_i18n.py</code> checks every key exists. Entity ids never depend on the language.</li>
+</ul>
+
+<h2 id="docs">Docs</h2>
+
+<ul>
+  <li>Images in <code class="language-plaintext highlighter-rouge">docs/images/</code> are linked relatively.</li>
+  <li>Don’t write settings’ values as numbers in a diagram: name the setting.</li>
+</ul>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/panel/"><small>Previous</small>The panel, cards, entities and services</a>
+                    
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/development.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

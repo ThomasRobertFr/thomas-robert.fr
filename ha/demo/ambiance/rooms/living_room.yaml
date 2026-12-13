@@ -1,0 +1,114 @@
+# Demo living room (custom_components/ambiance/docs/room-file.md)
+lights:
+  table_lamp: light.table_lamp
+  stairs_lamp: light.stairs_lamp
+  sofa_lamp: light.sofa_lamp
+  dragon_lamp: light.dragon_lamp
+  lava_lamp: light.lava_lamp
+  spots: light.living_room_spots
+  calendar: light.wall_calendar
+timeline:
+  - at: "00:00"
+    name: Night
+    ladder: night
+    fade: "02:00"
+    table_lamp: off
+    stairs_lamp: off
+    sofa_lamp: {b: 25, k: 2000}
+    dragon_lamp: off
+    lava_lamp: off
+    spots: off
+    calendar: off
+  - at: "07:00"
+    name: Morning
+    fade: "00:30"
+    table_lamp: off
+    stairs_lamp: off
+    sofa_lamp: {b: 65, k: 2700}
+    dragon_lamp: {b: 50, k: 2700}
+    lava_lamp: off
+    spots: off
+    calendar: {b: 33}
+  - at: "sunrise+01:00 in 08:30..10:00"
+    name: Day
+    ladder: day
+    fade: "00:20"
+    ease: ease-in
+    table_lamp: off
+    stairs_lamp: off
+    sofa_lamp: off
+    dragon_lamp: off
+    lava_lamp: off
+    spots: on
+    calendar: {b: 100}
+  - at: "sunset-00:30 in 16:30..18:00"
+    name: Late afternoon
+    ladder: day
+    fade: "01:30"
+    ease: ease-in
+    table_lamp: {b: 100, k: 2700}
+    stairs_lamp: {b: 100, k: 2700}
+    sofa_lamp: {b: 100, k: 3378}
+    dragon_lamp: {b: 80, k: 4718}
+    lava_lamp: off
+    spots: off
+    calendar: {b: 44}
+  - at: "sunset+00:30 in 18:00..20:00"
+    name: Evening
+    ladder: evening
+    table_lamp: {b: 100, effect: Aurora}
+    stairs_lamp: {b: 100, effect: Orange Blue Fade}
+    sofa_lamp: {b: 75, k: 3378}
+    dragon_lamp: {b: 76, k: 5181}
+    lava_lamp: on
+    spots: off
+    calendar: {b: 33}
+  - at: "22:00"
+    name: Late evening
+    ladder: evening
+    fade: "02:00"
+    table_lamp: {b: 85, effect: Aurora}
+    stairs_lamp: {b: 85, effect: Orange Blue Fade}
+    sofa_lamp: {b: 60, k: 3378}
+    dragon_lamp: {b: 61, k: 5181}
+    lava_lamp: on
+    spots: off
+    calendar: {b: 33}
+presets:
+  Full light:
+    table_lamp: {b: 100, k: 4000}
+    stairs_lamp: {b: 100, k: 4000}
+    sofa_lamp: {b: 100, k: 4000}
+    dragon_lamp: {b: 100, k: 4000}
+    spots: on
+    calendar: {b: 100}
+    lava_lamp: on
+  Movie:
+    table_lamp: {b: 20, effect: Aurora}
+    sofa_lamp: {b: 18, k: 2300}
+    dragon_lamp: {b: 10, k: 2300}
+    lava_lamp: on
+    calendar: {b: 11}
+ladders:
+  default:
+    up: [{step: Full light, span: 3}]
+    down:
+      - {name: Soft morning, span: 0.5, sofa_lamp: {b: 45, k: 2700}, dragon_lamp: {b: 35, k: 2700}, calendar: {b: 22}}
+      - {name: Morning minimum, span: 1.5, sofa_lamp: {b: 1, k: 2700}, dragon_lamp: {b: 1, k: 2700}, calendar: {b: 1}}
+  day:
+    up: [{step: Full light, span: 3}]
+    down:
+      - {name: Without spots, span: 0.5, table_lamp: {b: 85, k: 3500}, stairs_lamp: {b: 80, k: 3500}, sofa_lamp: {b: 90, k: 3500}, dragon_lamp: {b: 85, k: 3500}, calendar: {b: 89}}
+      - {name: Soft lamps, span: 0.5, table_lamp: {b: 45, k: 3200}, stairs_lamp: {b: 40, k: 3200}, sofa_lamp: {b: 50, k: 3200}, dragon_lamp: {b: 45, k: 3200}, calendar: {b: 56}}
+      - {name: Low lamps, span: 1, table_lamp: {b: 8, k: 2900}, stairs_lamp: off, sofa_lamp: {b: 12, k: 2900}, dragon_lamp: {b: 8, k: 2900}, calendar: {b: 11}}
+  evening:
+    up: [{step: Full light, span: 3}]
+    down:
+      - {step: Movie, span: 2}
+      - {name: Movie minimum, table_lamp: {b: 1, effect: Aurora}, sofa_lamp: {b: 1, k: 2300}, dragon_lamp: {b: 1, k: 2300}, lava_lamp: on, calendar: {b: 1}}
+  night:
+    up:
+      - {name: Passage light, sofa_lamp: {b: 30, k: 2400}, dragon_lamp: {b: 20, k: 2400}}
+      - {name: Light, sofa_lamp: {b: 70, k: 2700}, dragon_lamp: {b: 60, k: 2700}, table_lamp: {b: 50, effect: Aurora}}
+      - Full light
+    down: [{name: Night minimum, span: 2, sofa_lamp: {b: 1, k: 2000}}]

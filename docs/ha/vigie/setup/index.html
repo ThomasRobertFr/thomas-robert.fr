@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Setting up Vigie&#39;s external services | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Setting up Vigie’s external services" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/setup/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/setup/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Setting up Vigie’s external services" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Setting up Vigie’s external services","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/setup/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li class="active"><a href="/ha/vigie/setup/">Setup of external services</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Setting up Vigie's external services</h1>
+            <p>Vigie works without any of these. Each one adds a feature:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Adds</th>
+      <th>Cost</th>
+      <th>Section of the configuration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#gemini-vision-model">A vision LLM</a>: Gemini, or <a href="#an-openai-compatible-or-local-model">OpenAI-compatible / local</a></td>
+      <td>Checking camera detections before alarming, watching every camera during an alarm, incident summaries</td>
+      <td>Gemini: pay per use, about $0.08 per minute of alarm. Local: free</td>
+      <td><code class="language-plaintext highlighter-rouge">gemini:</code> or <code class="language-plaintext highlighter-rouge">openai:</code></td>
+    </tr>
+    <tr>
+      <td><a href="#google-drive-off-site-copies">Google Drive</a></td>
+      <td>An off-site copy of every picture from the countdown on, plus the 30 minutes before</td>
+      <td>Free (your Drive quota)</td>
+      <td><code class="language-plaintext highlighter-rouge">drive:</code></td>
+    </tr>
+    <tr>
+      <td><a href="#whatsapp-alert-groups-and-visitor-chats">WhatsApp</a></td>
+      <td>Alert groups (family, neighbours) with summaries and pictures, “stop” to disarm, visitor chats</td>
+      <td>Free, needs a second phone number</td>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp:</code></td>
+    </tr>
+    <tr>
+      <td><a href="#google-assistant">Google Assistant</a></td>
+      <td>“Hey Google, disarm the alarm” starts a visit</td>
+      <td>Free, needs HA’s Google Assistant integration</td>
+      <td><code class="language-plaintext highlighter-rouge">google_assistant:</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Secrets go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and are referenced with <code class="language-plaintext highlighter-rouge">!secret</code>. The sections below go in the configuration (<strong>Vigie tools › Settings</strong>: turn the section on in the form, or paste it in the YAML); they apply at the next restart.</p>
+
+<h2 id="gemini-vision-model">Gemini (vision model)</h2>
+
+<p>Vigie needs one vision model, from Gemini (below) or from any <a href="#an-openai-compatible-or-local-model">OpenAI-compatible API</a>. What follows holds for both.</p>
+
+<h3 id="what-it-changes">What it changes</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Without a vision model</th>
+      <th>With Gemini</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A camera’s person detection while armed away</td>
+      <td>Depends on the sensor’s <code class="language-plaintext highlighter-rouge">check:</code> (below)</td>
+      <td>Its pictures go to a fast model, then to a strong one if the first says “human” or is unsure. A confirmed person starts the alarm’s countdown.</td>
+    </tr>
+    <tr>
+      <td>During an alarm</td>
+      <td>The cameras’ own detections keep the sirens on</td>
+      <td>Also: every camera is checked every 10 s to 2 min (“person seen”, “changes seen” notifications)</td>
+    </tr>
+    <tr>
+      <td>Incident summaries</td>
+      <td>None</td>
+      <td>Every 2 min: what is happening and how likely a burglary is, with the key picture (also posted to WhatsApp alert groups)</td>
+    </tr>
+    <tr>
+      <td>Garden watch</td>
+      <td>Driven by the camera’s detections</td>
+      <td>A Gemini check of the garden every 30 s</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A zone sensor’s <code class="language-plaintext highlighter-rouge">check:</code> chooses what a detection does while armed:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">check:</code></th>
+      <th>While armed away (the garden: also at night)</th>
+      <th>Needs Gemini</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>LLM check, as above</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">trust</code></td>
+      <td>The detection is believed: the alarm’s countdown indoors, the garden watch outside. Cheap cameras’ detections fire on shadows, rain and pets, so expect false alarms.</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">record</code></td>
+      <td>Pictures and a notification, never an alarm</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">false</code> (default)</td>
+      <td>Only a mark on the zone’s timeline</td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>While the countdown or the alarm runs, a <code class="language-plaintext highlighter-rouge">kind: person</code> sensor is always trusted (it keeps the sirens on).</p>
+
+<h3 id="setting-it-up">Setting it up</h3>
+
+<ol>
+  <li>Create an API key at <a href="https://aistudio.google.com/apikey">Google AI Studio</a>. Use a paid tier: the free tier’s rate limits are too low for an alarm, and Google may use free-tier inputs (your pictures) to improve its models.</li>
+  <li>In <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">gemini_api_key</span><span class="pi">:</span> <span class="s2">"</span><span class="s">AIza..."</span>
+</code></pre></div>    </div>
+  </li>
+  <li>In the configuration:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">gemini</span><span class="pi">:</span>
+  <span class="na">api_key</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">gemini_api_key</span>
+  <span class="na">fast</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">gemini-3.5-flash-lite</span><span class="pi">]</span>      <span class="c1"># the person check's first opinion (cheap)</span>
+  <span class="na">strong</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">gemini-3.5-flash</span><span class="pi">]</span>         <span class="c1"># double checks, alarm checks, summaries</span>
+</code></pre></div>    </div>
+    <p>Each list is a fallback chain: if a model fails (quota, overload, timeout), the next one is tried.</p>
+  </li>
+  <li>Optional: tell Gemini about your home with <code class="language-plaintext highlighter-rouge">prompts.household</code> (who may come in, pets, the entry delay). It is used in the summaries.</li>
+  <li>Restart, then test from <strong>Vigie tools › Tests</strong>: under <strong>Do the cameras see?</strong>, “Ask the AI” on a camera’s row runs its person check, and on the <strong>All cameras</strong> row one real check of every camera. The result is in the journal, and every call is in <strong>Vigie tools › Monitoring › LLM calls</strong>.</li>
+</ol>
+
+<p>Today’s calls, tokens and errors per model are shown in <strong>Vigie tools › Monitoring</strong>.</p>
+
+<h3 id="an-openai-compatible-or-local-model">An OpenAI-compatible or local model</h3>
+
+<p>Instead of <code class="language-plaintext highlighter-rouge">gemini:</code>, an <code class="language-plaintext highlighter-rouge">openai:</code> section sends the same requests to any API that speaks OpenAI’s <code class="language-plaintext highlighter-rouge">chat/completions</code> with images and JSON-schema output: OpenAI itself, OpenRouter, or a model running at home with <a href="https://ollama.com/">Ollama</a> or vLLM. Use one section or the other, not both.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">openai</span><span class="pi">:</span>
+  <span class="na">url</span><span class="pi">:</span> <span class="s">http://192.168.1.20:11434/v1</span>   <span class="c1"># Ollama; default https://api.openai.com/v1</span>
+  <span class="na">api_key</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">openai_api_key</span>     <span class="c1"># leave out for a local server without a key</span>
+  <span class="na">fast</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">qwen3-vl</span><span class="pi">:</span><span class="nv">8b</span><span class="pi">]</span>                 <span class="c1"># the person check's first opinion</span>
+  <span class="na">strong</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">qwen3-vl</span><span class="pi">:</span><span class="nv">32b</span><span class="pi">]</span>              <span class="c1"># double checks, alarm checks, summaries</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>The model must see images and follow a JSON schema</strong> (<code class="language-plaintext highlighter-rouge">response_format: json_schema</code>). Most current vision models served by Ollama, vLLM, OpenAI and OpenRouter do. Vigie asks for temperature 0: a model that refuses it (some reasoning models do) fails every call, so pick a non-reasoning vision model and check its first calls.</li>
+  <li><strong>A local model keeps every picture at home</strong>, but it needs a GPU to answer in a few seconds: the camera checks give each call up to 30 s, the person check up to 40 s. When a model fails or is too slow, the next one of the chain is tried. When they all fail, a person check notifies you (“LLM unavailable”, with the photo) and <strong>does not set the alarm off</strong>, and a camera check during an alarm is skipped for that round. So an unreliable local server weakens the alarm.</li>
+  <li><strong>Test before you rely on it.</strong> Run <strong>Vigie tools › Tests › All cameras › Ask the AI</strong> and an alarm rehearsal, then read the answers in <strong>Vigie tools › Monitoring › LLM calls</strong>. A model that misses people or sees burglars in every shadow is worse than <code class="language-plaintext highlighter-rouge">check: trust</code>.</li>
+  <li>Chains can mix nothing: all models of the section go to the same <code class="language-plaintext highlighter-rouge">url</code>. To fall back from a local model to a cloud one, use a router that does it (OpenRouter, LiteLLM).</li>
+</ul>
+
+<h2 id="google-drive-off-site-copies">Google Drive (off-site copies)</h2>
+
+<p>From the start of a countdown until the alarm ends, every capture image goes to a Drive folder named after the incident (<code class="language-plaintext highlighter-rouge">incident_&lt;date&gt;_&lt;time&gt;</code>). So do the last 30 minutes before it (<code class="language-plaintext highlighter-rouge">drive.backfill</code>), as 5-minute archives. An <code class="language-plaintext highlighter-rouge">incident.html</code> report in the folder opens in a browser once the folder is downloaded. Nothing is uploaded outside an incident.</p>
+
+<p>Vigie uses an OAuth client of your own with the narrowest scope, <code class="language-plaintext highlighter-rouge">drive.file</code>. With it, Vigie only sees the files and folders it created. So <strong>Vigie’s root folder must be created through the API</strong> (step 5): a folder made in Drive’s web page is invisible to it.</p>
+
+<ol>
+  <li>In the <a href="https://console.cloud.google.com/">Google Cloud console</a>, create a project, then enable the <strong>Google Drive API</strong> (APIs &amp; Services › Library).</li>
+  <li><strong>OAuth consent screen:</strong> user type External, add yourself as a user, then <strong>publish the app</strong> (In production). In “Testing” mode, Google revokes the refresh token after 7 days and the uploads stop. An unverified app in production works for its owner; you’ll see a warning when you consent.</li>
+  <li><strong>Credentials › Create credentials › OAuth client ID:</strong> type Web application, authorised redirect URI <code class="language-plaintext highlighter-rouge">http://localhost</code>. Note the client ID and secret.</li>
+  <li><strong>Get a refresh token.</strong> Open this URL in a browser, with your client ID:
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://accounts.google.com/o/oauth2/v2/auth?client_id=CLIENT_ID&amp;redirect_uri=http://localhost&amp;response_type=code&amp;scope=https://www.googleapis.com/auth/drive.file&amp;access_type=offline&amp;prompt=consent
+</code></pre></div>    </div>
+    <p>Allow it. The browser then fails to load <code class="language-plaintext highlighter-rouge">http://localhost/?code=...</code>: copy the <code class="language-plaintext highlighter-rouge">code</code> from the address bar and exchange it:</p>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> https://oauth2.googleapis.com/token <span class="nt">-d</span> <span class="nv">client_id</span><span class="o">=</span>CLIENT_ID <span class="nt">-d</span> <span class="nv">client_secret</span><span class="o">=</span>CLIENT_SECRET <span class="nt">-d</span> <span class="nv">redirect_uri</span><span class="o">=</span>http://localhost <span class="nt">-d</span> <span class="nv">grant_type</span><span class="o">=</span>authorization_code <span class="nt">-d</span> <span class="nv">code</span><span class="o">=</span>CODE
+</code></pre></div>    </div>
+    <p>Save the answer’s <code class="language-plaintext highlighter-rouge">refresh_token</code> in <code class="language-plaintext highlighter-rouge">/config/drive-credentials.json</code>:</p>
+    <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CLIENT_ID"</span><span class="p">,</span><span class="w"> </span><span class="nl">"client_secret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CLIENT_SECRET"</span><span class="p">,</span><span class="w"> </span><span class="nl">"refresh_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REFRESH_TOKEN"</span><span class="p">,</span><span class="w">
+ </span><span class="nl">"token_uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://oauth2.googleapis.com/token"</span><span class="p">}</span><span class="w">
+</span></code></pre></div>    </div>
+    <p>Keep this file out of any backup you share or commit: it gives access to the folder.</p>
+  </li>
+  <li><strong>Create the alarm folder</strong> with the same credentials. Use the <code class="language-plaintext highlighter-rouge">access_token</code> from step 4’s answer, which is valid for an hour:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> https://www.googleapis.com/drive/v3/files <span class="nt">-H</span> <span class="s2">"Authorization: Bearer ACCESS_TOKEN"</span> <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="nt">-d</span> <span class="s1">'{"name": "Vigie", "mimeType": "application/vnd.google-apps.folder"}'</span>
+</code></pre></div>    </div>
+    <p>The answer’s <code class="language-plaintext highlighter-rouge">id</code> is the folder id.</p>
+  </li>
+  <li>In the configuration:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">drive</span><span class="pi">:</span>
+  <span class="na">credentials</span><span class="pi">:</span> <span class="s">/config/drive-credentials.json</span>
+  <span class="na">folder</span><span class="pi">:</span> <span class="s">FOLDER_ID</span>
+  <span class="na">backfill</span><span class="pi">:</span> <span class="m">1800</span>     <span class="c1"># s before the countdown sent with the incident (0: none)</span>
+  <span class="na">cleanup</span><span class="pi">:</span> <span class="kc">false</span>     <span class="c1"># true: incident folders go to Drive's bin after retention.keep (45 days)</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Restart, then run <strong>Vigie tools › Tests › All cameras › Drive upload</strong>: a small file appears in the folder’s <code class="language-plaintext highlighter-rouge">tests</code> sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.</li>
+</ol>
+
+<h2 id="whatsapp-alert-groups-and-visitor-chats">WhatsApp (alert groups and visitor chats)</h2>
+
+<p>Vigie talks on WhatsApp through <a href="https://waha.devlike.pro/">WAHA</a>, a self-hosted WhatsApp HTTP API linked to a WhatsApp account of its own, like WhatsApp Web.</p>
+
+<ul>
+  <li><strong>Alert groups</strong> (<code class="language-plaintext highlighter-rouge">alert_chats</code>): family, friends, neighbours. They are told when the alarm has been going off for 30 s while you’re away (<code class="language-plaintext highlighter-rouge">start_after</code>), then get every summary with its pictures. <strong>Anyone in the group can answer “stop” to disarm</strong> once they’ve been told. Nothing is posted at night, for a countdown, or while the sirens are muted (“Sounds” off).</li>
+  <li><strong>Visitor chats</strong> (<code class="language-plaintext highlighter-rouge">visitor_chats</code>): a cleaner, guests. “visit” (or “visit 2h”) starts a visit (only while armed), “end” ends it, “status” and “help” answer.</li>
+  <li><strong>Test chat</strong> (<code class="language-plaintext highlighter-rouge">test_chat</code>): your own chat with Vigie’s number. Every command works there, and it gets what the alert groups would have got while they are held (sounds off, a rehearsal).</li>
+</ul>
+
+<p>Being in a chat is the permission. Keep each group’s “only admins can add members” setting on. You’re notified of every command, with the sender’s name and the last digits of their number.</p>
+
+<p><strong>WAHA uses the WhatsApp Web protocol, which is unofficial.</strong> The account could be banned; the risk is low at this volume. Use a dedicated number, for example a landline or a cheap prepaid SIM registered in the WhatsApp Business app. The phone holding that account must open the app at least every ~14 days, or the linked devices (WAHA) are logged out. Vigie checks WAHA’s session daily and notifies you on your phone if it is down.</p>
+
+<ol>
+  <li><strong>Keys.</strong> Generate four random strings (<code class="language-plaintext highlighter-rouge">openssl rand -hex 24</code>) and put them in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">waha_api_key</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
+<span class="na">waha_dashboard_password</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
+<span class="na">waha_hmac_key</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
+<span class="na">vigie_whatsapp_webhook_id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>   <span class="c1"># the secret part of Vigie's webhook URL</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>Run WAHA</strong> where Home Assistant can reach it, with the GOWS engine. It has to post each message to Vigie’s webhook, signed with the HMAC key. With Docker:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">-d</span> <span class="nt">--name</span> waha <span class="nt">--restart</span> unless-stopped <span class="nt">-p</span> 3000:3000 <span class="nt">-v</span> waha-sessions:/app/.sessions <span class="nt">-e</span> <span class="nv">WHATSAPP_DEFAULT_ENGINE</span><span class="o">=</span>GOWS <span class="nt">-e</span> <span class="nv">WAHA_API_KEY</span><span class="o">=</span>API_KEY <span class="nt">-e</span> <span class="nv">WAHA_DASHBOARD_USERNAME</span><span class="o">=</span>admin <span class="nt">-e</span> <span class="nv">WAHA_DASHBOARD_PASSWORD</span><span class="o">=</span>DASHBOARD_PASSWORD <span class="nt">-e</span> <span class="nv">WHATSAPP_HOOK_URL</span><span class="o">=</span>http://HA_HOST:8123/api/webhook/WEBHOOK_ID <span class="nt">-e</span> <span class="nv">WHATSAPP_HOOK_EVENTS</span><span class="o">=</span>message <span class="nt">-e</span> <span class="nv">WHATSAPP_HOOK_HMAC_KEY</span><span class="o">=</span>HMAC_KEY devlikeapro/waha:gows
+</code></pre></div>    </div>
+    <p>On Home Assistant OS, run it as a local add-on with the same settings. Vigie’s webhook only accepts requests from the local network, so WAHA must reach HA directly, never through a public URL. Don’t expose port 3000 to the internet.</p>
+  </li>
+  <li><strong>Pair the account.</strong> Open WAHA’s dashboard (<code class="language-plaintext highlighter-rouge">http://WAHA_HOST:3000/dashboard</code>, user admin), start the <code class="language-plaintext highlighter-rouge">default</code> session and scan its QR code from the WhatsApp app of Vigie’s number (Linked devices).</li>
+  <li><strong>Chats.</strong> Create the groups from Vigie’s phone, with you and Vigie’s number in each. List their ids (<code class="language-plaintext highlighter-rouge">…@g.us</code>) in the dashboard, or with:
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-s</span> <span class="nt">-H</span> <span class="s2">"X-Api-Key: API_KEY"</span> http://WAHA_HOST:3000/api/default/groups
+</code></pre></div>    </div>
+    <p>Your own chat id is your number in international format without <code class="language-plaintext highlighter-rouge">+</code>, then <code class="language-plaintext highlighter-rouge">@c.us</code> (<code class="language-plaintext highlighter-rouge">33612345678@c.us</code>).</p>
+  </li>
+  <li>In the configuration:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">whatsapp</span><span class="pi">:</span>
+  <span class="na">url</span><span class="pi">:</span> <span class="s">http://WAHA_HOST:3000</span>
+  <span class="na">api_key</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">waha_api_key</span>
+  <span class="na">webhook_id</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">vigie_whatsapp_webhook_id</span>
+  <span class="na">hmac_key</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">waha_hmac_key</span>
+  <span class="na">alert_chats</span><span class="pi">:</span> <span class="pi">[</span><span class="kt">!secret</span> <span class="nv">whatsapp_alert_chat</span><span class="pi">]</span>
+  <span class="na">visitor_chats</span><span class="pi">:</span> <span class="pi">[</span><span class="kt">!secret</span> <span class="nv">whatsapp_visitor_chat</span><span class="pi">]</span>   <span class="c1"># optional</span>
+  <span class="na">test_chat</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">whatsapp_my_chat</span>               <span class="c1"># optional, recommended</span>
+  <span class="na">home</span><span class="pi">:</span> <span class="s2">"</span><span class="s">the</span><span class="nv"> </span><span class="s">Martins'"</span>    <span class="c1"># "The alarm at the Martins' has been going off…"</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Restart. Send “help” from your phone to Vigie’s number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). <strong>Vigie tools › Tests › Will I be told? › WhatsApp</strong> checks the connection and sends a test message to your test chat; under <strong>Advanced</strong>, another tests the visitor chats, and “Replay to my chat” sends what the alert groups would have got from a past alarm to your test chat.</li>
+</ol>
+
+<p>Command words follow <code class="language-plaintext highlighter-rouge">language</code> (English: disarm/stop, status, help, visit, end).</p>
+
+<h2 id="google-assistant">Google Assistant</h2>
+
+<p>With a <code class="language-plaintext highlighter-rouge">google_assistant:</code> section, Vigie creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, a mirror of the alarm (<code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>) meant to be exposed to Google instead of the alarm itself:</p>
+
+<ul>
+  <li>“Disarm the alarm”, with the PIN, <strong>starts a visit</strong>: it never disarms the alarm, doors and people are recorded and never set it off; it ends 20 min after the last movement.</li>
+  <li>“Arm the alarm” ends the visit (the house arms again after the exit delay).</li>
+</ul>
+
+<ol>
+  <li>Set up HA’s <a href="https://www.home-assistant.io/integrations/google_assistant/">Google Assistant integration</a> with a <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>, and expose <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code> (not <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>).</li>
+  <li>Put the PIN in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, use it for <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>, and name it in the configuration:
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">google_assistant</span><span class="pi">:</span>
+  <span class="na">pin_secret</span><span class="pi">:</span> <span class="s">google_alarm_pin</span>   <span class="c1"># the secrets.yaml key</span>
+</code></pre></div>    </div>
+    <p>Optional: add <code class="language-plaintext highlighter-rouge">{name: Google, google: true}</code> to <code class="language-plaintext highlighter-rouge">alarm.codes</code> so the journal names “Google” as who started the visit. That code works only through Google, never at the keypad.</p>
+  </li>
+  <li>Restart. To change the PIN later, edit it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.</li>
+</ol>
+
+<h2 id="the-visitor-card-optional">The visitor card (optional)</h2>
+
+<p><code class="language-plaintext highlighter-rouge">visitors: {card: true}</code> makes the HA event <code class="language-plaintext highlighter-rouge">vigie_nfc_visitor</code> start a visit. A phone left in the entrance can fire it when an NFC card is tapped, with an iOS Shortcuts or Android automation running the Home Assistant app’s “Fire event”. <strong>Anyone who can fire that event silences the house</strong>: any HA user, and anyone who can use that phone. You are notified each time.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/configuration/"><small>Previous</small>Configuration</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/migrating-from-alarmo/"><small>Next</small>Migrating from Alarmo</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/setup.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

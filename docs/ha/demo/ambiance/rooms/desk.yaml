@@ -1,0 +1,78 @@
+# Demo desk room (custom_components/ambiance/docs/room-file.md)
+lights:
+  ceiling: light.desk_ceiling
+  desk_lamp: light.desk_lamp
+  floor_lamp: light.desk_floor_lamp
+  dome: light.desk_dome
+timeline:
+  - at: "07:00"
+    name: Morning
+    fade: "00:30"
+    ceiling: {b: 70, k: 3000}
+    desk_lamp: {b: 70, k: 3500}
+    floor_lamp: on
+    dome: off
+  - at: "09:00"
+    name: Work
+    fade: "01:00"
+    ease: ease-in-out
+    ceiling: {b: 100, k: 3508}
+    desk_lamp: {b: 100, k: 4504}
+    floor_lamp: on
+    dome: off
+  - at: "sunset-00:30 in 16:30..18:30"
+    name: End of day
+    fade: full
+    ease: {b: linear, colour: ease-in}
+    ceiling: {b: 100, k: 3000}
+    desk_lamp: {b: 100, k: 3500}
+    floor_lamp: on
+    dome: off
+  - at: "19:00"
+    name: Evening
+    fade: "01:00"
+    ladder: evening
+    ease: ease-in-out
+    ceiling: {b: 100, k: 2202}
+    desk_lamp: {b: 100, k: 2202}
+    floor_lamp: off
+    dome: {b: 40, effect: Sunset Glow}
+  - at: "22:00"
+    name: Night
+    ladder: evening
+    fade: "01:00"
+    ease: ease-in
+    ceiling: {b: 20, k: 2202}
+    desk_lamp: {b: 20, k: 2202}
+    floor_lamp: off
+    dome: {b: 10, effect: Sunset Glow}
+presets:
+  Gaming day:
+    ceiling: {b: 100, k: 3508}
+    dome: {b: 40, effect: Mountain Forest}
+  Gaming evening:
+    ceiling: {b: 25, k: 2202}
+    dome: {b: 70, effect: Mountain Forest}
+  Video call:
+    ceiling: {b: 100, k: 4000}
+    desk_lamp: {b: 100, k: 4500}
+    floor_lamp: on
+  All on:
+    ceiling: {b: 100, k: 4000}
+    desk_lamp: {b: 100, k: 4500}
+    floor_lamp: on
+    dome: {b: 100, effect: Sunset Glow}
+ladders:
+  default:
+    up: [All on]
+    down:
+      - {name: Without floor lamp, ceiling: {b: 70, k: 3000}, desk_lamp: {b: 60, k: 3000}, floor_lamp: off, dome: off}
+      - {name: Without desk_lamp lamp, ceiling: {b: 35, k: 2600}, desk_lamp: off, floor_lamp: off, dome: off}
+      - {name: Ceiling minimum, ceiling: {b: 1, k: 2202}, desk_lamp: off, floor_lamp: off, dome: off}
+  evening:
+    up:
+      - {name: Work light, ceiling: {b: 100, k: 3000}, desk_lamp: {b: 100, k: 3500}, floor_lamp: on, dome: {b: 40, effect: Sunset Glow}}
+      - All on
+    down:
+      - {name: Without desk_lamp lamp evening, ceiling: {b: 15, k: 2202}, desk_lamp: off, floor_lamp: off, dome: {b: 8, effect: Sunset Glow}}
+      - {name: Evening minimum, ceiling: {b: 1, k: 2202}, desk_lamp: off, floor_lamp: off, dome: {b: 1, effect: Sunset Glow}}

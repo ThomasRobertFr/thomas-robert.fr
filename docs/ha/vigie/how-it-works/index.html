@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>How Vigie reacts | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How Vigie reacts" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/how-it-works/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/how-it-works/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="How Vigie reacts" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"How Vigie reacts","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/how-it-works/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li class="active"><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">How Vigie reacts</h1>
+            <p>What Vigie does for each event, in each alarm state. The <a href="/ha/vigie/">README</a> gives the overview; this page has the rules. Settings are named as in the configuration (<a href="/ha/vigie/configuration/">configuration</a>), with their default.</p>
+
+<ul>
+  <li><a href="#alarm-states">Alarm states</a></li>
+  <li><a href="#what-each-event-does">What each event does</a></li>
+  <li><a href="#doors-and-windows">Doors and windows</a></li>
+  <li><a href="#the-person-check">The person check</a></li>
+  <li><a href="#the-garden">The garden</a></li>
+  <li><a href="#the-alarm-going-off">The alarm going off</a></li>
+  <li><a href="#notifications">Notifications</a></li>
+  <li><a href="#tampering">Tampering</a></li>
+  <li><a href="#arming-and-disarming">Arming and disarming</a></li>
+  <li><a href="#camera-privacy">Camera privacy</a></li>
+</ul>
+
+<h2 id="alarm-states">Alarm states</h2>
+
+<p>Vigie is the alarm: <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>. “Armed” means away, vacation or night; the mode only changes what each event does.</p>
+
+<pre><code class="language-mermaid">stateDiagram-v2
+  [*] --&gt; disarmed
+  disarmed --&gt; arming: arm away or vacation
+  disarmed --&gt; armed: night time, night mode
+  arming --&gt; armed: exit delay over
+  armed --&gt; pending: a main door, any contact at night, or a person (away)
+  pending --&gt; triggered: entry delay over, or another contact (away)
+  armed --&gt; triggered: another contact (away), the garden watch
+  triggered --&gt; armed: trigger time over
+  arming --&gt; disarmed: disarm
+  armed --&gt; disarmed: disarm
+  pending --&gt; disarmed: disarm
+  triggered --&gt; disarmed: disarm
+</code></pre>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Exit delay (<code class="language-plaintext highlighter-rouge">alarm.exit</code>)</td>
+      <td>90 s away and vacation, none at night</td>
+    </tr>
+    <tr>
+      <td>Entry delay (<code class="language-plaintext highlighter-rouge">alarm.entry</code>)</td>
+      <td>120 s</td>
+    </tr>
+    <tr>
+      <td>Trigger time (<code class="language-plaintext highlighter-rouge">alarm.trigger_time</code>), then back to armed</td>
+      <td>30 min</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Change</th>
+      <th>Vigie does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>disarmed → arming or armed</td>
+      <td>Every camera leaves privacy mode (<a href="#camera-privacy">Camera privacy</a>). The cameras and sirens that answer are watched; the others get one alert. Contacts still open when the exit delay ends are bypassed: “⚠️ Alarm armed with bypassed sensors”.</td>
+    </tr>
+    <tr>
+      <td>armed → pending</td>
+      <td>The incident starts: the capture goes to Drive with the 30 min before, camera LEDs on. The countdown notification and the welcome message.</td>
+    </tr>
+    <tr>
+      <td>pending or armed → triggered</td>
+      <td>The alarm goes off (<a href="#the-alarm-going-off">below</a>). A garden watch ends.</td>
+    </tr>
+    <tr>
+      <td>triggered → armed</td>
+      <td>The incident ends: sirens, checks and uploads stop.</td>
+    </tr>
+    <tr>
+      <td>any → disarmed</td>
+      <td>The same, plus every timer cancelled, camera privacy back on if house privacy is on, and “Alarm disarmed.” said after a countdown or an alarm while away.</td>
+    </tr>
+    <tr>
+      <td>Home Assistant restarts</td>
+      <td>The saved state comes back, its delay going on (a countdown gets at least 30 s). An alarm still going off resumes as the same incident (same Drive folder), with the sirens only if someone was seen recently.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Who disarms:</strong> a code (keypad, card), the countdown notification’s Disarm button, “stop” in a WhatsApp alert group, or the first resident coming home. Arming needs no code; disarming does. Five wrong codes in a row lock every code for 2 minutes.</p>
+
+<p><strong>Codes</strong> (<code class="language-plaintext highlighter-rouge">alarm.codes</code>): a resident’s code disarms. A visitor’s code (<code class="language-plaintext highlighter-rouge">visitor: true</code>) never disarms: it starts a <a href="/ha/vigie/modes/#visits">visit</a>. The Google code only works through Google Assistant (<a href="/ha/vigie/modes/#google-assistant">Google Assistant</a>).</p>
+
+<h2 id="what-each-event-does">What each event does</h2>
+
+<p>A <strong>sign</strong> means someone is inside: while the alarm goes off away, it keeps the sirens on, or turns them back on.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Disarmed, exit delay</th>
+      <th>Away, vacation</th>
+      <th>Night</th>
+      <th>Countdown</th>
+      <th>Alarm going off</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A main door opens</td>
+      <td>entrance light ¹, if disarmed less than 10 min ago</td>
+      <td>the entry countdown: notification, welcome message and chime, reminders 1 min and 30 s before the end · entrance light ¹</td>
+      <td>the entry countdown: notification with “I’m leaving”, message in the bedroom · entrance light ¹</td>
+      <td>entrance light ¹</td>
+      <td>sign</td>
+    </tr>
+    <tr>
+      <td>Another contact opens (window, back door)</td>
+      <td>–</td>
+      <td>alarm at once</td>
+      <td>countdown, message in the bedroom</td>
+      <td>away: alarm at once</td>
+      <td>sign</td>
+    </tr>
+    <tr>
+      <td>A contact bypassed at arming opens again</td>
+      <td>–</td>
+      <td>main door: the countdown · other: alarm at once</td>
+      <td>the countdown</td>
+      <td>–</td>
+      <td>sign</td>
+    </tr>
+    <tr>
+      <td>A zone’s presence sensor</td>
+      <td>–</td>
+      <td>per its <code class="language-plaintext highlighter-rouge">check:</code> (<a href="#the-person-check">The person check</a>)</td>
+      <td>the garden only</td>
+      <td>a <code class="language-plaintext highlighter-rouge">person</code> sensor is trusted: first alert per zone</td>
+      <td>the same, plus sign</td>
+    </tr>
+    <tr>
+      <td>The garden camera detects something</td>
+      <td>–</td>
+      <td>floodlight at once</td>
+      <td>floodlight at once</td>
+      <td>floodlight at once</td>
+      <td>floodlight at once</td>
+    </tr>
+    <tr>
+      <td>A light switched on</td>
+      <td>–</td>
+      <td>–</td>
+      <td>–</td>
+      <td>–</td>
+      <td>away: turned off again, a message (at most one a minute), sign</td>
+    </tr>
+    <tr>
+      <td>A camera or siren offline for 60 s</td>
+      <td>–</td>
+      <td>alert</td>
+      <td>alert</td>
+      <td>alert</td>
+      <td>alert, strong sign</td>
+    </tr>
+    <tr>
+      <td>Internet lost for 60 s</td>
+      <td>–</td>
+      <td>alert</td>
+      <td>alert</td>
+      <td>alert</td>
+      <td>alert, strong sign</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>¹ Only after dark, and only if the entrance light is off. Tampering never sets the alarm off on its own. During a <a href="/ha/vigie/modes/#visits">visit</a> nothing does.</p>
+
+<h2 id="doors-and-windows">Doors and windows</h2>
+
+<p>Contacts are listed per zone; <code class="language-plaintext highlighter-rouge">main: true</code> marks a door you come in through.</p>
+
+<ul>
+  <li><strong>A main door</strong> starts the entry countdown. The entry zone’s speakers greet whoever came in, with a chime; then each of <code class="language-plaintext highlighter-rouge">entry.warnings</code> (by default one minute and 30 seconds before the end) is said, with the chime again.</li>
+  <li><strong>Any other contact</strong>, while away, sets the alarm off at once, even during a main door’s countdown.</li>
+  <li><strong>At night, every contact</strong> starts the countdown (you may be the one opening a window), and the night zone’s speakers say which one opened.</li>
+  <li><strong>A contact open at arming</strong> is bypassed. When it closes, it is watched again, like any other. One that closed while Vigie was stopped (an HA restart) is watched again at the restart.</li>
+  <li><strong>The countdown notification</strong> (“🚨 Alarm – countdown”, alarm level) names what opened and the time left. Its buttons: <strong>Disarm</strong>, and at night <strong>I’m leaving (away)</strong>, which disarms and arms away. It turns into “Alarm disarmed.” at the disarm and is cleared when the alarm goes off. Not sent when a contact sets the alarm off at once.</li>
+  <li><strong>The entrance light</strong> (<code class="language-plaintext highlighter-rouge">entrance_light</code>): a main door opening after dark, while the alarm is on or was disarmed less than <code class="language-plaintext highlighter-rouge">after_disarm</code> (10 min) ago, turns it on. Not during the exit delay (you’re leaving), not while the alarm goes off.</li>
+  <li><strong>The cameras’ indicator LEDs</strong> (<code class="language-plaintext highlighter-rouge">camera.led</code>) come on with the countdown and go off when it’s over.</li>
+  <li>Every opening is a marker on its zone’s timeline, with a burst of pictures from the zone’s camera.</li>
+</ul>
+
+<h2 id="the-person-check">The person check</h2>
+
+<p>A zone’s sensor turns on (a PIR, a camera’s own motion or person detection). Its <code class="language-plaintext highlighter-rouge">check:</code> decides what happens while armed:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">check:</code></th>
+      <th>Away, vacation (and the garden at night)</th>
+      <th>Countdown, alarm going off</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>The vision model looks at the zone’s camera first (below)</td>
+      <td><code class="language-plaintext highlighter-rouge">person</code>: trusted · <code class="language-plaintext highlighter-rouge">motion</code>: checked by the model</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">trust</code></td>
+      <td>A presence: the entry countdown starts, with a notification and the picture</td>
+      <td>trusted</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">record</code></td>
+      <td>Pictures and a notification, never an alarm</td>
+      <td>trusted (<code class="language-plaintext highlighter-rouge">person</code>) or pictures only (<code class="language-plaintext highlighter-rouge">motion</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">false</code> (default)</td>
+      <td>A mark on the zone’s timeline</td>
+      <td>the same</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Disarmed, while arming, and indoors at night: nothing. A detection less than <code class="language-plaintext highlighter-rouge">person_check.lock</code> (45 s) after the zone’s last check only adds its pictures, without asking the model again.</p>
+
+<p><strong>Trusted</strong> (during a countdown or the alarm): a presence, notified once per zone and incident (“🚨 Person detected — &lt;zone&gt;”), with the capture’s latest picture.</p>
+
+<p>With <code class="language-plaintext highlighter-rouge">check: true</code>:</p>
+
+<pre><code class="language-mermaid">flowchart TD
+  D[A zone's sensor turns on] --&gt; LK{"zone checked less than person_check.lock ago,&lt;br/&gt;or the garden watch running?"}
+  LK -- yes --&gt; EV["evidence only, pictures kept"]
+  LK -- no --&gt; IMG["the last 4 pictures of the zone's camera,&lt;br/&gt;plus an HD frame"]
+  IMG --&gt; F[fast model]
+  F --&gt; ESC{"a person, or unsure?"}
+  ESC -- yes --&gt; S["strong model double-checks, its answer wins"]
+  ESC -- no --&gt; V
+  S --&gt; V{"a person, confidence at least confirm_threshold?"}
+  V -- no --&gt; J[journal only]
+  V -- "yes, countdown or alarm running" --&gt; SIGN["a sign, no new countdown"]
+  V -- "yes, the garden" --&gt; GW["the garden watch"]
+  V -- "yes, away" --&gt; PR["the entry countdown,&lt;br/&gt;photo on your phone"]
+  F -. "every model failed" .-&gt; UN["LLM unavailable notification,&lt;br/&gt;no countdown"]
+</code></pre>
+
+<ul>
+  <li><strong>Thresholds:</strong> <code class="language-plaintext highlighter-rouge">escalate_threshold</code> (0.3) sends the answer to the strong model, <code class="language-plaintext highlighter-rouge">confirm_threshold</code> (0.5) confirms a person.</li>
+  <li><strong>No answer from any model:</strong> “⚠️ Camera &lt;zone&gt; – LLM unavailable” with the picture; the alarm is not set off. No picture at all: “⚠️ Camera &lt;zone&gt; – no image”.</li>
+  <li><strong>The garden floodlight</strong> (<code class="language-plaintext highlighter-rouge">garden.light</code>) comes on at any garden detection while armed, before any check.</li>
+  <li><strong>Stuck sensors:</strong> a sensor with <code class="language-plaintext highlighter-rouge">stuck_reload</code> still on after <code class="language-plaintext highlighter-rouge">stuck_reset_after</code> (60 s) gets its integration reloaded (some Tapo detections never turn off). Never during a countdown or an alarm.</li>
+</ul>
+
+<h2 id="the-garden">The garden</h2>
+
+<p>The garden is not an alarm sensor: the person may be you coming home. Vigie warns first and rings later.</p>
+
+<pre><code class="language-mermaid">stateDiagram-v2
+  direction LR
+  [*] --&gt; idle
+  idle --&gt; warning: a person confirmed, armed
+  warning --&gt; sound: still seen after level2_after
+  sound --&gt; alarm: still seen after alarm_after
+  warning --&gt; idle: nobody for end_after, or disarm
+  sound --&gt; idle: nobody for end_after, or disarm
+  alarm --&gt; [*]: the full alarm
+</code></pre>
+
+<table>
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>Vigie does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Warning</td>
+      <td>“🌳 Someone in the garden”. Floodlight on; while away, <code class="language-plaintext highlighter-rouge">garden.spots</code> on too. “Warning, the alarm is on” on the garden speaker every <code class="language-plaintext highlighter-rouge">warn_every</code> (15 s). A check of the garden by the strong model every 30 s.</td>
+    </tr>
+    <tr>
+      <td>Sound (<code class="language-plaintext highlighter-rouge">level2_after</code>, 2 min)</td>
+      <td>The alarm sound on the garden speaker for <code class="language-plaintext highlighter-rouge">garden.siren_long</code>. At night, a message in the bedroom.</td>
+    </tr>
+    <tr>
+      <td>Alarm (<code class="language-plaintext highlighter-rouge">alarm_after</code>, 4 min)</td>
+      <td>The full alarm.</td>
+    </tr>
+    <tr>
+      <td>Back to idle</td>
+      <td>Nobody seen for <code class="language-plaintext highlighter-rouge">end_after</code> (2 min): “🌳 Garden: nobody left”, spots off. A disarm, a visit, a countdown or the alarm also end it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Each step needs a sighting at the last check (at most 45 s old). A failed check (no picture, the model down) is neither “seen” nor “nobody”.</li>
+  <li>With a <code class="language-plaintext highlighter-rouge">check: trust</code> sensor in the garden, its detections replace the checks.</li>
+  <li>The garden speaker is kept out of the intrusion messages. The warning is spoken even with the sounds off.</li>
+</ul>
+
+<h2 id="the-alarm-going-off">The alarm going off</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Away, vacation</th>
+      <th>Night</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sirens</td>
+      <td>every zone’s</td>
+      <td>only zones with <code class="language-plaintext highlighter-rouge">night: full</code></td>
+    </tr>
+    <tr>
+      <td>Sirens stop</td>
+      <td><code class="language-plaintext highlighter-rouge">triggered.sustain</code> (5 min) after the last sign; <code class="language-plaintext highlighter-rouge">strong_sustain</code> (10 min) after a strong one</td>
+      <td>after <code class="language-plaintext highlighter-rouge">night.sirens_for</code> (3 min)</td>
+    </tr>
+    <tr>
+      <td>Blinds (<code class="language-plaintext highlighter-rouge">blinds</code>)</td>
+      <td>closed</td>
+      <td>closed</td>
+    </tr>
+    <tr>
+      <td>Lights</td>
+      <td>every light off, and turned off again if switched on</td>
+      <td>untouched: someone is home</td>
+    </tr>
+    <tr>
+      <td>Voice</td>
+      <td><code class="language-plaintext highlighter-rouge">intrusion</code> on every zone’s speakers, every <code class="language-plaintext highlighter-rouge">triggered.message_every</code> (45 s)</td>
+      <td><code class="language-plaintext highlighter-rouge">night_intrusion</code> in the bedroom, once</td>
+    </tr>
+    <tr>
+      <td>Camera checks</td>
+      <td>every camera</td>
+      <td>every camera except zones with <code class="language-plaintext highlighter-rouge">night: "off"</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code class="language-mermaid">stateDiagram-v2
+  direction LR
+  [*] --&gt; ringing: the alarm goes off
+  ringing --&gt; quiet: away, no sign for triggered.sustain
+  ringing --&gt; quiet: night, after night.sirens_for
+  quiet --&gt; ringing: a sign (away)
+  ringing --&gt; [*]: disarm, or trigger time over
+  quiet --&gt; [*]: disarm, or trigger time over
+</code></pre>
+
+<ul>
+  <li><strong>Signs</strong> (away): the alarm going off, a person seen by a camera check, confirmed by the person check or detected by a trusted sensor, any contact opening, a light switched on.</li>
+  <li><strong>Strong signs:</strong> a watched camera or siren going offline, the internet going down.</li>
+  <li><strong>Camera checks:</strong> the strong model looks at each camera’s latest HD frame next to its previous one: a round at once, then after 10, 15, 30, 60, 90 s, then every 2 min (<code class="language-plaintext highlighter-rouge">triggered.check_backoff</code>). A person seen starts again from 10 s. It also reports signs of a burglary (a drawer opened, objects moved), but those are never a sign: the alarm itself changes the house. Zones with <code class="language-plaintext highlighter-rouge">check: false</code> (a doorbell facing the street) are only captured.</li>
+  <li><strong>Summaries:</strong> <code class="language-plaintext highlighter-rouge">summary.first_after</code> (30 s) after the alarm goes off, then every <code class="language-plaintext highlighter-rouge">summary.every</code> (2 min), the strong model looks at up to <code class="language-plaintext highlighter-rouge">summary.max_images</code> pictures together, with the events in between and its previous summary, and says how likely a burglary is.</li>
+  <li><strong>Wall buttons and remotes:</strong> Vigie doesn’t touch your automations. To block them during an away alarm, give them a condition on the alarm state. Lights listed in <code class="language-plaintext highlighter-rouge">lights.exclude</code> (floodlights, decorative lights) are left alone.</li>
+</ul>
+
+<pre><code class="language-mermaid">sequenceDiagram
+  participant A as Alarm
+  participant V as Vigie
+  participant P as Phone
+  participant W as Alert groups
+  A-&gt;&gt;V: countdown
+  Note over V: pictures to Drive, with the 30 min before
+  V-&gt;&gt;P: countdown notification
+  A-&gt;&gt;V: triggered
+  Note over V: sirens, blinds, lights off, voice
+  loop camera check rounds
+    V--&gt;&gt;P: a person seen, with the photo
+  end
+  V-&gt;&gt;W: away, still going off after whatsapp.start_after
+  loop every summary.every
+    V-&gt;&gt;P: summary, likelihood, key photo
+    V-&gt;&gt;W: the same summary with pictures
+  end
+  A-&gt;&gt;V: disarmed, or trigger time over
+  Note over V: everything stops
+</code></pre>
+
+<h2 id="notifications">Notifications</h2>
+
+<p>Every notification goes to each <code class="language-plaintext highlighter-rouge">notify.targets</code> entry, at the level shown (<a href="/ha/vigie/configuration/#notifications">levels</a>).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Notification</th>
+      <th>When</th>
+      <th>Repeats</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🚨 Alarm – countdown</td>
+      <td>a countdown starts</td>
+      <td>becomes “Alarm disarmed.” at the disarm, cleared when the alarm goes off</td>
+    </tr>
+    <tr>
+      <td>🚨 Person detected — zone</td>
+      <td>the person check confirms someone (away), or a trusted sensor during a countdown or alarm</td>
+      <td>once per zone and incident</td>
+    </tr>
+    <tr>
+      <td>🚨 Person seen — zone</td>
+      <td>a camera check round sees someone</td>
+      <td>at most once per zone per 25 s, each kept on the phone</td>
+    </tr>
+    <tr>
+      <td>🔎 Changes seen</td>
+      <td>a camera check sees signs of a burglary</td>
+      <td>at most every 2 min</td>
+    </tr>
+    <tr>
+      <td>🧠 Summary — likely burglary (80%)</td>
+      <td><code class="language-plaintext highlighter-rouge">summary.first_after</code>, then every <code class="language-plaintext highlighter-rouge">summary.every</code></td>
+      <td>replaces the previous one</td>
+    </tr>
+    <tr>
+      <td>🔕 Alarm: sirens stopped / 🚨 someone still detected</td>
+      <td>the sirens stop (away), a sign turns them back on</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>🌳 Someone in the garden</td>
+      <td>the garden watch</td>
+      <td>each level</td>
+    </tr>
+    <tr>
+      <td>⚠️ Alarm armed with bypassed sensors</td>
+      <td>contacts open at arming</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>📵 Camera unreachable, 🔕 Siren unreachable, 🌐 Internet down</td>
+      <td>tampering</td>
+      <td>once, then “back”</td>
+    </tr>
+    <tr>
+      <td>🚨 Alarm still going off</td>
+      <td>HA restarted during an alarm</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>🔇 Vigie (sounds muted)</td>
+      <td>a siren that would have sounded, sounds off</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>WhatsApp alert groups</td>
+      <td>away only: start message, every summary, “Alarm disarmed”</td>
+      <td><a href="/ha/vigie/whatsapp/">WhatsApp</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="tampering">Tampering</h2>
+
+<ul>
+  <li><strong>Cameras</strong> (<code class="language-plaintext highlighter-rouge">camera.ping</code>, for example HA’s Ping integration): those that answer at arming are watched; the others get one alert and are watched once they answer. No answer for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code> (60 s): “📵 Camera unreachable”, then “back” when it answers.</li>
+  <li><strong>Sirens:</strong> watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M’s per-device availability so a dead one shows within a minute or two. Unreachable at arming: “🔕 Sirens unreachable at arming”.</li>
+  <li><strong>Internet</strong> (<code class="language-plaintext highlighter-rouge">tamper.internet_ping</code>, for example a ping of 1.1.1.1): lost for <code class="language-plaintext highlighter-rouge">internet_lost_after</code> (60 s) while armed: “🌐 Internet down”.</li>
+  <li>While the alarm goes off, each of these is a strong sign. <strong>None sets the alarm off on its own</strong>: a Wi-Fi or router failure must not make noise.</li>
+  <li>Exclude the ping sensors from the recorder.</li>
+</ul>
+
+<h2 id="arming-and-disarming">Arming and disarming</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Vigie does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The last of <code class="language-plaintext highlighter-rouge">arming.residents</code> has been away for <code class="language-plaintext highlighter-rouge">leave_after</code> (60 s)</td>
+      <td>arms away, from disarmed or night mode</td>
+    </tr>
+    <tr>
+      <td>The first resident comes home</td>
+      <td>disarms, whatever the state</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night.at</code>, someone home, disarmed</td>
+      <td>arms night</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night.wake_at</code></td>
+      <td>disarms night mode</td>
+    </tr>
+    <tr>
+      <td>Arming again in the same mode during the exit delay</td>
+      <td>armed at once (“Skip delay” on the keypad card)</td>
+    </tr>
+    <tr>
+      <td>A visitor’s phone joins the Wi-Fi, armed away</td>
+      <td>a <a href="/ha/vigie/modes/#visits">visit</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Residents</strong> are <code class="language-plaintext highlighter-rouge">person.*</code> or <code class="language-plaintext highlighter-rouge">device_tracker.*</code> (present when <code class="language-plaintext highlighter-rouge">home</code>) or <code class="language-plaintext highlighter-rouge">binary_sensor.*</code> (present when on, for example a ping of a phone). The house is home while any of them is. Tracker glitches (<code class="language-plaintext highlighter-rouge">unknown</code>, <code class="language-plaintext highlighter-rouge">unavailable</code>) are ignored.</li>
+  <li>Never list a device that stays home (a phone left in a drawer): the house would never arm.</li>
+</ul>
+
+<h2 id="camera-privacy">Camera privacy</h2>
+
+<p><code class="language-plaintext highlighter-rouge">zones.&lt;zone&gt;.camera.privacy</code> names the camera’s shutter switch; <code class="language-plaintext highlighter-rouge">normal_preset</code> and <code class="language-plaintext highlighter-rouge">private_preset</code> its positions. Vigie drives it as below; with <code class="language-plaintext highlighter-rouge">drive: false</code> something else does (the camera’s app, an automation) and Vigie only reads it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Cameras</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Arming</td>
+      <td>every camera leaves privacy mode (even one closed by hand), then goes to its normal preset. With <code class="language-plaintext highlighter-rouge">normal_when: away</code>, only when armed away or vacation</td>
+    </tr>
+    <tr>
+      <td>Disarm, house privacy on (<code class="language-plaintext highlighter-rouge">switch.vigie_privacy</code>, for guests)</td>
+      <td>every camera goes to its private preset, then privacy on</td>
+    </tr>
+    <tr>
+      <td>Disarm, house privacy off</td>
+      <td>left as they are</td>
+    </tr>
+    <tr>
+      <td>House privacy switched while disarmed</td>
+      <td>all private, or all active, at once</td>
+    </tr>
+    <tr>
+      <td>The panel’s button on one camera</td>
+      <td>that camera, until the next arming or disarm</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A camera in privacy mode is never captured or photographed.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/migrating-from-alarmo/"><small>Previous</small>Migrating from Alarmo</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/modes/"><small>Next</small>Modes, visits and rehearsals</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/how-it-works.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

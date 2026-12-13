@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="860" height="300" rx="16" fill="#eef1f5"/>
+  <rect x="16" y="16" width="828" height="268" rx="14" fill="#fff"/>
+  <text x="36" y="46" font-size="15" font-weight="700" fill="#1f2937">Kitchen</text>
+  <text x="824" y="46" font-size="12" fill="#6b7280" text-anchor="end">◀  Today 15:30 – 15:50  ▶</text>
+  <!-- the picture at the cursor -->
+  <rect x="36" y="60" width="300" height="168" rx="10" fill="#cfd8d2"/>
+  <rect x="46" y="150" width="280" height="24" rx="3" fill="#b2c0b7"/>
+  <circle cx="240" cy="118" r="12" fill="#556274"/><rect x="227" y="131" width="26" height="58" rx="9" fill="#556274"/>
+  <text x="46" y="218" font-size="11" fill="#fff">15:43:10 · HD</text>
+  <!-- tracks -->
+  <g font-size="12" fill="#4b5563">
+    <text x="360" y="84">Capture</text><text x="360" y="128">Events</text><text x="360" y="172">Incident</text><text x="360" y="216">Drive</text>
+  </g>
+  <!-- x: 15:30..15:50 over 440..824 -->
+  <rect x="440" y="72" width="384" height="16" rx="4" fill="#2f6fde" opacity=".35"/>
+  <g fill="#2f6fde"><rect x="440" y="72" width="2" height="16"/><rect x="480" y="72" width="2" height="16"/><rect x="520" y="72" width="2" height="16"/><rect x="560" y="72" width="2" height="16"/><rect x="600" y="72" width="2" height="16"/><rect x="640" y="72" width="2" height="16"/><rect x="680" y="72" width="2" height="16"/><rect x="720" y="72" width="2" height="16"/><rect x="760" y="72" width="2" height="16"/><rect x="800" y="72" width="2" height="16"/></g>
+  <g>
+    <circle cx="672" cy="124" r="7" fill="#e08a1e"/><circle cx="694" cy="124" r="7" fill="#d64545"/><circle cx="712" cy="124" r="7" fill="#d64545"/><rect x="740" y="117" width="30" height="14" rx="4" fill="#7c5cd6"/>
+  </g>
+  <rect x="672" y="162" width="152" height="16" rx="4" fill="#d64545"/>
+  <rect x="440" y="206" width="384" height="16" rx="4" fill="#e5e9ef"/>
+  <rect x="480" y="206" width="344" height="16" rx="4" fill="#2e9e5b" opacity=".7"/>
+  <path d="M480 236 h192" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="576" y="252" font-size="11" fill="#1f2937" text-anchor="middle">copied too: the 30 min before</text>
+  <line x1="694" y1="64" x2="694" y2="226" stroke="#1f2937" stroke-width="1.5"/>
+  <g font-size="11" fill="#6b7280" text-anchor="middle"><text x="440" y="272">15:30</text><text x="632" y="272">15:40</text><text x="824" y="272">15:50</text></g>
+  <g font-size="11" fill="#4b5563"><text x="36" y="252">● door  ● person  ▬ camera clip</text></g>
+  <text x="846" y="296" font-size="10" fill="#9aa3af" text-anchor="end">mockup</text>
+</svg>

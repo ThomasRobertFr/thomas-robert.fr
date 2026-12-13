@@ -1,0 +1,86 @@
+# Demo bedroom (custom_components/ambiance/docs/room-file.md)
+lights:
+  ceiling: light.bedroom_ceiling
+  bedside: light.bedside_lamp
+  dome: light.dome_lamp
+timeline:
+  - at: "00:00"
+    name: Deep night
+    ladder: night
+    fade: "00:10"
+    ceiling: off
+    bedside: {b: 1, rgb: [255, 28, 1]}
+    dome: off
+  - at: "07:00"
+    name: Wake-up
+    ladder: morning
+    fade: "00:30"
+    ceiling: off
+    bedside: {b: 67, k: 2000}
+    dome: off
+  - at: "09:30"
+    name: Day
+    fade: "01:00"
+    ease: ease-in-out
+    ceiling: {b: 100}
+    bedside: {b: 100, k: 3424}
+    dome: {b: 100, effect: Aurora}
+  - at: "sunset-02:00 in 15:00..19:00"
+    name: Afternoon
+    fade: full
+    ease: {b: ease-in, colour: ease-in-out}
+    ceiling: {b: 85}
+    bedside: {b: 100, k: 3000}
+    dome: {b: 90, effect: Aurora}
+  - at: "sunset in 17:30..20:00"
+    name: Evening
+    fade: full
+    ease: ease-in-out
+    ceiling: {b: 60}
+    bedside: {b: 100, k: 2314}
+    dome: {b: 100, effect: Ocean}
+  - at: "21:00"
+    name: Night
+    ladder: evening
+    fade: "01:00"
+    ceiling: off
+    bedside: {b: 60, k: 2211}
+    dome: {b: 13, effect: Sunset Glow}
+  - at: "22:30"
+    name: Sleep
+    ladder: night
+    fade: "full"
+    ease: bezier(0.78, 0, 1, 1)
+    ceiling: off
+    bedside: {b: 1, rgb: [255, 28, 1]}
+    dome: {b: 1, effect: Night}
+presets:
+  Reading: {bedside: {b: 100, k: 3000}, dome: {b: 30, effect: Sunset Glow}}
+  Full light: {ceiling: {b: 100}, bedside: {b: 100, k: 4000}, dome: {b: 100, k: 4000}}
+ladders:
+  default:
+    up: [Full light]
+    down:
+      - {name: Dimmed, bedside: {b: 60, k: 2200}, dome: {b: 20, effect: Sunset Glow}}
+      - {name: Amber, bedside: {b: 25, rgb: [255, 110, 20]}, dome: {b: 6, effect: Sunset Glow}}
+      - Sleep
+  evening:
+    up: [Reading, Full light]
+    down:
+      - {name: Amber, bedside: {b: 25, rgb: [255, 110, 20]}, dome: {b: 6, effect: Sunset Glow}}
+      - Sleep
+  morning:
+    up: [Full light]
+    down:
+      - {step: dim, span: 1.5}
+      - {step: Deep night, span: 0.5}
+  night:
+    up:
+      - {name: Nightlight, bedside: {b: 20, rgb: [255, 120, 20]}, dome: {b: 8, effect: Night}}
+      - {name: Soft reading, bedside: {b: 60, k: 2400}, dome: {b: 20, effect: Sunset Glow}}
+      - {name: Soft ceiling, ceiling: {b: 50}, bedside: {b: 80, k: 2700}, dome: {b: 30, effect: Sunset Glow}}
+    down: [{step: dim, span: 0.5}]
+wake:
+  duration: "00:30"
+  start: {bedside: {b: 1, rgb: [255, 40, 0]}}
+  order: [bedside, dome, ceiling]

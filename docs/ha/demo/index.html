@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Home Assistant demo | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Home Assistant demo" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Live demo of the Vigie, Climate Cruise PID and Ambiance panels for Home Assistant. Nothing here reaches a real house." />
+<meta name="twitter:description" property="og:description" content="Live demo of the Vigie, Climate Cruise PID and Ambiance panels for Home Assistant. Nothing here reaches a real house." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/demo/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/demo/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Home Assistant demo" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Live demo of the Vigie, Climate Cruise PID and Ambiance panels for Home Assistant. Nothing here reaches a real house.","headline":"Home Assistant demo","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/demo/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+          
+            <li class="demo-tab" id="vigie"><a href="#vigie" data-src="vigie/?embed=1">Vigie</a></li>
+          
+            <li class="demo-tab" id="vigie-tools"><a href="#vigie-tools" data-src="vigie/?embed=1&view=tools">Vigie tools</a></li>
+          
+            <li class="demo-tab" id="pid"><a href="#pid" data-src="pid/?embed=1">Climate Cruise PID</a></li>
+          
+            <li class="demo-tab" id="ambiance"><a href="#ambiance" data-src="ambiance/?embed=1">Ambiance</a></li>
+          
+          <li><a href="#" id="demo-mode" role="button"></a></li>
+
+          <li class="dropdown nav-pages">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-bars" style="font-size: 1.3em;"></i></a>
+            <ul class="dropdown-menu">
+
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+          </ul>
+        </li>
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-default">
+        <style>
+  /* the demo fills the page under the header: one scroll (the panel's own), no margins */
+  html, body { height: 100%; overflow: hidden; }
+  .ha-demo-frame { position: fixed; left: 0; right: 0; top: 65px; width: 100%; height: calc(100vh - 65px); border: 0; background: #888; }
+  .ha-demo-frame.dark { background: #111; }
+  #demo-mode { cursor: pointer; }
+</style>
+
+<iframe class="ha-demo-frame" id="ha-demo-frame" title="Home Assistant demo"></iframe>
+
+<script>
+(() => {
+  const frame = document.getElementById("ha-demo-frame"), header = document.getElementById("header");
+  const btn = document.getElementById("demo-mode"), tabs = [...document.querySelectorAll(".demo-tab a")];
+  const KEY = "ha-demo-mode";  // shared with the demos' own switch
+  const saved = localStorage.getItem(KEY);
+  let dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const place = () => { const h = header.offsetHeight; frame.style.top = h + "px"; frame.style.height = (innerHeight - h) + "px"; };
+  const apply = () => {
+    frame.classList.toggle("dark", dark);
+    btn.textContent = dark ? "☀︎" : "☾";
+    btn.title = btn.ariaLabel = dark ? "Light mode" : "Dark mode";
+    try { frame.contentWindow.setDark?.(dark); } catch (_) {}
+  };
+  btn.onclick = (e) => { e.preventDefault(); dark = !dark; localStorage.setItem(KEY, dark ? "dark" : "light"); apply(); };
+  const show = () => {
+    const tab = tabs.find((t) => t.hash === location.hash) || tabs[0];
+    tabs.forEach((t) => t.parentElement.classList.toggle("active", t === tab));
+    document.querySelector(".navbar-collapse")?.classList.remove("in");  // the phone's menu closes
+    frame.src = tab.dataset.src;
+  };
+  frame.addEventListener("load", apply);
+  addEventListener("hashchange", show);
+  addEventListener("resize", place);
+  place(); apply(); show();
+  setTimeout(place, 300);  // the header settles its height after its first paint
+})();
+</script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

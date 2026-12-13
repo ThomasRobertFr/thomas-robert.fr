@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID demo</title>
+<style>
+  :root { --primary-color: #03a9f4; --primary-background-color: #fafafa; --card-background-color: #ffffff;
+    --primary-text-color: #212121; --secondary-text-color: #727272; --divider-color: rgba(0, 0, 0, .12);
+    --ha-font-family-body: Roboto, Noto, sans-serif; color-scheme: light; }
+  :root.dark { --primary-background-color: #111111; --card-background-color: #1c1c1c; --primary-text-color: #e1e1e1;
+    --secondary-text-color: #9b9b9b; --divider-color: rgba(225, 225, 225, .12); color-scheme: dark; }
+  html, body { margin: 0; height: 100%; font-family: var(--ha-font-family-body); background: var(--primary-background-color);
+    color: var(--primary-text-color); }
+  body { display: flex; flex-direction: column; }
+  nav { display: flex; gap: 4px; align-items: center; padding: 6px 10px; background: var(--card-background-color);
+    border-bottom: 1px solid var(--divider-color); font-size: 14px; }
+  nav a { color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 15%, transparent);
+    padding: 5px 12px; border-radius: 6px; text-decoration: none; }
+  nav .note { margin-left: auto; color: var(--secondary-text-color); font-size: 12px; }
+  nav button { font: inherit; font-size: 13px; color: var(--primary-text-color); background: none; cursor: pointer;
+    border: 1px solid var(--divider-color); border-radius: 999px; padding: 4px 10px; margin-left: 10px; line-height: 1; }
+  /* embedded in the demo page (/ha/demo/): its own tabs and switch are there */
+  html.embed nav { display: none; }
+  iframe { flex: 1; border: 0; width: 100%; background: var(--primary-background-color); }
+  #demo-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; color: #fff;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #demo-toast.on { opacity: 1; }
+</style>
+<script>
+  (() => {
+    if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
+    const saved = localStorage.getItem("ha-demo-mode");
+    document.documentElement.classList.toggle("dark", saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  })();
+</script>
+</head>
+<body>
+<nav>
+  <a href="?">Climate Cruise PID</a>
+  <span class="note" id="demo-note" title="Nothing here reaches a real house">Demo</span>
+  <button id="demo-mode" type="button"></button>
+</nav>
+<iframe id="panel" title="Climate Cruise PID"></iframe>
+<div id="demo-toast"></div>
+<script>
+(async () => {
+  const root = document.documentElement, frame = document.getElementById("panel"), btn = document.getElementById("demo-mode");
+  const mode = () => {
+    const dark = root.classList.contains("dark");
+    btn.textContent = dark ? "☀︎" : "☾";
+    btn.title = btn.ariaLabel = dark ? "Light mode" : "Dark mode";
+    frame.style.colorScheme = dark ? "dark" : "light";
+    try { frame.contentDocument.documentElement.classList.toggle("dark", dark); frame.contentWindow.render(); } catch (_) {}
+  };
+  btn.onclick = () => { root.classList.toggle("dark"); localStorage.setItem("ha-demo-mode", root.classList.contains("dark") ? "dark" : "light"); mode(); };
+  mode();
+  window.setDark = (d) => { root.classList.toggle("dark", d); mode(); };  // the demo page's switch
+  // the data is kept gzipped: unpacked here by the browser
+  window.DEMO = await new Response((await fetch("dump.json.gz")).body.pipeThrough(new DecompressionStream("gzip"))).json();
+  // the demo's clock: the dump's moment, ticking on from the page's load (the recorded week ends "now")
+  window.DEMO_OFFSET = DEMO.end * 1000 - Date.now();
+  const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
+  await load("clock.js");
+  await load("fake_ha.js");
+  const note = document.getElementById("demo-note"), p = (n) => String(n).padStart(2, "0");
+  const tick = () => { const d = new Date(); note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  tick(); setInterval(tick, 5000);
+  frame.src = "panel.html";
+})();
+</script>
+</body>
+</html>

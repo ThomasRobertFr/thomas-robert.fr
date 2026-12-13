@@ -16,6 +16,7 @@ layout: default
             <span class="ha-doc-crumb-sep">/</span>
             <a class="ha-doc-crumb ha-doc-crumb-name" href="{{ doc.pages[0].url | prepend: site.baseurl }}">{{ doc.name }}</a>
             <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            {% if doc.demo %}<a class="btn btn-info btn-sm ha-doc-demo" href="{{ '/ha/demo/' | prepend: site.baseurl }}#{{ doc.demo }}"><i class="fa fa-play-circle"></i> Live demo</a>{% endif %}
             <a class="ha-doc-github" href="{{ doc.github }}" title="{{ doc.name }} on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
         </div>
     </div>

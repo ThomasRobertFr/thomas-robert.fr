@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="860" height="330" rx="16" fill="#eef1f5"/>
+  <!-- x: 0..20 min over 130..830 => 35 px/min -->
+  <g font-size="13" font-weight="600" fill="#1f2937">
+    <text x="28" y="62">Signs</text><text x="28" y="122">Sirens</text><text x="28" y="172">Blinds</text>
+    <text x="28" y="222">Lights</text><text x="28" y="272">Voice</text>
+  </g>
+  <line x1="130" y1="294" x2="830" y2="294" stroke="#9aa3af" stroke-width="2"/>
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <text x="130" y="314">0</text><text x="305" y="314">5 min</text><text x="480" y="314">10 min</text><text x="655" y="314">15 min</text><text x="830" y="314">20 min</text>
+  </g>
+  <!-- signs: 0 door, 1 person, 3 person, 4 light, 13 person -->
+  <g fill="#e08a1e">
+    <rect x="128" y="48" width="4" height="24" rx="2"/><rect x="163" y="48" width="4" height="24" rx="2"/>
+    <rect x="233" y="48" width="4" height="24" rx="2"/><rect x="268" y="48" width="4" height="24" rx="2"/>
+    <rect x="583" y="48" width="4" height="24" rx="2"/>
+  </g>
+  <g font-size="11" fill="#4b5563">
+    <text x="130" y="40" text-anchor="middle">door</text><text x="172" y="86">person</text>
+    <text x="222" y="40">person</text><text x="276" y="86">light</text><text x="596" y="40">person</text>
+  </g>
+  <!-- sirens: on 0-9, off 9-13, on 13-18 -->
+  <rect x="130" y="104" width="315" height="28" rx="6" fill="#d64545"/>
+  <rect x="445" y="104" width="140" height="28" rx="6" fill="#dfe3e8"/>
+  <rect x="585" y="104" width="175" height="28" rx="6" fill="#d64545"/>
+  <g font-size="12" fill="#fff"><text x="142" y="123">ringing</text><text x="597" y="123">ringing again</text></g>
+  <text x="457" y="123" font-size="12" fill="#4b5563">quiet</text>
+  <path d="M270 140 h175" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="357" y="152" font-size="10" fill="#1f2937" text-anchor="middle">5 min after the last sign</text>
+  <!-- blinds: closed all along -->
+  <rect x="130" y="158" width="630" height="20" rx="6" fill="#5b6b80"/>
+  <g stroke="#8797ab" stroke-width="1"><line x1="130" y1="163" x2="760" y2="163"/><line x1="130" y1="168" x2="760" y2="168"/><line x1="130" y1="173" x2="760" y2="173"/></g>
+  <text x="770" y="173" font-size="11" fill="#4b5563">closed</text>
+  <!-- lights: off, one switched on at 4 min, off again -->
+  <rect x="130" y="208" width="630" height="20" rx="6" fill="#2b3442"/>
+  <rect x="268" y="204" width="8" height="28" rx="3" fill="#f2c94c"/>
+  <text x="284" y="246" font-size="10" fill="#4b5563">switched on → off again at once</text>
+  <text x="770" y="223" font-size="11" fill="#4b5563">off</text>
+  <!-- voice: every 45 s while ringing -->
+  <g fill="#2f6fde">
+    <circle cx="130" cy="266" r="5"/><circle cx="156" cy="266" r="5"/><circle cx="183" cy="266" r="5"/><circle cx="209" cy="266" r="5"/><circle cx="235" cy="266" r="5"/><circle cx="261" cy="266" r="5"/><circle cx="288" cy="266" r="5"/><circle cx="314" cy="266" r="5"/><circle cx="340" cy="266" r="5"/><circle cx="366" cy="266" r="5"/><circle cx="393" cy="266" r="5"/><circle cx="419" cy="266" r="5"/>
+    <circle cx="585" cy="266" r="5"/><circle cx="611" cy="266" r="5"/><circle cx="637" cy="266" r="5"/><circle cx="663" cy="266" r="5"/><circle cx="690" cy="266" r="5"/><circle cx="716" cy="266" r="5"/><circle cx="742" cy="266" r="5"/>
+  </g>
+  <text x="452" y="270" font-size="11" fill="#4b5563">"You are being filmed."</text>
+  <text x="846" y="324" font-size="10" fill="#9aa3af" text-anchor="end">illustration, away</text>
+</svg>

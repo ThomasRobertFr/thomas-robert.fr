@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="760" height="300" rx="16" fill="#eef1f5"/>
+  <!-- keypad card -->
+  <rect x="24" y="20" width="340" height="260" rx="18" fill="#fff"/>
+  <circle cx="56" cy="54" r="16" fill="#e7f0ff"/><path d="M56 44 l9 4 v6 c0 6 -4 10 -9 12 c-5 -2 -9 -6 -9 -12 v-6z" fill="#2f6fde"/>
+  <text x="82" y="50" font-size="15" font-weight="700" fill="#1f2937">Alarm</text><text x="82" y="68" font-size="12" fill="#2f6fde">Armed away · since 14:03</text>
+  <g font-size="18" fill="#1f2937" text-anchor="middle">
+    <rect x="44" y="88" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="88" y="111">1</text>
+    <rect x="150" y="88" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="194" y="111">2</text>
+    <rect x="256" y="88" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="300" y="111">3</text>
+    <rect x="44" y="130" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="88" y="153">4</text>
+    <rect x="150" y="130" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="194" y="153">5</text>
+    <rect x="256" y="130" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="300" y="153">6</text>
+    <rect x="44" y="172" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="88" y="195">7</text>
+    <rect x="150" y="172" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="194" y="195">8</text>
+    <rect x="256" y="172" width="88" height="34" rx="17" fill="#f1f3f6"/><text x="300" y="195">9</text>
+  </g>
+  <rect x="44" y="222" width="140" height="38" rx="19" fill="#fdecec"/><text x="114" y="246" font-size="13" font-weight="600" fill="#c0392b" text-anchor="middle">Disarm</text>
+  <rect x="204" y="222" width="140" height="38" rx="19" fill="#2f6fde"/><text x="274" y="246" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">👋 Start a visit</text>
+  <!-- sensors card -->
+  <rect x="396" y="20" width="340" height="260" rx="18" fill="#fff"/>
+  <text x="420" y="52" font-size="15" font-weight="700" fill="#1f2937">Doors and windows</text>
+  <g font-size="13" fill="#1f2937">
+    <rect x="412" y="70" width="308" height="52" rx="14" fill="#f6f7f9"/><text x="432" y="92" font-weight="600">Living room</text><text x="432" y="110" font-size="12" fill="#2e9e5b">All closed</text>
+    <circle cx="672" cy="96" r="6" fill="#2e9e5b"/><circle cx="692" cy="96" r="6" fill="#2e9e5b"/>
+    <rect x="412" y="132" width="308" height="52" rx="14" fill="#f6f7f9"/><text x="432" y="154" font-weight="600">Kitchen</text><text x="432" y="172" font-size="12" fill="#e08a1e">Back door open</text>
+    <circle cx="672" cy="158" r="6" fill="#e08a1e"/><circle cx="692" cy="158" r="6" fill="#2e9e5b"/>
+    <rect x="412" y="194" width="308" height="52" rx="14" fill="#f6f7f9"/><text x="432" y="216" font-weight="600">Garden</text><text x="432" y="234" font-size="12" fill="#6b7280">Camera and speaker online</text>
+    <circle cx="692" cy="220" r="6" fill="#2e9e5b"/>
+  </g>
+  <text x="746" y="292" font-size="10" fill="#9aa3af" text-anchor="end">mockup</text>
+</svg>

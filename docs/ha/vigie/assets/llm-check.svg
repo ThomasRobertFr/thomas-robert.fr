@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="760" height="300" rx="16" fill="#eef1f5"/>
+  <rect x="16" y="16" width="728" height="268" rx="14" fill="#fff"/>
+  <text x="36" y="48" font-size="15" font-weight="700" fill="#1f2937">Person check · Living room</text>
+  <text x="724" y="48" font-size="12" fill="#6b7280" text-anchor="end">15:42:07 · 2 models · 3.1 s</text>
+  <g fill="#c9d3df">
+    <rect x="36" y="66" width="160" height="96" rx="8"/><rect x="206" y="66" width="160" height="96" rx="8"/>
+    <rect x="376" y="66" width="160" height="96" rx="8"/><rect x="546" y="66" width="160" height="96" rx="8"/>
+  </g>
+  <g fill="#556274">
+    <circle cx="150" cy="100" r="9"/><rect x="141" y="110" width="18" height="34" rx="6"/>
+    <circle cx="300" cy="98" r="9"/><rect x="291" y="108" width="18" height="36" rx="6"/>
+    <circle cx="450" cy="96" r="10"/><rect x="440" y="107" width="20" height="40" rx="7"/>
+    <circle cx="610" cy="96" r="11"/><rect x="599" y="108" width="22" height="44" rx="7"/>
+  </g>
+  <text x="36" y="180" font-size="11" fill="#6b7280">−9 s</text><text x="206" y="180" font-size="11" fill="#6b7280">−6 s</text>
+  <text x="376" y="180" font-size="11" fill="#6b7280">−3 s</text><text x="546" y="180" font-size="11" fill="#6b7280">now (HD)</text>
+  <rect x="36" y="194" width="330" height="72" rx="10" fill="#fff6e8"/>
+  <text x="52" y="218" font-size="12" font-weight="600" fill="#b26b12">Fast model · unsure</text>
+  <text x="52" y="240" font-size="12" fill="#4b5563">human: yes · confidence 0.62</text>
+  <text x="52" y="258" font-size="12" fill="#4b5563">→ double-checked</text>
+  <rect x="376" y="194" width="330" height="72" rx="10" fill="#fdecec"/>
+  <text x="392" y="218" font-size="12" font-weight="600" fill="#c0392b">Strong model · a person</text>
+  <text x="392" y="240" font-size="12" fill="#4b5563">human: yes · confidence 0.94</text>
+  <text x="392" y="258" font-size="12" fill="#4b5563">"Someone in a dark hoodie walks to the sofa."</text>
+  <text x="744" y="296" font-size="10" fill="#9aa3af" text-anchor="end">mockup</text>
+</svg>

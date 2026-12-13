@@ -1,0 +1,53 @@
+---
+title: Home Assistant demo
+nav-title: Demo
+head-title: Home Assistant demo
+permalink: /ha/demo/
+layout: default
+no-navlink: true
+description: Live demo of the Vigie, Climate Cruise PID and Ambiance panels for Home Assistant. Nothing here reaches a real house.
+demo-tabs:
+  - {id: vigie, label: Vigie, src: "vigie/?embed=1"}
+  - {id: vigie-tools, label: Vigie tools, src: "vigie/?embed=1&view=tools"}
+  - {id: pid, label: Climate Cruise PID, src: "pid/?embed=1"}
+  - {id: ambiance, label: Ambiance, src: "ambiance/?embed=1"}
+---
+
+<style>
+  /* the demo fills the page under the header: one scroll (the panel's own), no margins */
+  html, body { height: 100%; overflow: hidden; }
+  .ha-demo-frame { position: fixed; left: 0; right: 0; top: 65px; width: 100%; height: calc(100vh - 65px); border: 0; background: #888; }
+  .ha-demo-frame.dark { background: #111; }
+  #demo-mode { cursor: pointer; }
+</style>
+
+<iframe class="ha-demo-frame" id="ha-demo-frame" title="Home Assistant demo"></iframe>
+
+<script>
+(() => {
+  const frame = document.getElementById("ha-demo-frame"), header = document.getElementById("header");
+  const btn = document.getElementById("demo-mode"), tabs = [...document.querySelectorAll(".demo-tab a")];
+  const KEY = "ha-demo-mode";  // shared with the demos' own switch
+  const saved = localStorage.getItem(KEY);
+  let dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const place = () => { const h = header.offsetHeight; frame.style.top = h + "px"; frame.style.height = (innerHeight - h) + "px"; };
+  const apply = () => {
+    frame.classList.toggle("dark", dark);
+    btn.textContent = dark ? "☀︎" : "☾";
+    btn.title = btn.ariaLabel = dark ? "Light mode" : "Dark mode";
+    try { frame.contentWindow.setDark?.(dark); } catch (_) {}
+  };
+  btn.onclick = (e) => { e.preventDefault(); dark = !dark; localStorage.setItem(KEY, dark ? "dark" : "light"); apply(); };
+  const show = () => {
+    const tab = tabs.find((t) => t.hash === location.hash) || tabs[0];
+    tabs.forEach((t) => t.parentElement.classList.toggle("active", t === tab));
+    document.querySelector(".navbar-collapse")?.classList.remove("in");  // the phone's menu closes
+    frame.src = tab.dataset.src;
+  };
+  frame.addEventListener("load", apply);
+  addEventListener("hashchange", show);
+  addEventListener("resize", place);
+  place(); apply(); show();
+  setTimeout(place, 300);  // the header settles its height after its first paint
+})();
+</script>

@@ -55,6 +55,25 @@ Anchors follow kramdown's heading ids, which match GitHub's for these docs; the 
 - `pagefind.yml`: what the search leaves out (the diagrams' source). Only the docs are indexed (`data-pagefind-body` in the layout).
 - `llms.txt` lists the integrations and their pages.
 
+
+## Home Assistant demo
+
+`/ha/demo/` runs the panels of the integrations on demo data: Vigie (and its tools), Climate Cruise PID and Ambiance. The tabs and the light / dark switch are in the site's header, like a one-pager's anchors (`demo-tabs` in the page's front matter, read by `_includes/header.html`); below it, one full-width iframe fills the page, so the only scroll is the panel's own.
+
+**Each integration's public repo is the source.** `ha/demo/<vigie|pid|ambiance>/` are static copies written by `tools/sync_ha_demo.py`: never edit them here. Each demo is the integration's own `tools/<name>_ui/serve.py --out`, from the public repo's clone, so the site shows what was released.
+
+After publishing an integration whose panel or demo data changed:
+
+1. `tools/sync_ha_demo.py` (before publishing, to look at it: `--from-config ~/Perso/Projets/home-assistant/homeassistant_private_config`).
+2. `tools/build.sh _site`, then `python3 -m http.server 4002 -d _site` and look at http://localhost:4002/ha/demo/.
+3. `tools/build.sh`, commit the sources and `docs/` together, push `master`.
+
+The demos load Plotly (PID) and Pyodide with its packages (Ambiance) from CDNs.
+
+**Buttons to the demo:** each documentation page's bar has a "Live demo" button, and `/ha/` has a "Go to the live demo" button and a link on each card. They come from the `demo` key of the integration in `tools/sync_ha_docs.py` (its tab's id on the demo page), written to `_data/ha_docs/<slug>.yml`.
+
+**Adding a demo** (a new integration, or a new tab): put its `tools/<name>_ui/serve.py` in the integration's public repo (and in `publish_integration.py`'s list, in the config repo), then add it to `DEMOS` in `tools/sync_ha_demo.py`, a tab to `demo-tabs` in `ha/demo/index.html`, and the `demo` key of its entry in `tools/sync_ha_docs.py`.
+
 ## Website deployment
 
 **GitHub Pages**

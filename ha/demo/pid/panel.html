@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+// The demo's clock: Date starts at the recorded moment and ticks on from there. demo.html sets DEMO_OFFSET (ms) before
+// loading the panel; the panel's iframe takes its parent's, so both windows show the same time.
+(function () {
+  let off = window.DEMO_OFFSET;
+  try { if (off == null && window.parent !== window) off = window.parent.DEMO_OFFSET; } catch (_) {}
+  if (!off) return;
+  const Real = Date;
+  class DemoDate extends Real {
+    constructor(...a) { if (a.length === 0) super(Real.now() + off); else super(...a); }
+    static now() { return Real.now() + off; }
+  }
+  window.Date = DemoDate;
+})();
+try { document.documentElement.classList.toggle("dark", parent.document.documentElement.classList.contains("dark")); } catch (_) {}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID monitor</title>
+<!-- Plotly from a CDN, pinned: the panel needs internet access for the charts. -->
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd6;
+    --accent: #2f6fdb; --accent-soft: #e4edfc; --danger: #c43d2f; --warn: #b8860b; --ok: #2e8b57;
+  }
+  :root.dark { --bg: #161615; --panel: #212120; --text: #ecece8; --muted: #9a9a93; --line: #3a3a37;
+      --accent: #6b9bf0; --accent-soft: #23314d; --danger: #ef6a5a; --warn: #e0b040; --ok: #5cc28a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px;
+    background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  button { font: inherit; color: inherit; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  select, input { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; max-width: 220px; }
+  input#outdoor { width: 260px; max-width: 40vw; }
+  .grp { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .grow { flex: 1; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  main { padding: 10px 16px 40px; max-width: 1500px; margin: 0 auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .err { color: var(--danger); white-space: pre-wrap; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 12px; }
+  .stat .k { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .stat .v { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat .v small { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .stat.wide { grid-column: span 2; }
+  /* range metrics: one wrapping line of "label value" pairs */
+  #metrics { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  #metrics b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  h2 { font-size: 14px; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  h2 .acts { margin-left: auto; font-weight: 400; }
+  h2 .acts button { font-size: 12px; padding: 2px 8px; }
+  .pill { font-size: 11px; padding: 1px 8px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+  .pill.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .pill.bad { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+  .live { color: var(--ok); font-size: 12px; }
+  .live::before { content: "●"; margin-right: 4px; }
+  /* well under a screen high, legend included */
+  .card.plot { padding: 4px 6px 8px; }
+  #chart { width: 100%; height: clamp(400px, 62vh, 600px); }
+  table.tune { border-collapse: collapse; font-size: 13px; }
+  table.tune td, table.tune th { padding: 3px 10px 3px 0; text-align: left; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  table.tune th { color: var(--muted); font-weight: 400; }
+  details summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 700px) {
+    header { position: static; padding: 6px 8px; gap: 6px 8px; }
+    button { padding: 3px 8px; }
+    main { padding: 6px 4px 30px; }
+    .card { padding: 8px; border-radius: 8px; margin-bottom: 6px; }
+    .card.plot { padding: 2px 0 6px; }
+    .card.plot > .small { padding: 0 6px; }
+    .stats { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 3px 10px; }
+    .stat .v { font-size: 14px; }
+    #chart { height: clamp(440px, 72vh, 560px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="grp" id="tabs"></div>
+  <div class="grp" id="ranges"></div>
+  <div class="grp">
+    <button id="prev" title="Earlier">‹</button>
+    <span id="rangeLbl" class="small muted"></span>
+    <button id="next" title="Later">›</button>
+    <button id="now">Now</button>
+  </div>
+  <label class="small muted">Outdoor <input id="outdoor" list="outdoorList" placeholder="none" autocomplete="off" title="Outdoor temperature drawn on the chart (for every room; the PID's own E-term input is not used here). Click, then type to search by name or entity id."><datalist id="outdoorList"></datalist></label>
+  <span class="grow"></span>
+  <span id="liveLbl"></span>
+</header>
+<main>
+  <div class="err" id="err"></div>
+  <div class="card"><div id="status"></div><div id="metrics"></div></div>
+  <div class="card plot"><div id="chart"></div>
+    <div class="small muted" style="margin-top:6px">Drag to zoom the time, double-click to reset. Click a legend entry to show or hide it. Shading: why the integral is held, or regulation isn't running.</div>
+  </div>
+  <details class="card" id="tuning"><summary>Tuning in force</summary><div id="tuneBody" style="margin-top:8px"></div></details>
+</main>
+<script>
+// ------------------------------------------------------------------ helpers
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v)) ? null : Number(v));
+const f1 = (v, u = "") => (v == null ? "–" : `${Number(v).toFixed(1)}${u}`);
+const f2 = (v, u = "") => (v == null ? "–" : `${Number(v).toFixed(2)}${u}`);
+const pct = (v) => (v == null ? "–" : `${Math.round(v * 100)} %`);
+const dur = (s) => { if (s == null) return "–"; s = Math.round(s); if (s < 90) return `${s} s`; const m = Math.round(s / 60); return m < 90 ? `${m} min` : `${(m / 60).toFixed(1)} h`; };
+const RANGES = [[6, "6 h"], [24, "24 h"], [72, "3 d"], [168, "7 d"], [336, "14 d"], [720, "30 d"]];
+const S = { rooms: [], room: null, hours: 24, end: null, data: {}, unsub: null, seq: 0, outdoor: null,
+  // legend state by trace name, kept across rooms and ranges; these start hidden
+  vis: {} };
+
+// The page runs in HA's iframe panel and borrows the frontend's connection and hass object.
+let connP = null;
+function conn() {
+  if (!connP) connP = (async () => {
+    let hc = null;
+    try { hc = window.parent !== window ? window.parent.hassConnection : null; } catch (_) { /* not HA */ }
+    if (!hc) throw new Error("Open this page from Home Assistant's sidebar (PID).");
+    return (await hc).conn;
+  })();
+  return connP;
+}
+function hass() {
+  try { return window.parent.document.querySelector("home-assistant")?.hass || null; } catch (_) { return null; }
+}
+async function send(msg) {
+  const c = await conn();
+  try { return await c.sendMessagePromise(msg); }
+  catch (e) { throw new Error(e?.message || JSON.stringify(e)); }
+}
+const room = () => S.rooms.find((r) => r.entity_id === S.room);
+// Temperatures are in Home Assistant's own unit; the "close to target" bands scale with it.
+const TU = () => room()?.temperature_unit || "°C";
+const U = () => ` ${TU()}`;
+const BANDS = () => (TU() === "°F" ? [0.5, 1] : [0.3, 0.5]);
+
+// ------------------------------------------------------------------ data
+// Compressed history rows: {s, a, lu|lc}. `a` can be missing on streamed rows
+// whose attributes didn't change: carry the previous ones forward then.
+function addRows(eid, rows) {
+  const out = S.data[eid] || (S.data[eid] = []);
+  let lastA = out.length ? out[out.length - 1].a : {};
+  for (const r of rows) {
+    const t = (r.lu ?? r.lc) * 1000;
+    if (out.length && t < out[out.length - 1].t) continue;
+    const a = r.a ?? lastA;
+    lastA = a;
+    out.push({ t, s: r.s, a });
+  }
+}
+function windowMs() {
+  const end = S.end ?? Date.now();
+  return [end - S.hours * 3600e3, end];
+}
+async function loadRange() {
+  const r = room(); if (!r) return;
+  const seq = ++S.seq;
+  if (S.unsub) { try { (await S.unsub)(); } catch (_) { /* gone */ } S.unsub = null; }
+  S.data = {};
+  const ids = [...new Set([r.entity_id, r.target_entity, r.room_sensor, S.outdoor].filter(Boolean))];
+  const [a, z] = windowMs();
+  const base = { entity_ids: ids, minimal_response: false, no_attributes: false, significant_changes_only: false,
+    start_time: new Date(a).toISOString() };
+  $("err").textContent = "";
+  $("liveLbl").innerHTML = '<span class="small muted">loading…</span>';
+  try {
+    if (S.end == null) {
+      // Live: one subscription returns the window, then every new state.
+      const c = await conn();
+      S.unsub = c.subscribeMessage((ev) => {
+        if (seq !== S.seq) return;
+        for (const [eid, rows] of Object.entries(ev.states || {})) addRows(eid, rows);
+        const cut = Date.now() - S.hours * 3600e3;
+        for (const rows of Object.values(S.data)) { let i = 0; while (i < rows.length - 1 && rows[i + 1].t < cut) i++; if (i) rows.splice(0, i); }
+        $("liveLbl").innerHTML = '<span class="live">live</span>';
+        scheduleRender();
+      }, { type: "history/stream", ...base });
+      await S.unsub;
+    } else {
+      const res = await send({ type: "history/history_during_period", ...base, end_time: new Date(z).toISOString() });
+      if (seq !== S.seq) return;
+      for (const [eid, rows] of Object.entries(res || {})) addRows(eid, rows);
+      $("liveLbl").innerHTML = '<span class="small muted">history</span>';
+      scheduleRender();
+    }
+  } catch (e) { $("err").textContent = "Loading history: " + e.message; $("liveLbl").textContent = ""; }
+  updateRangeLabel();
+}
+
+// ------------------------------------------------------------------ series
+function climateSeries(rows, gapMs) {
+  const T = [], o = { room: [], target: [], raw: [], sent: [], cmin: [], cmax: [], p: [], i: [], e: [], err: [],
+    mode: [], unit: [], hold: [], integ: [], integral: [], holdRemaining: [], blocked: [], autoOff: [] };
+  for (const r of rows) {
+    const a = r.a || {};
+    const mode = r.s === "heat" || r.s === "cool" ? r.s : null;
+    T.push(new Date(r.t));
+    o.room.push(num(a.current_temperature));
+    o.target.push(num(a.effective_target ?? a.temperature));  // eco setback included
+    o.raw.push(mode ? num(a.setpoint_raw) : null);
+    o.sent.push(num(a.setpoint_sent));
+    o.cmin.push(mode ? num(a.command_min) : null);
+    o.cmax.push(mode ? num(a.command_max) : null);
+    o.p.push(mode ? num(a.pid_p) : null);
+    o.i.push(mode ? num(a.pid_i) : null);
+    o.e.push(mode ? num(a.pid_e) : null);
+    o.err.push(mode ? num(a.error) : null);
+    o.mode.push(r.s);
+    o.unit.push(mode ? a.unit_state ?? null : null);
+    o.hold.push(mode ? a.hold_reason ?? null : null);
+    o.integ.push(!!a.integrating);
+    o.integral.push(mode ? num(a[`integral_${mode}`]) : null);
+    o.holdRemaining.push(num(a.hold_remaining));
+    o.blocked.push(a.control_blocked ?? null);
+    o.autoOff.push(!!a.auto_off);
+  }
+  // time weight of each row: until the next one, capped (a long silence isn't "time in band")
+  const w = T.map((t, k) => (k + 1 < T.length ? Math.min(T[k + 1] - t, gapMs) : 0) / 1000);
+  return { T, w, ...o };
+}
+const simple = (rows, key) => ({ T: rows.map((r) => new Date(r.t)), v: rows.map((r) => num(key ? r.a?.[key] : r.s)) });
+
+// Spans where pred(k) holds, as [from, to] Date pairs (to = next row's time).
+function spans(T, pred) {
+  const out = []; let a = null;
+  for (let k = 0; k < T.length; k++) {
+    const on = pred(k);
+    if (on && a == null) a = T[k];
+    if (!on && a != null) { out.push([a, T[k]]); a = null; }
+  }
+  if (a != null) out.push([a, S.end ? new Date(S.end) : new Date()]);
+  return out;
+}
+
+// ------------------------------------------------------------------ metrics
+function metrics(cs, r) {
+  let on = 0, in3 = 0, in5 = 0, absErr = 0, hold = 0, atLim = 0, over = null, writes = 0;
+  const [b1, b2] = BANDS();
+  const unit = {};
+  for (let k = 0; k < cs.T.length; k++) {
+    const mode = cs.mode[k] === "heat" || cs.mode[k] === "cool" ? cs.mode[k] : null;
+    if (k && cs.sent[k] != null && cs.sent[k] !== cs.sent[k - 1] && cs.sent[k - 1] != null) writes++;
+    const w = cs.w[k], e = cs.err[k];
+    if (!mode || e == null || !w) continue;
+    on += w; absErr += Math.abs(e) * w;
+    if (Math.abs(e) <= b1) in3 += w;
+    if (Math.abs(e) <= b2) in5 += w;
+    if (cs.hold[k]) hold += w;
+    const o = mode === "heat" ? -e : e;  // room past the target, in the mode's direction
+    if (over == null || o > over) over = o;
+    const cfg = r.modes?.[mode];
+    if (cfg && cs.integral[k] != null && (cs.integral[k] >= cfg.integral_max - 0.02 || cs.integral[k] <= cfg.integral_min + 0.02)) atLim += w;
+    if (cs.unit[k]) unit[cs.unit[k]] = (unit[cs.unit[k]] || 0) + w;
+  }
+  return { on, in3: on ? in3 / on : null, in5: on ? in5 / on : null, mae: on ? absErr / on : null,
+    hold: on ? hold / on : null, atLim: on ? atLim / on : null, over: over == null ? null : Math.max(0, over), writes, unit };
+}
+function renderMetrics(m) {
+  const units = Object.entries(m.unit).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${esc(k)} ${pct(v / m.on)}`).join(" · ");
+  const it = (k, v, title = "") => `<span title="${esc(title)}">${k} <b>${v}</b></span>`;
+  const [b1, b2] = BANDS();
+  $("metrics").innerHTML = [
+    `<span title="Range metrics count regulating time only">Range:</span>`,
+    it("regulating", dur(m.on)),
+    it(`±${b1}${U()}`, pct(m.in3), `Time within ±${b1}${U()} of the target`),
+    it(`±${b2}${U()}`, pct(m.in5), `Time within ±${b2}${U()} of the target`),
+    it("mean |err|", f2(m.mae, U())),
+    it("overshoot", f2(m.over, U()), "Worst overshoot past the target, in the mode's direction"),
+    it("writes", m.writes, "Setpoint changes sent to the unit"),
+    it("I on hold", pct(m.hold), "Integral on hold"),
+    it("I at limit", pct(m.atLim), "Integral at its min or max"),
+    it("unit", units || "–", "Unit state"),
+  ].join("");
+}
+
+// ------------------------------------------------------------------ status (live state)
+function renderStatus() {
+  const r = room(); if (!r) return;
+  const st = hass()?.states?.[r.entity_id];
+  const ac = hass()?.states?.[r.target_entity];
+  const rows = S.data[r.entity_id] || [];
+  const a = st?.attributes || rows[rows.length - 1]?.a || {};
+  const mode = st?.state ?? rows[rows.length - 1]?.s ?? "?";
+  const pills = [];
+  if (a.control_blocked) pills.push(`<span class="pill bad">blocked: ${esc(a.control_blocked)}</span>`);
+  if (a.hold_reason) pills.push(`<span class="pill warn">hold: ${esc(a.hold_reason)}${a.hold_remaining ? " · " + dur(a.hold_remaining) : ""}</span>`);
+  if (a.auto_off) pills.push(`<span class="pill warn">auto-off: unit stopped</span>`);
+  if (a.integrating === false && mode !== "off") pills.push(`<span class="pill">not integrating</span>`);
+  const ago = a.last_write ? dur((Date.now() - Date.parse(a.last_write)) / 1000) + " ago" : "–";
+  const ent = r.entities || {};
+  $("status").innerHTML = `
+    <h2>${esc(r.name)} <span class="pill">${esc(mode)}</span> ${pills.join(" ")}
+      <span class="row acts">
+        <span id="actMsg" class="small muted"></span>
+        <button id="bReset" title="climate_cruise_pid.reset_integral">Reset I</button>
+        <button id="bHold" title="climate_cruise_pid.clear_hold" ${a.hold_reason ? "" : "disabled"}>Clear hold</button>
+        <button id="bForce" title="Run a control cycle now" ${ent.force_update ? "" : "disabled"}>Force update</button>
+      </span></h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Room</div><div class="v">${f2(a.current_temperature, U())}</div></div>
+      <div class="stat"><div class="k">Target</div><div class="v">${f1(a.temperature, U())}${a.preset_mode === "eco" ? ` <small>eco → ${f1(a.effective_target)}</small>` : ""}</div></div>
+      <div class="stat"><div class="k">Error</div><div class="v">${f2(a.error, U())}</div></div>
+      <div class="stat wide"><div class="k">P · I · E</div><div class="v">${f2(a.pid_p)} · ${f2(a.pid_i)} · ${f2(a.pid_e)}</div></div>
+      <div class="stat wide"><div class="k" title="Command range ${f1(a.command_min)}–${f1(a.command_max)}${U()}">Raw → sent</div><div class="v">${f2(a.setpoint_raw)} → ${f1(a.setpoint_sent, U())}</div></div>
+      <div class="stat"><div class="k">AC set · reads</div><div class="v">${f1(ac?.attributes?.temperature)} · ${f1(ac?.attributes?.current_temperature, U())}</div></div>
+      <div class="stat"><div class="k">Unit</div><div class="v">${esc(a.unit_state ?? "–")} <small>${esc(ac?.state || "")}</small></div></div>
+      <div class="stat"><div class="k">Last write</div><div class="v">${ago}</div></div>
+    </div>`;
+  const act = async (label, msg) => {
+    try { await send(msg); $("actMsg").textContent = `${label}: done`; } catch (e) { $("actMsg").textContent = `${label}: ${e.message}`; }
+  };
+  $("bReset").onclick = () => confirm(`Reset the ${r.name} integral to 0?`) &&
+    act("Reset integral", { type: "call_service", domain: "climate_cruise_pid", service: "reset_integral", target: { entity_id: r.entity_id } });
+  $("bHold").onclick = () => act("Clear hold", { type: "call_service", domain: "climate_cruise_pid", service: "clear_hold", target: { entity_id: r.entity_id } });
+  $("bForce").onclick = () => act("Force update", { type: "call_service", domain: "button", service: "press", target: { entity_id: ent.force_update } });
+}
+
+function renderTuning() {
+  const r = room(); if (!r) return;
+  const modes = Object.keys(r.modes || {});
+  const keys = [...new Set(modes.flatMap((m) => Object.keys(r.modes[m])))];
+  $("tuneBody").innerHTML = `<table class="tune"><tr><th></th>${modes.map((m) => `<th>${esc(m)}</th>`).join("")}</tr>` +
+    keys.map((k) => `<tr><th>${esc(k)}</th>${modes.map((m) => `<td>${esc(r.modes[m][k])}</td>`).join("")}</tr>`).join("") +
+    `</table><div class="small muted" style="margin-top:8px">Sampling ${dur(r.sampling_period)}, setpoint at most every ${dur(r.min_setpoint_interval)}, resync every ${dur(r.resync_interval)}. Command ${r.command_min}–${r.command_max}${U()} in steps of ${r.command_step}. Room sensor ${esc(r.room_sensor)}${r.outdoor_sensor ? ", outdoor " + esc(r.outdoor_sensor) : ""}, unit ${esc(r.target_entity)}.</div>`;
+}
+
+// ------------------------------------------------------------------ chart
+let rTimer = null;
+function scheduleRender() { if (rTimer) return; rTimer = setTimeout(() => { rTimer = null; render(); }, 250); }
+
+// Line colours, readable on both themes.
+const COL = { target: "#4caf50", room: "#2196f3", cmd: "#e91e63", ac: "#9c27b0", outdoor: "#9e9e9e",
+  i: "#ff5722", p: "#00bcd4", e: "#8bc34a", err: "#607d8b" };
+// Shading over the whole chart: why the PID isn't integrating (or running). rgb, alpha added below.
+const HOLDS = {
+  target_change_hold: ["hold: target change", "255,152,0"],
+  unit_idle: ["hold: unit idle", "205,170,0"],
+  unit_full_power: ["hold: unit full power", "230,81,0"],
+  command_saturated: ["hold: command saturated", "216,27,96"],
+  outside_integral_band: ["hold: outside band", "0,150,136"],
+  integral_clamped: ["hold: I clamped", "126,87,194"],
+  sample_gap_too_long: ["hold: sample gap", "96,125,139"],
+  no_time_delta: ["hold: sample gap", "96,125,139"],
+};
+
+function render() {
+  const r = room(); if (!r) return;
+  renderStatus();
+  const rows = S.data[r.entity_id] || [];
+  const gap = 2 * (r.sampling_period || 180) * 1000;
+  const cs = climateSeries(rows, gap);
+  renderMetrics(metrics(cs, r));
+  const sensor = S.data[r.room_sensor] ? simple(S.data[r.room_sensor]) : null;
+  const outdoor = S.outdoor && S.data[S.outdoor] ? simple(S.data[S.outdoor]) : null;
+  const acRows = S.data[r.target_entity] || [];
+  // While the low range (e.g. 8 °C mode) switches, the unit briefly reports placeholder setpoints
+  // (1, 31...). Drop anything outside the command range: the line keeps its last value.
+  const acSet = simple(acRows, "temperature"), acRead = simple(acRows, "current_temperature");
+  { const keep = acSet.v.map((v) => v != null && v >= r.command_min && v <= r.command_max);
+    acSet.T = acSet.T.filter((_, k) => keep[k]); acSet.v = acSet.v.filter((_, k) => keep[k]); }
+  const C = (v) => css(v);
+  const narrow = $("chart").clientWidth < 700;
+  const wide = $("chart").clientWidth >= 1000;  // room for the values at the line ends
+  // gl for the dense series; plain svg for steps and dashes
+  const tr = (name, x, y, color, { yaxis = "y", width = 1.5, hv = false, dash, opacity, unit = U(), hidden = false } = {}) => ({
+    type: hv || dash ? "scatter" : "scattergl", mode: "lines", name, x, y, yaxis, opacity, connectgaps: false,
+    line: { color, width, dash, shape: hv ? "hv" : "linear" }, visible: hidden ? "legendonly" : true,
+    hovertemplate: `${esc(name)}: %{y:.2f}${unit}<extra></extra>` });
+  const [b1] = BANDS();
+  const band = cs.target.map((t) => (t == null ? null : t + b1));
+  const bandLo = cs.target.map((t) => (t == null ? null : t - b1));
+  const room_ = sensor || { T: cs.T, v: cs.room };
+  const traces = [
+    // --- temperature (y): room and target, and the command next to them
+    { type: "scatter", mode: "lines", x: cs.T, y: bandLo, line: { width: 0, shape: "hv" }, hoverinfo: "skip", showlegend: false, legendgroup: "band" },
+    { type: "scatter", mode: "lines", x: cs.T, y: band, line: { width: 0, shape: "hv" }, fill: "tonexty", fillcolor: "rgba(76,175,80,.10)",
+      name: `target ±${b1}`, hoverinfo: "skip", legendgroup: "band" },
+    tr("Target", cs.T, cs.target, COL.target, { width: 2, hv: true }),
+    tr("Room", room_.T, room_.v, COL.room, { width: 2 }),
+    tr("Sent", cs.T, cs.sent, COL.cmd, { width: 2, hv: true }),
+    tr("Raw", cs.T, cs.raw, COL.cmd, { width: 1, opacity: 0.6 }),
+    tr("AC setpoint", acSet.T, acSet.v, COL.ac, { width: 1, hv: true, dash: "dot", hidden: true }),
+    tr("AC reads", acRead.T, acRead.v, COL.ac, { width: 1, opacity: 0.7, hidden: true }),
+    // --- PID terms (y3)
+    tr("I", cs.T, cs.i, COL.i, { yaxis: "y3", width: 3, unit: "" }),
+    tr("P", cs.T, cs.p, COL.p, { yaxis: "y3", width: 1, unit: "" }),
+    tr("E", cs.T, cs.e, COL.e, { yaxis: "y3", width: 1, unit: "", hidden: true }),
+    tr("error", cs.T, cs.err, COL.err, { yaxis: "y3", width: 1, unit: U(), opacity: 0.5, hidden: true }),
+  ];
+  if (outdoor) traces.push(tr("outdoor", outdoor.T, outdoor.v, COL.outdoor, { yaxis: "y5", width: 1.1, hidden: true }));
+
+  // --- shading over both plots (y6 / y7: hidden 0–1 axes overlaying them), one legend entry per kind
+  const now = S.end ? new Date(S.end) : new Date();
+  const shading = (name, rgb, alpha, pred) => {
+    const sp = spans(cs.T, pred); if (!sp.length) return;
+    const x = [], y = [];
+    for (const [a, b] of sp) { x.push(a, b); y.push(1, 0); }
+    for (const yaxis of ["y6", "y7"]) traces.push({ type: "scatter", mode: "lines", name, x, y, yaxis, legendgroup: name,
+      showlegend: yaxis === "y6", line: { width: 0, shape: "hv" }, fill: "tozeroy", fillcolor: `rgba(${rgb},${alpha})`,
+      hoverinfo: "skip", legendrank: 1100 });  // after the lines
+  };
+  const running = (k) => (cs.mode[k] === "heat" || cs.mode[k] === "cool") && !cs.blocked[k];
+  shading("not running", "158,158,158", 0.14, (k) => !running(k));
+  shading("auto-off", "244,67,54", 0.10, (k) => running(k) && cs.autoOff[k]);
+  const seen = new Set();
+  for (const [name, rgb] of Object.values(HOLDS)) {
+    if (seen.has(name)) continue; seen.add(name);
+    const keys = Object.keys(HOLDS).filter((k) => HOLDS[k][0] === name);
+    shading(name, rgb, 0.13, (k) => running(k) && !cs.autoOff[k] && keys.includes(cs.hold[k]));
+  }
+  // any reason this page doesn't know yet
+  shading("hold: other", "255,193,7", 0.13, (k) => running(k) && !cs.autoOff[k] && cs.hold[k] && cs.hold[k] !== "auto_off" && !HOLDS[cs.hold[k]]);
+
+  for (const t of traces) if (t.name && S.vis[t.name] !== undefined) t.visible = S.vis[t.name];
+  const showOut = !!outdoor && S.vis.outdoor === true;
+  const isOn = (t) => t.visible === true || t.visible === undefined;
+
+  const shapes = [], annotations = [];
+  // integral limits of the mode in use
+  const lastMode = [...cs.mode].reverse().find((m) => m === "heat" || m === "cool");
+  const cfg = lastMode ? r.modes?.[lastMode] : null;
+  if (cfg) for (const lim of [cfg.integral_min, cfg.integral_max])
+    shapes.push({ type: "line", xref: "paper", yref: "y3", x0: 0, x1: 1, y0: lim, y1: lim, line: { color: COL.i, width: 1, dash: "dash" }, opacity: .4 });
+
+  const [x0, x1] = windowMs();
+  // Tick labels sit inside the plot and axis titles are small labels in its corners,
+  // so the left margin stays a few px wide and the plot gets the whole width (phones).
+  const D = { y: [0.4, 1], y3: [0, 0.34] };
+  const H = $("chart").clientHeight, M = { l: 4, r: wide ? 40 : 4, t: 16, b: 34 };
+  const axis = (domain, extra = {}) => ({ domain, gridcolor: C("--line"), zerolinecolor: C("--line"), color: C("--muted"),
+    ticklabelposition: "inside", tickfont: { size: 10 }, nticks: 6, automargin: false, fixedrange: true, ...extra });
+  const label = (text, yTop, right = false) => annotations.push({ text, xref: "paper", yref: "paper", x: right ? 1 : 0, y: yTop,
+    xanchor: right ? "right" : "left", yanchor: "bottom", showarrow: false, font: { size: 10, color: C("--muted") } });
+  label(TU(), D.y[1]); if (showOut) label("outdoor", D.y[1], true);
+  label("PID", D.y3[1]);
+
+  // Current values at the right end of the lines (wide screens), pushed apart so they don't overlap.
+  if (wide) for (const [yaxis, dom] of [["y", D.y], ["y3", D.y3]]) {
+    const ls = traces.filter((t) => t.yaxis === yaxis && t.name && t.showlegend !== false && isOn(t));
+    const all = ls.flatMap((t) => t.y.filter((v) => v != null));
+    if (!all.length) continue;
+    const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo || 1) * 0.05;
+    const pxPer = ((dom[1] - dom[0]) * (H - M.t - M.b)) / (hi - lo + 2 * pad || 1);
+    const items = ls.map((t) => { const v = [...t.y].reverse().find((x) => x != null); return v == null ? null : { t, v, px: (v - lo + pad) * pxPer }; })
+      .filter(Boolean).sort((a, b) => a.px - b.px);
+    for (let k = 1; k < items.length; k++) items[k].px = Math.max(items[k].px, items[k - 1].px + 12);
+    for (const it of items) annotations.push({ xref: "paper", yref: yaxis, x: 1, y: it.v, xanchor: "left", showarrow: false,
+      yshift: it.px - (it.v - lo + pad) * pxPer, text: it.t.yaxis === "y" ? f1(it.v) : f2(it.v),
+      font: { size: 10, color: it.t.line.color } });
+  }
+
+  const layout = {
+    uirevision: `${S.room}-${S.hours}-${S.end}`,
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: { color: C("--text"), size: 11 },
+    margin: M, hovermode: "x unified", showlegend: true,
+    // under the two-line time labels
+    legend: { orientation: "h", x: 0, y: -32 / Math.max(200, H - M.t - M.b), yanchor: "top", font: { size: narrow ? 10 : 11 }, itemwidth: 30, tracegroupgap: 0 },
+    xaxis: { type: "date", range: [new Date(x0), new Date(x1)], gridcolor: C("--line"), color: C("--muted"), anchor: "y3",
+      tickfont: { size: 10 }, nticks: narrow ? 5 : 10 },
+    yaxis: axis(D.y),
+    yaxis5: axis(D.y, { overlaying: "y", side: "right", showgrid: false, zeroline: false, visible: showOut }),
+    yaxis3: axis(D.y3),
+    yaxis6: { overlaying: "y", range: [0, 1], visible: false, fixedrange: true },
+    yaxis7: { overlaying: "y3", range: [0, 1], visible: false, fixedrange: true },
+    shapes, annotations,
+  };
+  Plotly.react("chart", traces, layout, { responsive: true, displaylogo: false, displayModeBar: narrow ? false : "hover",
+    modeBarButtonsToRemove: ["select2d", "lasso2d"] });
+  const gd = $("chart");
+  if (!gd._visHooked) {  // remember legend clicks; redraw so the outdoor axis and the end values follow
+    gd._visHooked = true;
+    gd.on("plotly_restyle", () => {
+      for (const t of gd.data) if (t.name) S.vis[t.name] = t.visible ?? true;
+      scheduleRender();
+    });
+  }
+}
+
+// ------------------------------------------------------------------ chrome
+function renderTabs() {
+  $("tabs").innerHTML = S.rooms.map((r) => `<button data-e="${esc(r.entity_id)}" class="${r.entity_id === S.room ? "on" : ""}">${esc(r.name)}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { S.room = b.dataset.e; renderTabs(); renderTuning(); loadRange(); }));
+  $("ranges").innerHTML = RANGES.map(([h, l]) => `<button data-h="${h}" class="${h === S.hours ? "on" : ""}">${l}</button>`).join("");
+  $("ranges").querySelectorAll("button").forEach((b) => (b.onclick = () => { S.hours = +b.dataset.h; renderTabs(); loadRange(); }));
+}
+function updateRangeLabel() {
+  const [a, z] = windowMs();
+  const fmt = (t) => new Date(t).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  $("rangeLbl").textContent = S.end == null ? `last ${RANGES.find(([h]) => h === S.hours)?.[1]}` : `${fmt(a)} → ${fmt(z)}`;
+  $("next").disabled = S.end == null;
+  $("now").disabled = S.end == null;
+}
+$("prev").onclick = () => { S.end = (S.end ?? Date.now()) - S.hours * 3600e3; loadRange(); };
+$("next").onclick = () => { const e = (S.end ?? Date.now()) + S.hours * 3600e3; S.end = e >= Date.now() ? null : e; loadRange(); };
+$("now").onclick = () => { S.end = null; loadRange(); };
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+setInterval(renderStatus, 5000);  // live values and "x min ago"
+
+// Outdoor temperature picker: any °C/°F temperature sensor; remembered per browser,
+// else the outdoor sensor a room is configured with.
+function setupOutdoor() {
+  const st = hass()?.states || {};
+  // Any sensor in °C or °F, whatever its device class: template and statistics sensors
+  // (a shifted or averaged outdoor temperature) often have none. The outdoor sensors the
+  // rooms are configured with are always offered. Not our own diagnostics.
+  const configured0 = new Set(S.rooms.map((r) => r.outdoor_sensor).filter(Boolean));
+  const temps = Object.values(st).filter((x) => x.entity_id.startsWith("sensor.")
+    && (configured0.has(x.entity_id) || (["°C", "°F"].includes(x.attributes?.unit_of_measurement) && !isNaN(Number(x.state))))
+    && hass()?.entities?.[x.entity_id]?.platform !== "climate_cruise_pid");
+  // "Device · entity name", as the frontend itself names them (hass.formatEntityName),
+  // else built from the registries (older frontends).
+  const H = hass();
+  const labelOf = (x) => {
+    try { return H.formatEntityName(x, [{ type: "device" }, { type: "entity" }], { separator: " · " }) || x.entity_id; } catch (_) { /* older frontend */ }
+    const name = x.attributes.friendly_name || x.entity_id;
+    const dev = H?.devices?.[H?.entities?.[x.entity_id]?.device_id];
+    const dn = dev?.name_by_user || dev?.name;
+    return dn && !name.toLowerCase().includes(dn.toLowerCase()) ? `${dn} · ${name}` : name;
+  };
+  // The sensors the rooms use come first, marked with the rooms, then the others by name.
+  const usedBy = new Map();
+  for (const r of S.rooms) if (r.outdoor_sensor) usedBy.set(r.outdoor_sensor, [...(usedBy.get(r.outdoor_sensor) || []), r.name]);
+  temps.sort((x, y) => (usedBy.has(y.entity_id) - usedBy.has(x.entity_id)) || labelOf(x).localeCompare(labelOf(y)));
+  let saved = null; try { saved = localStorage.getItem("pidOutdoor"); } catch (_) { /* private mode */ }
+  const configured = S.rooms.map((r) => r.outdoor_sensor).filter(Boolean);
+  const pref = [saved, ...configured].find((e) => e === "" || (e && st[e]));
+  S.outdoor = pref ?? (temps.find((x) => /outdoor|outside|exterieur|exterior|weather/i.test(x.entity_id))?.entity_id || "");
+  // A text box with a native suggestion list: type to search by name or entity id. The
+  // box shows the entity id; the list shows both. It is emptied on focus so the whole
+  // list is offered, and restored on blur.
+  const byId = new Map(temps.map((x) => [x.entity_id, x]));
+  const nameOf = labelOf;
+  const box = $("outdoor");
+  const opt = (x) => `<option value="${esc(x.entity_id)}" label="${esc(nameOf(x) + (usedBy.has(x.entity_id) ? " (used by " + usedBy.get(x.entity_id).join(", ") + ")" : ""))}"></option>`;
+  $("outdoorList").innerHTML = temps.filter((x) => usedBy.has(x.entity_id)).map(opt).join("")
+    + `<option value="none" label="No outdoor line"></option>`
+    + temps.filter((x) => !usedBy.has(x.entity_id)).map(opt).join("");
+  const show = () => { box.value = S.outdoor || ""; };
+  show();
+  box.onfocus = () => { box.value = ""; };
+  box.onblur = show;
+  box.onchange = () => {
+    const v = box.value.trim().toLowerCase();
+    let id = null;
+    if (v === "none") id = "";
+    else if (byId.has(v)) id = v;
+    else id = temps.find((x) => nameOf(x).toLowerCase() === v)?.entity_id ?? null;
+    if (id === null) return show();  // not a known sensor: keep the current one
+    S.outdoor = id;
+    try { localStorage.setItem("pidOutdoor", S.outdoor); } catch (_) { /* */ }
+    show(); loadRange();
+  };
+}
+
+(async () => {
+  try {
+    if (!window.Plotly) throw new Error("Plotly didn't load (the panel fetches it from cdn.jsdelivr.net; is there internet access?)");
+    const res = await send({ type: "climate_cruise_pid/rooms" });
+    S.rooms = res.rooms || [];
+    if (!S.rooms.length) throw new Error("No climate_cruise_pid room is running.");
+    const st = hass()?.states || {};
+    S.room = (S.rooms.find((r) => ["heat", "cool"].includes(st[r.entity_id]?.state)) || S.rooms[0]).entity_id;
+    setupOutdoor(); renderTabs(); renderTuning(); await loadRange();
+  } catch (e) { $("err").textContent = e.message; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="860" height="430" rx="16" fill="#eef1f5"/>
+  <!-- top bar -->
+  <rect x="16" y="14" width="828" height="44" rx="22" fill="#fff"/>
+  <text x="40" y="42" font-size="17" font-weight="700" fill="#1f2937">Vigie</text>
+  <rect x="100" y="23" width="122" height="26" rx="13" fill="#e7f0ff"/><circle cx="116" cy="36" r="6" fill="#2f6fde"/><text x="128" y="41" font-size="13" fill="#2f6fde">Armed away</text>
+  <rect x="232" y="23" width="92" height="26" rx="13" fill="#f1f3f6"/><circle cx="248" cy="36" r="6" fill="#9aa3af"/><text x="260" y="41" font-size="13" fill="#4b5563">Nobody</text>
+  <rect x="334" y="23" width="96" height="26" rx="13" fill="#e8f6ee"/><circle cx="350" cy="36" r="6" fill="#2e9e5b"/><text x="362" y="41" font-size="13" fill="#2e9e5b">Internet</text>
+  <rect x="440" y="23" width="104" height="26" rx="13" fill="#f1f3f6"/><text x="456" y="41" font-size="13" fill="#4b5563">Sounds: on</text>
+  <circle cx="820" cy="36" r="12" fill="#f1f3f6"/><text x="815" y="41" font-size="14" fill="#4b5563">?</text>
+  <!-- three cameras -->
+  <g id="cams">
+    <g transform="translate(16,72)">
+      <rect width="268" height="250" rx="14" fill="#fff"/>
+      <text x="16" y="28" font-size="14" font-weight="600" fill="#1f2937">Living room</text>
+      <circle cx="232" cy="23" r="5" fill="#2e9e5b"/><circle cx="248" cy="23" r="5" fill="#2e9e5b"/>
+      <rect x="12" y="40" width="244" height="138" rx="8" fill="#c9d3df"/>
+      <rect x="30" y="130" width="110" height="34" rx="6" fill="#a9b6c6"/><rect x="170" y="70" width="60" height="70" rx="4" fill="#dbe3ec"/>
+      <text x="20" y="170" font-size="11" fill="#fff">live</text>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#e5e9ef"/>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#2f6fde" opacity=".25"/>
+      <rect x="70" y="191" width="4" height="16" rx="2" fill="#e08a1e"/><rect x="150" y="191" width="4" height="16" rx="2" fill="#2f6fde"/>
+      <text x="12" y="228" font-size="11" fill="#6b7280">15:00</text><text x="226" y="228" font-size="11" fill="#6b7280">now</text>
+    </g>
+    <g transform="translate(296,72)">
+      <rect width="268" height="250" rx="14" fill="#fff"/>
+      <text x="16" y="28" font-size="14" font-weight="600" fill="#1f2937">Kitchen</text>
+      <circle cx="232" cy="23" r="5" fill="#2e9e5b"/><circle cx="248" cy="23" r="5" fill="#2e9e5b"/>
+      <rect x="12" y="40" width="244" height="138" rx="8" fill="#cfd8d2"/>
+      <rect x="20" y="110" width="224" height="20" rx="3" fill="#b2c0b7"/><rect x="40" y="60" width="50" height="40" rx="3" fill="#e2e9e4"/>
+      <text x="20" y="170" font-size="11" fill="#fff">live</text>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#e5e9ef"/>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#2f6fde" opacity=".25"/>
+      <rect x="120" y="191" width="4" height="16" rx="2" fill="#2f6fde"/>
+      <text x="12" y="228" font-size="11" fill="#6b7280">15:00</text><text x="226" y="228" font-size="11" fill="#6b7280">now</text>
+    </g>
+    <g transform="translate(576,72)">
+      <rect width="268" height="250" rx="14" fill="#fff"/>
+      <text x="16" y="28" font-size="14" font-weight="600" fill="#1f2937">Garden</text>
+      <circle cx="232" cy="23" r="5" fill="#2e9e5b"/>
+      <rect x="12" y="40" width="244" height="138" rx="8" fill="#bcd3b4"/>
+      <rect x="12" y="40" width="244" height="60" rx="8" fill="#cfe0ef"/>
+      <circle cx="80" cy="120" r="26" fill="#9dbb92"/><circle cx="200" cy="112" r="34" fill="#93b388"/>
+      <text x="20" y="170" font-size="11" fill="#fff">live</text>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#e5e9ef"/>
+      <rect x="12" y="194" width="244" height="10" rx="5" fill="#2f6fde" opacity=".25"/>
+      <rect x="40" y="191" width="4" height="16" rx="2" fill="#e08a1e"/><rect x="200" y="191" width="4" height="16" rx="2" fill="#e08a1e"/>
+      <text x="12" y="228" font-size="11" fill="#6b7280">15:00</text><text x="226" y="228" font-size="11" fill="#6b7280">now</text>
+    </g>
+  </g>
+  <!-- journal -->
+  <rect x="16" y="336" width="828" height="80" rx="14" fill="#fff"/>
+  <text x="32" y="362" font-size="13" font-weight="600" fill="#1f2937">Journal</text>
+  <rect x="100" y="348" width="168" height="22" rx="11" fill="#e7f0ff"/><text x="112" y="363" font-size="12" fill="#2f6fde">Away · 14:02 → now · 1 h</text>
+  <text x="32" y="388" font-size="12" fill="#4b5563">15:41  Garden: a person detected, checked: nobody (cat)</text>
+  <text x="32" y="406" font-size="12" fill="#4b5563">14:03  Armed away, the last resident left</text>
+  <text x="844" y="426" font-size="10" fill="#9aa3af" text-anchor="end">mockup</text>
+</svg>

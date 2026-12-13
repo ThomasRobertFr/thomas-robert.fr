@@ -41,6 +41,7 @@ $ha-border: #e6e9ee;
     .ha-doc-menu-toggle, .ha-doc-github { white-space: nowrap; flex-shrink: 0; }
     .ha-doc-crumb-sep { opacity: .4; }
     .ha-doc-github { margin-left: auto; font-size: 15px; .fa { font-size: 18px; } }
+    .ha-doc-demo { flex-shrink: 0; white-space: nowrap; margin-left: auto; + .ha-doc-github { margin-left: 0; } }
 
     .ha-doc-menu-toggle {
         display: none;
@@ -294,6 +295,7 @@ $ha-border: #e6e9ee;
     .ha-doc-content { padding-top: 20px; font-size: 16px; h1.ha-doc-title { font-size: 34px; } h2 { font-size: 24px; } }
 }
 
+
 // The /ha/ page: one card per integration (layout page)
 .ha-hub-item {
     margin: 0 0 2.5rem;
@@ -301,7 +303,7 @@ $ha-border: #e6e9ee;
     border: 1px solid $ha-border;
     border-radius: 12px;
     background: #fff;
-    h2 { margin-top: 0; }
+    .ha-hub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 .5rem; h2 { margin: 0; } .btn { flex-shrink: 0; } }
     .ha-hub-tagline { font-size: 1.15em; font-weight: 600; }
     .ha-hub-hero {
         display: block;

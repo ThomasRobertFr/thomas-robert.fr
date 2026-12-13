@@ -23,6 +23,7 @@ INTEGRATIONS = {
     "climate_cruise_pid": {
         "repo": "homeassistant_climate_cruise_pid",
         "github": "ThomasRobertFr/homeassistant_climate_cruise_pid",
+        "demo": "pid",  # its tab on /ha/demo/ (ha/demo/index.html)
         "index": "README.md",
         "pages": [
             ("custom_components/climate_cruise_pid/docs/tuning.md", "Tuning guide"),
@@ -35,6 +36,7 @@ INTEGRATIONS = {
     "ambiance": {
         "repo": "homeassistant_ambiance",
         "github": "ThomasRobertFr/homeassistant_ambiance",
+        "demo": "ambiance",
         "index": "README.md",
         "pages": [
             ("custom_components/ambiance/docs/getting-started.md", "Getting started"),
@@ -47,7 +49,8 @@ INTEGRATIONS = {
     "vigie": {
         "repo": "homeassistant_vigie",
         "github": "ThomasRobertFr/homeassistant_vigie",
-        "index": "custom_components/vigie/README.md",
+        "demo": "vigie",
+        "index": "README.md",
         "pages": [
             ("custom_components/vigie/docs/configuration.md", "Configuration"),
             ("custom_components/vigie/docs/setup.md", "Setup of external services"),
@@ -105,6 +108,7 @@ class Sync:
         conf = INTEGRATIONS[name]
         self.repo = REPOS / conf["repo"]
         self.github = conf["github"]
+        self.demo = conf["demo"]
         self.slug = name.replace("_", "-")
         self.base_url = f"/ha/{self.slug}/"
         self.out = SITE / "ha" / self.slug
@@ -180,7 +184,7 @@ class Sync:
             f"name: {yaml_str(self.pages[0].title)}\ntagline: {yaml_str(tagline)}\n"
             f"summary: {yaml_str(summary)}\n"
             + (f"hero: {yaml_str(hero.group(2))}\nhero-alt: {yaml_str(hero.group(1))}\n" if hero else "")
-            + 
+            + f"demo: {yaml_str(self.demo)}\n"
             f"github: {yaml_str('https://github.com/' + self.github)}\npages:\n{nav}\n"
         )
         print(f"{self.slug}: {len(self.pages)} pages, {len(self.assets)} images -> {self.out.relative_to(SITE)}/")

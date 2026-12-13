@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigie demo</title>
+<style>
+  /* Home Assistant's default theme, light and dark: the panel reads these variables from the page around it (its
+     applyTheme), as it reads a dashboard's theme inside HA. */
+  :root {
+    --primary-color: #03a9f4; --success-color: #4caf50; --warning-color: #ffa600; --error-color: #db4437;
+    --ha-font-family-body: Roboto, Noto, sans-serif;
+    --primary-background-color: #fafafa; --card-background-color: #ffffff; --primary-text-color: #212121;
+    --secondary-text-color: #727272; --divider-color: rgba(0, 0, 0, .12); color-scheme: light;
+  }
+  :root.dark {
+    --primary-background-color: #111111; --card-background-color: #1c1c1c; --primary-text-color: #e1e1e1;
+    --secondary-text-color: #9b9b9b; --divider-color: rgba(225, 225, 225, .12); color-scheme: dark;
+  }
+  html, body { margin: 0; height: 100%; font-family: var(--ha-font-family-body); background: var(--primary-background-color);
+    color: var(--primary-text-color); }
+  body { display: flex; flex-direction: column; }
+  nav { display: flex; gap: 4px; align-items: center; padding: 6px 10px; background: var(--card-background-color);
+    border-bottom: 1px solid var(--divider-color); font-size: 14px; }
+  nav a { color: var(--secondary-text-color); text-decoration: none; padding: 5px 12px; border-radius: 6px; }
+  nav a.on { background: color-mix(in srgb, var(--primary-color) 15%, transparent); color: var(--primary-color); }
+  nav select { font: inherit; font-size: 13px; color: var(--primary-text-color); background: var(--card-background-color);
+    border: 1px solid var(--divider-color); border-radius: 999px; padding: 3px 8px; margin-left: 10px; }
+  nav .note { margin-left: auto; color: var(--secondary-text-color); font-size: 12px; }
+  nav button { font: inherit; font-size: 13px; color: var(--primary-text-color); background: none; cursor: pointer;
+    border: 1px solid var(--divider-color); border-radius: 999px; padding: 4px 10px; margin-left: 10px; line-height: 1; }
+  /* embedded in the demo page (/ha/demo/): its tabs and switch are there; the moment picker stays */
+  html.embed #nav-panel, html.embed #nav-tools, html.embed #demo-mode { display: none; }
+  iframe { flex: 1; border: 0; width: 100%; background: var(--primary-background-color); }
+  #demo-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; color: #fff;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #demo-toast.on { opacity: 1; }
+</style>
+<script>
+  // light or dark: the visitor's choice (kept), else their system's
+  (() => {
+    if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
+    const saved = localStorage.getItem("ha-demo-mode");
+    const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
+  })();
+</script>
+</head>
+<body>
+<nav>
+  <a href="?" id="nav-panel">Vigie</a>
+  <a href="?view=tools" id="nav-tools">Vigie tools</a>
+  <span class="note" id="demo-note" title="Nothing here reaches a real house">Demo</span>
+  <select id="demo-moment" title="The moment the demo shows"></select>
+  <button id="demo-mode" type="button"></button>
+</nav>
+<iframe id="panel" title="Vigie"></iframe>
+<div id="demo-toast"></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), tools = q.get("view") === "tools";
+  const root = document.documentElement, frame = document.getElementById("panel"), btn = document.getElementById("demo-mode");
+  // the switch: the theme's variables here, and the iframe's colour scheme (the panel's few colours that follow
+  // prefers-color-scheme); the panel reads the theme at each render, asked at once here
+  const mode = () => {
+    const dark = root.classList.contains("dark");
+    btn.textContent = dark ? "☀︎" : "☾";
+    btn.title = btn.ariaLabel = dark ? "Light mode" : "Dark mode";
+    frame.style.colorScheme = dark ? "dark" : "light";
+    try { frame.contentWindow.applyTheme?.(); } catch (_) {}
+  };
+  btn.onclick = () => {
+    root.classList.toggle("dark");
+    localStorage.setItem("ha-demo-mode", root.classList.contains("dark") ? "dark" : "light");
+    mode();
+  };
+  mode();
+  window.setDark = (d) => { root.classList.toggle("dark", d); mode(); };  // the demo page's switch
+  frame.addEventListener("load", mode);
+  document.getElementById(tools ? "nav-tools" : "nav-panel").classList.add("on");
+  // the moment (moments.json: the end of the week, or the same week as it stood earlier); the links keep it
+  const list = await (await fetch("moments.json")).json(), pick = document.getElementById("demo-moment");
+  for (const m of list) pick.add(new Option(m.label, m.name));
+  const chosen = list.find((m) => m.name === (q.get("moment") || "")) || list[0];
+  pick.value = chosen.name;
+  const url = (view, m) => "?" + new URLSearchParams([...(view ? [["view", view]] : []), ...(m ? [["moment", m]] : []), ...(q.has("embed") ? [["embed", "1"]] : [])]);
+  document.getElementById("nav-panel").href = url("", pick.value);
+  document.getElementById("nav-tools").href = url("tools", pick.value);
+  pick.onchange = () => { location.href = url(tools ? "tools" : "", pick.value); };
+  window.DEMO = await (await fetch(chosen.file)).json();
+  // the demo's clock: the moment's (or ?at=<unix seconds>), ticking on from the page's load
+  const at = +(q.get("at") || DEMO.now);
+  window.DEMO_OFFSET = at * 1000 - Date.now();
+  const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
+  await load("clock.js");
+  await load("fake_ha.js");
+  // "Demo · Dec 12, 21:37", following the demo clock
+  const note = document.getElementById("demo-note"), at2 = (n) => String(n).padStart(2, "0");
+  const tick = () => { const d = new Date(); note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${at2(d.getHours())}:${at2(d.getMinutes())}`; };
+  tick();
+  setInterval(tick, 5000);
+  frame.src = tools ? "panel.html?view=tools" : "panel.html";
+})();
+</script>
+</body>
+</html>

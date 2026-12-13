@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Configuring Vigie: cameras, sensors, sirens, notifications | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Configuring Vigie: cameras, sensors, sirens, notifications" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/configuration/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/configuration/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Configuring Vigie: cameras, sensors, sirens, notifications" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Configuring Vigie: cameras, sensors, sirens, notifications","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/configuration/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/">Home</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/resume/">CV</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/en/publications/">Publications</a></li>
+            
+          
+        
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li ><a href="/ha/">Home Assistant</a></li>
+            
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+
+
+
+<a href="/fr/fiches/insa-rouen-asi-3-1-semestre-5/">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li class="active"><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/setup/">Setup of external services</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel, cards, entities and services</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Configuring Vigie: cameras, sensors, sirens, notifications</h1>
+            <p>The <a href="/ha/vigie/#quick-start">README</a> has a minimal configuration (doors, sirens, voice). This page explains <a href="#editing-the-configuration">how it’s edited</a>, adds the rest of the house, then lists the <a href="#other-settings">other settings</a>. What each setting changes in Vigie’s behaviour: <a href="/ha/vigie/how-it-works/">how it works</a>.</p>
+
+<h2 id="editing-the-configuration">Editing the configuration</h2>
+
+<p>Vigie keeps its configuration itself, in Home Assistant’s storage (<code class="language-plaintext highlighter-rouge">.storage/vigie.config</code>), and edits it in <strong>Vigie tools › Settings</strong>:</p>
+
+<ul>
+  <li><strong>Form:</strong> a card per section, a field per key, each with its help, its default and its bounds. Simple values (numbers, texts, times, choices) have a field of their own, an entity a field to search that domain’s entities by typing (named as Home Assistant names them: the entity, its device, its area, its id below; the field shows the id on hover). Lists of values or of records (the codes, the notify targets, the entry warnings, the residents, the model names, the chats…) are edited item by item, with buttons to add, remove and reorder. <strong>Zones</strong> are edited zone by zone (a zone card’s ⚙ in the Overview tab opens it here): a zone’s fields, its camera, contacts, presence sensors, sirens and speakers. Pick the zone’s area first: each entity list then shows that area’s entities first (those that fit the role on top), and <strong>From the area</strong> adds every one that fits. A new zone is added under its key, which can’t change afterwards (it names the zone’s entities and capture folder); a removed zone stays in the history. <code class="language-plaintext highlighter-rouge">messages</code> (a key picked among the messages, its default shown), <code class="language-plaintext highlighter-rouge">visitors.devices</code> and <code class="language-plaintext highlighter-rouge">tts.options</code> are edited key by key. The presence scenarios are a YAML box, and so is a value its fields can’t show. A save writes back only what changed: an item written as a bare entity stays one, keys keep their order. A key left empty takes its default. An optional section (garden, WhatsApp, the vision model, Drive, Google Assistant, presence simulation, the <code class="language-plaintext highlighter-rouge">siren.*</code> chime) is turned on or off with its button; so is the Zigbee sirens’ chime (<code class="language-plaintext highlighter-rouge">sounds.chime.zigbee</code>), which is on with its defaults until turned off (<code class="language-plaintext highlighter-rouge">zigbee: null</code>).</li>
+  <li><strong>YAML:</strong> the whole configuration as one text, every key with its help as a comment; a commented-out key shows its default. <strong>Check</strong> says whether Vigie takes it, <strong>Save</strong> saves it.</li>
+</ul>
+
+<p>Secrets stay in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>: write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code> as a value (a code, an API key, a chat id). Vigie stores and shows the reference, never the secret itself.</p>
+
+<p>Every save is checked as a start would check it: a configuration Vigie refuses is never saved, and the panel says which key is wrong. A save made from an older revision (another tab, another person saved meanwhile) is refused: reload, then make the change again. The settings marked <strong>live</strong> apply at once (a timer already running keeps its length); the others at the next restart, and the panel lists what waits for one with a <strong>Restart</strong> button. <strong>History</strong> keeps the last 20 versions to go back to.</p>
+
+<p>Vigie has no configuration file: with none saved yet, the alarm doesn’t run and the editor opens empty, to write it. If Vigie refuses its configuration at startup (after an update, say), the alarm doesn’t run, a notification says why, and the editor stays available to fix it.</p>
+
+<p>The same layout is used below: <code class="language-plaintext highlighter-rouge">zones:</code>, <code class="language-plaintext highlighter-rouge">alarm:</code>… are sections of the configuration.</p>
+
+<h2 id="cameras">Cameras</h2>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">camera</span><span class="pi">:</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room_snapshot</span>        <span class="c1"># a fast still image: any camera.* entity</span>
+      <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>                 <span class="c1"># optional: one HD frame from the stream</span>
+      <span class="na">ping</span><span class="pi">:</span> <span class="s">binary_sensor.ping_living_room_cam</span>  <span class="c1"># optional: notices the camera going offline</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Only <code class="language-plaintext highlighter-rouge">image</code> is required. Without <code class="language-plaintext highlighter-rouge">hd</code>, the checks and the evidence use the still images.</li>
+  <li>The image timeouts were tuned on Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). For a slower or faster camera, set <code class="language-plaintext highlighter-rouge">timeouts: {direct, hd, hd_hold}</code> (seconds).</li>
+  <li>A camera that uploads its own clips by FTP (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one.</li>
+</ul>
+
+<h2 id="presence-sensors">Presence sensors</h2>
+
+<p>A zone’s <code class="language-plaintext highlighter-rouge">sensors</code> are whatever detects someone in it: a PIR motion sensor, a camera’s own motion or person detection, a doorbell’s. Any <code class="language-plaintext highlighter-rouge">binary_sensor</code> works. They belong to the zone, not to a camera: the zone’s camera is only where Vigie looks when it checks.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">sensors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_pir</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">motion</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>       <span class="c1"># a PIR: the camera confirms</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">trust</span><span class="pi">}</span>   <span class="c1"># the camera's own person detection</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">kind</code> is <code class="language-plaintext highlighter-rouge">motion</code> (the default) or <code class="language-plaintext highlighter-rouge">person</code>. <code class="language-plaintext highlighter-rouge">event_only: true</code> marks a sensor that only reports detections (some cameras’ ONVIF sensors stay <code class="language-plaintext highlighter-rouge">unavailable</code> until their first one): <code class="language-plaintext highlighter-rouge">unavailable</code> is then its off, whenever it happens: never a warning in the Overview, and an <code class="language-plaintext highlighter-rouge">on</code> after it is a detection like any <code class="language-plaintext highlighter-rouge">off</code> → <code class="language-plaintext highlighter-rouge">on</code>. <code class="language-plaintext highlighter-rouge">check:</code> decides what a detection does while you’re away:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">check:</code></th>
+      <th>Does</th>
+      <th>Needs a vision model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">true</code></td>
+      <td>The vision model confirms the person first, then the countdown</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">trust</code></td>
+      <td>The countdown at once. Cheap cameras fire on shadows, rain and pets: expect false alarms</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">record</code></td>
+      <td>Pictures and a notification, never an alarm</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">false</code> (default)</td>
+      <td>Only a mark on the zone’s timeline</td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Every <code class="language-plaintext highlighter-rouge">check</code> except <code class="language-plaintext highlighter-rouge">false</code> needs a camera in the zone. Once the alarm is going off, a <code class="language-plaintext highlighter-rouge">kind: person</code> sensor counts as a sign that someone is inside; a <code class="language-plaintext highlighter-rouge">kind: motion</code> one is checked by the vision model first.</p>
+
+<p>With a vision model:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="na">sensors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>
+<span class="na">gemini</span><span class="pi">:</span>
+  <span class="na">api_key</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="s">gemini_api_key</span>
+  <span class="na">fast</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">gemini-3.5-flash-lite</span><span class="pi">]</span>
+  <span class="na">strong</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">gemini-3.5-flash</span><span class="pi">]</span>
+</code></pre></div></div>
+
+<p>A local model works too: replace <code class="language-plaintext highlighter-rouge">gemini:</code> with an <code class="language-plaintext highlighter-rouge">openai:</code> section (<a href="/ha/vigie/setup/#an-openai-compatible-or-local-model">setup</a>).</p>
+
+<h2 id="sirens">Sirens</h2>
+
+<p>Prefer <code class="language-plaintext highlighter-rouge">siren.*</code> entities: any HA siren works, with the tone, volume and duration of <code class="language-plaintext highlighter-rouge">sounds.alarm.siren</code>. Also supported:</p>
+
+<ul>
+  <li><strong>Zigbee2MQTT sirens with separate entities</strong> (<code class="language-plaintext highlighter-rouge">switch.&lt;id&gt;_alarm</code>, <code class="language-plaintext highlighter-rouge">number.&lt;id&gt;_duration</code>, <code class="language-plaintext highlighter-rouge">select.&lt;id&gt;_melody</code>, <code class="language-plaintext highlighter-rouge">select.&lt;id&gt;_volume</code>). The NEO NAS-AB02B2 is found by its entity names. For another model, name its entities: <code class="language-plaintext highlighter-rouge">{entity: switch.…, duration: number.…, melody: select.…, volume: select.…}</code>.</li>
+  <li><strong>A speaker playing an alarm sound</strong> (<code class="language-plaintext highlighter-rouge">media_player.*</code>): the sound files ship with Vigie. Useful for cameras with a speaker, whose own siren often can’t be held on.</li>
+</ul>
+
+<h2 id="notifications">Notifications</h2>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">notify</span><span class="pi">:</span>
+  <span class="na">targets</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notify.mobile_app_my_phone</span><span class="pi">,</span> <span class="nv">notify.mobile_app_partner_iphone</span><span class="pi">]</span>
+  <span class="na">critical</span><span class="pi">:</span> <span class="kc">true</span>      <span class="c1"># iOS: alarm notifications ring through silent mode</span>
+</code></pre></div></div>
+
+<p>Every notification goes to each target, with the right fields for Android and iOS, so the same list works for both:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Level</th>
+      <th>For</th>
+      <th>Android</th>
+      <th>iOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>alarm</td>
+      <td>the countdown, a person seen, a likely burglary</td>
+      <td>alarm channel (loud, through Do Not Disturb)</td>
+      <td>critical alert with <code class="language-plaintext highlighter-rouge">critical: true</code>, else time-sensitive</td>
+    </tr>
+    <tr>
+      <td>important</td>
+      <td>a camera or siren offline, the garden watch, sensors ignored at arming</td>
+      <td>high priority</td>
+      <td>time-sensitive</td>
+    </tr>
+    <tr>
+      <td>info</td>
+      <td>disarmed, the internet lost, a detection only recorded</td>
+      <td>default</td>
+      <td>default</td>
+    </tr>
+    <tr>
+      <td>low</td>
+      <td>the sirens muted</td>
+      <td>low priority</td>
+      <td>passive</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Android:</strong> give the <code class="language-plaintext highlighter-rouge">alarm_stream</code> channel a loud sound in the Companion app’s notification settings.</li>
+  <li><strong>iOS:</strong> allow the app’s critical alerts.</li>
+  <li><strong>A <code class="language-plaintext highlighter-rouge">script.*</code> target</strong> receives <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">message</code> and <code class="language-plaintext highlighter-rouge">data</code> (with both platforms’ fields), to route notifications your own way.</li>
+</ul>
+
+<h2 id="disk-use">Disk use</h2>
+
+<p>The capture runs all the time, on purpose: an incident gets the pictures from before the countdown.</p>
+
+<ul>
+  <li>At the default rate (an image every 10 s, an HD frame every 20 s), each camera writes about 50 MB an hour (with HD frames of ~180 KB). At an image every 3.3 s and an HD frame every 10 s, about 140 MB an hour.</li>
+  <li>By default every image is kept 1 h, then one per camera per 30 min up to 24 h: about 60 MB per camera in all. The pictures of an event or an incident are kept 45 days, a visit’s capture 15 days (<code class="language-plaintext highlighter-rouge">capture</code>, <code class="language-plaintext highlighter-rouge">retention</code>).</li>
+  <li>Longer windows cost disk fast: <code class="language-plaintext highlighter-rouge">retention.full: 86400</code> (a day of every image) is about 1.2 GB per camera at the default rate.</li>
+  <li>To use less disk, shorten <code class="language-plaintext highlighter-rouge">retention</code> or lower the rate.</li>
+  <li>To stop capturing a camera at some moments, use its privacy settings (<code class="language-plaintext highlighter-rouge">camera.privacy</code>): a camera whose shutter is closed is not captured.</li>
+</ul>
+
+<p>Check the free space before adding cameras. The Vigie panel shows what each category takes.</p>
+
+<h2 id="other-settings">Other settings</h2>
+
+<p>Unknown keys are refused at startup, so a typo can’t go unnoticed.</p>
+
+<p><strong>Required:</strong> <code class="language-plaintext highlighter-rouge">alarm</code> (with at least one resident’s code), <code class="language-plaintext highlighter-rouge">zones</code> (at least one main door), <code class="language-plaintext highlighter-rouge">notify.targets</code>, <code class="language-plaintext highlighter-rouge">tts.entity</code>, <code class="language-plaintext highlighter-rouge">entry.zone</code> and <code class="language-plaintext highlighter-rouge">night.zone</code> (each with speakers).</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">alarm</code>:</strong> <code class="language-plaintext highlighter-rouge">exit: {away, night, vacation}</code> (90, 0, 90 s), <code class="language-plaintext highlighter-rouge">entry</code> (120 s), <code class="language-plaintext highlighter-rouge">trigger_time</code> (1800 s), <code class="language-plaintext highlighter-rouge">codes</code>.
+    <ul>
+      <li>A code is <code class="language-plaintext highlighter-rouge">{name, code}</code>, 4 to 8 digits, from <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. <code class="language-plaintext highlighter-rouge">name</code> is who armed or disarmed in the journal.</li>
+      <li><code class="language-plaintext highlighter-rouge">visitor: true</code> (or a number of seconds, the visit’s minimum length) makes it a visitor’s code: it starts a <a href="/ha/vigie/modes/#visits">visit</a> and never disarms.</li>
+      <li>At most one <code class="language-plaintext highlighter-rouge">{name, google: true}</code>: Google Assistant’s code, which works only through Google (<a href="/ha/vigie/modes/#google-assistant">Google Assistant</a>).</li>
+    </ul>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">language</code>:</strong> <code class="language-plaintext highlighter-rouge">en</code> (default) or <code class="language-plaintext highlighter-rouge">fr</code>. Notifications, WhatsApp texts and commands, entity names, the journal, the spoken messages’ defaults and the language of the summaries.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">messages</code>:</strong> overrides any spoken message. A placeholder Vigie doesn’t know stops it at startup.</li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">entry</code>:</strong> <code class="language-plaintext highlighter-rouge">zone</code> (required) and <code class="language-plaintext highlighter-rouge">warnings</code>: what the entry zone’s speakers say, with the chime, before the end of an away countdown. Each is <code class="language-plaintext highlighter-rouge">{before: seconds, message: text}</code>; a warning whose <code class="language-plaintext highlighter-rouge">before</code> doesn’t fit in the countdown is skipped. Without <code class="language-plaintext highlighter-rouge">warnings</code>, one minute and 30 seconds before the end, in the house’s language; <code class="language-plaintext highlighter-rouge">warnings: []</code> for none.</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">entry</span><span class="pi">:</span>
+  <span class="na">zone</span><span class="pi">:</span> <span class="s">living_room</span>
+  <span class="na">warnings</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span> <span class="nv">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">The</span><span class="nv"> </span><span class="s">alarm</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">on.</span><span class="nv"> </span><span class="s">One</span><span class="nv"> </span><span class="s">minute</span><span class="nv"> </span><span class="s">before</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">siren."</span><span class="pi">}</span>
+    <span class="pi">-</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="nv">30</span><span class="pi">,</span> <span class="nv">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Thirty</span><span class="nv"> </span><span class="s">seconds</span><span class="nv"> </span><span class="s">before</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">siren.</span><span class="nv"> </span><span class="s">You</span><span class="nv"> </span><span class="s">are</span><span class="nv"> </span><span class="s">being</span><span class="nv"> </span><span class="s">filmed."</span><span class="pi">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">prompts</code>:</strong> the vision model’s prompts, as <code class="language-plaintext highlighter-rouge">str.format</code> templates. <code class="language-plaintext highlighter-rouge">household</code> tells the model about your home (who may come in, pets); a zone’s <code class="language-plaintext highlighter-rouge">note</code> is added to its camera’s checks and to the summaries; <code class="language-plaintext highlighter-rouge">garden_note</code> to the garden’s. The defaults know nothing about any house.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">entrance_light</code>:</strong> <code class="language-plaintext highlighter-rouge">light</code>, <code class="language-plaintext highlighter-rouge">dark_below</code> (the sun’s elevation), <code class="language-plaintext highlighter-rouge">after_disarm</code> (10 min).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">lights</code>:</strong> <code class="language-plaintext highlighter-rouge">exclude</code> (lights never turned off during an alarm: floodlights, decorations), <code class="language-plaintext highlighter-rouge">ignore_automations</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">garden</code>:</strong> <code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">light</code> (the floodlight), <code class="language-plaintext highlighter-rouge">spots</code> and <code class="language-plaintext highlighter-rouge">spots_name</code>, the watch’s timings (<code class="language-plaintext highlighter-rouge">level2_after</code>, <code class="language-plaintext highlighter-rouge">alarm_after</code>, <code class="language-plaintext highlighter-rouge">end_after</code>, <code class="language-plaintext highlighter-rouge">warn_every</code>, <code class="language-plaintext highlighter-rouge">siren_long</code>, <code class="language-plaintext highlighter-rouge">warning_volume</code>). Without a <code class="language-plaintext highlighter-rouge">garden:</code> section there is no garden watch.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">arming</code>:</strong> <code class="language-plaintext highlighter-rouge">residents</code>, <code class="language-plaintext highlighter-rouge">leave_after</code> (60 s). <strong><code class="language-plaintext highlighter-rouge">night</code>:</strong> <code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">at</code>, <code class="language-plaintext highlighter-rouge">wake_at</code>, <code class="language-plaintext highlighter-rouge">sirens_for</code> (180 s). A zone’s <code class="language-plaintext highlighter-rouge">night: full</code> or <code class="language-plaintext highlighter-rouge">"off"</code> says whether its sirens ring at night.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">visitors</code>:</strong> <code class="language-plaintext highlighter-rouge">devices</code>, <code class="language-plaintext highlighter-rouge">off_after</code> (900 s), <code class="language-plaintext highlighter-rouge">idle</code> (20 min), <code class="language-plaintext highlighter-rouge">max</code> (4 h), <code class="language-plaintext highlighter-rouge">card</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">tamper</code>:</strong> <code class="language-plaintext highlighter-rouge">lost_after</code> (60 s), <code class="language-plaintext highlighter-rouge">internet_ping</code>, <code class="language-plaintext highlighter-rouge">internet_lost_after</code> (60 s).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">storage.root</code></strong> (default <code class="language-plaintext highlighter-rouge">/media/cameras</code>): a folder of Vigie’s own under <code class="language-plaintext highlighter-rouge">/media</code>. The capture is in <code class="language-plaintext highlighter-rouge">&lt;root&gt;/capture</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">retention</code>:</strong> <code class="language-plaintext highlighter-rouge">full</code> (1 h), <code class="language-plaintext highlighter-rouge">thin_every</code> (30 min), <code class="language-plaintext highlighter-rouge">thin_until</code> (24 h), <code class="language-plaintext highlighter-rouge">keep</code> (45 days), <code class="language-plaintext highlighter-rouge">recordings</code> (7 days), <code class="language-plaintext highlighter-rouge">visit</code> (15 days). The purge runs every hour; <code class="language-plaintext highlighter-rouge">vigie.purge</code> without <code class="language-plaintext highlighter-rouge">apply: true</code> is a dry run that lists what would go in the journal.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">drive</code>:</strong> <code class="language-plaintext highlighter-rouge">credentials</code>, <code class="language-plaintext highlighter-rouge">folder</code>, <code class="language-plaintext highlighter-rouge">backfill</code> (1800 s), <code class="language-plaintext highlighter-rouge">cleanup</code> (off by default) and <code class="language-plaintext highlighter-rouge">cleanup_at</code> (“04:10”). Setup: <a href="/ha/vigie/setup/#google-drive-off-site-copies">setup.md</a>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">gemini</code></strong> or <strong><code class="language-plaintext highlighter-rouge">openai</code></strong> (one of them): the vision model, needed only by <code class="language-plaintext highlighter-rouge">check: true</code> sensors. Without it, cameras still capture and sensors use <code class="language-plaintext highlighter-rouge">trust</code> or <code class="language-plaintext highlighter-rouge">record</code>, but there are no camera checks, summaries or garden checks. Setup: <a href="/ha/vigie/setup/#gemini-vision-model">setup.md</a>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">whatsapp</code></strong>, <strong><code class="language-plaintext highlighter-rouge">google_assistant</code>:</strong> off unless set (<a href="/ha/vigie/whatsapp/">WhatsApp</a>, <a href="/ha/vigie/modes/#google-assistant">Google Assistant</a>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">vacation</code>:</strong> the <a href="/ha/vigie/modes/#presence-simulation">presence simulation</a>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">panel</code>:</strong> <code class="language-plaintext highlighter-rouge">timeline_hours</code> (3), <code class="language-plaintext highlighter-rouge">on_save</code> (an action called with <code class="language-plaintext highlighter-rouge">{message}</code> after each save of the configuration, e.g. to commit a versioned copy).</li>
+</ul>
+
+<p><strong>Applied at once</strong> (marked live in the editor): <code class="language-plaintext highlighter-rouge">triggered.sustain</code> and <code class="language-plaintext highlighter-rouge">message_every</code>, <code class="language-plaintext highlighter-rouge">alarm.entry</code> and <code class="language-plaintext highlighter-rouge">trigger_time</code>, <code class="language-plaintext highlighter-rouge">arming.leave_after</code>, <code class="language-plaintext highlighter-rouge">summary.first_after</code>, <code class="language-plaintext highlighter-rouge">every</code> and <code class="language-plaintext highlighter-rouge">max_images</code>, <code class="language-plaintext highlighter-rouge">capture.every</code> and <code class="language-plaintext highlighter-rouge">hd_every</code>, <code class="language-plaintext highlighter-rouge">person_check.confirm_threshold</code>, <code class="language-plaintext highlighter-rouge">escalate_threshold</code> and <code class="language-plaintext highlighter-rouge">lock</code>, <code class="language-plaintext highlighter-rouge">garden.warn_every</code>, <code class="language-plaintext highlighter-rouge">level2_after</code>, <code class="language-plaintext highlighter-rouge">alarm_after</code> and <code class="language-plaintext highlighter-rouge">end_after</code>, <code class="language-plaintext highlighter-rouge">visitors.idle</code> and <code class="language-plaintext highlighter-rouge">max</code>, <code class="language-plaintext highlighter-rouge">tamper.lost_after</code> and <code class="language-plaintext highlighter-rouge">internet_lost_after</code>, <code class="language-plaintext highlighter-rouge">whatsapp.start_after</code>. Every other change applies at the next restart.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/"><small>Previous</small>Overview</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/setup/"><small>Next</small>Setup of external services</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/configuration.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
+
+
+  </body>
+
+</html>

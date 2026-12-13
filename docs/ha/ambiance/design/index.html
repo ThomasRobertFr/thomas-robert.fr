@@ -37,7 +37,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797083184">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797156622">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -148,6 +148,26 @@
         
           
         
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
 
         
 
@@ -192,6 +212,7 @@
             <span class="ha-doc-crumb-sep">/</span>
             <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/ambiance/">Ambiance</a>
             <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#ambiance"><i class="fa fa-play-circle"></i> Live demo</a>
             <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_ambiance" title="Ambiance on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
         </div>
     </div>
@@ -284,8 +305,8 @@
       <td>Checks room files without Home Assistant.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">tools/ambiance_demo.py</code></td>
-      <td>Runs the editor panel without Home Assistant, on room files, and exports the docs’ pictures.</td>
+      <td><code class="language-plaintext highlighter-rouge">tools/ambiance_ui/</code></td>
+      <td>Runs the editor panel without Home Assistant, in the browser (Pyodide), on demo rooms or on room files, and draws the docs’ pictures.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">tools/ambiance_icon.py</code></td>
@@ -351,25 +372,24 @@
 
 <h2 id="the-docs-pictures">The docs’ pictures</h2>
 
-<p><code class="language-plaintext highlighter-rouge">timeline.svg</code>, <code class="language-plaintext highlighter-rouge">keyframe.svg</code>, <code class="language-plaintext highlighter-rouge">dimmer.svg</code> and <code class="language-plaintext highlighter-rouge">editor.png</code> are the real editor, drawn from <code class="language-plaintext highlighter-rouge">docs/bedroom.yaml</code> by <code class="language-plaintext highlighter-rouge">tools/ambiance_demo.py</code>, which runs the panel without Home Assistant. To redraw them after a change to the editor or the engine, start it:</p>
+<p><code class="language-plaintext highlighter-rouge">timeline.svg</code>, <code class="language-plaintext highlighter-rouge">keyframe.svg</code>, <code class="language-plaintext highlighter-rouge">dimmer.svg</code> and <code class="language-plaintext highlighter-rouge">editor.png</code> are the real editor, drawn from <code class="language-plaintext highlighter-rouge">docs/bedroom.yaml</code> by <code class="language-plaintext highlighter-rouge">tools/ambiance_ui/</code>, which runs the panel without Home Assistant. To redraw them after a change to the editor or the engine, start it with the pictures’ folder:</p>
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>tools <span class="o">&amp;&amp;</span> uv run ambiance_demo.py ../custom_components/ambiance/docs/bedroom.yaml <span class="se">\</span>
-  <span class="nt">--date</span> 2026-10-15 <span class="nt">--out</span> ../custom_components/ambiance/docs
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run tools/ambiance_ui/serve.py custom_components/ambiance/docs/bedroom.yaml <span class="nt">--export-dir</span> custom_components/ambiance/docs
 </code></pre></div></div>
 
-<p>The SVGs are written by the page itself: open each URL in a browser 1280 pixels wide (headless Chrome works, with <code class="language-plaintext highlighter-rouge">--virtual-time-budget=15000</code>).</p>
+<p>The SVGs are written by the page itself: open each URL in a browser 1280 pixels wide, and wait for the tab’s title to say <code class="language-plaintext highlighter-rouge">exported …</code> (the first load takes a few seconds: Pyodide).</p>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">http://localhost:8765/?export=timeline.svg</code></li>
-  <li><code class="language-plaintext highlighter-rouge">http://localhost:8765/?export=keyframe.svg&amp;panel=kfPanel&amp;sel=4</code></li>
-  <li><code class="language-plaintext highlighter-rouge">http://localhost:8765/?export=dimmer.svg&amp;levels=-3,-2,-1,0,1,2,3</code>: one block per lamp, a lane per dimmer level.</li>
+  <li><code class="language-plaintext highlighter-rouge">http://localhost:4016/?date=2026-10-15&amp;export=timeline.svg</code></li>
+  <li><code class="language-plaintext highlighter-rouge">http://localhost:4016/?date=2026-10-15&amp;export=keyframe.svg&amp;panel=kfPanel&amp;sel=4</code></li>
+  <li><code class="language-plaintext highlighter-rouge">http://localhost:4016/?date=2026-10-15&amp;export=dimmer.svg&amp;levels=-3,-2,-1,0,1,2,3</code>: one block per lamp, a lane per dimmer level.</li>
 </ul>
 
-<p><code class="language-plaintext highlighter-rouge">editor.png</code> is a screenshot of <code class="language-plaintext highlighter-rouge">http://localhost:8765/?sel=4</code>, 1380 × 1690 at 1.5×:</p>
+<p><code class="language-plaintext highlighter-rouge">editor.png</code> is a screenshot of <code class="language-plaintext highlighter-rouge">http://localhost:4016/?date=2026-10-15&amp;sel=4</code>, 1380 × 1690 at 1.5×. Chrome’s virtual time must be long enough for Pyodide to load: if the picture comes out blank, raise <code class="language-plaintext highlighter-rouge">--virtual-time-budget</code>.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="s2">"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"</span> <span class="nt">--headless</span><span class="o">=</span>new <span class="nt">--hide-scrollbars</span> <span class="se">\</span>
-  <span class="nt">--force-device-scale-factor</span><span class="o">=</span>1.5 <span class="nt">--window-size</span><span class="o">=</span>1380,1690 <span class="nt">--virtual-time-budget</span><span class="o">=</span>8000 <span class="se">\</span>
-  <span class="nt">--screenshot</span><span class="o">=</span>../custom_components/ambiance/docs/editor.png <span class="s2">"http://localhost:8765/?sel=4"</span>
+  <span class="nt">--force-device-scale-factor</span><span class="o">=</span>1.5 <span class="nt">--window-size</span><span class="o">=</span>1380,1690 <span class="nt">--virtual-time-budget</span><span class="o">=</span>60000 <span class="se">\</span>
+  <span class="nt">--screenshot</span><span class="o">=</span>custom_components/ambiance/docs/editor.png <span class="s2">"http://localhost:4016/?date=2026-10-15&amp;sel=4"</span>
 </code></pre></div></div>
 
 <p>The icon: <code class="language-plaintext highlighter-rouge">cd tools &amp;&amp; uv run ambiance_icon.py</code>.</p>
@@ -396,12 +416,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797083184"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797156622"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797083184"></script>
+<script defer src="/assets/js/main.js?v=1797156622"></script>
 
 
   </body>

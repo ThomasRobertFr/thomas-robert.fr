@@ -27,7 +27,7 @@ Repository tools:
 | Path | What it does |
 |---|---|
 | `tools/ambiance_check.py` | Checks room files without Home Assistant. |
-| `tools/ambiance_demo.py` | Runs the editor panel without Home Assistant, on room files, and exports the docs' pictures. |
+| `tools/ambiance_ui/` | Runs the editor panel without Home Assistant, in the browser (Pyodide), on demo rooms or on room files, and draws the docs' pictures. |
 | `tools/ambiance_icon.py` | Draws `brand/`. |
 | `tools/checks.sh` | Engine tests, lint and the example room: what CI runs first. |
 
@@ -81,25 +81,24 @@ The room's timing and lamp commands (`room.py`) are best checked on real lamps t
 
 ## The docs' pictures
 
-`timeline.svg`, `keyframe.svg`, `dimmer.svg` and `editor.png` are the real editor, drawn from `docs/bedroom.yaml` by `tools/ambiance_demo.py`, which runs the panel without Home Assistant. To redraw them after a change to the editor or the engine, start it:
+`timeline.svg`, `keyframe.svg`, `dimmer.svg` and `editor.png` are the real editor, drawn from `docs/bedroom.yaml` by `tools/ambiance_ui/`, which runs the panel without Home Assistant. To redraw them after a change to the editor or the engine, start it with the pictures' folder:
 
 ```bash
-cd tools && uv run ambiance_demo.py ../custom_components/ambiance/docs/bedroom.yaml \
-  --date 2026-10-15 --out ../custom_components/ambiance/docs
+uv run tools/ambiance_ui/serve.py custom_components/ambiance/docs/bedroom.yaml --export-dir custom_components/ambiance/docs
 ```
 
-The SVGs are written by the page itself: open each URL in a browser 1280 pixels wide (headless Chrome works, with `--virtual-time-budget=15000`).
+The SVGs are written by the page itself: open each URL in a browser 1280 pixels wide, and wait for the tab's title to say `exported …` (the first load takes a few seconds: Pyodide).
 
-- `http://localhost:8765/?export=timeline.svg`
-- `http://localhost:8765/?export=keyframe.svg&panel=kfPanel&sel=4`
-- `http://localhost:8765/?export=dimmer.svg&levels=-3,-2,-1,0,1,2,3`: one block per lamp, a lane per dimmer level.
+- `http://localhost:4016/?date=2026-10-15&export=timeline.svg`
+- `http://localhost:4016/?date=2026-10-15&export=keyframe.svg&panel=kfPanel&sel=4`
+- `http://localhost:4016/?date=2026-10-15&export=dimmer.svg&levels=-3,-2,-1,0,1,2,3`: one block per lamp, a lane per dimmer level.
 
-`editor.png` is a screenshot of `http://localhost:8765/?sel=4`, 1380 × 1690 at 1.5×:
+`editor.png` is a screenshot of `http://localhost:4016/?date=2026-10-15&sel=4`, 1380 × 1690 at 1.5×. Chrome's virtual time must be long enough for Pyodide to load: if the picture comes out blank, raise `--virtual-time-budget`.
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-  --force-device-scale-factor=1.5 --window-size=1380,1690 --virtual-time-budget=8000 \
-  --screenshot=../custom_components/ambiance/docs/editor.png "http://localhost:8765/?sel=4"
+  --force-device-scale-factor=1.5 --window-size=1380,1690 --virtual-time-budget=60000 \
+  --screenshot=custom_components/ambiance/docs/editor.png "http://localhost:4016/?date=2026-10-15&sel=4"
 ```
 
 The icon: `cd tools && uv run ambiance_icon.py`.

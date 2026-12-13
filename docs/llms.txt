@@ -13,8 +13,9 @@ This is the personal website of Thomas Robert, in French (main version) and Engl
 
 ## Main pages
 
-- [Home (en)](https://www.thomas-robert.fr/en/): Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.
+- [Demo (en)](https://www.thomas-robert.fr/ha/demo/): Live demo of the Vigie, Climate Cruise PID and Ambiance panels for Home Assistant. Nothing here reaches a real house.
 - [Accueil (fr)](https://www.thomas-robert.fr/): Thomas Robert, CTO d'Heuritech : IA de prévision des tendances mode par analyse d'images à grande échelle. Docteur en deep learning (Sorbonne Université).
+- [Home (en)](https://www.thomas-robert.fr/en/): Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.
 - [CV (en)](https://www.thomas-robert.fr/en/resume/): Resume of Thomas Robert: CTO of Heuritech, former AI R&D team lead, PhD in deep learning. Experience, skills and education (INSA Rouen, Sorbonne Université).
 - [CV (fr)](https://www.thomas-robert.fr/fr/cv/): CV de Thomas Robert : CTO d'Heuritech, ex-responsable R&D IA, docteur en deep learning. Expériences, compétences et formation (INSA Rouen, Sorbonne Université).
 - [Publications (fr)](https://www.thomas-robert.fr/fr/publications/): Publications scientifiques de Thomas Robert en deep learning et vision par ordinateur : thèse, articles de conférence (ECCV, ICIP) et preprints.
@@ -44,6 +45,7 @@ Open-source Home Assistant integrations by Thomas Robert, with their documentati
 
 - [Ambiance](https://www.thomas-robert.fr/ha/ambiance/): Design how each room should feel at every moment of the day, and let Home Assistant play it. Pages: [Getting started](https://www.thomas-robert.fr/ha/ambiance/getting-started/), [Room file](https://www.thomas-robert.fr/ha/ambiance/room-file/), [Features](https://www.thomas-robert.fr/ha/ambiance/features/), [How it behaves](https://www.thomas-robert.fr/ha/ambiance/behaviour/), [Design notes](https://www.thomas-robert.fr/ha/ambiance/design/). Source: https://github.com/ThomasRobertFr/homeassistant_ambiance
 - [Climate Cruise PID](https://www.thomas-robert.fr/ha/climate-cruise-pid/): A Home Assistant integration that makes an air conditioner hold the temperature you want in the room, not at the unit. Pages: [Tuning guide](https://www.thomas-robert.fr/ha/climate-cruise-pid/tuning/), [Configuration](https://www.thomas-robert.fr/ha/climate-cruise-pid/configuration/), [Features](https://www.thomas-robert.fr/ha/climate-cruise-pid/features/), [How it behaves](https://www.thomas-robert.fr/ha/climate-cruise-pid/behaviour/), [Design notes](https://www.thomas-robert.fr/ha/climate-cruise-pid/design/). Source: https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid
+- [Vigie](https://www.thomas-robert.fr/ha/vigie/): A Home Assistant alarm that understands what is happening, acts on it and keeps evidence. Pages: [Configuration](https://www.thomas-robert.fr/ha/vigie/configuration/), [Setup of external services](https://www.thomas-robert.fr/ha/vigie/setup/), [Migrating from Alarmo](https://www.thomas-robert.fr/ha/vigie/migrating-from-alarmo/), [How it works](https://www.thomas-robert.fr/ha/vigie/how-it-works/), [Modes, visits and rehearsals](https://www.thomas-robert.fr/ha/vigie/modes/), [WhatsApp](https://www.thomas-robert.fr/ha/vigie/whatsapp/), [The panel, cards, entities and services](https://www.thomas-robert.fr/ha/vigie/panel/), [Development](https://www.thomas-robert.fr/ha/vigie/development/). Source: https://github.com/ThomasRobertFr/homeassistant_vigie
 
 ## Publications
 
