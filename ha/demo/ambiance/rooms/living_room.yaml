@@ -1,12 +1,12 @@
 # Demo living room (custom_components/ambiance/docs/room-file.md)
 lights:
-  table_lamp: light.table_lamp
-  stairs_lamp: light.stairs_lamp
-  sofa_lamp: light.sofa_lamp
-  dragon_lamp: light.dragon_lamp
-  lava_lamp: light.lava_lamp
   spots: light.living_room_spots
   calendar: light.wall_calendar
+  sofa_lamp: light.sofa_lamp
+  table_lamp: light.table_lamp
+  stairs_lamp: light.stairs_lamp
+  dragon_lamp: light.dragon_lamp
+  lava_lamp: light.lava_lamp
 timeline:
   - at: "00:00"
     name: Night

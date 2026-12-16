@@ -75,6 +75,51 @@
     return { ...config, changed, applied: changed, restart: [] };
   }
 
+  // vigie/camera_health (core/cam_metrics.py read_health): made up minute by minute from D.health (the capture's
+  // pace, a flaky night) and D.offline (unplugged: every request times out, the ping is down), the same for a
+  // minute at every request (a hash of the camera and the minute).
+  const H = D.health;
+  function rnd(room, t) { let h = 2166136261; for (const ch of room + t) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+  function minuteBucket(room, t) {
+    const R = H.rooms[room];
+    if (!R || !R.capture) return null;
+    const slots = Math.round(60 / H.every), k = R.hd ? Math.max(1, Math.round(H.hd_every / H.every)) : 0;
+    const hd = k ? Math.floor(slots / k) : 0, direct = slots - hd, r = rnd(room, t);
+    if (offline(room, t)) return { d: [0, direct], h: [0, hd], e: { timeout: direct + hd }, x: 1 };
+    const flaky = R.flaky.find(([a, b]) => a <= t && t < b);
+    const fail = flaky ? (r < flaky[2] ? Math.ceil(direct * (0.3 + r)) : 0) : r < 0.002 ? 1 : 0;
+    const dt = R.slow ? [0, 0, direct - 1, 1] : [0, direct - 1, 1];
+    const b = { d: [direct - Math.min(fail, direct), Math.min(fail, direct)], dt };
+    if (hd) b.h = [hd, 0], b.ht = [0, 0, 0, 0, 0, 0, 0, hd - (r < 0.3 ? 1 : 0), r < 0.3 ? 1 : 0];
+    if (fail) b.e = { timeout: Math.min(fail, direct) }, b.s = flaky ? 1 : 0;
+    if (!b.s) delete b.s;
+    return b;
+  }
+  function merge(into, b) {
+    for (const [k, v] of Object.entries(b)) {
+      if (Array.isArray(v)) { const a = into[k] || (into[k] = []); v.forEach((x, i) => { a[i] = (a[i] || 0) + x; }); }
+      else if (typeof v === "object") { const o = into[k] || (into[k] = {}); for (const [c, n] of Object.entries(v)) o[c] = (o[c] || 0) + n; }
+      else into[k] = (into[k] || 0) + v;
+    }
+  }
+  function cameraHealth(m) {
+    const n = Math.ceil((m.until - m.since) / m.step);
+    if (m.step < 60 || m.step % 60 || n < 1 || n > 1500) throw new Error("invalid_format");
+    const run = new Array(n).fill(0), rooms = {}, total = {}, end = Math.min(m.until, now());
+    for (let t = Math.max(m.since, Math.ceil(H.start / 60) * 60); t < end; t += 60) {
+      const i = Math.floor((t - m.since) / m.step);
+      run[i]++;
+      for (const room of Object.keys(H.rooms)) {
+        const b = minuteBucket(room, t);
+        if (!b) continue;
+        const bins = rooms[room] || (rooms[room] = new Array(n).fill(null));
+        merge(bins[i] || (bins[i] = {}), { ...b, n: 1 });
+        merge(total[room] || (total[room] = {}), { ...b, n: 1 });
+      }
+    }
+    return { since: m.since, step: m.step, edges: H.edges, run, rooms, total };
+  }
+
   const handlers = {
     "vigie/state": state,
     "vigie/config": () => config,
@@ -88,12 +133,14 @@
       for (const c of calls) if (c.prompt) prompts[c.prompt] = D.llm_calls.prompts[c.prompt] || "";
       return { calls, prompts };
     },
+    "vigie/events": (m) => ({ events: D.vigie_events.filter((e) => e.t <= now()).slice(-(m.limit || 100)) }),
     "vigie/capture_images": (m) => {
       const lo = Math.max(m.at - CAPTURE_WINDOW, D.since), hi = Math.min(m.at + CAPTURE_WINDOW, now()), images = [];
       if (D.pool[m.room]) for (let t = Math.ceil(lo / CAPTURE_EVERY) * CAPTURE_EVERY; t <= hi; t += CAPTURE_EVERY) if (!offline(m.room, t)) images.push(captureAt(m.room, t));
       return { images, since: m.at - CAPTURE_WINDOW, until: m.at + CAPTURE_WINDOW };
     },
     "vigie/image": (m) => liveNow(m.room, m.want),
+    "vigie/camera_health": cameraHealth,
     "vigie/set_flag": (m) => { settings[m.flag === "sounds" ? "sounds_on" : "camera_loud"] = m.on; return settings; },
     "vigie/set_quiet": (m) => {
       settings.quiet = { mode: m.mode, until: m.mode !== "off" && m.minutes ? now() + m.minutes * 60 : null };

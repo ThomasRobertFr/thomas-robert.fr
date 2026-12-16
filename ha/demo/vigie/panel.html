@@ -38,6 +38,8 @@
   :root {  /* derived, so they follow the theme */
     --soft: color-mix(in srgb, var(--text) 7%, var(--panel));
     --soft2: color-mix(in srgb, var(--text) 12%, var(--panel));
+    --off: color-mix(in srgb, var(--text) 30%, var(--panel));  /* HA's disabled colour inside HA (applyTheme) */
+    --ping: #ff6f22;  /* a camera's ping down: HA's deep orange (applyTheme) */
     --tint: color-mix(in srgb, var(--accent) 16%, var(--panel));
   }
   * { box-sizing: border-box; }
@@ -138,6 +140,58 @@
   .cf-entry > summary::-webkit-details-marker { display: none; }
   .cf-entry > summary > .mdi { transition: transform .15s; } .cf-entry[open] > summary > .mdi { transform: rotate(90deg); }
   .cf-entry > .cf-part { margin-top: 8px; }
+  /* the messages and notifications editor (messages.js): a row per kind, opened in place */
+  .mg-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 2px; }
+  .mg-grp { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 12px 6px 4px; }
+  .mg-row { display: grid; grid-template-columns: 46px 160px minmax(0, 1fr) auto 18px; gap: 10px; align-items: center;
+    padding: 5px 6px; border-radius: 12px; cursor: pointer; }
+  .mg-row:hover, .mg-row.open { background: var(--soft); }
+  .mg-row.open { border-radius: 12px 12px 0 0; }
+  .mg-row.bad { box-shadow: inset 3px 0 0 var(--bad); }
+  .mg-row.off :is(code, .mg-txt) { opacity: .5; }
+  .mg-row code { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+  .mg-row.dirty code::after { content: "●"; color: var(--accent); margin-left: 5px; font-size: 11px; }
+  .mg-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mg-def { color: var(--muted); }
+  .mg-own::before { content: "●"; color: var(--accent); font-size: 9px; margin-right: 6px; vertical-align: 2px; }
+  .mg-tags { display: flex; gap: 4px; justify-content: flex-end; }
+  .mg-tag { font-size: 11.5px; border-radius: var(--r-chip); padding: 1px 8px; border: 1px dashed var(--line); color: var(--muted); white-space: nowrap; }
+  .mg-tag.own { border-color: transparent; background: var(--tint); color: var(--accent); }
+  .mg-tag.alarm { border-color: transparent; background: color-mix(in srgb, var(--bad) 14%, var(--panel)); color: var(--bad); }
+  .mg-tag.important { border-color: transparent; background: color-mix(in srgb, var(--warn) 17%, var(--panel)); color: var(--warn); }
+  .mg-lock { color: var(--muted); display: inline-flex; padding-left: 8px; } .mg-lock .mdi { width: 18px; height: 18px; }
+  .mg-chev .mdi { width: 18px; height: 18px; color: var(--muted); transition: transform .15s; display: block; }
+  .mg-row.open .mg-chev .mdi { transform: rotate(90deg); }
+  .mg-edit { background: var(--soft); border-radius: 0 0 12px 12px; padding: 4px 14px 12px 62px; margin-bottom: 6px;
+    display: flex; flex-direction: column; gap: 10px; }
+  .mg-help, .mg-under { color: var(--muted); font-size: 12.5px; }
+  .mg-under { margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .mg-f { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .mg-f > span { color: var(--muted); padding-top: 6px; }
+  .mg-f :is(textarea, input) { font: inherit; padding: 5px 9px; border-radius: 8px; box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); background: var(--panel); color: var(--text); }
+  .mg-f :is(textarea, input)::placeholder { color: var(--muted); font-style: italic; }
+  .mg-f textarea, .mg-f input[type=text] { width: min(100%, 640px); } .mg-f textarea { resize: vertical; }
+  .mg-f input[type=number] { width: 140px; }
+  .mg-under a { color: var(--accent); }
+  .mg-ph { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; border: 0; border-radius: 6px; padding: 1px 6px;
+    background: var(--panel); color: var(--accent); cursor: pointer; }
+  .mg-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .mg-chip { font-size: 13px; padding: 3px 12px; border: 1px solid var(--line); background: var(--panel); }
+  .mg-chip[aria-pressed="true"] { background: var(--tint); color: var(--accent); border-color: transparent; }
+  .mg-chip.dflt[aria-pressed="true"] { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+  .mg-chip:disabled { opacity: .45; cursor: default; }
+  .mg-sec { display: inline-flex; align-items: center; gap: 2px; border-radius: var(--r-chip); padding: 2px 4px 2px 10px; background: var(--panel); }
+  .mg-sec button { border: 0; background: none; color: var(--muted); padding: 0 2px; line-height: 0; }
+  .mg-sec button:disabled { opacity: .35; } .mg-sec .mdi { width: 14px; height: 14px; }
+  .mg-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+  .mg-foot code { background: var(--panel); padding: 2px 8px; border-radius: 6px; color: var(--text); word-break: break-all; }
+  @media (max-width: 760px) {
+    .mg-row { grid-template-columns: 46px minmax(0, 1fr) 18px; }
+    .mg-row .mg-txt, .mg-row .mg-tags { grid-column: 2; } .mg-row .mg-tags { justify-content: flex-start; flex-wrap: wrap; }
+    .mg-row .mg-chev { grid-column: 3; grid-row: 1; }
+    .mg-edit { padding-left: 14px; } .mg-f { grid-template-columns: 1fr; gap: 2px; }
+  }
   textarea.mono, #cfg-yaml { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
   #cfg-yaml { width: 100%; height: calc(100vh - 220px); min-height: 400px; tab-size: 2; white-space: pre; }
   .sess.more .ico { background: none; }
@@ -145,6 +199,66 @@
   main { padding: 6px 16px 48px; max-width: 1400px; margin: 0 auto; }
   h2 { font-size: 17px; font-weight: 600; margin: 22px 4px 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+  /* Monitoring: 2 x 3, Engine and Camera health, Cloud today and Storage, Events and LLM calls; the two cards of a row
+     stretch to the same height; the lists scroll inside their card. One column on narrow screens. */
+  .mon-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch;
+    grid-template-areas: "eng health" "cloud storage" "events calls"; }
+  #c-engine { grid-area: eng; } #c-health { grid-area: health; } #c-cloud { grid-area: cloud; } #c-storage { grid-area: storage; }
+  #c-events { grid-area: events; } #c-calls { grid-area: calls; }
+  .mon-grid .mon-reload { margin-left: auto; }
+  .mon-grid .mon-list { max-height: 560px; overflow-y: auto; }
+  @media (max-width: 800px) { .mon-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "health" "eng" "cloud" "storage" "events" "calls"; } }
+  /* Camera health (health.js): a strip per camera (runs of the same state merged), a cursor shared by every strip,
+     the moment under it (or pinned) in the panel below, the period's worst moments. Colours: the theme's (HA's success,
+     warning, error and disabled colours). */
+  .h-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 2px; }
+  .h-head h3 { margin: 0; }
+  .h-head .hint { margin-left: auto; }
+  .h-row { margin: 10px 0 0; }
+  /* the camera's name on its strip's start (the pointer passes through it) */
+  .h-label { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text);
+    font-size: 11.5px; font-weight: 600; line-height: 16px; white-space: nowrap; pointer-events: none; }
+  /* a strip: its bars (segments, clipped to rounded ends), the ping-down band on top, the hovered and pinned bar's
+     boxes around it (not clipped: they glow), and under it a ruler with a tick between every two bars (--n bars) */
+  .h-strip { position: relative; height: 24px; cursor: crosshair; }
+  .h-bars { position: absolute; inset: 0; display: flex; border-radius: 4px; overflow: hidden; background: var(--soft2); }
+  .h-bars > .h-seg { height: 100%; }
+  .h-down { position: absolute; top: 0; height: 5px; background: var(--ping); pointer-events: none; }
+  .h-ruler { height: 4px; margin-top: 2px;
+    background: repeating-linear-gradient(to right, color-mix(in srgb, var(--text) 35%, transparent) 0 1px, transparent 1px calc(100% / var(--n))); }
+  .h-cur, .h-pin { position: absolute; top: -2px; bottom: -2px; border-radius: 3px; pointer-events: none; }
+  .h-pin { box-shadow: 0 0 0 2px var(--accent); }
+  .h-cur { box-shadow: 0 0 0 2px var(--accent), 0 0 10px 3px color-mix(in srgb, var(--accent) 60%, transparent);
+    background: color-mix(in srgb, var(--panel) 15%, transparent); }
+  .h-axis { position: relative; height: 15px; margin-top: 3px; }
+  .h-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+  .h-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .h-ok { background: var(--ok); } .h-warn { background: var(--warn); } .h-off { background: var(--off); }
+  /* failed requests: the error colour lightened, as is, darkened, by their share; the same hue in either theme */
+  .h-bad1 { background: color-mix(in srgb, var(--bad) 45%, #fff); }
+  .h-bad2 { background: var(--bad); }
+  .h-bad3 { background: color-mix(in srgb, var(--bad) 65%, #000); }
+  .h-ping { background: var(--ping); }
+  .h-nd { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text) 30%, transparent) 0 2px, transparent 2px 7px); }
+  .h-idle { background: var(--soft2); }
+  /* the details: one row per camera always there, each two lines high, the header one line high with its buttons
+     kept in place (hidden, not removed): its height never changes as the pointer moves */
+  .h-det, .h-worst { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .h-det table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .h-det td { padding: 3px 4px; vertical-align: top; color: var(--muted); line-height: 20px; }
+  .h-det td > div { height: 40px; overflow: hidden; }  /* two lines, filled or not */
+  .h-det td:first-child { color: var(--text); }
+  .h-det .bad { color: var(--bad); }
+  .h-det .nw { white-space: nowrap; }
+  .h-det .pill.sm { display: inline-block; height: 18px; box-sizing: border-box; font-size: 11px; line-height: 16px;
+    padding: 1px 8px; vertical-align: middle; }  /* fits its 20 px line, whatever the font */
+  .h-dhead { display: flex; align-items: center; gap: 8px; height: 28px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; }
+  .h-dhead .h-btns { margin-left: auto; display: flex; gap: 6px; }
+  .h-dhead .h-btns[hidden] { display: flex; visibility: hidden; }
+  .h-dhead button { padding: 2px 10px; }
+  .h-wm { display: flex; gap: 8px; align-items: baseline; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+  .h-wm:hover { background: var(--soft2); }
+  .h-wm .h-sw { flex: none; align-self: center; }
   .card { background: var(--panel); border: 0; border-radius: var(--r-card); padding: 14px 16px; }
   .card h3 { font-size: 15px; margin: 0 0 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
   .big { font-size: 20px; font-weight: 600; }
@@ -193,13 +307,13 @@
   .cam h3 { margin: 14px 0 0; padding: 0 6px; min-height: 24px; font-size: 16px; }
   .cam h3 .emo { color: var(--muted); display: inline-flex; }
   .cam h3 .emo .mdi { width: 20px; height: 20px; }
-  .cam h3 .name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
-  .cam h3 .name small { font-size: 12px; font-weight: 400; color: var(--muted); }
-  .cam h3 .name small:empty { display: none; }
+  /* the room's name on one line, up to the status: a long one fades out under it */
+  .cam h3 .name { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden;
+    mask-image: linear-gradient(to left, transparent, #000 24px); -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); }
   .cambox { background: var(--panel); border-radius: var(--r-card); display: flex; flex-direction: column; }
   .cam h3 .down { color: var(--bad); font-weight: 600; }
   /* Status on the right of the heading: camera (ping), siren, doors and windows; each an icon and its dot(s). */
-  .cam h3 .status { margin-left: auto; display: inline-flex; align-items: center; gap: 16px; padding-right: 6px; }
+  .cam h3 .status { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 16px; padding-right: 6px; }
   .cam h3 .grp { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
   .cam h3 .grp > svg { width: 16px; height: 16px; flex: none; }
   .cam h3 .grp > .dot { width: 11px; height: 11px; }
@@ -279,6 +393,8 @@
     background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text) 16%, transparent) 0 2px, transparent 2px 6px); }
   .tl .capcur { position: absolute; top: 1px; bottom: 1px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--accent); pointer-events: none; }
   /* the zone's presence sensors (a camera's own detection, a PIR…): a key point per pulse, among the events, under them */
+  /* the camera's health (health.js): where requests failed (red), slots were skipped or missed (amber), the ping was down */
+  .tl .hl { position: absolute; bottom: 0; height: 3px; border-radius: 1px; opacity: .85; }
   :is(.tl, .ptrack) .mk { position: absolute; bottom: 0; height: 13px; width: 7px; margin-left: -3px; cursor: pointer; }
   :is(.tl, .ptrack) .mk::before { content: ""; position: absolute; left: 2px; bottom: 0; width: 3px; height: 6px; border-radius: 2px 2px 0 0;
     background: color-mix(in srgb, var(--text) 10%, transparent); }  /* faint: where pulses pile up, they add up to a brighter patch */
@@ -379,9 +495,10 @@
   #p-pb:empty { display: none; }
   .when .ds { display: none; }
   @media (max-width: 700px) {
-    /* Phones: the header on one line (no help; play stays there), sync and speed in the period card's title
-       line (moved there by placePlayback), the period's text compact (short day, no duration) */
-    header { gap: 6px; padding: 8px 10px; flex-wrap: nowrap; }
+    /* Phones: the header compact, on a second line when its pills need one (no help; play stays there), sync
+       and speed in the period card's title line (moved there by placePlayback), the period's text compact
+       (short day, no duration) */
+    header { gap: 6px 5px; padding: 8px 10px; }
     header .pill.ico-only { padding: 5px 8px; }
     #h-help { display: none; }
     .phead { gap: 6px; flex-wrap: nowrap; }
@@ -827,16 +944,19 @@
 
   <section data-pane="monitor" hidden>
   <h2>Metrics &amp; monitoring</h2>
-  <div class="grid">
-    <div class="card"><h3>Engine</h3><div id="s-engine"></div></div>
-    <div class="card"><h3>Cloud today</h3><div id="s-cloud"></div>
+  <div class="mon-grid">
+    <div class="card" id="c-engine"><h3>Engine</h3><div id="s-engine"></div></div>
+    <div class="card" id="c-health"><div id="cam-health"><div class="h-head"><h3>Camera health</h3></div></div></div>
+    <div class="card" id="c-cloud"><h3>Cloud today</h3><div id="s-cloud"></div>
       <div id="c-wa" hidden style="margin-top:6px"><div class="small"><b>WhatsApp</b></div><div id="s-wa"></div></div></div>
-    <div class="card"><h3>Cameras <span class="muted small">image requests: ok/total · median (p95)</span></h3><table id="cam-stats"></table></div>
     <div class="card" id="c-storage"><h3>Storage <span class="muted small">by retention category · measured hourly</span></h3><div id="s-storage"></div></div>
+    <div class="card" id="c-events"><h3>Events <span class="muted small">vigie_event, newest first · <a class="zlink" href="https://www.thomas-robert.fr/ha/vigie/automations/" target="_blank" rel="noopener">what they carry</a></span>
+      <button id="vevents-load" class="mon-reload" title="Reload the list"><span data-ic="refresh"></span></button></h3>
+      <div class="calls mon-list" id="vevents"><span class="muted small">loading…</span></div></div>
+    <div class="card" id="c-calls"><h3>LLM calls <span class="muted small">what was sent and what came back, newest first</span>
+      <button id="calls-load" class="mon-reload" title="Reload the list"><span data-ic="refresh"></span></button></h3>
+      <div class="calls mon-list" id="calls"><span class="muted small">loading…</span></div></div>
   </div>
-  <h3 class="sub">LLM calls <span class="muted small">every call: what was sent (prompt, images) and what came back · newest first</span>
-    <button id="calls-load" title="Reload the list"><span data-ic="refresh"></span></button></h3>
-  <div class="card calls" id="calls"><span class="muted small">loading…</span></div>
   </section>
 
   <section data-pane="tests" hidden>
@@ -1355,7 +1475,7 @@ const THEME_VARS = {
   "--bg": ["--primary-background-color"], "--panel": ["--ha-card-background", "--card-background-color"],
   "--text": ["--primary-text-color"], "--muted": ["--secondary-text-color"], "--line": ["--divider-color"],
   "--accent": ["--primary-color"], "--ok": ["--success-color", "--green-color"], "--warn": ["--warning-color", "--orange-color"],
-  "--bad": ["--error-color", "--red-color"], "--font": ["--ha-font-family-body", "--paper-font-body1_-_font-family"],
+  "--bad": ["--error-color", "--red-color"], "--off": ["--disabled-color"], "--ping": ["--deep-orange-color"], "--font": ["--ha-font-family-body", "--paper-font-body1_-_font-family"],
 };
 let themeKey = "";
 function applyTheme() {
@@ -1560,6 +1680,7 @@ function paintCards(rooms, htmls, tls) {
 function renderCams() {
   renderPeriod();
   ensureMotion();
+  ensureTlHealth();
   playButtons();
   const cams = [...S.cameras].sort((a, b) => camRank(a.room) - camRank(b.room));
   const tls = [];
@@ -1784,7 +1905,7 @@ try { localStorage.removeItem("vigie_tl_hours"); } catch (_) {}  // the former h
 function niceAxis(t0, t1, pct, edges = true) {
   // Ticks at round local times, about 6 labels; the start and the end are labelled at the edges (with the day
   // when the range crosses midnight); midnight is labelled with its day.
-  const span = t1 - t0, step = [10, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400].find((x) => span / x <= 6) || 86400;
+  const span = t1 - t0, step = [10, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 172800, 345600, 604800].find((x) => span / x <= 6) || 604800;
   const off = -new Date(t0 * 1000).getTimezoneOffset() * 60, fmt = (t) => step < 60 ? hhmmss(t) : hm(t);
   const crosses = dayStart(t0) !== dayStart(t1), lo = edges ? (crosses ? 22 : 15) : 3, hi = edges ? 85 : 97;
   let out = edges ? `<span class="edge-l" style="left:0;top:4px">${crosses ? shortDay(t0) + " " : ""}${fmt(t0)}</span><span class="last" style="left:100%;top:4px">${fmt(t1)}</span>` : "";
@@ -1905,7 +2026,7 @@ function timelineHtml(c, hist, selT, win = null, capAt = undefined) {
     return `<button class="m ${minor ? "minor " : ""}${e.pending ? "pending " : ""}${e.t === selT ? "sel" : ""}" style="left:${pct(e.t).toFixed(2)}%;--c:var(--st-${st})"`
       + ` data-tl="${c.room}" data-t="${e.t}" data-tipid="tl-${c.room}-${e.t}" data-tip="${esc(tlTip(e))}"></button>`;
   }).join("");
-  const motion = capAt === undefined ? motionMarks(c, t0, t1, pct) : "";  // the cards' timelines, not the viewer's
+  const motion = capAt === undefined ? motionMarks(c, t0, t1, pct) + tlHealth(c, t0, t1, pct) : "";  // the cards' timelines, not the viewer's
   const zb = zoneBands(t0, t1, pct);
   if (sess) {
     return `<div class="tlb"><div class="tl"${tlData}>${zb}${bands}${motion}${marks}</div><div class="tlaxis">${niceAxis(t0, t1, pct)}</div></div>`;
@@ -3538,6 +3659,7 @@ function renderStorage() {
     capture_thinned: ["Capture, thinned", `one per camera per ${span(R.thin_every || 0)}, up to ${span(R.thin_until || 0)}`],
     capture_old: ["Capture, events and incidents", `kept pictures only, up to ${span(R.keep || 0)}`],
     recordings: ["Camera recordings", `up to ${span(R.recordings || 0)}`],
+    metrics: ["Camera health", `a file per day, up to ${span(R.metrics || 0)}`],
     other: ["Other pictures", `checks, doors, snapshots`],
     temporary: ["Backfill archives", "while uploading"],
   };
@@ -3550,7 +3672,7 @@ function renderStorage() {
   }).join("");
   const [total, used, free] = T.disk || [];
   el.innerHTML = rows
-    + `<div class="small"><b>Pictures ${size(T.bytes)}</b> <span class="muted">· ${T.files.toLocaleString()} files</span>`
+    + `<div class="small"><b>Total ${size(T.bytes)}</b> <span class="muted">· ${T.files.toLocaleString()} files</span>`
     + `${T.journal != null ? ` · journal ${size(T.journal)}` : ""}</div>`
     + (total ? `<div class="small muted">disk ${size(used)} used of ${size(total)} · ${size(free)} free</div>` : "")
     + `<div class="small muted">measured ${ago(T.at)} (${T.took} s)</div>`;
@@ -3599,30 +3721,313 @@ function renderWhatsApp() {
     $("t-wa-sess").dataset.key = key;
   }
 }
-function renderCamStats() {
-  // Per camera: the recent image requests (direct, HD), backoffs, and whether it is lost.
-  const e = S.engine, cams = [...S.cameras].sort((a, b) => camRank(a.room) - camRank(b.room));
-  $("cam-stats").innerHTML = cams.map((c) => {
-    const flags = e.lost.includes(c.room) ? `<span class="pill bad">lost</span>` : "";
-    return `<tr><td class="small">${esc(roomName(c.room))}</td><td>${imageStats(c.images) || `<span class="small muted">no request</span>`}</td><td>${flags}</td></tr>`;
+// ---- Camera health: each camera's image requests and capture slots over time (vigie/camera_health: health.py,
+// core/cam_metrics.py, one bucket per camera and minute, binned by the server). Two views:
+// - Vigie tools › Monitoring › Camera health: a strip per camera over 6 h, 24 h, 7 d or 30 d (about 100 bins), the
+//   neighbouring bins in the same state merged into one segment. The pointer's position picks a moment (no bin to aim
+//   at): a cursor on every strip, and that moment for every camera in the panel below; a click pins it (Zoom in, Unpin).
+//   Each camera's name sits on its strip's start. With nothing hovered or pinned, the panel shows the whole period,
+//   each camera with what it does now when something is wrong (vigie/state's `images`, the engine's lost cameras).
+//   Then the period's worst moments (a click zooms on one).
+// - the camera timelines (main page): a thin line under each, only where something went wrong.
+// Colours: the theme's (HA's success, warning, error, disabled, deep orange colours: applyTheme). Failed requests: the
+// error colour lightened, as is, darkened by their share of the bin (under 5 %, under 25 %, more); ping down, a deep
+// orange band along the top. A ruler under each strip ticks every bar; the hovered bar glows, the pinned one is boxed.
+// Durations are histograms (the answer's `edges`): a percentile reads "≤ its bucket's upper edge". The text is kept
+// short: the legend's red shades explain themselves in its tooltip.
+// Alignment: a segment is `flex: <its bins>` with nothing else taking width (no border, gap or separator), so bin i
+// spans exactly [i/n, (i+1)/n] of the strip, the same maths as the pointer (hBinAt), the glow, the pin and the ruler.
+
+const HEALTH_RANGES = [["6 h", 6 * 3600, 180], ["24 h", 86400, 900], ["7 d", 7 * 86400, 7200], ["30 d", 30 * 86400, 21600]];
+const HEALTH_REFRESH = 60e3;  // ms: a new minute is written every minute
+const HEALTH = { range: 0, zoom: null, data: null, key: "", at: 0, busy: false, drawn: "", pin: null, hover: null, detHtml: "" };
+try { HEALTH.range = Math.max(0, Math.min(3, +(localStorage.getItem("vigie_health_range") ?? 0))); } catch (_) {}
+
+function healthWindow() {  // {since, until, step} of the card: the range picked, ending with the current bin; or a zoom
+  if (HEALTH.zoom) return HEALTH.zoom;
+  const [, span, step] = HEALTH_RANGES[HEALTH.range];
+  const until = Math.ceil((Date.now() / 1000 + 1) / step) * step;
+  return { since: until - span, until, step };
+}
+const hStepFor = (span) => { const s = Math.max(60, Math.ceil(span / 100 / 60) * 60); return s > 3600 ? Math.ceil(s / 3600) * 3600 : s; };
+
+async function loadHealth(force = false) {
+  const w = healthWindow(), key = `${w.since}|${w.until}|${w.step}`;
+  if (HEALTH.busy || (!force && key === HEALTH.key && Date.now() - HEALTH.at < HEALTH_REFRESH)) return;
+  HEALTH.busy = true;
+  try {
+    HEALTH.data = await ws({ type: "vigie/camera_health", ...w });
+    HEALTH.error = null;
+  } catch (e) { HEALTH.error = e.message || String(e); }
+  finally { HEALTH.key = key; HEALTH.at = Date.now(); HEALTH.busy = false; }
+  HEALTH.drawn = "";
+  renderCamStats();
+}
+
+// ---- one bucket
+const hSum = (a) => (a || []).reduce((x, y) => x + y, 0);
+function hPct(hist, q, edges) {  // the q-th percentile of a duration histogram, as text ("≤0.25 s")
+  const n = hSum(hist);
+  if (!n) return null;
+  let acc = 0;
+  for (let i = 0; i < hist.length; i++) {
+    acc += hist[i];
+    if (acc >= q * n) return i < edges.length ? `≤${edges[i]} s` : `>${edges[edges.length - 1]} s`;
+  }
+  return null;
+}
+function hCounts(b) {
+  const d = b?.d || [0, 0], h = b?.h || [0, 0];
+  return { ok: d[0] + h[0], ko: d[1] + h[1], slots: (b?.s || 0) + (b?.m || 0), priv: b?.p || 0, down: b?.x || 0 };
+}
+const hRate = (ok, ko) => ok + ko === 0 ? null : ko ? Math.floor(1000 * ok / (ok + ko)) / 10 : 100;  // never "100" with a failure
+function hState(b, ran) {  // a bin's state: its class on the strip
+  if (!ran) return "h-nd";
+  if (!b) return "h-idle";
+  const { ok, ko, slots, priv } = hCounts(b);
+  if (ko) { const s = ko / (ok + ko); return s >= 0.25 ? "h-bad3" : s >= 0.05 ? "h-bad2" : "h-bad1"; }
+  if (slots) return "h-warn";
+  if (ok) return "h-ok";
+  return priv ? "h-off" : "h-idle";
+}
+const HEALTH_ERRORS = { timeout: "timeout", empty: "empty image", hd_busy: "HD frame still running" };
+const hSpan = (s) => s % 86400 === 0 ? `${s / 86400} d` : s % 3600 === 0 ? `${s / 3600} h` : `${Math.round(s / 60)} min`;
+const hWhen = (t0, t1) => `${shortDay(t0)} ${hm(t0)}–${dayStart(t0) === dayStart(t1 - 1) ? "" : shortDay(t1) + " "}${hm(t1)}`;
+function hProblems(b) {  // what went wrong in a bucket, in words ("" when nothing)
+  const errs = Object.entries(b?.e || {}).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${HEALTH_ERRORS[k] || k} ${n}`);
+  return [errs.length && errs.join(", "), b?.s && `${b.s} skipped`, b?.m && `${b.m} missed`,
+    b?.p && `${b.p} private`, b?.x && `ping down ${b.x} min`].filter(Boolean).join(" · ");
+}
+function hTip(b, ran, mins, edges, title) {  // a bucket's details as tooltip lines (the timelines' line)
+  const out = [title];
+  if (!ran) return out.concat("No data: Vigie wasn't running").join("\n");
+  if (!b) return out.concat("No request").join("\n");
+  for (const [name, c, hist] of [["Direct", b.d, b.dt], ["HD", b.h, b.ht]]) {
+    if (c && c[0] + c[1]) out.push(`${name} ${hRate(c[0], c[1])} % ok of ${c[0] + c[1]} · median ${hPct(hist, 0.5, edges) || "—"}, p95 ${hPct(hist, 0.95, edges) || "—"}`);
+  }
+  const p = hProblems(b);
+  if (p) out.push(p);
+  if (ran < mins) out.push(`Vigie ran ${ran} of ${mins} min`);
+  return out.join("\n");
+}
+
+// ---- the card (Vigie tools › Monitoring)
+function healthNow(c) {  // what the camera is doing now, when something is wrong: one pill, the details in its tooltip
+  const im = c.images || {}, now = Date.now() / 1000, tips = [], kn = (k) => k === "hd" ? "HD" : k;
+  let cls = "", label = "";
+  const back = Object.entries(im.backoff_until || {}), fails = Object.entries(im.fails || {}).filter(([, n]) => n);
+  if (S.engine.lost.includes(c.room)) { cls = "bad"; label = "lost"; tips.push("Lost: it stopped answering its ping while armed"); }
+  else if (c.privacy?.state === "on") { label = "private"; tips.push("Privacy on: not captured"); }
+  if (back.length) { cls = cls || "warn"; label = label ? `${label} · paused` : `paused ${dur(Math.max(...back.map(([, t]) => t)) - now)}`; }
+  for (const [k, t] of back) tips.push(`${kn(k)} images paused for ${dur(t - now)} after failures`);
+  if (!back.length && fails.length) { cls = cls || "warn"; label = label || `${fails.reduce((a, [, n]) => a + n, 0)} failed in a row`; }
+  for (const [k, n] of fails) tips.push(`${kn(k)}: ${n} failed in a row`);
+  const le = im.last_error;
+  if (le) tips.push(`Last error ${ago(le.t)} (${kn(le.kind)}): ${le.error}`);
+  if (!label) return le ? `<span class="small muted" data-tipid="hn-${c.room}" data-tip="${esc(lines(tips.join("\n")))}">last error ${ago(le.t)}</span>` : "";
+  return `<span class="pill sm ${cls}" data-tipid="hn-${c.room}" data-tip="${esc(lines(tips.join("\n")))}">${esc(label)}</span>`;
+}
+function mergeBucket(into, b) {  // core/cam_metrics.merge_bucket
+  for (const [k, v] of Object.entries(b || {})) {
+    if (Array.isArray(v)) { const a = into[k] || (into[k] = []); v.forEach((x, i) => { a[i] = (a[i] || 0) + x; }); }
+    else if (v && typeof v === "object") { const o = into[k] || (into[k] = {}); for (const [c, m] of Object.entries(v)) o[c] = (o[c] || 0) + m; }
+    else into[k] = (into[k] || 0) + v;
+  }
+}
+function hWorst(D) {  // the period's worst moments: runs of bins in trouble, by their minutes of trouble; and Vigie's gaps
+  const out = [], mins = D.step / 60, n = D.run.length;
+  for (const [room, bins] of Object.entries(D.rooms)) {
+    let cur = null;
+    for (let i = 0; i <= n; i++) {
+      const b = i < n ? bins[i] : null, { ok, ko, down } = hCounts(b), bad = ko && ko / (ok + ko) >= 0.02;
+      if (!bad && !down) { if (cur) { out.push(cur); cur = null; } continue; }
+      cur = cur || { room, i, j: i, b: {}, score: 0 };
+      cur.j = i;
+      mergeBucket(cur.b, b);
+      cur.score += (ok + ko ? ko / (ok + ko) : 0) * (b.n || mins) + down;
+    }
+  }
+  // Vigie not running for most of a bin: every camera. Only between the period's first bin with data and the last bin
+  // over (before: no data kept yet, or older than retention.metrics; the bin in progress isn't over).
+  const first = D.run.findIndex((r) => r >= mins / 2), done = Math.floor((Date.now() / 1000 - D.since) / D.step);
+  let gap = null;
+  for (let i = Math.max(0, first); first >= 0 && i <= Math.min(n, done); i++) {
+    if (i < Math.min(n, done) && D.run[i] < mins / 2) { gap = gap || { room: null, i, j: i, score: 0 }; gap.j = i; gap.score += mins - D.run[i]; continue; }
+    if (gap) { out.push(gap); gap = null; }
+  }
+  return out.sort((x, y) => y.score - x.score).slice(0, 3);
+}
+
+function healthCams() { return [...S.cameras].filter((c) => c.capture).sort((a, b) => camRank(a.room) - camRank(b.room)); }
+
+function renderCamStats() {  // called at every vigie/state (3 s): the strips are drawn again only when their data changes
+  const box = $("cam-health");
+  if (VIEW !== "tools" || !box || box.closest("[data-pane]")?.hidden) return;
+  loadHealth();
+  const D = HEALTH.data, cams = healthCams(), w = healthWindow();
+  const key = `${HEALTH.key}|${HEALTH.error}|${cams.map((c) => c.room)}|${HEALTH.range}|${!!HEALTH.zoom}|${!!D}`;
+  if (key !== HEALTH.drawn) { box.innerHTML = healthHtml(D, cams, w); HEALTH.drawn = key; HEALTH.detHtml = ""; }
+  healthDetails();  // the whole period's table carries each camera's state now: refreshed (only written when it changed)
+}
+
+function healthHtml(D, cams, w) {
+  const btns = HEALTH_RANGES.map(([label], i) => `<button data-hrange="${i}" aria-pressed="${!HEALTH.zoom && HEALTH.range === i}">${label}</button>`).join("")
+    + (HEALTH.zoom ? `<button data-hrange="back" aria-pressed="true" data-tip="Back to the ${HEALTH_RANGES[HEALTH.range][0]}">${esc(hWhen(w.since, w.until))} ✕</button>` : "");
+  const head = `<div class="h-head"><h3>Camera health</h3><span class="seg">${btns}</span>`
+    + `<span class="small muted hint">${hSpan(w.step)} per bar</span></div>`;
+  if (!D) return head + `<div class="small muted" style="margin-top:10px">${HEALTH.error ? esc(HEALTH.error) : "loading…"}</div>`;
+  const step = D.step, since = D.since, n = D.run.length, until = since + n * step;
+  const pct = (t) => (t - since) / (until - since) * 100;
+  const rows = cams.map((c) => {
+    const bins = D.rooms[c.room] || [];
+    let segs = "", downs = "";
+    for (let i = 0; i < n;) {
+      const st = hState(bins[i], D.run[i]);
+      let j = i;
+      while (j + 1 < n && hState(bins[j + 1], D.run[j + 1]) === st) j++;
+      segs += `<span class="h-seg ${st}" style="flex:${j - i + 1} 1 0"></span>`;
+      i = j + 1;
+    }
+    for (let i = 0; i < n; i++) if (bins[i]?.x) downs += `<span class="h-down" style="left:${(100 * i / n).toFixed(3)}%;width:${(100 / n).toFixed(3)}%"></span>`;
+    return `<div class="h-row"><div class="h-strip" data-hstrip="${c.room}"><div class="h-bars">${segs}${downs}</div>`
+      + `<span class="h-label">${esc(roomName(c.room))}</span><span class="h-pin" hidden></span><span class="h-cur" hidden></span></div>`
+      + `<div class="h-ruler" style="--n:${n}"></div></div>`;
   }).join("");
+  const sw = (cls, label) => `<span><span class="h-sw ${cls}"></span>${label}</span>`;
+  const legend = `<div class="h-legend small muted">${sw("h-ok", "fine")}<span data-tip="${esc(lines("Failed requests: under 5 %, under 25 %, more"))}"><span class="h-sw h-bad1"></span><span class="h-sw h-bad2"></span><span class="h-sw h-bad3"></span>failed</span>`
+    + `${sw("h-warn", "skipped")}${sw("h-off", "private")}${sw("h-nd", "no data")}${sw("h-ping", "ping down")}</div>`;
+  const worst = hWorst(D);
+  HEALTH.worst = worst;
+  const wm = worst.length ? worst.map((x, k) => {
+    const t0 = since + x.i * step, t1 = since + (x.j + 1) * step;
+    if (!x.room) return `<div class="h-wm small" data-hworst="${k}"><span class="h-sw h-nd"></span><b>All cameras</b><span class="muted">${esc(hWhen(t0, t1))}</span><span class="muted">no data</span></div>`;
+    const { ok, ko } = hCounts(x.b), r = hRate(ok, ko), st = hState(x.b, 1);
+    const what = [ko && `${Math.round(100 - r)} % failed`, hProblems({ e: x.b.e, x: x.b.x })].filter(Boolean).join(" · ");  // "72 % failed · timeout 90 · ping down 5 min"
+    return `<div class="h-wm small" data-hworst="${k}"><span class="h-sw ${st === "h-ok" || st === "h-idle" ? "h-bad3" : st}"></span><b>${esc(roomName(x.room))}</b>`
+      + `<span class="muted">${esc(hWhen(t0, t1))}</span><span class="muted">${esc(what)}</span></div>`;  // its swatch: its worst state
+  }).join("") : `<div class="small muted">None</div>`;
+  return head + rows + `<div class="h-axis tlaxis">${niceAxis(since, until, pct)}</div>` + legend
+    + `<div class="h-det small" id="h-det"></div>`
+    + `<div class="h-worst"><div class="small muted" style="margin-bottom:4px">Worst moments</div>${wm}</div>`;
 }
 
-function imageStats(im) {
-  // Recent requests to the camera: successes, median (p95) duration, backoff.
-  if (!im) return "";
-  const part = (k, name) => {
-    const s = im[k];
-    if (!s) return "";
-    const t = s.p50 != null ? ` · ${s.p50} s${s.p95 != null && s.p95 !== s.p50 ? ` (p95 ${s.p95})` : ""}` : "";
-    const err = s.last_error ? ` title="last error ${esc(ago(s.last_error.t))}: ${esc(s.last_error.error)}"` : "";
-    return `<span${err} class="${s.ok < s.n ? "" : "muted"}">${name} ${s.ok}/${s.n}${t}</span>`;
+function healthDetails() {  // the glow, the pin and the panel under the strips: the moment hovered, else the pinned one
+  const D = HEALTH.data, box = $("cam-health");
+  if (!D || !box) return;
+  const n = D.run.length, place = (el, i) => {
+    el.hidden = i == null;
+    if (i != null) { el.style.left = `${(100 * i / n).toFixed(3)}%`; el.style.width = `${(100 / n).toFixed(3)}%`; }
   };
-  const back = Object.entries(im.backoff_until || {}).map(([k, t]) => `<span class="pill warn">${k} paused ${dur(t - Date.now() / 1000)}</span>`);
-  const parts = [part("direct", "direct"), part("hd", "HD")].filter(Boolean);
-  return parts.length || back.length ? `<div class="small">${parts.join(" · ")} ${back.join(" ")}</div>` : "";
+  box.querySelectorAll(".h-strip").forEach((s) => {
+    place(s.querySelector(".h-cur"), HEALTH.hover);
+    place(s.querySelector(".h-pin"), HEALTH.pin === HEALTH.hover ? null : HEALTH.pin);
+  });
+  const det = $("h-det"), i = HEALTH.hover ?? HEALTH.pin;
+  if (!det) return;
+  // Always the same frame: a one-line header (its buttons hidden, not removed) and a two-line row per camera. Nothing
+  // hovered or pinned: the whole period, each camera with what it is doing now under its name.
+  const cams = healthCams(), pinned = HEALTH.pin != null && (HEALTH.hover == null || HEALTH.hover === HEALTH.pin);
+  const nw = (s) => s ? `<span class="nw">${esc(s)}</span>` : "";
+  const cellsOf = (b) => {  // [rate, durations, problems] of a bucket
+    if (!b) return ["no request", "", ""];
+    const { ok, ko } = hCounts(b), r = hRate(ok, ko);
+    const durs = (name, hist) => { const p50 = hPct(hist, 0.5, D.edges); return p50 ? `${nw(`${name} ${p50},`)} ${nw(`p95 ${hPct(hist, 0.95, D.edges)}`)}` : ""; };
+    const probs = hProblems(b).split(" · ").filter(Boolean);
+    return [`<span${ko ? ' class="bad"' : ""}>${r == null ? "—" : `${r} % ok`}</span> <span class="muted nw">(${ok + ko})</span>`,
+      [durs("direct", b.dt), durs("HD", b.ht)].filter(Boolean).join("<br>"), probs.length ? probs.map((x) => x.split(", ").map(nw).join(", ")).join(" · ") : "fine"];
+  };
+  let title, note = "";
+  const rows = {};
+  if (i == null) {
+    const until = D.since + D.run.length * D.step;
+    title = `<b>Whole period</b>`;
+    note = hWhen(D.since, Math.min(until, Date.now() / 1000));
+    for (const c of cams) {
+      const now = healthNow(c);
+      rows[c.room] = [`${esc(roomName(c.room))}${now ? `<br>${now}` : ""}`, ...cellsOf(D.total[c.room])];
+    }
+  } else {
+    const t0 = D.since + i * D.step, mins = D.step / 60, ran = D.run[i];
+    title = `<b>${esc(hWhen(t0, t0 + D.step))}</b>`;
+    note = ran >= mins ? "" : ran ? `Vigie ran ${ran} of ${mins} min` : "no data";
+    for (const c of cams) rows[c.room] = [esc(roomName(c.room)), ...(ran ? cellsOf(D.rooms[c.room]?.[i]) : ["—", "", ""])];
+  }
+  const btns = `<span class="h-btns"${pinned ? "" : " hidden"}>${i != null && D.step > 60 ? `<button data-hzoom="${i}">Zoom in</button>` : ""}<button data-hunpin>Unpin</button></span>`;
+  const html = `<div class="h-dhead">${title}${note ? `<span class="muted">${esc(note)}</span>` : ""}${btns}</div>`
+    + `<table><colgroup><col style="width:19%"><col style="width:17%"><col style="width:30%"><col></colgroup>`
+    + cams.map((c) => `<tr>${rows[c.room].map((x) => `<td><div>${x}</div></td>`).join("")}</tr>`).join("") + `</table>`;
+  if (html !== HEALTH.detHtml) { det.innerHTML = HEALTH.detHtml = html; keepTip(); }
 }
 
+function healthZoom(since, until) {
+  const step = hStepFor(until - since);
+  since = Math.floor(since / step) * step;
+  HEALTH.zoom = { since, until: Math.max(since + step, Math.ceil(until / step) * step), step };
+  HEALTH.pin = HEALTH.hover = null;
+  loadHealth(true);
+}
+// The bin under the pointer: the same [i/n, (i+1)/n] split the segments are laid out on (no gap, border or padding).
+const hBinAt = (strip, x) => { const r = strip.getBoundingClientRect(), n = HEALTH.data?.run.length || 1; return Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / (r.width || 1) * n))); };
+document.addEventListener("mousemove", (ev) => {
+  const s = ev.target.closest?.("#cam-health [data-hstrip]"), i = s ? hBinAt(s, ev.clientX) : null;
+  if (i !== HEALTH.hover && (s || HEALTH.hover != null)) { HEALTH.hover = i; healthDetails(); }
+});
+document.addEventListener("click", (ev) => {
+  const r = ev.target.closest?.("[data-hrange]");
+  if (r) {
+    if (r.dataset.hrange !== "back") {
+      HEALTH.range = +r.dataset.hrange;
+      try { localStorage.setItem("vigie_health_range", HEALTH.range); } catch (_) {}
+    }
+    HEALTH.zoom = null; HEALTH.pin = HEALTH.hover = null;
+    loadHealth(true);
+    return;
+  }
+  const s = ev.target.closest?.("#cam-health [data-hstrip]");
+  if (s) { HEALTH.pin = hBinAt(s, ev.clientX); healthDetails(); return; }
+  if (ev.target.closest?.("[data-hunpin]")) { HEALTH.pin = null; healthDetails(); return; }
+  const z = ev.target.closest?.("[data-hzoom]");
+  if (z && HEALTH.data) {  // the pinned bin, with as much again on each side
+    const D = HEALTH.data, t0 = D.since + +z.dataset.hzoom * D.step;
+    healthZoom(t0 - D.step, t0 + 2 * D.step);
+    return;
+  }
+  const wm = ev.target.closest?.("[data-hworst]");
+  if (wm && HEALTH.data && HEALTH.worst) {  // the moment, with at least as much around it
+    const D = HEALTH.data, x = HEALTH.worst[+wm.dataset.hworst], t0 = D.since + x.i * D.step, t1 = D.since + (x.j + 1) * D.step;
+    const pad = Math.max(t1 - t0, 1800);
+    healthZoom(t0 - pad, t1 + pad);
+  }
+});
+
+// ---- the camera timelines' health line (main page): the bins with failures, skipped or missed slots, or the
+// ping down, as short coloured marks along the bottom; nothing where all is fine.
+const TLH = { key: "", at: 0, busy: false, data: null };
+function ensureTlHealth() {
+  const [t0, t1] = tlRange(), step = hStepFor((t1 - t0) / 3);  // about 300 bins
+  const since = Math.floor(t0 / step) * step, until = Math.ceil((t1 + 1) / step) * step, key = `${since}|${until}|${step}`;
+  if (TLH.busy || (key === TLH.key && Date.now() - TLH.at < HEALTH_REFRESH)) return;
+  TLH.busy = true;
+  ws({ type: "vigie/camera_health", since, until, step })
+    .then((r) => { TLH.data = r; scheduleCams(); })
+    .catch(() => {})  // no health line: tried again in a minute
+    .finally(() => { Object.assign(TLH, { key, at: Date.now(), busy: false }); });
+}
+function tlHealth(c, t0, t1, pct) {
+  const D = TLH.data, bins = D?.rooms[c.room];
+  if (!bins) return "";
+  let out = "";
+  for (let i = 0; i < bins.length; i++) {
+    const b = bins[i], a = D.since + i * D.step;
+    if (!b || a + D.step <= t0 || a >= t1) continue;
+    const st = hState(b, D.run[i]), down = !!b.x;
+    if (!down && !["h-bad1", "h-bad2", "h-bad3", "h-warn"].includes(st)) continue;
+    const x0 = pct(Math.max(t0, a)), x1 = pct(Math.min(t1, a + D.step));
+    out += `<span class="hl ${down && !st.startsWith("h-bad") ? "h-ping" : st}" style="left:${x0.toFixed(2)}%;width:${Math.max(0.4, x1 - x0).toFixed(2)}%"`
+      + ` data-tipid="hl-${c.room}-${a}" data-tip="${esc(lines(hTip(b, D.run[i], D.step / 60, D.edges, `Camera health · ${hWhen(a, a + D.step)}`)))}"></span>`;
+  }
+  return out;
+}
 // ---- Settings (Vigie tools): sounds, the loud camera alarm sound, house privacy, the silent alarm and visitor mode
 // (Vigie's own flags). The configuration editor below them is config.js.
 function renderFlags() {  // at each poll
@@ -3673,8 +4078,9 @@ $("h-visitor").onchange = (ev) => {
 // bounds come from vigie/config (core/schema.py); every save is checked by Vigie as a start would be, and nothing
 // is saved if it refuses it. Drawn on load and after a save only, never by the 3 s poll, so what is typed stays.
 //
-// A field's editor is chosen by its node's `widget` first (a dedicated editor: list, keyed; later mapping… in
-// CFG_EDITORS), else by its `kind`. A leaf's editor is { html(node, value, id, ctx) -> string, read(el) -> value }:
+// A field's editor is chosen by its node's info.editor (messages, notifications: messages.js), else its `widget`
+// (a dedicated editor: list, keyed, dict… in CFG_EDITORS), else its `kind`. A leaf's editor is
+// { html(node, value, id, ctx) -> string, read(el) -> value }:
 // `value` as vigie/config sends it (YAML text for a yaml node, "!secret key" for a reference), `read` gives it
 // back from its input ("" or null: unset, the default applies). A list, a keyed collection (zones) and their
 // records are drawn by cfgTree as nested parts (.cf-part, data-key: its key in its parent, data-path: its node)
@@ -3994,6 +4400,7 @@ function cfgRead(el) {
       e.dataset.lazy ? cfgLazy.get(e.dataset.lazy).x : cfgRead(e.querySelector(":scope > .cf-part"))]));
   }
   if (el.classList.contains("cf-list")) return cfgKids(el, ":scope > .cf-item > .cf-part").map(cfgRead);
+  if (el.classList.contains("cf-kinds")) return JSON.parse(el.dataset.v || "{}");  // messages, notifications (messages.js)
   if (el.classList.contains("cf-dict")) {
     return Object.fromEntries(cfgKids(el, ":scope > .cf-kv").map((row) => {
       const k = row.querySelector(":scope > .cf-kkey > .cf-key");
@@ -4033,7 +4440,7 @@ const CFG_EDITORS = {  // by widget (dedicated editors), then by kind
   longtext: cfgArea(""), yaml: cfgArea("mono"),
   bool: cfgBool, choice: cfgChoice,
 };
-const cfgEditor = (n) => CFG_EDITORS[n.widget] || CFG_EDITORS[n.kind] || cfgArea("mono");
+const cfgEditor = (n) => CFG_EDITORS[n.info?.editor] || CFG_EDITORS[n.widget] || CFG_EDITORS[n.kind] || cfgArea("mono");
 
 const cfgId = (path) => "cf-" + path.replace(/[^a-z0-9_]/gi, "-");
 const cfgNodes = (nodes, out = {}) => { for (const n of nodes) { out[n.path] = n; cfgNodes(n.children || [], out); } return out; };
@@ -4195,6 +4602,7 @@ function cfgResult(r) {
 
 // An error's path ("zones.living.contacts[1].entity: …"): the deepest part it names below `root`, marked.
 function cfgMark(root, rel) {
+  if (root.classList.contains("cf-kinds")) return mgMark(root, rel);  // its kind's row (messages.js)
   const part = cfgPartAt(root, rel);
   const at = part?.closest(".cf-item") || part;
   if (at && at !== root) { at.classList.add("bad"); return at; }
@@ -4243,11 +4651,11 @@ document.addEventListener("input", (ev) => {
   if (!row) return;
   const n = cfgNodes(CFG.schema)[row.dataset.path];
   const root = row.querySelector(":scope > .cf-input > .cf-part");  // a list or zones: the whole tree
-  cfgEdits[n.path] = root && ["cf-list", "cf-keyed", "cf-dict"].some((c) => root.classList.contains(c)) ? cfgRead(root) : cfgEditor(n).read(ev.target);
+  cfgEdits[n.path] = root && ["cf-list", "cf-keyed", "cf-dict", "cf-kinds"].some((c) => root.classList.contains(c)) ? cfgRead(root) : cfgEditor(n).read(ev.target);
   row.classList.add("changed");
   if (root) {  // a tree (zones, a list): the field typed in is marked, not the whole row (buttons mark theirs)
     row.classList.add("tree");
-    const spot = ev.target.matches(".cf-list, .cf-keyed, .cf-dict") ? null : ev.target.closest(".cf-ifield, .cf-sub");
+    const spot = ev.target.matches(".cf-list, .cf-keyed, .cf-dict, .cf-kinds") ? null : ev.target.closest(".cf-ifield, .cf-sub");
     if (spot && row.contains(spot)) spot.classList.add("changed");
   }
   row.classList.remove("bad");
@@ -4411,6 +4819,275 @@ function cfgGoto(path) {
 }
 if (VIEW === "tools") cfgLoadRegistries().finally(loadConfig);
 
+// ---- The messages and notifications editor (Settings › messages, notifications): every kind of Vigie's catalogue
+// (core/messages.py, sent by vigie/config in the node's info.keys: groups, kinds, and the spoken defaults) as one
+// table, by group: on or off (a padlock: locked), what is said (Vigie's default in grey, yours in the text colour,
+// marked), where or to whom, the level, the times. A row opens in place to edit it.
+//
+// Its value is the dictionary editor's (core/document.py form_value / from_form): {kind: {enabled, text, speakers,
+// volume, before} or {enabled, title, message, targets, level, before}}, a `before` item {before, text?} (bare in
+// the YAML: marked ~short). Only what differs from the default is kept: a key set back to its default is removed,
+// a kind left with nothing is removed (so is the whole section, all defaults). It sits on the root part
+// (.cf-kinds, data-v) that cfgRead returns; each change is an input event on it, recorded as typing is.
+const MG_UI = {};  // path -> {filter, open}: what is shown, kept across redraws
+const mgInfo = (n) => n.info.keys;
+const mgSpoken = (n) => n.path === "messages";
+const mgLang = () => CFG.values.language || "en";
+const mgVal = (root) => JSON.parse(root.dataset.v || "{}");
+const mgSaved = (path) => { const v = CFG.values[path]; return v && typeof v === "object" ? v : {}; };
+const mgSame = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const mgSecs = (list) => list.map((s) => s >= 60 && s % 60 === 0 ? `${s / 60} min` : `${s} s`).join(", ");
+const mgBefore = (o) => (o.before || []).map((b) => (typeof b === "object" ? b : { before: b }));  // form items
+const mgOn = (k, o) => o.enabled ?? k.enabled;
+
+// Where a spoken kind is said, and to whom a notification goes: the zones with speakers (and the garden warning's),
+// the notify targets, named as the panel names them.
+function mgZones() {
+  const zs = CFG.values.zones && typeof CFG.values.zones === "object" ? CFG.values.zones : {};
+  // "garden" in a `speakers` list is always the garden warning's speakers (core/messages.py), never a zone so named
+  const out = Object.entries(zs).filter(([k]) => k !== "garden")
+    .map(([k, z]) => [k, z?.name || cfgAreaName(z?.area || k), (z?.speakers || []).length > 0]);
+  if (CFG.present.includes("garden")) out.push(["garden", "Garden warning", true]);
+  return out;
+}
+const mgZoneName = (z) => mgZones().find((x) => x[0] === z)?.[1] || z;
+function mgDefaultTo(k) {
+  const entry = CFG.values["entry.zone"], night = CFG.values["night.zone"];
+  const nz = night ? mgZoneName(night) : "no night zone";
+  return { entry: entry ? mgZoneName(entry) : "the entry zone", night: nz, all: "Every zone", garden: "Garden warning",
+    entry_night: entry && entry === night ? mgZoneName(entry) : `${entry ? mgZoneName(entry) : "Entry"}, ${nz} at night`,
+    all_night: `Every zone, ${nz} at night`,
+    picked: "Picked in Tests" }[k.to] || k.to;
+}
+const mgTargets = () => (Array.isArray(CFG.values["notify.targets"]) ? CFG.values["notify.targets"] : []);
+const mgTargetName = (t) => cfgStates()[t]?.attributes?.friendly_name
+  || t.replace(/^notify\.(mobile_app_)?/, "").replace(/_/g, " ");
+
+// ---- drawing
+const mgTag = (text, cls = "", tip = "") => `<span class="mg-tag ${cls}"${tip ? ` data-tip="${esc(tip)}"` : ""}>${esc(text)}</span>`;
+function mgRow(n, key, o, saved) {
+  const k = mgInfo(n).kinds[key], on = mgOn(k, o), ui = MG_UI[n.path];
+  const sw = k.locked ? `<span class="mg-lock" data-tip="Locked: always ${mgSpoken(n) ? "said" : "sent"}">${ic("lock")}</span>`
+    : `<input type="checkbox" class="switch" data-mg-on="1"${on ? " checked" : ""} aria-label="${esc(key)} on">`;
+  let txt, tags = [];
+  if (mgSpoken(n)) {
+    const def = mgInfo(n).defaults?.[mgLang()]?.[key] || "";
+    txt = o.text ? `<span class="mg-own">${esc(o.text)}</span>` : `<span class="mg-def">${esc(def)}</span>`;
+  } else {
+    const own = [o.title, o.message].filter(Boolean).join(" · ");
+    txt = own ? `<span class="mg-own">${esc(own)}</span>` : `<span class="mg-def">${esc(k.help)}</span>`;
+    const lvl = o.level || k.level;
+    tags.push(mgTag(lvl, o.level ? "own" : ["alarm", "important"].includes(lvl) ? lvl : "", o.level ? "Yours" : "Vigie's level"));
+  }
+  if (k.timed && (o.before || k.before.length)) {
+    tags.push(mgTag(`${mgSecs(o.before ? mgBefore(o).map((b) => b.before) : k.before)} before`, o.before ? "own" : ""));
+  }
+  if (mgSpoken(n)) {
+    if (o.volume != null) tags.push(mgTag(`volume ${o.volume}`, "own"));
+    tags.push(...(o.speakers?.length ? o.speakers.map((z) => mgTag(mgZoneName(z), "own")) : [mgTag(mgDefaultTo(k), "", "Where it is said by default")]));
+  } else {
+    tags.push(...(o.targets?.length ? o.targets.map((t) => mgTag(mgTargetName(t), "own")) : [mgTag("Everyone", "", "notify.targets")]));
+  }
+  const open = ui.open === key, dirty = !mgSame(o, saved || {});
+  return `<div class="mg-row${on ? "" : " off"}${open ? " open" : ""}${dirty ? " dirty" : ""}" data-mg="${esc(key)}">${sw}`
+    + `<code>${esc(key)}</code><div class="mg-txt">${txt}</div><div class="mg-tags">${tags.join("")}</div>`
+    + `<span class="mg-chev">${ic("chevron-right")}</span></div>`;
+}
+const mgPh = (k, field) => k.placeholders.length
+  ? `Insert: ${k.placeholders.map((p) => `<button class="mg-ph" data-mg-ins="${field}" data-p="{${p}}">{${p}}</button>`).join("")}`
+  : "No placeholders.";
+const mgChip = (attr, val, on, label, extra = "") => `<button class="mg-chip${extra}" data-${attr}="${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`;
+function mgEdit(n, key, o) {
+  const k = mgInfo(n).kinds[key], spoken = mgSpoken(n), f = [];
+  f.push(`<div class="mg-help">${esc(k.help)}${k.locked ? " Locked: it can't be turned off." : !k.enabled ? " Off by default." : ""}</div>`);
+  if (spoken) {
+    const def = mgInfo(n).defaults?.[mgLang()]?.[key] || "";
+    f.push(`<label class="mg-f"><span>Text</span><div><textarea data-mg-f="text" rows="2" placeholder="${esc(def)}">${esc(o.text || "")}</textarea>`
+      + `<div class="mg-under"><span>${o.text ? "Yours." : `Empty: the default, in grey. <a href="#" data-mg-copy="1">Start from it</a>.`}</span>`
+      + ` ${mgPh(k, "text")}</div></div></label>`);
+    const spk = o.speakers?.length ? o.speakers : null;
+    f.push(`<div class="mg-f"><span>Speakers</span><div><div class="mg-chips">`
+      + mgChip("mg-spk", "", !spk, `Default: ${mgDefaultTo(k)}`, " dflt")
+      + mgZones().map(([z, name, has]) => `<button class="mg-chip" data-mg-spk="${esc(z)}" aria-pressed="${!!spk?.includes(z)}"`
+        + `${has ? "" : ' disabled data-tip="No speakers in this zone"'}>${esc(name)}</button>`).join("")
+      + `</div><div class="mg-under">Pick zones to say it there instead.</div></div></div>`);
+    f.push(`<label class="mg-f"><span>Volume</span><div><input type="number" data-mg-f="volume" step="0.05" min="0" max="1" value="${o.volume ?? ""}"`
+      + ` placeholder="each speaker's"> <span class="mg-help">0 to 1; empty: each speaker's own volume</span></div></label>`);
+  } else {
+    f.push(`<label class="mg-f"><span>Title</span><div><input type="text" data-mg-f="title" value="${esc(o.title || "")}" placeholder="Vigie's title" spellcheck="false"></div></label>`);
+    f.push(`<label class="mg-f"><span>Message</span><div><textarea data-mg-f="message" rows="2" placeholder="Vigie's text">${esc(o.message || "")}</textarea>`
+      + `<div class="mg-under">Empty: Vigie's wording. ${mgPh(k, "message")}</div></div></label>`);
+    f.push(`<div class="mg-f"><span>Level</span><div class="mg-chips">${["alarm", "important", "info", "low"].map((l) =>
+      mgChip("mg-lvl", l === k.level ? "" : l, (o.level || k.level) === l, l === k.level ? `${l} (default)` : l, l === k.level ? " dflt" : "")).join("")}</div></div>`);
+    const tg = o.targets?.length ? o.targets : null, all = [...new Set([...mgTargets(), ...(tg || [])])];
+    f.push(`<div class="mg-f"><span>To</span><div><div class="mg-chips">${mgChip("mg-tgt", "", !tg, "Default: everyone", " dflt")}`
+      + all.map((t) => mgChip("mg-tgt", t, !!tg?.includes(t), mgTargetName(t))).join("")
+      + `</div><div class="mg-under">Pick some to send it only to them (notify.targets: everyone).</div></div></div>`);
+  }
+  if (k.timed) {
+    const b = o.before ? mgBefore(o) : k.before.map((s) => ({ before: s })), last = b.length === 1;
+    f.push(`<div class="mg-f"><span>Before the end</span><div><div class="mg-chips">`
+      + b.map((x) => `<span class="mg-sec"${x.text ? ` data-tip="${esc(`Its own text: ${x.text}`)}"` : ""}>${mgSecs([x.before])}${x.text ? " ✎" : ""}`
+        + `<button data-mg-bdel="${x.before}" ${last ? 'disabled data-tip="The last one: turn the message off instead"' : 'data-tip="Remove"'} aria-label="Remove">${ic("close")}</button></span>`).join("")
+      + `<input type="number" min="1" max="86400" placeholder="seconds" data-mg-badd="1"><button class="mg-chip" data-mg-baddgo="1">${ic("plus")} Add</button></div>`
+      + `<div class="mg-under"><span>${o.before ? `Yours. Default: ${k.before.length ? mgSecs(k.before) : "none"}. <a href="#" data-mg-breset="1">Back to the default</a>.` : "The default."}`
+      + ` Each one ${spoken ? "says" : "sends"} the text with the time left.</span></div></div></div>`);
+  }
+  const yaml = Object.keys(o).length ? `${n.path}.${key}: ${JSON.stringify(mgClean(o)).replace(/"(\w+)":/g, "$1: ")}` : "nothing: every setting is the default";
+  const hear = spoken && (S?.tests?.messages || {})[key] !== undefined;
+  f.push(`<div class="mg-foot"><span>Saved as <code>${esc(yaml)}</code></span><span style="flex:1"></span>`
+    + (Object.keys(o).length ? `<button data-mg-reset="1">${ic("restart")} All back to default</button>` : "")
+    + (hear ? `<button data-mg-hear="1" data-tip="Says the saved text on its first speaker">${ic("volume-high")} Hear it</button>` : "") + `</div>`);
+  return `<div class="mg-edit" data-mg="${esc(key)}">${f.join("")}</div>`;
+}
+// What the YAML gets for a kind (the ~short marks dropped: shown as written).
+const mgClean = (o) => JSON.parse(JSON.stringify(o, (k, x) => (k === CFG_SHORT ? undefined : x)));
+function mgBody(n, v) {
+  const info = mgInfo(n), ui = MG_UI[n.path] ||= { filter: "all", open: null }, saved = mgSaved(n.path);
+  const keys = Object.keys(info.kinds), on = keys.filter((k) => mgOn(info.kinds[k], v[k] || {})).length;
+  const mine = keys.filter((k) => v[k] && Object.keys(mgClean(v[k])).length).length;
+  const keep = (k) => ui.filter === "all" || (ui.filter === "on") === mgOn(info.kinds[k], v[k] || {}) && ui.filter !== "mine"
+    || (ui.filter === "mine" && v[k]);
+  const bar = `<div class="mg-bar"><span class="seg">${[["all", `All ${keys.length}`], ["on", `On ${on}`], ["off", `Off ${keys.length - on}`], ["mine", `Yours ${mine}`]]
+    .map(([f, l]) => `<button data-mg-filter="${f}" aria-pressed="${ui.filter === f}">${l}</button>`).join("")}</span>`
+    + `<span class="muted small"><span class="mg-def">Grey: Vigie's default</span> · <span class="mg-own">yours</span></span></div>`;
+  const rows = info.groups.map(([title, ks]) => {
+    const shown = ks.filter(keep);
+    return shown.length ? `<div class="mg-grp">${esc(title)}</div>` + shown.map((k) => mgRow(n, k, v[k] || {}, saved[k])
+      + (ui.open === k ? mgEdit(n, k, v[k] || {}) : "")).join("") : "";
+  }).join("");
+  return bar + (rows || `<div class="muted small mg-none">None.</div>`);
+}
+const mgEditor = {
+  html: (n, v, id) => typeof v === "string" ? cfgArea("mono").html(n, v, id)
+    : `<div class="cf-part cf-kinds" id="${id}" data-key="" data-path="${esc(n.path)}" data-v="${esc(JSON.stringify(v || {}))}">${mgBody(n, v || {})}</div>`,
+  read: (el) => cfgArea("mono").read(el),
+};
+CFG_EDITORS.messages = mgEditor;
+CFG_EDITORS.notifications = mgEditor;
+
+// ---- editing
+const mgRoot = (el) => el.closest?.(".cf-kinds");
+function mgSet(root, key, field, value) {  // one setting of a kind; its default (null) removes it
+  const n = cfgNode(root.dataset.path), k = mgInfo(n).kinds[key], v = mgVal(root), o = { ...(v[key] || {}) };
+  const dflt = value === null || value === "" || (Array.isArray(value) && !value.length)
+    || (field === "enabled" && value === k.enabled) || (field === "level" && value === k.level);
+  if (dflt) delete o[field]; else o[field] = value;
+  if (field === "text" && !dflt) delete o[CFG_SHORT];
+  if (Object.keys(mgClean(o)).length) v[key] = o; else delete v[key];
+  root.dataset.v = JSON.stringify(v);
+}
+function mgDraw(root) {
+  const n = cfgNode(root.dataset.path), y = scrollY;
+  root.innerHTML = mgBody(n, mgVal(root));
+  scrollTo(scrollX, y);
+}
+function mgRedrawRow(root, key) {  // while typing: the row's summary only, the box keeps the focus
+  const n = cfgNode(root.dataset.path), row = root.querySelector(`.mg-row[data-mg="${CSS.escape(key)}"]`);
+  if (row) row.outerHTML = mgRow(n, key, mgVal(root)[key] || {}, mgSaved(n.path)[key]);
+}
+// An error's path below the section ("visit_ending.text"): its row, opened and marked (config.js cfgMark).
+function mgMark(root, rel) {
+  const key = rel.split(/[.[]/)[0], n = cfgNode(root.dataset.path);
+  if (!mgInfo(n).kinds[key]) return null;
+  MG_UI[n.path].open = key;
+  mgDraw(root);
+  const row = root.querySelector(`.mg-row[data-mg="${CSS.escape(key)}"]`);
+  row?.classList.add("bad");
+  return row;
+}
+document.addEventListener("click", (ev) => {
+  const t = ev.target, root = mgRoot(t);
+  if (!root) return;
+  const n = cfgNode(root.dataset.path), ui = MG_UI[n.path];
+  const btn = t.closest("button, a"), d = btn?.dataset || {};
+  if (d.mgFilter) { ui.filter = d.mgFilter; mgDraw(root); return; }
+  const row = t.closest(".mg-row");
+  if (row && !t.closest("input, .mg-lock")) { ui.open = ui.open === row.dataset.mg ? null : row.dataset.mg; mgDraw(root); return; }
+  const box = t.closest(".mg-edit");
+  if (!box || !btn) return;
+  ev.preventDefault();
+  const key = box.dataset.mg, k = mgInfo(n).kinds[key], o = mgVal(root)[key] || {};
+  const toggle = (list, x) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
+  if (d.mgIns) {
+    const ta = box.querySelector(`[data-mg-f="${d.mgIns}"]`), at = ta.selectionStart ?? ta.value.length;
+    ta.setRangeText(d.p, at, ta.selectionEnd ?? at, "end");
+    mgSet(root, key, d.mgIns, ta.value.trim());
+    mgRedrawRow(root, key);
+    ta.focus();
+  } else if (d.mgCopy) {
+    const ta = box.querySelector('[data-mg-f="text"]');
+    ta.value = ta.placeholder;
+    mgSet(root, key, "text", ta.value);
+    mgDraw(root);
+    root.querySelector('.mg-edit [data-mg-f="text"]')?.focus();
+  } else if (d.mgSpk !== undefined) {
+    mgSet(root, key, "speakers", d.mgSpk ? toggle(o.speakers || [], d.mgSpk) : null);
+    mgDraw(root);
+  } else if (d.mgTgt !== undefined) {
+    mgSet(root, key, "targets", d.mgTgt ? toggle(o.targets || [], d.mgTgt) : null);
+    mgDraw(root);
+  } else if (d.mgLvl !== undefined) {
+    mgSet(root, key, "level", d.mgLvl || null);
+    mgDraw(root);
+  } else if (d.mgBdel || d.mgBaddgo) {
+    const cur = o.before ? mgBefore(o) : k.before.map((s) => ({ before: s }));
+    let next;
+    if (d.mgBdel) next = cur.filter((x) => x.before !== +d.mgBdel);
+    else {
+      const s = Math.round(+box.querySelector("[data-mg-badd]").value);
+      if (!(s >= 1 && s <= 86400)) { toast("A whole number of seconds, 1 to 86400"); return; }
+      if (cur.some((x) => x.before === s)) { toast(`${mgSecs([s])} is already there`); return; }
+      next = [...cur, { before: s }];
+    }
+    next.sort((a, b) => b.before - a.before);
+    const same = mgSame(next.map((x) => x.before), k.before) && !next.some((x) => x.text);
+    mgSet(root, key, "before", same ? null : next.map((x) => (x.text ? x : { before: x.before, [CFG_SHORT]: true })));
+    mgDraw(root);
+  } else if (d.mgBreset) {
+    mgSet(root, key, "before", null);
+    mgDraw(root);
+  } else if (d.mgReset) {
+    const v = mgVal(root);
+    delete v[key];
+    root.dataset.v = JSON.stringify(v);
+    mgDraw(root);
+  } else if (d.mgHear) {
+    const spk = (S?.tests?.speakers || []), targets = o.speakers?.length ? o.speakers : [];
+    const to = targets.find((z) => spk.includes(z)) || [CFG.values["entry.zone"], ...spk].find((z) => z && spk.includes(z));
+    if (!to) { toast("No speaker to say it on"); return; }
+    if (to === "garden" && !confirm("Play it on the garden camera? It is heard OUTDOORS (neighbours, street).")) return;
+    run(`${key} on ${mgZoneName(to)}`, () => svc("test_message", { message: key, speaker: to, ...(o.volume != null ? { volume: o.volume } : {}) }));
+    return;
+  } else return;
+  cfgChanged(root);
+});
+// Typing and the switches: run before config.js's own listener (capture), so it records the new value.
+document.addEventListener("input", (ev) => {
+  const t = ev.target, root = mgRoot(t);
+  if (!root || t === root) return;
+  if (!t.dataset.mgF || t.type === "number") { ev.stopPropagation(); return; }  // recorded at its change
+  const key = t.closest(".mg-edit").dataset.mg;
+  mgSet(root, key, t.dataset.mgF, t.value.trim());
+  mgRedrawRow(root, key);
+}, true);
+document.addEventListener("change", (ev) => {
+  const t = ev.target, root = mgRoot(t);
+  if (!root) return;
+  if (t.dataset.mgOn) {
+    mgSet(root, t.closest(".mg-row").dataset.mg, "enabled", t.checked);
+    mgDraw(root);
+    cfgChanged(root);
+  } else if (t.dataset.mgF === "volume") {
+    const x = t.value === "" ? null : Math.min(1, Math.max(0, Math.round(+t.value * 100) / 100));
+    mgSet(root, t.closest(".mg-edit").dataset.mg, "volume", x);
+    mgDraw(root);
+    cfgChanged(root);
+  }
+}, true);
+document.addEventListener("keydown", (ev) => {  // Enter in the seconds box adds it
+  if (ev.key === "Enter" && ev.target.dataset?.mgBadd) { ev.preventDefault(); ev.target.nextElementSibling?.click(); }
+});
 // ---- Vigie tools: the tabs (Overview, Settings, Monitoring, Tests; the URL's #hash keeps the choice, any other
 // opens the Overview), and the Overview tab: the configuration as the house it describes (vigie/setup, core/setup.py), with live states, what each part
 // does in the chosen mode, and the problems seen now. The page only puts words on core/setup.py's codes
@@ -4424,7 +5101,10 @@ function showTab(tab) {
   document.querySelectorAll("#tabs [data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
   if (tab === "overview") loadSetup();
-  if (tab === "monitor") loadCalls();  // llm_calls.js (same script: hoisted)
+  if (tab === "monitor") {  // llm_calls.js, vigie_events.js (same script: hoisted)
+    loadCalls(); loadEvents();
+    if (S) renderCamStats();  // health.js: its frame at once, not at the next state refresh (S and HEALTH exist by now)
+  }
 }
 document.querySelectorAll("#tabs [data-tab]").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
 addEventListener("hashchange", () => showTab(location.hash.slice(1)));
@@ -4864,6 +5544,49 @@ $("calls-load").onclick = loadCalls;
 $("calls-dlg-close").onclick = () => $("calls-dlg").close();
 $("calls-dlg").addEventListener("click", (ev) => { if (ev.target === $("calls-dlg")) $("calls-dlg").close(); });
 
+// ---- Vigie's public events (vigie_event, event.vigie: docs/automations.md), the last ones, newest first.
+// The Monitoring card loads by itself when the tab shows (one vigie/events call), and again with its button.
+// Each row: the time, the type, its own fields in short, the context that matters; open it for the whole payload.
+const EV_CLS = {
+  triggered: "bad", countdown: "warn", lockdown: "bad", person_confirmed: "bad", round_person: "bad", round_changes: "warn",
+  summary: "warn", tamper: "warn", code_refused: "warn", llm_unavailable: "warn", sirens: "bad", garden_level: "warn",
+  sign: "bad", detection: "info", check_result: "info", alarm_over: "ok", resumed: "warn", house_empty: "info",
+  armed: "info", arming: "info", disarmed: "ok", visit_started: "info", visit_ended: "info", rehearsal: "info",
+};
+const EV_CONTEXT = new Set(["t", "type", "state", "arm_mode", "visit", "visit_source", "silent", "sounds_on", "lockdown",
+  "rehearsal", "session_id", "incident"]);
+function evValue(v) {
+  if (v === null || v === undefined || v === "") return null;
+  if (Array.isArray(v)) return v.length ? v.join(", ") : null;
+  if (typeof v === "object") return Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(" · ");
+  if (typeof v === "number" && v > 1e9) return hhmmss(v);  // an epoch time (deadline, until)
+  if (typeof v === "number" && v <= 1 && v > 0 && !Number.isInteger(v)) return `${Math.round(v * 100)} %`;
+  return String(v);
+}
+function eventsHtml(res) {
+  const evs = [...(res.events || [])].reverse();
+  if (!evs.length) return "<span class='muted small'>no event yet</span>";
+  return evs.map((e) => {
+    const fields = Object.entries(e).filter(([k]) => !EV_CONTEXT.has(k) && k !== "image")
+      .map(([k, v]) => [k, evValue(v)]).filter(([, v]) => v !== null)
+      .map(([k, v]) => `<span class="muted">${esc(k)}</span> ${esc(v)}`).join(" · ");
+    const ctx = [e.state && esc(e.state), e.lockdown && "<b style='color:var(--bad)'>lockdown</b>", e.visit && "visit",
+      e.silent && "silent", e.sounds_on === false && "sounds off", e.rehearsal && "🧪 rehearsal"].filter(Boolean).join(" · ");
+    return `<details class="call"><summary>${when(e.t)} · <span class="pill ${EV_CLS[e.type] || ""}">${esc(e.type)}</span>`
+      + `${fields ? " " + fields : ""} <span class="muted small">— ${ctx}</span></summary>`
+      + `<pre>${esc(JSON.stringify(e, null, 2))}</pre></details>`;
+  }).join("");
+}
+// Called by showTab, which first runs at boot before this file's let/const exist: nothing but $ and ws before the await.
+async function loadEvents() {
+  const box = $("vevents");
+  if (box.dataset.loading) return;
+  box.dataset.loading = "1";
+  try { box.innerHTML = eventsHtml(await ws({ type: "vigie/events", limit: 100 })); }
+  catch (e) { box.innerHTML = `<span class="err">${esc(e.message || e)}</span>`; }
+  finally { delete box.dataset.loading; }
+}
+$("vevents-load").onclick = loadEvents;
 // ---- Start: the first vigie/state, then every 3 s (and at each vigie_event), the live images pushed while the
 // page is visible, the 1 s ticker of ages and countdowns.
 

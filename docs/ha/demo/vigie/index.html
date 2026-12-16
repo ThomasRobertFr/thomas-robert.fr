@@ -29,8 +29,8 @@
   nav .note { margin-left: auto; color: var(--secondary-text-color); font-size: 12px; }
   nav button { font: inherit; font-size: 13px; color: var(--primary-text-color); background: none; cursor: pointer;
     border: 1px solid var(--divider-color); border-radius: 999px; padding: 4px 10px; margin-left: 10px; line-height: 1; }
-  /* embedded in the demo page (/ha/demo/): its tabs and switch are there; the moment picker stays */
-  html.embed #nav-panel, html.embed #nav-tools, html.embed #demo-mode { display: none; }
+  /* embedded in the demo page (/ha/demo/): its tabs and switch are there, the moment picker goes in the panel's header */
+  html.embed nav { display: none; }
   iframe { flex: 1; border: 0; width: 100%; background: var(--primary-background-color); }
   #demo-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; color: #fff;
     padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -96,7 +96,33 @@
   await load("fake_ha.js");
   // "Demo · Dec 12, 21:37", following the demo clock
   const note = document.getElementById("demo-note"), at2 = (n) => String(n).padStart(2, "0");
-  const tick = () => { const d = new Date(); note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${at2(d.getHours())}:${at2(d.getMinutes())}`; };
+  const tick = () => {
+    const d = new Date();
+    note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${at2(d.getHours())}:${at2(d.getMinutes())}`;
+    const own = frame.contentDocument?.getElementById("demo-pick");
+    if (own) own.dataset.tip = `${note.textContent}<br>Nothing here reaches a real house`;
+  };
+  // embedded: the moment picker as a pill of the panel's own header, before its help (a phone hides only the word)
+  if (q.has("embed")) frame.addEventListener("load", () => {
+    const doc = frame.contentDocument, head = doc.querySelector("header");
+    if (!head || doc.getElementById("demo-pick")) return;
+    doc.head.appendChild(Object.assign(doc.createElement("style"), { textContent: `
+      #demo-pick { position: relative; padding: 6px 12px; line-height: 1.2em; gap: 4px; cursor: pointer; }  /* as tall as an icon pill */
+      #demo-pick .dw { color: var(--muted); }
+      #demo-pick select { appearance: none; font: inherit; color: inherit; background: none; border: 0; padding: 0 16px 0 0;
+        cursor: pointer; outline-offset: 2px; }
+      #demo-pick::after { content: "▾"; position: absolute; right: 12px; pointer-events: none; }
+      #demo-pick select option { color: var(--text); background: var(--panel); }
+      @media (max-width: 700px) { #demo-pick { padding: 6px 9px; } #demo-pick::after { right: 9px; } #demo-pick .dw { display: none; } }` }));
+    const own = Object.assign(doc.createElement("label"), { id: "demo-pick", className: "pill" });
+    own.innerHTML = `<span class="dw">Demo</span><select aria-label="The moment the demo shows"></select>`;
+    const sel = own.querySelector("select");
+    for (const m of list) sel.add(new Option(m.label, m.name));
+    sel.value = pick.value;
+    sel.onchange = () => { location.href = url(tools ? "tools" : "", sel.value); };
+    head.insertBefore(own, doc.getElementById("h-help"));
+    tick();
+  });
   tick();
   setInterval(tick, 5000);
   frame.src = tools ? "panel.html?view=tools" : "panel.html";
