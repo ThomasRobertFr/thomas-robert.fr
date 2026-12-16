@@ -247,7 +247,8 @@ function initDropdowns() {
 
 // SCROLLSPY: highlight the navbar link of the one-page block being read
 function initScrollspy() {
-  var items = $all('#header .nav li > a[href^="#"]').map(function (link) {
+  // the demo page's tabs (.demo-tab) are highlighted by that page itself, not by scrolling
+  var items = $all('#header .nav li:not(.demo-tab) > a[href^="#"]').map(function (link) {
     var id = link.hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     return { li: link.parentNode, target: document.getElementById(id) };
