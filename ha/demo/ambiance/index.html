@@ -64,13 +64,13 @@
   window.DEMO_DAY = /^\d{4}-\d{2}-\d{2}$/.test(q.get("date")) ? q.get("date") : "2026-12-05";
   window.DEMO_OFFSET = Date.parse(window.DEMO_DAY + (window.DEMO_DAY === "2026-12-05" ? "T17:00:00+01:00" : "T12:00:00Z")) - Date.now();
   const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
-  await load("clock.js");
-  await load("fake_ha.js");
+  await load("clock.js?v=4afb4af9d3");
+  await load("fake_ha.js?v=c04f702aa5");
   const note = document.getElementById("demo-note"), p = (n) => String(n).padStart(2, "0");
   const tick = () => { const d = new Date(); note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${p(d.getHours())}:${p(d.getMinutes())}`; };
   tick(); setInterval(tick, 5000);
   frame.src = "editor.html";
-  if (q.has("export") || q.has("sel")) await load("export.js");
+  if (q.has("export") || q.has("sel")) await load("export.js?v=278f3e1fc6");
 })();
 </script>
 </body>

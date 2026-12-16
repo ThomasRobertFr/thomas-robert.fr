@@ -61,8 +61,8 @@
   // the demo's clock: the dump's moment, ticking on from the page's load (the recorded week ends "now")
   window.DEMO_OFFSET = DEMO.end * 1000 - Date.now();
   const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
-  await load("clock.js");
-  await load("fake_ha.js");
+  await load("clock.js?v=4afb4af9d3");
+  await load("fake_ha.js?v=2bf6cc8d6c");
   const note = document.getElementById("demo-note"), p = (n) => String(n).padStart(2, "0");
   const tick = () => { const d = new Date(); note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${p(d.getHours())}:${p(d.getMinutes())}`; };
   tick(); setInterval(tick, 5000);

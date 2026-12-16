@@ -10,6 +10,8 @@ Usage: tools/sync_ha_demo.py                       # from the public repos' clon
 """
 
 import argparse
+import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,24 @@ DEMOS = {
     "pid": ("homeassistant_climate_cruise_pid", "tools/pid_ui"),
     "ambiance": ("homeassistant_ambiance", "tools/ambiance_ui"),
 }
+
+
+def version_scripts(out: Path) -> None:
+    """Add a content hash to the demo's own scripts (load("fake_ha.js") -> load("fake_ha.js?v=<hash>")).
+
+    Cloudflare tells browsers to keep .js files for a month, while the HTML and data expire after
+    10 minutes: without this, a browser would run a new page and data with last month's scripts.
+    """
+    def stamp(html: Path, m: re.Match) -> str:
+        js = html.parent / m.group(2)
+        if not js.is_file():
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(js.read_bytes()).hexdigest()[:10]}{m.group(3)}'
+    for html in out.rglob("*.html"):
+        text = html.read_text()
+        new = re.sub(r'(load\(")([\w.-]+\.js)("\))', lambda m: stamp(html, m), text)
+        if new != text:
+            html.write_text(new)
 
 
 def main() -> None:
@@ -44,6 +64,7 @@ def main() -> None:
         out = SITE / "ha" / "demo" / slug
         shutil.rmtree(out, ignore_errors=True)
         subprocess.run(["uv", "run", str(serve), "--out", str(out)], check=True, cwd=SITE)
+        version_scripts(out)
         print(f"{slug}: {sum(f.stat().st_size for f in out.rglob('*') if f.is_file()) / 1e6:.1f} MB")
 
 

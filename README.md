@@ -71,6 +71,8 @@ After publishing an integration whose panel or demo data changed:
 
 The demos load Plotly (PID) and Pyodide with its packages (Ambiance) from CDNs.
 
+The sync adds a content hash to each demo's own scripts (`fake_ha.js?v=…`): Cloudflare has browsers keep `.js` files for a month, against 10 minutes for the HTML and data, so an unversioned script would outlive the page it goes with.
+
 **Buttons to the demo:** each documentation page's bar has a "Live demo" button, and `/ha/` has a "Go to the live demo" button and a link on each card. They come from the `demo` key of the integration in `tools/sync_ha_docs.py` (its tab's id on the demo page), written to `_data/ha_docs/<slug>.yml`.
 
 **Adding a demo** (a new integration, or a new tab): put its `tools/<name>_ui/serve.py` in the integration's public repo (and in `publish_integration.py`'s list, in the config repo), then add it to `DEMOS` in `tools/sync_ha_demo.py`, a tab to `demo-tabs` in `ha/demo/index.html`, and the `demo` key of its entry in `tools/sync_ha_docs.py`.

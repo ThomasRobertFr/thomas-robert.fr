@@ -92,8 +92,8 @@
   const at = +(q.get("at") || DEMO.now);
   window.DEMO_OFFSET = at * 1000 - Date.now();
   const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
-  await load("clock.js");
-  await load("fake_ha.js");
+  await load("clock.js?v=4afb4af9d3");
+  await load("fake_ha.js?v=9c719c7c00");
   // "Demo · Dec 12, 21:37", following the demo clock
   const note = document.getElementById("demo-note"), at2 = (n) => String(n).padStart(2, "0");
   const tick = () => {
