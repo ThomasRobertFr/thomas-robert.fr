@@ -29,8 +29,10 @@ flowchart LR
 | `core/config.py` | The configuration → `Config` (one sub-object per section), every startup check, and each key's help, unit and apply tier (`_opt`). |
 | `core/engine.py` | The state machine. **The decisions are here.** |
 | `core/commands.py`, `core/const.py` | The commands (`Say`, `SirensOn`, `CheckCameras`…), the mute and silent-alarm splits; alarm states, timers, tags. |
+| `core/events.py` | The public events: their types, the context every one carries, lockdown. The engine records its own in `Engine.events`, beside its commands; `bus.py` fires them. |
 | `core/prompts.py`, `core/summary.py` | The vision model's prompts, schemas and answers; the incident summary. |
 | `core/capture_plan.py`, `core/capstore.py`, `core/camqueue.py`, `core/retention.py` | The capture's timing, its files and index, one camera's request queue, how long things are kept. |
+| `core/cam_metrics.py` | The cameras' health: per camera and minute, their requests and capture slots; the day files and their bins. |
 | `core/clients.py` | The vision model's and Google Drive's HTTP clients. |
 | `core/sessions.py`, `core/area.py` | Arm sessions, event statuses, the panel's glow; which zone timeline an event goes on. |
 | `core/visit.py`, `core/presence.py`, `core/vacation.py`, `core/doors.py`, `core/recordings.py`, `core/whatsapp.py` | The rules of each feature, apart from their HA side. |
@@ -44,9 +46,9 @@ flowchart LR
 | `core/panel_state.py` | The panel's `vigie/state` and `vigie/config` answers, built from plain data: `panel.py` and `config_panel.py` give them Home Assistant's states, the UI demo its generated week's. |
 | `__init__.py`, `services.py` | Setup and the services (all admin-only; their choices from `core/service_options.py`). |
 | `vigie.py` | The `Vigie` class: start, stop, `handle()` (the filters) and `_execute()` (one branch per command). |
-| `listeners.py`, `journal.py`, `sirens.py`, `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `purge.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
+| `listeners.py`, `journal.py`, `bus.py` (the public events), `sirens.py`, `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `purge.py`, `health.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
 | `base.py` | Typing only: the attributes and methods one mixin calls on another, for pyright. |
-| `alarm_control_panel.py`, `binary_sensor.py`, `sensor.py`, `switch.py` | The entities: no polling, written at every Vigie update. |
+| `alarm_control_panel.py`, `binary_sensor.py`, `sensor.py`, `switch.py`, `event.py` | The entities: no polling, written at every Vigie update. |
 | `panel.py`, `www/` | The two sidebar panels and their websocket commands. |
 | `cards/vigie-cards.js` | The dashboard cards, loaded on every dashboard by `__init__.py`. |
 | `tools/vigie_ui/` | The panel without Home Assistant, to work on it: see [Working on the panel](#working-on-the-panel). |

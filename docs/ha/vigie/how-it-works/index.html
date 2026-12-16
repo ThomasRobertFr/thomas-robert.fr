@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797452818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -229,6 +229,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -271,42 +277,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -337,11 +307,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -441,6 +445,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -483,42 +493,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -549,11 +523,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -634,6 +642,8 @@
                 
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li class="active"><a href="/ha/vigie/how-it-works/">How it works</a></li>
@@ -647,7 +657,7 @@
 
         <article class="ha-doc-content" data-pagefind-body>
             <h1 class="ha-doc-title">How Vigie reacts</h1>
-            <p>What Vigie does for each event, in each alarm state. The <a href="/ha/vigie/">README</a> gives the overview; this page has the rules. Settings are named as in the configuration (<a href="/ha/vigie/configuration/">configuration</a>), with their default.</p>
+            <p>What Vigie does for each event, in each alarm state. The <a href="/ha/vigie/">README</a> gives the overview; this page has the rules. To react to any of it from your own automations: <a href="/ha/vigie/automations/">Automations</a>. Settings are named as in the configuration (<a href="/ha/vigie/configuration/">configuration</a>), with their default.</p>
 
 <ul>
   <li><a href="#alarm-states">Alarm states</a></li>
@@ -714,7 +724,11 @@
   <tbody>
     <tr>
       <td>disarmed → arming or armed</td>
-      <td>Every camera leaves privacy mode (<a href="#camera-privacy">Camera privacy</a>). The cameras and sirens that answer are watched; the others get one alert. Contacts still open when the exit delay ends are bypassed: “⚠️ Alarm armed with bypassed sensors”.</td>
+      <td>Every camera leaves privacy mode (<a href="#camera-privacy">Camera privacy</a>). The cameras and sirens that answer are watched; the others get one alert. Said in the entry zone: <code class="language-plaintext highlighter-rouge">arming</code> with the exit delay, then <code class="language-plaintext highlighter-rouge">open_at_arming</code> naming what is open (at night, in the night zone). Contacts still open when the exit delay ends are bypassed: “⚠️ Alarm armed with bypassed sensors”. Arming away while the sirens won’t sound (sounds off, the silent alarm, a visit): “🔕 Alarm on without sirens”.</td>
+    </tr>
+    <tr>
+      <td>arming → armed</td>
+      <td><code class="language-plaintext highlighter-rouge">armed</code> said in the entry zone, <code class="language-plaintext highlighter-rouge">night_armed</code> in the night zone (both off by default); the <code class="language-plaintext highlighter-rouge">armed</code> notification (off by default).</td>
     </tr>
     <tr>
       <td>armed → pending</td>
@@ -726,11 +740,11 @@
     </tr>
     <tr>
       <td>triggered → armed</td>
-      <td>The incident ends: sirens, checks and uploads stop.</td>
+      <td>The incident ends: sirens, checks and uploads stop. “✅ Alarm over”: how long, who was seen, the last summary’s likelihood, the Drive folder.</td>
     </tr>
     <tr>
       <td>any → disarmed</td>
-      <td>The same, plus every timer cancelled, camera privacy back on if house privacy is on, and “Alarm disarmed.” said after a countdown or an alarm while away.</td>
+      <td>The same, plus every timer cancelled, camera privacy back on if house privacy is on, and “Alarm disarmed.” said after a countdown or an alarm while away. From away or vacation, the <code class="language-plaintext highlighter-rouge">disarmed</code> notification says who and how (a code, coming home, WhatsApp, the notification’s button).</td>
     </tr>
     <tr>
       <td>Home Assistant restarts</td>
@@ -739,7 +753,7 @@
   </tbody>
 </table>
 
-<p><strong>Who disarms:</strong> a code (keypad, card), the countdown notification’s Disarm button, “stop” in a WhatsApp alert group, or the first resident coming home. Arming needs no code; disarming does. Five wrong codes in a row lock every code for 2 minutes.</p>
+<p><strong>Who disarms:</strong> a code (keypad, card), the Disarm button of the countdown’s or the alarm’s notifications, “stop” in a WhatsApp alert group, or the first resident coming home. Arming needs no code; disarming does. Five wrong codes in a row lock every code for 2 minutes.</p>
 
 <p><strong>Codes</strong> (<code class="language-plaintext highlighter-rouge">alarm.codes</code>): a resident’s code disarms. A visitor’s code (<code class="language-plaintext highlighter-rouge">visitor: true</code>) never disarms: it starts a <a href="/ha/vigie/modes/#visits">visit</a>. The Google code only works through Google Assistant (<a href="/ha/vigie/modes/#google-assistant">Google Assistant</a>).</p>
 
@@ -833,7 +847,7 @@
 <p>Contacts are listed per zone; <code class="language-plaintext highlighter-rouge">main: true</code> marks a door you come in through.</p>
 
 <ul>
-  <li><strong>A main door</strong> starts the entry countdown. The entry zone’s speakers greet whoever came in, with a chime; then each of <code class="language-plaintext highlighter-rouge">entry.warnings</code> (by default one minute and 30 seconds before the end) is said, with the chime again.</li>
+  <li><strong>A main door</strong> starts the entry countdown. The entry zone’s speakers greet whoever came in, with a chime; then each <code class="language-plaintext highlighter-rouge">entry_warning</code> (<code class="language-plaintext highlighter-rouge">messages.entry_warning.before</code>: by default one minute and 30 seconds before the end) is said, with the chime again.</li>
   <li><strong>Any other contact</strong>, while away, sets the alarm off at once, even during a main door’s countdown.</li>
   <li><strong>At night, every contact</strong> starts the countdown (you may be the one opening a window), and the night zone’s speakers, if one is set, say which one opened.</li>
   <li><strong>A contact open at arming</strong> is bypassed. When it closes, it is watched again, like any other. One that closed while Vigie was stopped (an HA restart) is watched again at the restart.</li>
@@ -989,8 +1003,18 @@
     </tr>
     <tr>
       <td>Voice</td>
-      <td><code class="language-plaintext highlighter-rouge">intrusion</code> on every zone’s speakers, every <code class="language-plaintext highlighter-rouge">triggered.message_every</code> (45 s)</td>
+      <td><code class="language-plaintext highlighter-rouge">intrusion</code> on every zone’s speakers, every <code class="language-plaintext highlighter-rouge">triggered.message_every</code> (45 s); <code class="language-plaintext highlighter-rouge">person_seen</code> the first time a camera check sees someone in a zone, instead of the next <code class="language-plaintext highlighter-rouge">intrusion</code></td>
       <td><code class="language-plaintext highlighter-rouge">night_intrusion</code> in the bedroom, once</td>
+    </tr>
+    <tr>
+      <td>Tampering</td>
+      <td><code class="language-plaintext highlighter-rouge">tamper</code> on every zone’s speakers</td>
+      <td><code class="language-plaintext highlighter-rouge">tamper</code> in the night zone</td>
+    </tr>
+    <tr>
+      <td>Buttons on its notifications</td>
+      <td><strong>Disarm (false alarm)</strong> (only while the alarm counts down or goes off: an old notification’s button does nothing), <strong>Silence the house</strong> (the silent alarm until this alarm is over: the sirens stop, capture and your notifications go on, the alert groups are held), <strong>Tell the alert groups now</strong> (until they are told)</td>
+      <td>the same</td>
     </tr>
     <tr>
       <td>Camera checks</td>
@@ -1042,7 +1066,7 @@
 
 <h2 id="notifications">Notifications</h2>
 
-<p>Every notification goes to each <code class="language-plaintext highlighter-rouge">notify.targets</code> entry, at the level shown (<a href="/ha/vigie/configuration/#notifications">levels</a>).</p>
+<p>Every notification goes to each <code class="language-plaintext highlighter-rouge">notify.targets</code> entry, at the level shown (<a href="/ha/vigie/configuration/#notifications">levels</a>). Each is a kind you can turn off, reword or send elsewhere (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>).</p>
 
 <table>
   <thead>
@@ -1059,9 +1083,39 @@
       <td>becomes “Alarm disarmed.” at the disarm, cleared when the alarm goes off</td>
     </tr>
     <tr>
+      <td>🚨 Alarm triggered, 🧠 Summary</td>
+      <td>the alarm goes off, each summary</td>
+      <td>with the alarm’s buttons (<a href="#the-alarm-going-off">above</a>)</td>
+    </tr>
+    <tr>
+      <td>✅ Alarm over</td>
+      <td>the trigger time is over</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>Alarm disarmed by …</td>
+      <td>a disarm from away or vacation</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>🔕 Alarm on without sirens</td>
+      <td>arming away with the sounds off, the silent alarm or a visit</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>🛡️ Alarm on (off by default)</td>
+      <td>armed</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>👋 Visit ends at … (off by default)</td>
+      <td><code class="language-plaintext highlighter-rouge">before</code> the end of a visit that has one (5 min)</td>
+      <td>–</td>
+    </tr>
+    <tr>
       <td>🚨 Person detected — zone</td>
       <td>the person check confirms someone (away), or a trusted sensor during a countdown or alarm</td>
-      <td>once per zone and incident</td>
+      <td>once per zone and incident; during a countdown, its <strong>It’s me / a visitor</strong> button starts a <a href="/ha/vigie/modes/#visits">visit</a> lasting as long as someone moves, which stops the countdown</td>
     </tr>
     <tr>
       <td>🚨 Person seen — zone</td>
@@ -1120,7 +1174,7 @@
 
 <ul>
   <li><strong>Cameras</strong> (<code class="language-plaintext highlighter-rouge">camera.ping</code>, for example HA’s Ping integration): those that answer at arming are watched; the others get one alert and are watched once they answer. No answer for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code> (60 s): “📵 Camera unreachable”, then “back” when it answers.</li>
-  <li><strong>Sirens:</strong> watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M’s per-device availability so a dead one shows within a minute or two. Unreachable at arming: “🔕 Sirens unreachable at arming”.</li>
+  <li><strong>Sirens:</strong> watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M’s per-device availability so a dead one shows within a minute or two. Only <code class="language-plaintext highlighter-rouge">unavailable</code> counts: <code class="language-plaintext highlighter-rouge">unknown</code> (available, no state sent yet) is reachable, so the short gap while HA restarts is no alert. Unavailable for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code>: “🔕 Siren unreachable”, then “back”. Unreachable at arming: “🔕 Sirens unreachable at arming”.</li>
   <li><strong>Internet</strong> (<code class="language-plaintext highlighter-rouge">tamper.internet_ping</code>, for example a ping of 1.1.1.1): lost for <code class="language-plaintext highlighter-rouge">internet_lost_after</code> (60 s) while armed: “🌐 Internet down”.</li>
   <li>While the alarm goes off, each of these is a strong sign. <strong>None sets the alarm off on its own</strong>: a Wi-Fi or router failure must not make noise.</li>
   <li>Exclude the ping sensors from the recorder.</li>
@@ -1229,12 +1283,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797452818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797452818"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
 
 
   </body>

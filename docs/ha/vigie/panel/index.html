@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797452818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -229,6 +229,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -273,42 +279,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -339,11 +309,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -443,6 +447,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -487,42 +497,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -553,11 +527,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -638,6 +646,8 @@
                 
                 <li class="active"><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
@@ -661,6 +671,7 @@
   <li><a href="#dashboard-cards">Dashboard cards</a></li>
   <li><a href="#entities">Entities</a></li>
   <li><a href="#services">Services</a></li>
+  <li>Events, for automations: <a href="/ha/vigie/automations/">Automations</a></li>
 </ul>
 
 <h2 id="the-vigie-panels">The Vigie panels</h2>
@@ -704,6 +715,8 @@
 </table>
 
 <p>On the period bar and every timeline, an arm session is a band. Where something happened in it, that part of the band takes its colour, icon and name.</p>
+
+<p>Along the bottom of a camera’s timeline, a thin line marks where its image requests failed (red, also while its ping was down) or capture slots were skipped (amber); hover it for the details. Where the capture has no image (hatched), it tells a camera failing from privacy or Vigie not running. The whole history: <a href="#monitoring">Camera health</a>.</p>
 
 <p><strong>Clicking:</strong></p>
 
@@ -823,6 +836,7 @@
       <li><strong>Lists</strong> (codes, phones, chats…) are edited item by item.</li>
       <li><strong>Optional sections</strong> (garden, WhatsApp, the vision model, Drive…) are turned on and off with their button.</li>
       <li><strong>Zones</strong> are edited one at a time. Pick the zone’s area first: its entities are listed first, and <strong>From the area</strong> adds every one that fits.</li>
+      <li><strong>Spoken messages and notifications</strong> are each a table of every kind, by subject. <a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a></li>
     </ul>
   </li>
 </ul>
@@ -830,11 +844,13 @@
 <h4 id="monitoring">Monitoring</h4>
 
 <ul>
+  <li>Six cards, two by two: <strong>the engine</strong> and <strong>camera health</strong>, <strong>today’s use</strong> and <strong>disk use</strong>, <strong>the last events</strong> and <strong>the vision-model calls</strong> (these two lists scroll in their card).</li>
   <li><strong>The engine:</strong> its level, then one line per stage (the countdown, the garden watch, the alarm, the vision-model checks, the capture). A stage that isn’t running says what starts it.</li>
   <li><strong>Today’s use</strong> of the vision model and Drive.</li>
-  <li><strong>Each camera’s image requests:</strong> success rate and timings.</li>
+  <li><strong>Camera health:</strong> a strip per captured camera over 6 h, 24 h, 7 d or 30 d, about 100 bars (3 min to 6 h each). Green, all requests worked; red, some failed (light red under 5 %, red under 25 %, dark red beyond); amber, capture slots skipped (the camera paused after failures) or missed (a slow request ran past them); grey, privacy on; hatched, no data (Vigie wasn’t running); an orange band along the top, the camera’s ping said down. A ruler under each strip marks every bar. The colours are the Home Assistant theme’s. Point anywhere on a strip: that bar glows on every camera and the panel below gives each one’s success rate, durations (median, p95) and what went wrong; a click pins it, <strong>Zoom in</strong> looks closer. Each camera’s name sits at the start of its strip. With nothing pointed at or pinned, the panel shows the whole period: each camera’s success rate, durations and problems, and under its name what it is doing now when something is wrong (lost, paused after failures, failures in a row; hover it for the last error). <strong>Worst moments</strong> lists the period’s three worst stretches (a camera failing, or Vigie not running); a click zooms on one. Kept <code class="language-plaintext highlighter-rouge">retention.metrics</code>.</li>
   <li><strong>Disk use</strong> by category.</li>
   <li><strong>WhatsApp:</strong> its state.</li>
+  <li><strong>The last events</strong> fired for automations (<a href="/ha/vigie/automations/">Automations</a>): their type, fields and context; open one for all of it.</li>
   <li><strong>The last 60 vision-model calls:</strong> open one for its prompt, pictures and answer.</li>
 </ul>
 
@@ -1004,7 +1020,7 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code></td>
-      <td>The alarm. <code class="language-plaintext highlighter-rouge">armed_custom_bypass</code> (“Visit”) during a visit; attributes <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">visit</code>, <code class="language-plaintext highlighter-rouge">visit_until</code>, <code class="language-plaintext highlighter-rouge">visit_limit</code></td>
+      <td>The alarm. <code class="language-plaintext highlighter-rouge">armed_custom_bypass</code> (“Visit”) during a visit; attributes <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">trigger_reason</code> and <code class="language-plaintext highlighter-rouge">trigger_zone</code> (while it goes off), <code class="language-plaintext highlighter-rouge">visit</code>, <code class="language-plaintext highlighter-rouge">visit_until</code>, <code class="language-plaintext highlighter-rouge">visit_limit</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code></td>
@@ -1043,13 +1059,33 @@
       <td>The silent alarm is on, visits included. Attributes <code class="language-plaintext highlighter-rouge">until</code>, <code class="language-plaintext highlighter-rouge">visitor</code></td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code></td>
+      <td>The house must not respond: an away or vacation alarm going off, not silent (a rehearsal counts)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code></td>
+      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sensor.vigie_burglary_likelihood</code></td>
+      <td>The last summary’s likelihood (%), while its incident goes on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">switch.vigie_privacy</code></td>
       <td>House privacy (<a href="/ha/vigie/how-it-works/#camera-privacy">Camera privacy</a>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>, <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code></td>
+      <td>The panel’s sounds and silent alarm switches, for automations. Admins and automations only</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">event.vigie</code></td>
+      <td>Vigie’s events, for automations</td>
     </tr>
   </tbody>
 </table>
 
-<p>Entity ids are the same in every language.</p>
+<p>Entity ids are the same in every language. What automations can use, and Vigie’s events: <a href="/ha/vigie/automations/">Automations</a>.</p>
 
 <h2 id="services">Services</h2>
 
@@ -1072,7 +1108,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie.test_message</code></td>
-      <td>One spoken message (<code class="language-plaintext highlighter-rouge">message</code>) on one <code class="language-plaintext highlighter-rouge">speaker</code>, at a low <code class="language-plaintext highlighter-rouge">volume</code></td>
+      <td>One spoken message (<code class="language-plaintext highlighter-rouge">message</code>: a kind, or <code class="language-plaintext highlighter-rouge">&lt;kind&gt;.&lt;seconds&gt;</code> for one <code class="language-plaintext highlighter-rouge">before</code> entry of a timed kind) on one <code class="language-plaintext highlighter-rouge">speaker</code>, at a low <code class="language-plaintext highlighter-rouge">volume</code>, even if turned off</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie.test_notification</code></td>
@@ -1101,6 +1137,14 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie.drill</code></td>
       <td>Starts (<code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">cheap</code>) or stops the <a href="/ha/vigie/modes/#rehearsal">rehearsal</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie.visit</code></td>
+      <td>Starts (<code class="language-plaintext highlighter-rouge">action: start</code>, optional <code class="language-plaintext highlighter-rouge">minutes</code>) or ends (<code class="language-plaintext highlighter-rouge">action: end</code>, through the exit delay unless <code class="language-plaintext highlighter-rouge">exit_delay: false</code>) a <a href="/ha/vigie/modes/#visits">visit</a>, named <code class="language-plaintext highlighter-rouge">source</code> in the journal and the notifications. For an automation: a wall button, say</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie.silent</code></td>
+      <td>The <a href="/ha/vigie/modes/#silent-alarm">silent alarm</a> on (<code class="language-plaintext highlighter-rouge">action: on</code>, optional <code class="language-plaintext highlighter-rouge">minutes</code>) or off, named <code class="language-plaintext highlighter-rouge">source</code>. Never ends or replaces a visit</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie.privacy</code></td>
@@ -1148,7 +1192,7 @@
                     <a class="prev" href="/ha/vigie/setup/"><small>Previous</small>External services</a>
                     
                     
-                    <a class="next" href="/ha/vigie/whatsapp/"><small>Next</small>WhatsApp</a>
+                    <a class="next" href="/ha/vigie/automations/"><small>Next</small>Automations</a>
                     
                 </nav>
                 <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/panel.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
@@ -1165,12 +1209,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797452818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797452818"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
 
 
   </body>

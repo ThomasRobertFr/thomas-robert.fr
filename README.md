@@ -23,6 +23,7 @@ The script sets the locales; without them, Jekyll fails with `Encoding::Undefine
 |---|---|
 | `ambiance` | `/ha/ambiance/` |
 | `climate_cruise_pid` | `/ha/climate-cruise-pid/` |
+| `vigie` | `/ha/vigie/` |
 
 ### Updating an integration's docs
 

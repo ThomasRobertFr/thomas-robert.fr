@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797452818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -229,6 +229,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -273,42 +279,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -339,11 +309,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -443,6 +447,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -487,42 +497,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -553,11 +527,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -638,6 +646,8 @@
                 
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
@@ -692,7 +702,7 @@
       <td>✓</td>
       <td>✓</td>
       <td>skipped</td>
-      <td>skipped</td>
+      <td>skipped, except the visit’s own messages</td>
       <td>held back</td>
     </tr>
     <tr>
@@ -738,15 +748,15 @@
   </tbody>
 </table>
 
-<p>The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups’ gate, sounds off. Once one post of an incident to the alert groups is held, the whole incident is.</p>
+<p>The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups’ gate, a spoken message’s own <code class="language-plaintext highlighter-rouge">enabled</code> (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>), sounds off. Once one post of an incident to the alert groups is held, the whole incident is.</p>
 
 <h2 id="sounds-off">Sounds off</h2>
 
-<p><strong>Sounds</strong> can be turned off, for example while you don’t yet know how often false alarms happen. <strong>Vigie starts with the sounds off</strong>: turn them on once you trust it.</p>
+<p><strong>Sounds</strong> can be turned off, for example while you don’t yet know how often false alarms happen. <strong>Vigie starts with the sounds off</strong>: turn them on once you trust it. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>.</p>
 
 <ul>
   <li><strong>Muted:</strong> the sirens only (Zigbee sirens, <code class="language-plaintext highlighter-rouge">siren.*</code>, the speakers’ alarm sound, the garden’s). Each one is journalled and notified at low priority: “🔇 Vigie (sounds muted): would have played …”.</li>
-  <li><strong>Never muted:</strong> spoken messages and the entry chime.</li>
+  <li><strong>Never muted:</strong> spoken messages and the entry chime (a message can be turned off on its own: <code class="language-plaintext highlighter-rouge">messages.&lt;kind&gt;.enabled</code>).</li>
   <li>The WhatsApp alert groups get nothing while the sounds are off: the test chat gets it instead, so a false alarm never reaches them.</li>
 </ul>
 
@@ -760,7 +770,9 @@
   <li>Skipped: spoken messages, chimes, sirens, lights (the entrance light still comes on), blinds, camera LEDs. One journal line per batch.</li>
   <li>Turned off during an alarm, what it held back comes at once: the sirens (if sounds are on), the camera LEDs.</li>
   <li>The WhatsApp alert groups are held.</li>
-  <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>.</li>
+  <li>Turned on during an alarm, the sirens stop at once.</li>
+  <li><strong>Silence the house</strong>, a button of the alarm’s notifications, turns it on until that alarm is over (never for the next one).</li>
+  <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> or <code class="language-plaintext highlighter-rouge">vigie.silent</code> (<a href="/ha/vigie/automations/">Automations</a>).</li>
 </ul>
 
 <h2 id="visits">Visits</h2>
@@ -775,7 +787,11 @@
   <li>the NFC visitor card (<a href="#the-visitor-card">below</a>);</li>
   <li>“Hey Google, disarm the alarm” (<a href="#google-assistant">below</a>);</li>
   <li><strong>Vigie tools › Settings › Visitor mode</strong> (on, or 1, 2 or 3 hours).</li>
+  <li>an automation calling <code class="language-plaintext highlighter-rouge">vigie.visit</code> (<code class="language-plaintext highlighter-rouge">action: start</code>), a wall button say, named in the notification by its <code class="language-plaintext highlighter-rouge">source</code>;</li>
+  <li><strong>It’s me / a visitor</strong> on a person detected during a countdown (as long as someone moves).</li>
 </ul>
+
+<p><strong>Its own messages</strong> are said in the entry zone even though a visit is silent: <code class="language-plaintext highlighter-rouge">visit_start</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code> before its end (5 and 2 min, <code class="language-plaintext highlighter-rouge">messages.visit_ending.before</code>; also sent to your phone, 5 min before the end only, if you turn on <code class="language-plaintext highlighter-rouge">notifications.visit_ending</code> (<code class="language-plaintext highlighter-rouge">notifications.visit_ending.before</code>); each once, even when the visit is extended) and <code class="language-plaintext highlighter-rouge">visit_over</code> when the alarm is on again.</p>
 
 <p><strong>During a countdown or the alarm</strong> (the visitor set it off, then typed their code or tapped the card), the visit stops it at once: sirens, delays, the countdown notification. The house is armed again in its mode, as a visit.</p>
 
@@ -784,7 +800,7 @@
 <p><strong>Ending:</strong></p>
 <ul>
   <li>by itself, or from the panel: armed again at once, what is still open bypassed;</li>
-  <li>the visitor leaving (“arm” with their code, Google “arm the alarm”, a visitor chat’s “end”): through the exit delay;</li>
+  <li>the visitor leaving (“arm” with their code, Google “arm the alarm”, a visitor chat’s “end”, <code class="language-plaintext highlighter-rouge">vigie.visit</code> with <code class="language-plaintext highlighter-rouge">action: end</code>): through the exit delay;</li>
   <li>a resident’s code, or coming home: disarmed;</li>
   <li><strong>“Not expected → alarm”</strong> on the visit’s notification: the visit ends and the alarm goes off, as a real one.</li>
 </ul>
@@ -939,12 +955,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797452818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797452818"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
 
 
   </body>

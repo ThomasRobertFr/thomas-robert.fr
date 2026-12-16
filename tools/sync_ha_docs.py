@@ -56,6 +56,7 @@ INTEGRATIONS = {
             ("custom_components/vigie/docs/modes.md", "Modes, visits and rehearsals"),
             ("custom_components/vigie/docs/setup.md", "External services"),
             ("custom_components/vigie/docs/panel.md", "The panel and the cards"),
+            ("custom_components/vigie/docs/automations.md", "Automations"),
             ("custom_components/vigie/docs/whatsapp.md", "WhatsApp"),
             ("custom_components/vigie/docs/how-it-works.md", "How it works"),
             ("custom_components/vigie/docs/migrating-from-alarmo.md", "Migrating from Alarmo"),

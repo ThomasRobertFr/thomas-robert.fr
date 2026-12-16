@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
+  <title>Automations: Vigie&#39;s events and entities | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Automations: Vigie’s events and entities" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/automations/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/automations/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Automations: Vigie’s events and entities" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Automations: Vigie’s events and entities","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/automations/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/" data-href-fr="/" data-href-en="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+        
+        
+        
+          
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
+            
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/fiches/">Fiches</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+        
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/">Home</a></li>
+            
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
+                
+                <li class="active"><a href="/ha/vigie/automations/">Automations</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Automations: Vigie's events and entities</h1>
+            <p>Vigie tells your own automations what it does: an event for each thing that happens, and entities for its state. Use them to flash a light at the countdown, block your wall buttons during an alarm, or turn the sirens on once you trust Vigie. Their names and fields are stable: new ones may be added, none is renamed.</p>
+
+<ul>
+  <li><a href="#events">Events</a></li>
+  <li><a href="#entities">Entities</a></li>
+  <li><a href="#visits-and-the-silent-alarm">Visits and the silent alarm</a></li>
+  <li><a href="#recipes">Recipes</a></li>
+</ul>
+
+<h2 id="events">Events</h2>
+
+<p>Every event is fired twice, with the same data:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">vigie_event</code> on Home Assistant’s event bus</strong>, for YAML automations (<code class="language-plaintext highlighter-rouge">trigger: event</code>, <code class="language-plaintext highlighter-rouge">event_type: vigie_event</code>, filtered with <code class="language-plaintext highlighter-rouge">event_data: {type: …}</code>);</li>
+  <li><strong>the <code class="language-plaintext highlighter-rouge">event.vigie</code> entity</strong>, which the automation editor offers (“Vigie event, event type: countdown”). Its state is the time of the last event; the data are its attributes.</li>
+</ul>
+
+<p>A rehearsal’s events are fired too, with <code class="language-plaintext highlighter-rouge">rehearsal: true</code>. A restart replays none: it only fires <code class="language-plaintext highlighter-rouge">resumed</code> when it finds the countdown or the alarm going on.</p>
+
+<h3 id="what-each-event-carries">What each event carries</h3>
+
+<p>Its <code class="language-plaintext highlighter-rouge">type</code>, its own fields (below), then the <strong>context</strong>, the same on every event:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">state</code></td>
+      <td>The alarm’s state: <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_night</code>, <code class="language-plaintext highlighter-rouge">armed_vacation</code>, <code class="language-plaintext highlighter-rouge">pending</code> (the countdown) or <code class="language-plaintext highlighter-rouge">triggered</code>. A visit keeps the armed state: see <code class="language-plaintext highlighter-rouge">visit</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">arm_mode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_night</code> or <code class="language-plaintext highlighter-rouge">armed_vacation</code>; null when disarmed</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit</code></td>
+      <td>A visit is going on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_source</code></td>
+      <td>Who started it (a code’s name, the visitor card, a WhatsApp sender…); null without a visit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">silent</code></td>
+      <td>The silent alarm is on. Never true during a visit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sounds_on</code></td>
+      <td>The sirens really sound (Vigie starts with them off)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lockdown</code></td>
+      <td>The house must not respond: see <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rehearsal</code></td>
+      <td>The event comes from a rehearsal: the real alarm is disarmed</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">session_id</code></td>
+      <td>The arm session in Vigie’s journal (for <code class="language-plaintext highlighter-rouge">disarmed</code>: the one it closed), or null</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">incident</code></td>
+      <td>The incident going on (its capture folder, from the countdown on), or null</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="types">Types</h3>
+
+<p><strong>The alarm’s states</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">type</code></th>
+      <th>When</th>
+      <th>Its fields</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">arming</code></td>
+      <td>The exit delay starts</td>
+      <td><code class="language-plaintext highlighter-rouge">mode</code>, <code class="language-plaintext highlighter-rouge">by</code> (who armed), <code class="language-plaintext highlighter-rouge">delay</code> (s), <code class="language-plaintext highlighter-rouge">open</code> (names of the contacts open now, which will be bypassed)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">armed</code></td>
+      <td>Armed: the exit delay is over, or there was none</td>
+      <td><code class="language-plaintext highlighter-rouge">mode</code>, <code class="language-plaintext highlighter-rouge">by</code>, <code class="language-plaintext highlighter-rouge">bypassed</code> (names of the contacts left open)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">disarmed</code></td>
+      <td>Disarmed</td>
+      <td><code class="language-plaintext highlighter-rouge">by</code>, <code class="language-plaintext highlighter-rouge">from</code> (the state it left)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">countdown</code></td>
+      <td>The entry countdown starts</td>
+      <td><code class="language-plaintext highlighter-rouge">reason</code> (<code class="language-plaintext highlighter-rouge">contact</code> or <code class="language-plaintext highlighter-rouge">presence</code>), <code class="language-plaintext highlighter-rouge">opened</code> (the contact’s name), <code class="language-plaintext highlighter-rouge">entity</code>, <code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">deadline</code> (epoch s), <code class="language-plaintext highlighter-rouge">delay</code> (s)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">triggered</code></td>
+      <td>The alarm goes off</td>
+      <td><code class="language-plaintext highlighter-rouge">reason</code> (as in the notification), <code class="language-plaintext highlighter-rouge">zone</code> (what set it off, if known)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">alarm_over</code></td>
+      <td>The trigger time is over: back to armed</td>
+      <td><code class="language-plaintext highlighter-rouge">ended</code> (the incident that ended), <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">zones</code> (where someone was seen)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">house_empty</code></td>
+      <td>The last resident has left</td>
+      <td><code class="language-plaintext highlighter-rouge">arms_in</code> (s before Vigie arms away; null when it won’t: already armed away), <code class="language-plaintext highlighter-rouge">open</code> (names of the contacts open now)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">resumed</code></td>
+      <td>Home Assistant restarted during the countdown or the alarm, and Vigie took it up again</td>
+      <td><code class="language-plaintext highlighter-rouge">sirens</code> (they sound again: someone was seen recently)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lockdown</code></td>
+      <td>Lockdown starts or ends</td>
+      <td><code class="language-plaintext highlighter-rouge">on</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Zone sensors and checks.</strong> A zone sensor’s detection fires <code class="language-plaintext highlighter-rouge">detection</code>; when the vision model looks, its verdict fires <code class="language-plaintext highlighter-rouge">check_result</code>; when Vigie concludes someone is there, <code class="language-plaintext highlighter-rouge">person_confirmed</code> follows.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">type</code></th>
+      <th>When</th>
+      <th>Its fields</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">detection</code></td>
+      <td>A zone sensor with a <code class="language-plaintext highlighter-rouge">check:</code> turns on while Vigie watches its zone (armed away, the garden at night, the countdown, the alarm going off). None for <code class="language-plaintext highlighter-rouge">check: false</code> sensors, nor while disarmed</td>
+      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">sensor</code> (entity), <code class="language-plaintext highlighter-rouge">kind</code> (<code class="language-plaintext highlighter-rouge">person</code> or <code class="language-plaintext highlighter-rouge">motion</code>), <code class="language-plaintext highlighter-rouge">then</code> (<code class="language-plaintext highlighter-rouge">check</code>: the vision model looks · <code class="language-plaintext highlighter-rouge">trusted</code>: believed without a check · <code class="language-plaintext highlighter-rouge">record</code> · <code class="language-plaintext highlighter-rouge">visit</code>: pictures of the visit · <code class="language-plaintext highlighter-rouge">pictures</code>: pictures only), <code class="language-plaintext highlighter-rouge">locked</code> (the zone was checked less than <code class="language-plaintext highlighter-rouge">person_check.lock</code> ago: pictures only, no new check)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">check_result</code></td>
+      <td>The vision model’s verdict on a detection, whatever it is</td>
+      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">result</code> (<code class="language-plaintext highlighter-rouge">person</code>, <code class="language-plaintext highlighter-rouge">nobody</code>, <code class="language-plaintext highlighter-rouge">unavailable</code>: no model answered, <code class="language-plaintext highlighter-rouge">no_image</code>), <code class="language-plaintext highlighter-rouge">confidence</code> (0–1), <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">models</code> (<code class="language-plaintext highlighter-rouge">fast → strong</code> when escalated), <code class="language-plaintext highlighter-rouge">escalated</code>, <code class="language-plaintext highlighter-rouge">image</code>, <code class="language-plaintext highlighter-rouge">outcome</code> (what Vigie did: <code class="language-plaintext highlighter-rouge">countdown</code>, <code class="language-plaintext highlighter-rouge">sign</code>, <code class="language-plaintext highlighter-rouge">garden</code>, <code class="language-plaintext highlighter-rouge">none</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">person_confirmed</code></td>
+      <td>Vigie concludes someone is in a zone: confirmed by a check, or a trusted sensor during a countdown or an alarm (once per zone)</td>
+      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">source</code> (<code class="language-plaintext highlighter-rouge">check</code> or <code class="language-plaintext highlighter-rouge">trusted</code>), <code class="language-plaintext highlighter-rouge">confidence</code> (0–1, a check’s), <code class="language-plaintext highlighter-rouge">description</code> (a check’s), <code class="language-plaintext highlighter-rouge">image</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">llm_unavailable</code></td>
+      <td>A check got no answer from the vision model (also a <code class="language-plaintext highlighter-rouge">check_result</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">why</code> (<code class="language-plaintext highlighter-rouge">no_answer</code>, <code class="language-plaintext highlighter-rouge">no_image</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>While the alarm goes off.</strong> Vigie also looks at every camera itself, in rounds: at once, then after 10, 15, 30 s and so on (<code class="language-plaintext highlighter-rouge">triggered.check_backoff</code>). No sensor is involved.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">type</code></th>
+      <th>When</th>
+      <th>Its fields</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">round_person</code></td>
+      <td>A round sees someone</td>
+      <td><code class="language-plaintext highlighter-rouge">zones</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">image</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">round_changes</code></td>
+      <td>A round sees signs of a burglary between a camera’s two last pictures (a drawer opened, objects moved). Never a sign: the alarm itself changes the house</td>
+      <td><code class="language-plaintext highlighter-rouge">zones</code> (zone → what changed)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sign</code></td>
+      <td>A sign that someone is inside, while an away alarm goes off: it keeps the sirens on, or turns them back on</td>
+      <td><code class="language-plaintext highlighter-rouge">what</code> (<code class="language-plaintext highlighter-rouge">contact</code>, <code class="language-plaintext highlighter-rouge">light</code>, <code class="language-plaintext highlighter-rouge">person</code>, <code class="language-plaintext highlighter-rouge">tamper</code>), <code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">entity</code>, <code class="language-plaintext highlighter-rouge">strong</code> (a camera or siren lost, the internet down: keeps them on longer)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sirens</code></td>
+      <td>The sirens should start or stop (also while muted: see <code class="language-plaintext highlighter-rouge">sounds_on</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">on</code>, <code class="language-plaintext highlighter-rouge">reason</code> (on: <code class="language-plaintext highlighter-rouge">triggered</code>, <code class="language-plaintext highlighter-rouge">resumed</code>, <code class="language-plaintext highlighter-rouge">sign</code> · off: <code class="language-plaintext highlighter-rouge">sustain_over</code>, <code class="language-plaintext highlighter-rouge">night_timer</code>, <code class="language-plaintext highlighter-rouge">alarm_over</code>, <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">visit</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">summary</code></td>
+      <td>An incident summary</td>
+      <td><code class="language-plaintext highlighter-rouge">likelihood</code> (0–1), <code class="language-plaintext highlighter-rouge">text</code>, <code class="language-plaintext highlighter-rouge">image</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>The rest</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">type</code></th>
+      <th>When</th>
+      <th>Its fields</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden_level</code></td>
+      <td>The garden watch changes level</td>
+      <td><code class="language-plaintext highlighter-rouge">level</code>: 0 over, 1 warning, 2 alarm sound (the full alarm is a <code class="language-plaintext highlighter-rouge">triggered</code> event)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tamper</code></td>
+      <td>A watched camera, siren or the internet is lost, or back</td>
+      <td><code class="language-plaintext highlighter-rouge">what</code> (<code class="language-plaintext highlighter-rouge">camera</code>, <code class="language-plaintext highlighter-rouge">siren</code>, <code class="language-plaintext highlighter-rouge">internet</code>), <code class="language-plaintext highlighter-rouge">key</code> (the zone or siren), <code class="language-plaintext highlighter-rouge">lost</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_started</code></td>
+      <td>A visit starts</td>
+      <td><code class="language-plaintext highlighter-rouge">source</code>, <code class="language-plaintext highlighter-rouge">until</code> (epoch s, or null: no end), <code class="language-plaintext highlighter-rouge">stopped_alarm</code> (it stopped a countdown or an alarm)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_ended</code></td>
+      <td>A visit ends</td>
+      <td><code class="language-plaintext highlighter-rouge">reason</code>, <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">exit_delay</code> (the exit delay runs before the house is armed again)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rehearsal</code></td>
+      <td>A rehearsal starts or ends (its own events come in between, with <code class="language-plaintext highlighter-rouge">rehearsal: true</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">on</code>, <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">reason</code> (how it ended: <code class="language-plaintext highlighter-rouge">time over</code>, <code class="language-plaintext highlighter-rouge">stopped</code>, <code class="language-plaintext highlighter-rouge">aborted: …</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code_refused</code></td>
+      <td>A wrong code, or a code that can’t do that</td>
+      <td><code class="language-plaintext highlighter-rouge">what</code> (<code class="language-plaintext highlighter-rouge">disarm</code>…), <code class="language-plaintext highlighter-rouge">reason</code>, <code class="language-plaintext highlighter-rouge">user</code>, <code class="language-plaintext highlighter-rouge">locked</code> (every code now locked for a while)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">image</code> is the notification’s picture: a Home Assistant media URL, which needs a signed-in session to open.</p>
+
+<h2 id="entities">Entities</h2>
+
+<p>What your automations can read or switch. Entity ids are the same in every language. The full list, with the cards, is in <a href="/ha/vigie/panel/#entities">the panel’s page</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Entity</th>
+      <th>For an automation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code></td>
+      <td>The alarm. Attributes: <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">open_sensors</code>, <code class="language-plaintext highlighter-rouge">bypassed_sensors</code>, <code class="language-plaintext highlighter-rouge">changed_by</code>, <code class="language-plaintext highlighter-rouge">trigger_reason</code> and <code class="language-plaintext highlighter-rouge">trigger_zone</code> (while it goes off), <code class="language-plaintext highlighter-rouge">visit</code>, <code class="language-plaintext highlighter-rouge">visit_until</code>, <code class="language-plaintext highlighter-rouge">visit_limit</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code></td>
+      <td><strong>On while the house must not respond:</strong> an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you’re home) and during the silent alarm. Attribute <code class="language-plaintext highlighter-rouge">since</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_sirens</code></td>
+      <td>The sirens should be on (also while muted)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code></td>
+      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code>: <code class="language-plaintext highlighter-rouge">camera_lost:&lt;zone&gt;</code>, <code class="language-plaintext highlighter-rouge">siren_lost:&lt;key&gt;</code>, <code class="language-plaintext highlighter-rouge">internet</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sensor.vigie_burglary_likelihood</code></td>
+      <td>The last summary’s likelihood (%), while its incident goes on. Attributes <code class="language-plaintext highlighter-rouge">text</code>, <code class="language-plaintext highlighter-rouge">image</code>, <code class="language-plaintext highlighter-rouge">at</code>, <code class="language-plaintext highlighter-rouge">incident</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sensor.vigie_level</code></td>
+      <td>0 quiet, 1 countdown, 2 garden watch, 3 alarm</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code></td>
+      <td>The silent alarm or a visit is on. Attributes <code class="language-plaintext highlighter-rouge">until</code>, <code class="language-plaintext highlighter-rouge">visitor</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code></td>
+      <td>The sirens really sound. <strong>Admins and automations only</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code></td>
+      <td>The silent alarm, without an end (<code class="language-plaintext highlighter-rouge">vigie.silent</code> sets one). <strong>Admins and automations only</strong>. Never ends or replaces a visit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_privacy</code></td>
+      <td>House privacy (the cameras’ shutters)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">event.vigie</code></td>
+      <td>The events above</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Never expose <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code> or <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> to a voice assistant:</strong> anyone near a speaker could silence the alarm. They are config entities, so Assist and Google leave them out unless you add them.</p>
+
+<p>Arm and disarm with <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code> actions. Start or end a visit with <code class="language-plaintext highlighter-rouge">vigie.visit</code>, the silent alarm with <code class="language-plaintext highlighter-rouge">vigie.silent</code> (<a href="/ha/vigie/panel/#services">services</a>).</p>
+
+<h2 id="visits-and-the-silent-alarm">Visits and the silent alarm</h2>
+
+<ul>
+  <li><strong>A visit</strong> keeps the alarm armed while someone expected is inside. The alarm entity shows it as <code class="language-plaintext highlighter-rouge">armed_custom_bypass</code> (“Visit”), with <code class="language-plaintext highlighter-rouge">arm_mode</code> the mode underneath. A visit is never <code class="language-plaintext highlighter-rouge">triggered</code>: one started during a countdown or an alarm stops it, and nothing sets the alarm off while it lasts.</li>
+  <li><strong>The silent alarm</strong> lets the alarm go off without anything seen or heard in the house.</li>
+  <li>In the events, <strong><code class="language-plaintext highlighter-rouge">visit</code> and <code class="language-plaintext highlighter-rouge">silent</code> are two flags, never both true.</strong> <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>, older, is on for both (<code class="language-plaintext highlighter-rouge">visitor: true</code> during a visit).</li>
+  <li><code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code> shows a visit as disarmed, on purpose (<a href="/ha/vigie/modes/#google-assistant">Google Assistant</a>).</li>
+</ul>
+
+<p>For the common case, gate on <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code> and ignore all this.</p>
+
+<h2 id="recipes">Recipes</h2>
+
+<p><strong>Wall buttons and scenes do nothing during an alarm</strong> (“not on” rather than “off”: if Vigie isn’t running, the entity is unavailable and the buttons still work):</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">not</span>
+    <span class="na">conditions</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+        <span class="na">entity_id</span><span class="pi">:</span> <span class="s">binary_sensor.vigie_lockdown</span>
+        <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span>
+</code></pre></div></div>
+
+<p><strong>A light flashes red at the countdown:</strong></p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">countdown</span><span class="pi">}</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">light.turn_on</span>
+    <span class="na">target</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entity_id</span><span class="pi">:</span> <span class="nv">light.hallway</span><span class="pi">}</span>
+    <span class="na">data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">color_name</span><span class="pi">:</span> <span class="nv">red</span><span class="pi">,</span> <span class="nv">flash</span><span class="pi">:</span> <span class="nv">long</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p><strong>Be told when a check finds nobody</strong> (Vigie itself stays quiet then):</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">check_result</span><span class="pi">,</span> <span class="nv">result</span><span class="pi">:</span> <span class="nv">nobody</span><span class="pi">}</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">notify.mobile_app_phone</span>
+    <span class="na">data</span><span class="pi">:</span>
+      <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.zone</span><span class="nv"> </span><span class="s">}}:</span><span class="nv"> </span><span class="s">nobody</span><span class="nv"> </span><span class="s">({{</span><span class="nv"> </span><span class="s">trigger.event.data.description</span><span class="nv"> </span><span class="s">}})"</span>
+</code></pre></div></div>
+
+<p><strong>A message on another speaker when a visit starts:</strong></p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">visit_started</span><span class="pi">}</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">tts.speak</span>
+    <span class="na">target</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entity_id</span><span class="pi">:</span> <span class="nv">tts.google_translate_en_com</span><span class="pi">}</span>
+    <span class="na">data</span><span class="pi">:</span>
+      <span class="na">media_player_entity_id</span><span class="pi">:</span> <span class="s">media_player.kitchen</span>
+      <span class="na">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Hello</span><span class="nv"> </span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.event.data.source</span><span class="nv"> </span><span class="s">}},</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">alarm</span><span class="nv"> </span><span class="s">stays</span><span class="nv"> </span><span class="s">on."</span>
+</code></pre></div></div>
+
+<p><strong>Turn the sirens on after a month without a false alarm:</strong> switch <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code> from an automation, or by hand.</p>
+
+<p><strong>Arm night mode on your own schedule</strong> (later at weekends): leave <code class="language-plaintext highlighter-rouge">night.at</code> and <code class="language-plaintext highlighter-rouge">night.wake_at</code> empty, and call <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_arm_night</code>, then <code class="language-plaintext highlighter-rouge">alarm_disarm</code> with a code, from your automation.</p>
+
+<p><strong>Ignore rehearsals:</strong> add the condition <code class="language-plaintext highlighter-rouge">{{ not trigger.event.data.rehearsal }}</code>.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/panel/"><small>Previous</small>The panel and the cards</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/whatsapp/"><small>Next</small>WhatsApp</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/automations.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
+
+
+  </body>
+
+</html>

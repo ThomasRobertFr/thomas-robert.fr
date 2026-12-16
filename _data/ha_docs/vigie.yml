@@ -17,6 +17,8 @@ pages:
     url: "/ha/vigie/setup/"
   - title: "The panel and the cards"
     url: "/ha/vigie/panel/"
+  - title: "Automations"
+    url: "/ha/vigie/automations/"
   - title: "WhatsApp"
     url: "/ha/vigie/whatsapp/"
   - title: "How it works"

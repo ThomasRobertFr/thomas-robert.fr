@@ -6,7 +6,7 @@ integration: "vigie"
 source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/how-it-works.md"
 ---
 
-What Vigie does for each event, in each alarm state. The [README](/ha/vigie/) gives the overview; this page has the rules. Settings are named as in the configuration ([configuration](/ha/vigie/configuration/)), with their default.
+What Vigie does for each event, in each alarm state. The [README](/ha/vigie/) gives the overview; this page has the rules. To react to any of it from your own automations: [Automations](/ha/vigie/automations/). Settings are named as in the configuration ([configuration](/ha/vigie/configuration/)), with their default.
 
 - [Alarm states](#alarm-states)
 - [What each event does](#what-each-event-does)
@@ -47,14 +47,15 @@ stateDiagram-v2
 
 | Change | Vigie does |
 |---|---|
-| disarmed → arming or armed | Every camera leaves privacy mode ([Camera privacy](#camera-privacy)). The cameras and sirens that answer are watched; the others get one alert. Contacts still open when the exit delay ends are bypassed: "⚠️ Alarm armed with bypassed sensors". |
+| disarmed → arming or armed | Every camera leaves privacy mode ([Camera privacy](#camera-privacy)). The cameras and sirens that answer are watched; the others get one alert. Said in the entry zone: `arming` with the exit delay, then `open_at_arming` naming what is open (at night, in the night zone). Contacts still open when the exit delay ends are bypassed: "⚠️ Alarm armed with bypassed sensors". Arming away while the sirens won't sound (sounds off, the silent alarm, a visit): "🔕 Alarm on without sirens". |
+| arming → armed | `armed` said in the entry zone, `night_armed` in the night zone (both off by default); the `armed` notification (off by default). |
 | armed → pending | The incident starts: the capture goes to Drive with the 30 min before, camera LEDs on. The countdown notification and the welcome message. |
 | pending or armed → triggered | The alarm goes off ([below](#the-alarm-going-off)). A garden watch ends. |
-| triggered → armed | The incident ends: sirens, checks and uploads stop. |
-| any → disarmed | The same, plus every timer cancelled, camera privacy back on if house privacy is on, and "Alarm disarmed." said after a countdown or an alarm while away. |
+| triggered → armed | The incident ends: sirens, checks and uploads stop. "✅ Alarm over": how long, who was seen, the last summary's likelihood, the Drive folder. |
+| any → disarmed | The same, plus every timer cancelled, camera privacy back on if house privacy is on, and "Alarm disarmed." said after a countdown or an alarm while away. From away or vacation, the `disarmed` notification says who and how (a code, coming home, WhatsApp, the notification's button). |
 | Home Assistant restarts | The saved state comes back, its delay going on (a countdown gets at least 30 s). An alarm still going off resumes as the same incident (same Drive folder), with the sirens only if someone was seen recently. |
 
-**Who disarms:** a code (keypad, card), the countdown notification's Disarm button, "stop" in a WhatsApp alert group, or the first resident coming home. Arming needs no code; disarming does. Five wrong codes in a row lock every code for 2 minutes.
+**Who disarms:** a code (keypad, card), the Disarm button of the countdown's or the alarm's notifications, "stop" in a WhatsApp alert group, or the first resident coming home. Arming needs no code; disarming does. Five wrong codes in a row lock every code for 2 minutes.
 
 **Codes** (`alarm.codes`): a resident's code disarms. A visitor's code (`visitor: true`) never disarms: it starts a [visit](/ha/vigie/modes/#visits). The Google code only works through Google Assistant ([Google Assistant](/ha/vigie/modes/#google-assistant)).
 
@@ -79,7 +80,7 @@ A **sign** means someone is inside: while the alarm goes off away, it keeps the 
 
 Contacts are listed per zone; `main: true` marks a door you come in through.
 
-- **A main door** starts the entry countdown. The entry zone's speakers greet whoever came in, with a chime; then each of `entry.warnings` (by default one minute and 30 seconds before the end) is said, with the chime again.
+- **A main door** starts the entry countdown. The entry zone's speakers greet whoever came in, with a chime; then each `entry_warning` (`messages.entry_warning.before`: by default one minute and 30 seconds before the end) is said, with the chime again.
 - **Any other contact**, while away, sets the alarm off at once, even during a main door's countdown.
 - **At night, every contact** starts the countdown (you may be the one opening a window), and the night zone's speakers, if one is set, say which one opened.
 - **A contact open at arming** is bypassed. When it closes, it is watched again, like any other. One that closed while Vigie was stopped (an HA restart) is watched again at the restart.
@@ -162,7 +163,9 @@ stateDiagram-v2
 | Sirens stop | `triggered.sustain` (5 min) after the last sign; `strong_sustain` (10 min) after a strong one | after `night.sirens_for` (3 min) |
 | Blinds (`blinds`) | closed | closed |
 | Lights | every light off, and turned off again if switched on | untouched: someone is home |
-| Voice | `intrusion` on every zone's speakers, every `triggered.message_every` (45 s) | `night_intrusion` in the bedroom, once |
+| Voice | `intrusion` on every zone's speakers, every `triggered.message_every` (45 s); `person_seen` the first time a camera check sees someone in a zone, instead of the next `intrusion` | `night_intrusion` in the bedroom, once |
+| Tampering | `tamper` on every zone's speakers | `tamper` in the night zone |
+| Buttons on its notifications | **Disarm (false alarm)** (only while the alarm counts down or goes off: an old notification's button does nothing), **Silence the house** (the silent alarm until this alarm is over: the sirens stop, capture and your notifications go on, the alert groups are held), **Tell the alert groups now** (until they are told) | the same |
 | Camera checks | every camera | every camera except zones with `night: "off"` |
 
 ```mermaid
@@ -207,12 +210,18 @@ sequenceDiagram
 
 ## Notifications
 
-Every notification goes to each `notify.targets` entry, at the level shown ([levels](/ha/vigie/configuration/#notifications)).
+Every notification goes to each `notify.targets` entry, at the level shown ([levels](/ha/vigie/configuration/#notifications)). Each is a kind you can turn off, reword or send elsewhere ([Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)).
 
 | Notification | When | Repeats |
 |---|---|---|
 | 🚨 Alarm – countdown | a countdown starts | becomes "Alarm disarmed." at the disarm, cleared when the alarm goes off |
-| 🚨 Person detected — zone | the person check confirms someone (away), or a trusted sensor during a countdown or alarm | once per zone and incident |
+| 🚨 Alarm triggered, 🧠 Summary | the alarm goes off, each summary | with the alarm's buttons ([above](#the-alarm-going-off)) |
+| ✅ Alarm over | the trigger time is over | – |
+| Alarm disarmed by … | a disarm from away or vacation | – |
+| 🔕 Alarm on without sirens | arming away with the sounds off, the silent alarm or a visit | – |
+| 🛡️ Alarm on (off by default) | armed | – |
+| 👋 Visit ends at … (off by default) | `before` the end of a visit that has one (5 min) | – |
+| 🚨 Person detected — zone | the person check confirms someone (away), or a trusted sensor during a countdown or alarm | once per zone and incident; during a countdown, its **It's me / a visitor** button starts a [visit](/ha/vigie/modes/#visits) lasting as long as someone moves, which stops the countdown |
 | 🚨 Person seen — zone | a camera check round sees someone | at most once per zone per 25 s, each kept on the phone |
 | 🔎 Changes seen | a camera check sees signs of a burglary | at most every 2 min |
 | 🧠 Summary — likely burglary (80%) | `summary.first_after`, then every `summary.every` | replaces the previous one |
@@ -227,7 +236,7 @@ Every notification goes to each `notify.targets` entry, at the level shown ([lev
 ## Tampering
 
 - **Cameras** (`camera.ping`, for example HA's Ping integration): those that answer at arming are watched; the others get one alert and are watched once they answer. No answer for `tamper.lost_after` (60 s): "📵 Camera unreachable", then "back" when it answers.
-- **Sirens:** watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M's per-device availability so a dead one shows within a minute or two. Unreachable at arming: "🔕 Sirens unreachable at arming".
+- **Sirens:** watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M's per-device availability so a dead one shows within a minute or two. Only `unavailable` counts: `unknown` (available, no state sent yet) is reachable, so the short gap while HA restarts is no alert. Unavailable for `tamper.lost_after`: "🔕 Siren unreachable", then "back". Unreachable at arming: "🔕 Sirens unreachable at arming".
 - **Internet** (`tamper.internet_ping`, for example a ping of 1.1.1.1): lost for `internet_lost_after` (60 s) while armed: "🌐 Internet down".
 - While the alarm goes off, each of these is a strong sign. **None sets the alarm off on its own**: a Wi-Fi or router failure must not make noise.
 - Exclude the ping sensors from the recorder.

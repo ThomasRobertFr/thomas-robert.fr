@@ -23,21 +23,21 @@ Besides the alarm states, a few modes change what Vigie lets through: muting the
 | | Normal | Sounds off | Silent alarm | Visit | Rehearsal |
 |---|---|---|---|---|---|
 | Sirens, alarm sounds | ✓ | logged, low-priority 🔇 notification | skipped | skipped (nothing sets the alarm off) | held back |
-| Speech, chimes | ✓ | ✓ | skipped | skipped | held back |
+| Speech, chimes | ✓ | ✓ | skipped | skipped, except the visit's own messages | held back |
 | Lights, blinds, camera LEDs | ✓ | ✓ | skipped (the entrance light still comes on) | skipped | held back |
 | Capture, Drive, notifications | ✓ | ✓ | ✓ | ✓ for the whole visit, its own folder (fewer notifications) | ✓, marked 🧪 |
 | Vision checks, summaries, garden watch | ✓ | ✓ | ✓ | none: a detection is part of the visit | ✓ |
 | A presence, the alarm going off | ✓ | ✓ | ✓ | presence only: activity, never a countdown | held back |
 | WhatsApp alert groups | ✓ (away) | to the test chat instead | held | held | to the test chat |
 
-The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups' gate, sounds off. Once one post of an incident to the alert groups is held, the whole incident is.
+The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups' gate, a spoken message's own `enabled` ([Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)), sounds off. Once one post of an incident to the alert groups is held, the whole incident is.
 
 ## Sounds off
 
-**Sounds** can be turned off, for example while you don't yet know how often false alarms happen. **Vigie starts with the sounds off**: turn them on once you trust it.
+**Sounds** can be turned off, for example while you don't yet know how often false alarms happen. **Vigie starts with the sounds off**: turn them on once you trust it. From an automation: `switch.vigie_sounds`.
 
 - **Muted:** the sirens only (Zigbee sirens, `siren.*`, the speakers' alarm sound, the garden's). Each one is journalled and notified at low priority: "🔇 Vigie (sounds muted): would have played …".
-- **Never muted:** spoken messages and the entry chime.
+- **Never muted:** spoken messages and the entry chime (a message can be turned off on its own: `messages.<kind>.enabled`).
 - The WhatsApp alert groups get nothing while the sounds are off: the test chat gets it instead, so a false alarm never reaches them.
 
 **Loud camera alarm sound** picks the sound file the speakers play: loud, or quiet for tests.
@@ -49,7 +49,9 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 - Skipped: spoken messages, chimes, sirens, lights (the entrance light still comes on), blinds, camera LEDs. One journal line per batch.
 - Turned off during an alarm, what it held back comes at once: the sirens (if sounds are on), the camera LEDs.
 - The WhatsApp alert groups are held.
-- On, or for 1, 2 or 3 hours. Its entity: `binary_sensor.vigie_silent_alarm`.
+- Turned on during an alarm, the sirens stop at once.
+- **Silence the house**, a button of the alarm's notifications, turns it on until that alarm is over (never for the next one).
+- On, or for 1, 2 or 3 hours. Its entity: `binary_sensor.vigie_silent_alarm`. From an automation: `switch.vigie_silent_alarm` or `vigie.silent` ([Automations](/ha/vigie/automations/)).
 
 ## Visits
 
@@ -62,6 +64,10 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 - the NFC visitor card ([below](#the-visitor-card));
 - "Hey Google, disarm the alarm" ([below](#google-assistant));
 - **Vigie tools › Settings › Visitor mode** (on, or 1, 2 or 3 hours).
+- an automation calling `vigie.visit` (`action: start`), a wall button say, named in the notification by its `source`;
+- **It's me / a visitor** on a person detected during a countdown (as long as someone moves).
+
+**Its own messages** are said in the entry zone even though a visit is silent: `visit_start`, `visit_ending` before its end (5 and 2 min, `messages.visit_ending.before`; also sent to your phone, 5 min before the end only, if you turn on `notifications.visit_ending` (`notifications.visit_ending.before`); each once, even when the visit is extended) and `visit_over` when the alarm is on again.
 
 **During a countdown or the alarm** (the visitor set it off, then typed their code or tapped the card), the visit stops it at once: sirens, delays, the countdown notification. The house is armed again in its mode, as a visit.
 
@@ -69,7 +75,7 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 
 **Ending:**
 - by itself, or from the panel: armed again at once, what is still open bypassed;
-- the visitor leaving ("arm" with their code, Google "arm the alarm", a visitor chat's "end"): through the exit delay;
+- the visitor leaving ("arm" with their code, Google "arm the alarm", a visitor chat's "end", `vigie.visit` with `action: end`): through the exit delay;
 - a resident's code, or coming home: disarmed;
 - **"Not expected → alarm"** on the visit's notification: the visit ends and the alarm goes off, as a real one.
 

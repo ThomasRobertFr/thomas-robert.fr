@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797452818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -229,6 +229,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -271,42 +277,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -337,11 +307,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -441,6 +445,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -483,42 +493,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -549,11 +523,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -633,6 +641,8 @@
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
+                
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
                 
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
@@ -851,7 +861,7 @@
   <span class="na">critical</span><span class="pi">:</span> <span class="kc">true</span>      <span class="c1"># iOS: alarm notifications ring through silent mode</span>
 </code></pre></div></div>
 
-<p>Each notification goes to every target, with the right fields for Android and iOS, so one list works for both:</p>
+<p>Each notification goes to every target (or to its kind’s own <code class="language-plaintext highlighter-rouge">targets</code>: <a href="#spoken-messages-and-notifications">below</a>), with the right fields for Android and iOS, so one list works for both:</p>
 
 <table>
   <thead>
@@ -871,19 +881,19 @@
     </tr>
     <tr>
       <td>important</td>
-      <td>a camera or siren offline, the garden watch, contacts bypassed at arming</td>
+      <td>a camera or siren offline, the garden watch, contacts bypassed at arming, armed without sirens, the alarm over, disarmed after a countdown or an alarm</td>
       <td>high priority</td>
       <td>time-sensitive</td>
     </tr>
     <tr>
       <td>info</td>
-      <td>disarmed, the internet lost, a detection only recorded</td>
+      <td>disarmed from away, the internet lost, a detection only recorded</td>
       <td>default</td>
       <td>default</td>
     </tr>
     <tr>
       <td>low</td>
-      <td>the sirens muted</td>
+      <td>the sirens muted, armed</td>
       <td>low priority</td>
       <td>passive</td>
     </tr>
@@ -895,6 +905,537 @@
   <li><strong>iOS:</strong> allow the app’s critical alerts.</li>
   <li><strong>A <code class="language-plaintext highlighter-rouge">script.*</code> target</strong> receives <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">message</code> and <code class="language-plaintext highlighter-rouge">data</code>, to route notifications your own way.</li>
 </ul>
+
+<h2 id="spoken-messages-and-notifications">Spoken messages and notifications</h2>
+
+<p>Vigie has a fixed list of spoken messages and notifications, each a <strong>kind</strong>. You can turn a kind on or off, reword it, send it somewhere else, and set its level or volume. To say or send something Vigie doesn’t, write an automation on <a href="/ha/vigie/automations/">Vigie’s events</a>.</p>
+
+<p>In <strong>Settings</strong>, the <code class="language-plaintext highlighter-rouge">messages</code> and <code class="language-plaintext highlighter-rouge">notifications</code> cards list every kind, by subject, one row each:</p>
+
+<ul>
+  <li><strong>On or off:</strong> a switch.</li>
+  <li><strong>What is said:</strong> Vigie’s default in grey, your own wording in the text colour with a dot. A notification shows what it is for; its default wording isn’t listed yet.</li>
+  <li><strong>Where, or to whom:</strong> a dashed tag is the default (the entry zone, every zone…); a coloured one is yours. So are the level and the times before the end.</li>
+  <li><strong>Click a row</strong> to edit it in place: the text (empty: the default; the kind’s placeholders are inserted with a click), the speakers or recipients, the volume or level, the times. <strong>All back to default</strong> removes everything you set for it. <strong>Hear it</strong> says the saved text.</li>
+  <li><strong>All / On / Off / Yours</strong> filter the rows. Only what differs from the defaults is saved, as in the YAML below.</li>
+</ul>
+
+<p><img src="/ha/vigie/assets/messages.png" alt="Settings › messages: a row per kind, by subject; visit_ending opened, with its text, speakers, volume and times" /></p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">messages</span><span class="pi">:</span>
+  <span class="na">intrusion</span><span class="pi">:</span> <span class="s">You are being filmed. Leave now.</span>     <span class="c1"># a text alone: the new wording</span>
+  <span class="na">lights_off</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">enabled</span><span class="pi">:</span> <span class="nv">false</span><span class="pi">}</span>
+  <span class="na">entry_warning</span><span class="pi">:</span>
+    <span class="na">before</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">90</span><span class="pi">,</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="nv">30</span><span class="pi">,</span> <span class="nv">text</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Thirty</span><span class="nv"> </span><span class="s">seconds.</span><span class="nv"> </span><span class="s">The</span><span class="nv"> </span><span class="s">siren</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">next."</span><span class="pi">}]</span>
+  <span class="na">arming</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">30</span><span class="pi">]}</span>                          <span class="c1"># also 30 s before the end of the exit delay</span>
+  <span class="na">armed</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">enabled</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">,</span> <span class="nv">volume</span><span class="pi">:</span> <span class="nv">0.4</span><span class="pi">}</span>
+  <span class="na">person_seen</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">speakers</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">living</span><span class="pi">,</span> <span class="nv">hall</span><span class="pi">]}</span>
+<span class="na">notifications</span><span class="pi">:</span>
+  <span class="na">summary</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">level</span><span class="pi">:</span> <span class="nv">important</span><span class="pi">}</span>
+  <span class="na">changes_seen</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">enabled</span><span class="pi">:</span> <span class="nv">false</span><span class="pi">}</span>
+  <span class="na">armed</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">enabled</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">,</span> <span class="nv">targets</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notify.mobile_app_my_phone</span><span class="pi">]}</span>
+  <span class="na">bypassed</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Left</span><span class="nv"> </span><span class="s">open:</span><span class="nv"> </span><span class="s">{labels}"</span><span class="pi">}</span>
+  <span class="na">visit_ending</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">900</span><span class="pi">]}</span>
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Spoken message</th>
+      <th>Notification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">enabled</code></td>
+      <td>said or not</td>
+      <td>sent or not</td>
+    </tr>
+    <tr>
+      <td>text</td>
+      <td><code class="language-plaintext highlighter-rouge">text</code></td>
+      <td><code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">message</code></td>
+    </tr>
+    <tr>
+      <td>where</td>
+      <td><code class="language-plaintext highlighter-rouge">speakers</code>: zone keys (<code class="language-plaintext highlighter-rouge">garden</code>: the garden’s speakers), instead of the default ones</td>
+      <td><code class="language-plaintext highlighter-rouge">targets</code>, instead of <code class="language-plaintext highlighter-rouge">notify.targets</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">level</code></td>
+      <td>–</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm</code>, <code class="language-plaintext highlighter-rouge">important</code>, <code class="language-plaintext highlighter-rouge">info</code> or <code class="language-plaintext highlighter-rouge">low</code>, instead of Vigie’s</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">volume</code></td>
+      <td>0 to 1, instead of each speaker’s</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">before</code></td>
+      <td>timed kinds: when, in seconds before the end</td>
+      <td>the same</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Every kind can be turned off</strong>, the alarm’s own ones too. Turning off <code class="language-plaintext highlighter-rouge">welcome</code> or <code class="language-plaintext highlighter-rouge">night_door</code> leaves a resident walking in with no spoken warning before the siren; turning off <code class="language-plaintext highlighter-rouge">countdown</code> or <code class="language-plaintext highlighter-rouge">triggered</code> leaves you without the alarm’s notifications and their buttons.</li>
+  <li><strong>Placeholders:</strong> each kind lists its own; any other is refused. A literal brace is doubled: <code class="language-plaintext highlighter-rouge">{{</code>.</li>
+  <li><strong>Timed kinds</strong> (<code class="language-plaintext highlighter-rouge">entry_warning</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>) take <code class="language-plaintext highlighter-rouge">before</code>: a list of seconds, or of <code class="language-plaintext highlighter-rouge">{before, text}</code> for a text of its own. A time that doesn’t fit (a 60 s warning in a 45 s countdown) is skipped. For none at all, turn the kind off (<code class="language-plaintext highlighter-rouge">enabled: false</code>).</li>
+  <li><strong>A spoken message turned off</strong> is a mute of its own. The filters apply in this order: the <a href="/ha/vigie/modes/#rehearsal">rehearsal</a>, the <a href="/ha/vigie/modes/#silent-alarm">silent alarm</a> (visits included), the message’s own <code class="language-plaintext highlighter-rouge">enabled</code>, <a href="/ha/vigie/modes/#sounds-off">sounds off</a> (sirens only). The visit’s own messages (<code class="language-plaintext highlighter-rouge">visit_start</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>, <code class="language-plaintext highlighter-rouge">visit_over</code>) are said during the visit.</li>
+  <li><strong>New kinds that are on by default</strong> start talking after an update: <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">open_at_arming</code>, the visit messages, <code class="language-plaintext highlighter-rouge">person_seen</code>, <code class="language-plaintext highlighter-rouge">tamper</code>. Turn off the ones you don’t want.</li>
+</ul>
+
+<h3 id="spoken-messages">Spoken messages</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>When</th>
+      <th>Where by default</th>
+      <th>Placeholders</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">welcome</code></td>
+      <td>A countdown starts while away.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">entry_warning</code></td>
+      <td>Before the end of an away countdown, with the entry chime. Timed: <code class="language-plaintext highlighter-rouge">before</code> [60, 30] s by default.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code>, <code class="language-plaintext highlighter-rouge">{minutes_left}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">disarmed</code></td>
+      <td>Disarmed after a countdown or an alarm while away.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{who}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night_door</code></td>
+      <td>A contact opens at night (the countdown).</td>
+      <td>the night zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">intrusion</code></td>
+      <td>The alarm going off while away, again every triggered.message_every.</td>
+      <td>every zone’s speakers</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night_intrusion</code></td>
+      <td>The alarm going off at night, once.</td>
+      <td>the night zone</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lights_off</code></td>
+      <td>A light switched on during an away alarm (turned off again).</td>
+      <td>every zone’s speakers</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden_warning</code></td>
+      <td>The garden watch’s first level.</td>
+      <td>the garden’s speakers</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden_night</code></td>
+      <td>Someone still in the garden at night.</td>
+      <td>the night zone</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">arming</code></td>
+      <td>The exit delay starts; with <code class="language-plaintext highlighter-rouge">before</code>, also again before its end. Timed: no <code class="language-plaintext highlighter-rouge">before</code> by default.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code>, <code class="language-plaintext highlighter-rouge">{minutes_left}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">open_at_arming</code></td>
+      <td>Arming with contacts open: they are ignored until disarmed.</td>
+      <td>the entry zone, or the night zone at night</td>
+      <td><code class="language-plaintext highlighter-rouge">{labels}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">armed</code></td>
+      <td>The exit delay is over: armed away.</td>
+      <td>the entry zone</td>
+      <td>–</td>
+      <td>off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night_armed</code></td>
+      <td>Night mode armed.</td>
+      <td>the night zone</td>
+      <td>–</td>
+      <td>off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_start</code></td>
+      <td>A visit starts.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{who}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_ending</code></td>
+      <td>Before the end of a visit that has an end. Timed: <code class="language-plaintext highlighter-rouge">before</code> [300, 120] s by default.</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code>, <code class="language-plaintext highlighter-rouge">{minutes_left}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_over</code></td>
+      <td>A visit ends while the alarm is on.</td>
+      <td>the entry zone</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">person_seen</code></td>
+      <td>The alarm going off while away: someone seen in a zone for the first time (instead of the next intrusion message).</td>
+      <td>every zone’s speakers</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tamper</code></td>
+      <td>The alarm going off: a watched camera or siren goes offline.</td>
+      <td>every zone’s speakers, the night zone at night</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">test</code></td>
+      <td>The Tests tab’s test message.</td>
+      <td>the speaker picked</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="notifications-1">Notifications</h3>
+
+<p>The level shown is the one Vigie gives; some kinds vary (a summary is <code class="language-plaintext highlighter-rouge">alarm</code> from a 40 % likelihood, else <code class="language-plaintext highlighter-rouge">important</code>).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>When</th>
+      <th>Level</th>
+      <th>Placeholders</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">countdown</code></td>
+      <td>A countdown starts, with its Disarm (and at night I’m leaving) buttons.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{labels}</code>, <code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">triggered</code></td>
+      <td>The alarm goes off.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{reason}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">resume</code></td>
+      <td>Home Assistant restarted during an alarm.</td>
+      <td>alarm</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">person_detected</code></td>
+      <td>The person check (or a trusted sensor) confirms someone.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">person_seen</code></td>
+      <td>A camera check round sees someone during the alarm.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code>, <code class="language-plaintext highlighter-rouge">{description}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">no_image</code></td>
+      <td>A detection the camera gave no image for: not checked.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code>, <code class="language-plaintext highlighter-rouge">{state}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">llm_unavailable</code></td>
+      <td>A detection the vision model couldn’t check.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code>, <code class="language-plaintext highlighter-rouge">{state}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">armed_quiet</code></td>
+      <td>Armed away or vacation while the sirens won’t sound: sounds off, silent alarm or a visit.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{why}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">camera_lost</code></td>
+      <td>A watched camera stops answering.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code>, <code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">siren_lost</code></td>
+      <td>A watched siren becomes unreachable.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code>, <code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">internet_lost</code></td>
+      <td>The internet is down while armed.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">camera_back</code></td>
+      <td>A lost camera answers again.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">siren_back</code></td>
+      <td>A lost siren is reachable again.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cameras_down</code></td>
+      <td>Cameras unreachable at arming.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sirens_down</code></td>
+      <td>Sirens unreachable at arming.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{sirens}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">changes_seen</code></td>
+      <td>A camera check sees signs of a burglary.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code>, <code class="language-plaintext highlighter-rouge">{changes}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">summary</code></td>
+      <td>The incident summary, with its likelihood.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{label}</code>, <code class="language-plaintext highlighter-rouge">{likelihood}</code>, <code class="language-plaintext highlighter-rouge">{text}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sirens_stopped</code></td>
+      <td>The sirens stop: no sign of anyone for a while.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{minutes}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sirens_restarted</code></td>
+      <td>A sign turns the sirens back on.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{what}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">incident_over</code></td>
+      <td>The trigger time is over: back to armed, with what was seen and the Drive link.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{minutes}</code>, <code class="language-plaintext highlighter-rouge">{zones}</code>, <code class="language-plaintext highlighter-rouge">{label}</code>, <code class="language-plaintext highlighter-rouge">{likelihood}</code>, <code class="language-plaintext highlighter-rouge">{folder}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">armed</code></td>
+      <td>Armed: the mode, and what was bypassed.</td>
+      <td>low</td>
+      <td><code class="language-plaintext highlighter-rouge">{mode}</code>, <code class="language-plaintext highlighter-rouge">{labels}</code></td>
+      <td>off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bypassed</code></td>
+      <td>Armed with contacts open: ignored until disarmed.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{labels}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">leaving</code></td>
+      <td>The countdown’s I’m leaving button: armed away.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">disarmed</code></td>
+      <td>Disarmed from away or vacation: who and how.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{who}</code>, <code class="language-plaintext highlighter-rouge">{how}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code_refused</code></td>
+      <td>A wrong alarm code (and the lock after too many).</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{what}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">muted</code></td>
+      <td>Sounds off: a siren that would have sounded.</td>
+      <td>low</td>
+      <td><code class="language-plaintext highlighter-rouge">{what}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_started</code></td>
+      <td>A visit starts.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{end}</code>, <code class="language-plaintext highlighter-rouge">{source}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_person</code></td>
+      <td>Someone seen during a visit (recorded, no alert).</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code></td>
+      <td>off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_ending</code></td>
+      <td>A visit ends soon. Timed: <code class="language-plaintext highlighter-rouge">before</code> [300] s by default (5 min).</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code>, <code class="language-plaintext highlighter-rouge">{minutes_left}</code>, <code class="language-plaintext highlighter-rouge">{until}</code></td>
+      <td>off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visit_over</code></td>
+      <td>A visit is over.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{duration}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">silent_started</code></td>
+      <td>The silent alarm is turned on.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{end}</code>, <code class="language-plaintext highlighter-rouge">{source}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden</code></td>
+      <td>Someone in the garden while armed: the first level.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{what}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden_still</code></td>
+      <td>Still someone in the garden: the outdoor siren.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{minutes}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden_clear</code></td>
+      <td>Nobody left in the garden: the watch is over.</td>
+      <td>info</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">drive_failed</code></td>
+      <td>Pictures failed to upload to Drive.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{error}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp_down</code></td>
+      <td>Vigie’s WhatsApp is down.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{text}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp_up</code></td>
+      <td>Vigie’s WhatsApp is back.</td>
+      <td>info</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp_keepalive</code></td>
+      <td>The weekly reminder to open WhatsApp Business.</td>
+      <td>info</td>
+      <td>–</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp_disarm_failed</code></td>
+      <td>A disarm asked from WhatsApp failed.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp_visit</code></td>
+      <td>A visit or silent alarm ended or extended from WhatsApp.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tests, rehearsals and the Tests tab’s notifications have no kind: they are always sent.</p>
 
 <h2 id="night-mode">Night mode</h2>
 
@@ -944,6 +1485,11 @@
       <td>their capture, 15 days</td>
       <td> </td>
     </tr>
+    <tr>
+      <td>Camera health</td>
+      <td>a file per day, 30 days (<code class="language-plaintext highlighter-rouge">retention.metrics</code>)</td>
+      <td>about 1 MB a day</td>
+    </tr>
   </tbody>
 </table>
 
@@ -979,13 +1525,13 @@
       <td> </td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">messages</code></td>
-      <td>Any spoken message, reworded</td>
-      <td> </td>
+      <td><code class="language-plaintext highlighter-rouge">messages</code>, <code class="language-plaintext highlighter-rouge">notifications</code></td>
+      <td>Each spoken message and notification: on or off, its words, where it goes</td>
+      <td><a href="#spoken-messages-and-notifications">Spoken messages and notifications</a></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">entry</code></td>
-      <td>The entry zone and its <code class="language-plaintext highlighter-rouge">warnings</code> before the end of the countdown (one minute and 30 s by default)</td>
+      <td>The entry zone: its speakers say the countdown’s messages, its sirens chime</td>
       <td> </td>
     </tr>
     <tr>
@@ -1105,12 +1651,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797452818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797452818"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
 
 
   </body>

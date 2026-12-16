@@ -12,6 +12,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 - [Dashboard cards](#dashboard-cards)
 - [Entities](#entities)
 - [Services](#services)
+- Events, for automations: [Automations](/ha/vigie/automations/)
 
 ## The Vigie panels
 
@@ -32,6 +33,8 @@ Vigie adds two pages to the sidebar, for admins only:
 | **Journal** | One entry per arm session (its mode, times and counts), each followed by its parts: a countdown, the alarm, the garden watch, a visit |
 
 On the period bar and every timeline, an arm session is a band. Where something happened in it, that part of the band takes its colour, icon and name.
+
+Along the bottom of a camera's timeline, a thin line marks where its image requests failed (red, also while its ping was down) or capture slots were skipped (amber); hover it for the details. Where the capture has no image (hatched), it tells a camera failing from privacy or Vigie not running. The whole history: [Camera health](#monitoring).
 
 **Clicking:**
 
@@ -86,14 +89,17 @@ Each card's ⚙ opens its settings; **Add a zone** adds one. A click on a name o
   - **Lists** (codes, phones, chats…) are edited item by item.
   - **Optional sections** (garden, WhatsApp, the vision model, Drive…) are turned on and off with their button.
   - **Zones** are edited one at a time. Pick the zone's area first: its entities are listed first, and **From the area** adds every one that fits.
+  - **Spoken messages and notifications** are each a table of every kind, by subject. [Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)
 
 #### Monitoring
 
+- Six cards, two by two: **the engine** and **camera health**, **today's use** and **disk use**, **the last events** and **the vision-model calls** (these two lists scroll in their card).
 - **The engine:** its level, then one line per stage (the countdown, the garden watch, the alarm, the vision-model checks, the capture). A stage that isn't running says what starts it.
 - **Today's use** of the vision model and Drive.
-- **Each camera's image requests:** success rate and timings.
+- **Camera health:** a strip per captured camera over 6 h, 24 h, 7 d or 30 d, about 100 bars (3 min to 6 h each). Green, all requests worked; red, some failed (light red under 5 %, red under 25 %, dark red beyond); amber, capture slots skipped (the camera paused after failures) or missed (a slow request ran past them); grey, privacy on; hatched, no data (Vigie wasn't running); an orange band along the top, the camera's ping said down. A ruler under each strip marks every bar. The colours are the Home Assistant theme's. Point anywhere on a strip: that bar glows on every camera and the panel below gives each one's success rate, durations (median, p95) and what went wrong; a click pins it, **Zoom in** looks closer. Each camera's name sits at the start of its strip. With nothing pointed at or pinned, the panel shows the whole period: each camera's success rate, durations and problems, and under its name what it is doing now when something is wrong (lost, paused after failures, failures in a row; hover it for the last error). **Worst moments** lists the period's three worst stretches (a camera failing, or Vigie not running); a click zooms on one. Kept `retention.metrics`.
 - **Disk use** by category.
 - **WhatsApp:** its state.
+- **The last events** fired for automations ([Automations](/ha/vigie/automations/)): their type, fields and context; open one for all of it.
 - **The last 60 vision-model calls:** open one for its prompt, pictures and answer.
 
 #### Tests
@@ -161,7 +167,7 @@ A wrong code, a locked code, or a visitor's code used for something it can't do 
 
 | Entity | What |
 |---|---|
-| `alarm_control_panel.vigie` | The alarm. `armed_custom_bypass` ("Visit") during a visit; attributes `arm_mode`, `visit`, `visit_until`, `visit_limit` |
+| `alarm_control_panel.vigie` | The alarm. `armed_custom_bypass` ("Visit") during a visit; attributes `arm_mode`, `trigger_reason` and `trigger_zone` (while it goes off), `visit`, `visit_until`, `visit_limit` |
 | `alarm_control_panel.vigie_google` | What Google Assistant sees ([Google Assistant](/ha/vigie/modes/#google-assistant)) |
 | `sensor.vigie_level` | 0 quiet, 1 countdown, 2 garden watch, 3 alarm. Attributes: incident, sirens, sustain end, garden level, lost cameras, internet, sounds |
 | `binary_sensor.vigie_sirens` | The sirens should be on (also while muted) |
@@ -171,9 +177,14 @@ A wrong code, a locked code, or a visitor's code used for something it can't do 
 | `binary_sensor.vigie_presence_<zone>` | A 2 s pulse when a presence is confirmed (for the history) |
 | `binary_sensor.vigie_contacts_open` | A contact of the configuration is open. Attributes `open`, `labels`, `zones` (for the sensors card). Arming is never blocked: open contacts are bypassed |
 | `binary_sensor.vigie_silent_alarm` | The silent alarm is on, visits included. Attributes `until`, `visitor` |
+| `binary_sensor.vigie_lockdown` | The house must not respond: an away or vacation alarm going off, not silent (a rehearsal counts) |
+| `binary_sensor.vigie_problem` | Something Vigie needs is failing now. Attribute `issues` |
+| `sensor.vigie_burglary_likelihood` | The last summary's likelihood (%), while its incident goes on |
 | `switch.vigie_privacy` | House privacy ([Camera privacy](/ha/vigie/how-it-works/#camera-privacy)) |
+| `switch.vigie_sounds`, `switch.vigie_silent_alarm` | The panel's sounds and silent alarm switches, for automations. Admins and automations only |
+| `event.vigie` | Vigie's events, for automations |
 
-Entity ids are the same in every language.
+Entity ids are the same in every language. What automations can use, and Vigie's events: [Automations](/ha/vigie/automations/).
 
 ## Services
 
@@ -183,7 +194,7 @@ Entity ids are the same in every language.
 | Service | Does |
 |---|---|
 | `vigie.test_sounds` | Plays chimes, messages and the speakers' alarm sound (`targets`) once, **ignoring the mute**. Run it before turning the sounds on |
-| `vigie.test_message` | One spoken message (`message`) on one `speaker`, at a low `volume` |
+| `vigie.test_message` | One spoken message (`message`: a kind, or `<kind>.<seconds>` for one `before` entry of a timed kind) on one `speaker`, at a low `volume`, even if turned off |
 | `vigie.test_notification` | A sample phone notification (`kind`), marked 🧪, with buttons that do nothing |
 | `vigie.person_check` | One person check of a `room`, without the alarm; the result goes to the journal |
 | `vigie.check_cameras` | One camera check (optional `rooms`), without the alarm |
@@ -191,6 +202,8 @@ Entity ids are the same in every language.
 | `vigie.summary_test` | One incident summary of the last 15 min, notified |
 | `vigie.simulate` | Injects an event (`scenario`: `contact_open`, `person_detected`, `human_seen`, `garden_person`, `camera_lost`, `internet_lost`, `light_on`…). **Vigie reacts as to the real thing**, alarm included |
 | `vigie.drill` | Starts (`minutes`, `cheap`) or stops the [rehearsal](/ha/vigie/modes/#rehearsal) |
+| `vigie.visit` | Starts (`action: start`, optional `minutes`) or ends (`action: end`, through the exit delay unless `exit_delay: false`) a [visit](/ha/vigie/modes/#visits), named `source` in the journal and the notifications. For an automation: a wall button, say |
+| `vigie.silent` | The [silent alarm](/ha/vigie/modes/#silent-alarm) on (`action: on`, optional `minutes`) or off, named `source`. Never ends or replaces a visit |
 | `vigie.privacy` | Camera privacy on or off (`on`, `rooms`, `all`) |
 | `vigie.mark_closed` | Sets back to closed a contact whose "closed" message was lost (its next real opening still counts) |
 | `vigie.capture_test` | Sends some cameras' capture to Drive for `seconds`, as during an incident; `backfill` minutes adds the archives |

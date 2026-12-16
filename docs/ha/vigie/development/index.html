@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797452818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -229,6 +229,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -271,42 +277,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -337,11 +307,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -441,6 +445,12 @@
           
         
           
+          
+          
+        
+          
+        
+          
         
           
         
@@ -483,42 +493,6 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
-          
-          
-        
-          
           
           
         
@@ -549,11 +523,45 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
         
           
         
           
           
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
           
         
           
@@ -634,6 +642,8 @@
                 
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
@@ -688,12 +698,20 @@
       <td>The commands (<code class="language-plaintext highlighter-rouge">Say</code>, <code class="language-plaintext highlighter-rouge">SirensOn</code>, <code class="language-plaintext highlighter-rouge">CheckCameras</code>…), the mute and silent-alarm splits; alarm states, timers, tags.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/events.py</code></td>
+      <td>The public events: their types, the context every one carries, lockdown. The engine records its own in <code class="language-plaintext highlighter-rouge">Engine.events</code>, beside its commands; <code class="language-plaintext highlighter-rouge">bus.py</code> fires them.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">core/prompts.py</code>, <code class="language-plaintext highlighter-rouge">core/summary.py</code></td>
       <td>The vision model’s prompts, schemas and answers; the incident summary.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">core/capture_plan.py</code>, <code class="language-plaintext highlighter-rouge">core/capstore.py</code>, <code class="language-plaintext highlighter-rouge">core/camqueue.py</code>, <code class="language-plaintext highlighter-rouge">core/retention.py</code></td>
       <td>The capture’s timing, its files and index, one camera’s request queue, how long things are kept.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/cam_metrics.py</code></td>
+      <td>The cameras’ health: per camera and minute, their requests and capture slots; the day files and their bins.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">core/clients.py</code></td>
@@ -748,7 +766,7 @@
       <td>The <code class="language-plaintext highlighter-rouge">Vigie</code> class: start, stop, <code class="language-plaintext highlighter-rouge">handle()</code> (the filters) and <code class="language-plaintext highlighter-rouge">_execute()</code> (one branch per command).</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">listeners.py</code>, <code class="language-plaintext highlighter-rouge">journal.py</code>, <code class="language-plaintext highlighter-rouge">sirens.py</code>, <code class="language-plaintext highlighter-rouge">leds.py</code>, <code class="language-plaintext highlighter-rouge">capture.py</code>, <code class="language-plaintext highlighter-rouge">cameras.py</code>, <code class="language-plaintext highlighter-rouge">cloud.py</code>, <code class="language-plaintext highlighter-rouge">incident.py</code>, <code class="language-plaintext highlighter-rouge">privacy.py</code>, <code class="language-plaintext highlighter-rouge">tts.py</code>, <code class="language-plaintext highlighter-rouge">doors.py</code>, <code class="language-plaintext highlighter-rouge">recordings.py</code>, <code class="language-plaintext highlighter-rouge">purge.py</code>, <code class="language-plaintext highlighter-rouge">whatsapp.py</code>, <code class="language-plaintext highlighter-rouge">household.py</code>, <code class="language-plaintext highlighter-rouge">vacation.py</code>, <code class="language-plaintext highlighter-rouge">card.py</code>, <code class="language-plaintext highlighter-rouge">drill.py</code>, <code class="language-plaintext highlighter-rouge">testing.py</code></td>
+      <td><code class="language-plaintext highlighter-rouge">listeners.py</code>, <code class="language-plaintext highlighter-rouge">journal.py</code>, <code class="language-plaintext highlighter-rouge">bus.py</code> (the public events), <code class="language-plaintext highlighter-rouge">sirens.py</code>, <code class="language-plaintext highlighter-rouge">leds.py</code>, <code class="language-plaintext highlighter-rouge">capture.py</code>, <code class="language-plaintext highlighter-rouge">cameras.py</code>, <code class="language-plaintext highlighter-rouge">cloud.py</code>, <code class="language-plaintext highlighter-rouge">incident.py</code>, <code class="language-plaintext highlighter-rouge">privacy.py</code>, <code class="language-plaintext highlighter-rouge">tts.py</code>, <code class="language-plaintext highlighter-rouge">doors.py</code>, <code class="language-plaintext highlighter-rouge">recordings.py</code>, <code class="language-plaintext highlighter-rouge">purge.py</code>, <code class="language-plaintext highlighter-rouge">health.py</code>, <code class="language-plaintext highlighter-rouge">whatsapp.py</code>, <code class="language-plaintext highlighter-rouge">household.py</code>, <code class="language-plaintext highlighter-rouge">vacation.py</code>, <code class="language-plaintext highlighter-rouge">card.py</code>, <code class="language-plaintext highlighter-rouge">drill.py</code>, <code class="language-plaintext highlighter-rouge">testing.py</code></td>
       <td>One mixin of <code class="language-plaintext highlighter-rouge">Vigie</code> each, named after its topic.</td>
     </tr>
     <tr>
@@ -756,7 +774,7 @@
       <td>Typing only: the attributes and methods one mixin calls on another, for pyright.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.py</code>, <code class="language-plaintext highlighter-rouge">binary_sensor.py</code>, <code class="language-plaintext highlighter-rouge">sensor.py</code>, <code class="language-plaintext highlighter-rouge">switch.py</code></td>
+      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.py</code>, <code class="language-plaintext highlighter-rouge">binary_sensor.py</code>, <code class="language-plaintext highlighter-rouge">sensor.py</code>, <code class="language-plaintext highlighter-rouge">switch.py</code>, <code class="language-plaintext highlighter-rouge">event.py</code></td>
       <td>The entities: no polling, written at every Vigie update.</td>
     </tr>
     <tr>
@@ -883,12 +901,12 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797452818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797452818"></script>
+<script defer src="/assets/js/main.js?v=1797454475"></script>
 
 
   </body>
