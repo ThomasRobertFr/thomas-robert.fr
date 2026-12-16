@@ -6,7 +6,7 @@ integration: "vigie"
 source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/development.md"
 ---
 
-How the code is laid out, how to check a change, and the conventions. **Each module's docstring explains how its part works** (the camera queue, the capture, sirens, uploads, the purge…): read it before changing that part. What Vigie does, as a user sees it: [how it works](/ha/vigie/how-it-works/). For AI agents: [AGENTS.md](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/AGENTS.md), with which page to update for each kind of change.
+How the code is laid out, how to check a change, and the conventions. **Each module's docstring explains how its part works** (the camera queue, the capture, sirens, uploads, the purge…): read it before changing that part. What Vigie does, as a user sees it: [how it works](/ha/vigie/how-it-works/). For AI agents: the repository's root [AGENTS.md](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/AGENTS.md), with which page to update for each kind of change.
 
 ## The pieces
 

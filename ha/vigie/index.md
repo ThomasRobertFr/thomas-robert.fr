@@ -293,7 +293,7 @@ The full documentation is on [www.thomas-robert.fr/ha/vigie](https://www.thomas-
 **Going further:**
 - [How it works](/ha/vigie/how-it-works/): what Vigie does for each event, in each alarm state.
 - [Migrating from Alarmo](/ha/vigie/migrating-from-alarmo/).
-- [Development](/ha/vigie/development/): the code layout, checks and conventions. For AI agents: [AGENTS.md](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/AGENTS.md).
+- [Development](/ha/vigie/development/): the code layout, checks and conventions. For AI agents: [AGENTS.md](https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/AGENTS.md).
 
 ## Licence
 

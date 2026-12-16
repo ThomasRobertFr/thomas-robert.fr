@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797454475">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -812,8 +812,8 @@ block in <code class="language-plaintext highlighter-rouge">options</code>: its 
 <code class="language-plaintext highlighter-rouge">no-store</code> (editing the page needs only a reload), and adds the
 <code class="language-plaintext highlighter-rouge">climate_cruise_pid/rooms</code> websocket command that returns each room’s entities,
 intervals and tuning. The page borrows the frontend’s websocket connection, so it
-needs no token. Plotly is loaded from <code class="language-plaintext highlighter-rouge">cdn.jsdelivr.net</code> (pinned), so the charts need
-internet access.</p>
+needs no token. Plotly ships in <code class="language-plaintext highlighter-rouge">www/</code> (<code class="language-plaintext highlighter-rouge">plotly-&lt;version&gt;.min.js</code>, MIT, with its licence) and is
+served next to the page under a versioned URL, so the panel loads nothing from the internet.</p>
 
 
             <footer class="ha-doc-footer" data-pagefind-ignore>
@@ -837,12 +837,12 @@ internet access.</p>
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797454475"></script>
+<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797454475"></script>
+<script defer src="/assets/js/main.js?v=1797456523"></script>
 
 
   </body>

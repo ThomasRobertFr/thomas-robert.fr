@@ -165,5 +165,5 @@ block in `options`: its `data` is rebuilt from the block at every setup.
 `no-store` (editing the page needs only a reload), and adds the
 `climate_cruise_pid/rooms` websocket command that returns each room's entities,
 intervals and tuning. The page borrows the frontend's websocket connection, so it
-needs no token. Plotly is loaded from `cdn.jsdelivr.net` (pinned), so the charts need
-internet access.
+needs no token. Plotly ships in `www/` (`plotly-<version>.min.js`, MIT, with its licence) and is
+served next to the page under a versioned URL, so the panel loads nothing from the internet.
