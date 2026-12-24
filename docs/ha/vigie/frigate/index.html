@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
+  <title>Vigie with Frigate | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Vigie with Frigate" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/frigate/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/frigate/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Vigie with Frigate" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Vigie with Frigate","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/frigate/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/" data-href-fr="/" data-href-en="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+        
+        
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/fiches/">Fiches</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+        
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/">Home</a></li>
+            
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li class="active"><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
+                
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Vigie with Frigate</h1>
+            <p><a href="https://frigate.video">Frigate</a> is a video recorder that runs at home. Vigie works without it. With it, the two split the work: Frigate records your cameras around the clock, and Vigie decides what matters, acts on it and keeps the evidence.</p>
+
+<ul>
+  <li><a href="#what-frigate-adds">What Frigate adds</a></li>
+  <li><a href="#how-they-fit-together">How they fit together</a></li>
+  <li><a href="#the-standard-setup">The standard setup</a></li>
+  <li><a href="#recording-and-privacy">Recording and privacy</a></li>
+  <li><a href="#frigates-detections">Frigate’s detections</a></li>
+  <li><a href="#variations">Variations</a></li>
+  <li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+
+<h2 id="what-frigate-adds">What Frigate adds</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Possibility</th>
+      <th>What you get</th>
+      <th>Turned on by</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Footage in the panel</strong></td>
+      <td>Any past moment on a camera’s timeline: a still at once, then ▶ plays the video, every camera in sync if you like. <a href="/ha/vigie/panel/#vigie-watching-the-house">The panel</a></td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: true</code></td>
+    </tr>
+    <tr>
+      <td><strong>Incident footage kept</strong></td>
+      <td>Each incident’s video, from a minute before it, kept as long as the incident and sent to its Drive folder if <a href="/ha/vigie/setup/#google-drive-off-site-copies">Drive</a> is set up</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate.copy</code> (on by default)</td>
+    </tr>
+    <tr>
+      <td><strong>Recording stops in privacy</strong></td>
+      <td>A private camera isn’t recorded</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate.pause_in_privacy</code> (on by default)</td>
+    </tr>
+    <tr>
+      <td><strong>Missing footage in camera health</strong></td>
+      <td>What Frigate failed to record, per camera and minute. <a href="/ha/vigie/panel/#monitoring">Monitoring</a></td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: true</code></td>
+    </tr>
+    <tr>
+      <td><strong>Still images from Frigate</strong></td>
+      <td>Vigie captures Frigate’s latest frame instead of asking the camera</td>
+      <td><code class="language-plaintext highlighter-rouge">image:</code> set to Frigate’s camera entity</td>
+    </tr>
+    <tr>
+      <td><strong>Live video in the panel</strong></td>
+      <td>The camera’s live stream instead of Vigie’s images</td>
+      <td><code class="language-plaintext highlighter-rouge">live: image</code></td>
+    </tr>
+    <tr>
+      <td><strong>Detections that set off the alarm</strong></td>
+      <td>Frigate’s person detection as a zone sensor</td>
+      <td><a href="#as-a-sensor-to-set-off-the-alarm"><code class="language-plaintext highlighter-rouge">sensors</code></a></td>
+    </tr>
+    <tr>
+      <td><strong>Detections on the timeline</strong></td>
+      <td>What Frigate saw, with its thumbnail and footage</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate.events</code> (off by default)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/ha/vigie/assets/footage.png" width="360" alt="A camera's card in the Vigie panel on the demo house, showing a past moment: its time, ▶ and the playback speed, and the cursor on its timeline" /></p>
+
+<h2 id="how-they-fit-together">How they fit together</h2>
+
+<pre><code class="language-mermaid">flowchart LR
+  C["Cameras"] -- "video stream" --&gt; F["Frigate&lt;br/&gt;records, detects"]
+  F -- "camera entities, sensors,&lt;br/&gt;footage" --&gt; V["Vigie&lt;br/&gt;alarm, checks, evidence"]
+  V -- "recording on / off (privacy)" --&gt; F
+  C -. "HD frames (optional)" .-&gt; V
+</code></pre>
+
+<p>Vigie talks to Frigate through <a href="https://github.com/blakeblackshear/frigate-hass-integration">Frigate’s Home Assistant integration</a>. Frigate keeps its footage for as long as its own configuration says. Vigie never deletes Frigate’s files.</p>
+
+<h2 id="the-standard-setup">The standard setup</h2>
+
+<h3 id="1-install-frigate-and-its-integration">1. Install Frigate and its integration</h3>
+
+<ol>
+  <li><strong>An MQTT broker</strong>, such as the Mosquitto add-on. Frigate’s integration needs it, and Frigate and Home Assistant must use the same one.</li>
+  <li><strong>Frigate.</strong> On Home Assistant OS, add the repository <code class="language-plaintext highlighter-rouge">https://github.com/blakeblackshear/frigate-hass-addons</code> to the add-on store and install <strong>Frigate</strong>. Other installs: <a href="https://docs.frigate.video/frigate/installation">Frigate’s installation guide</a>.</li>
+  <li><strong>Frigate’s integration.</strong> Install <strong>Frigate</strong> from HACS, restart Home Assistant, then add it in <strong>Settings › Devices &amp; services</strong>. With the add-on, its URL is <code class="language-plaintext highlighter-rouge">http://ccab4aaf-frigate:5000</code>.</li>
+</ol>
+
+<h3 id="2-configure-frigate">2. Configure Frigate</h3>
+
+<p>The add-on’s <strong>Open Web UI</strong> button has a configuration editor. This records one camera around the clock and keeps the footage for a day, in the syntax of Frigate 0.18:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">mqtt</span><span class="pi">:</span>
+  <span class="na">host</span><span class="pi">:</span> <span class="s">core-mosquitto</span>
+  <span class="na">user</span><span class="pi">:</span> <span class="s">frigate</span>
+  <span class="na">password</span><span class="pi">:</span> <span class="s">your_mqtt_password</span>
+
+<span class="na">go2rtc</span><span class="pi">:</span>                       <span class="c1"># one connection to the camera, shared with everything else</span>
+  <span class="na">streams</span><span class="pi">:</span>
+    <span class="na">living_room</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">rtsp://user:password@192.168.1.10:554/your_camera_sub_stream</span>
+
+<span class="na">record</span><span class="pi">:</span>
+  <span class="na">enabled</span><span class="pi">:</span> <span class="kc">true</span>
+  <span class="na">continuous</span><span class="pi">:</span>
+    <span class="na">days</span><span class="pi">:</span> <span class="m">1</span>                   <span class="c1"># keep longer if you have the disk</span>
+
+<span class="na">cameras</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">ffmpeg</span><span class="pi">:</span>
+      <span class="na">output_args</span><span class="pi">:</span>
+        <span class="na">record</span><span class="pi">:</span> <span class="s">preset-record-generic-audio-aac</span>
+      <span class="na">inputs</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">rtsp://127.0.0.1:8554/living_room</span>
+          <span class="na">input_args</span><span class="pi">:</span> <span class="s">preset-rtsp-restream</span>
+          <span class="na">roles</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">detect</span><span class="pi">,</span> <span class="nv">record</span><span class="pi">]</span>
+    <span class="na">detect</span><span class="pi">:</span>
+      <span class="na">enabled</span><span class="pi">:</span> <span class="kc">false</span>          <span class="c1"># true for Frigate's detections</span>
+      <span class="na">width</span><span class="pi">:</span> <span class="m">640</span>              <span class="c1"># your stream's own size: also the size of</span>
+      <span class="na">height</span><span class="pi">:</span> <span class="m">360</span>             <span class="c1"># the still images Vigie captures</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Record continuously.</strong> With motion-only recording, the timeline has holes and camera health counts them as missing footage.</li>
+  <li><strong>Start with the camera’s sub-stream.</strong> It is lighter on the camera, on Frigate and on disk.</li>
+  <li><strong>Detection</strong> can stay off: recording doesn’t need it.</li>
+</ul>
+
+<p>Frigate’s own docs cover <a href="https://docs.frigate.video/configuration/restream">camera streams</a>, <a href="https://docs.frigate.video/configuration/record">recording</a> and hardware acceleration.</p>
+
+<h3 id="3-configure-vigie">3. Configure Vigie</h3>
+
+<p>In <strong>Vigie tools › Settings</strong>, on each zone whose camera Frigate records:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">camera</span><span class="pi">:</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room</span>            <span class="c1"># Frigate's camera entity</span>
+      <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>            <span class="c1"># optional: HD frames, from the camera's own integration</span>
+      <span class="na">separate_queues</span><span class="pi">:</span> <span class="kc">true</span>                <span class="c1"># with `hd` reading the camera: still images don't wait for it</span>
+      <span class="na">frigate</span><span class="pi">:</span> <span class="kc">true</span>                        <span class="c1"># its footage, from the Frigate camera behind `image`</span>
+      <span class="na">live</span><span class="pi">:</span> <span class="s">image</span>                          <span class="c1"># optional: live video in the panel</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">frigate: true</code></strong> finds the Frigate camera from the <code class="language-plaintext highlighter-rouge">image</code> entity. When <code class="language-plaintext highlighter-rouge">image</code> comes from elsewhere, name it: <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">hd</code></strong> is optional. It gives sharper pictures for the checks and the evidence, at the price of one more connection to the camera. Leave out <code class="language-plaintext highlighter-rouge">separate_queues</code> without it.</li>
+  <li><strong>Before saving, read <a href="#recording-and-privacy">Recording and privacy</a>:</strong> by default, Frigate doesn’t record while the alarm is disarmed.</li>
+</ul>
+
+<p>Every setting of <code class="language-plaintext highlighter-rouge">camera.frigate</code>: <a href="/ha/vigie/configuration/#cameras">Cameras</a>.</p>
+
+<h3 id="4-check-it">4. Check it</h3>
+
+<p>After <strong>Save</strong> and a restart:</p>
+
+<ol>
+  <li><strong>Vigie tools › Overview</strong> says if a zone’s Frigate camera isn’t found (<a href="#troubleshooting">Troubleshooting</a>).</li>
+  <li>While disarmed, the camera is private: tap the privacy dot on its card (<strong>Toggle privacy</strong>) so that it watches, and wait a minute. It stays so until the alarm’s state next changes.</li>
+  <li>In the <strong>Vigie</strong> panel, click a moment of the camera’s timeline, then ▶. Recent footage can take a few minutes to show on the timeline.</li>
+  <li>In Home Assistant, the camera’s recordings switch (<code class="language-plaintext highlighter-rouge">switch.living_room_recordings</code>) is on while the camera watches and off while it is private.</li>
+</ol>
+
+<h2 id="recording-and-privacy">Recording and privacy</h2>
+
+<p>Vigie’s <a href="/ha/vigie/how-it-works/#camera-privacy">camera privacy</a> applies to Frigate’s recording too. House privacy is on by default, and a camera is then <strong>private while the alarm is disarmed</strong> (and at night in a zone set to <code class="language-plaintext highlighter-rouge">night: off</code>). Vigie turns the camera’s Frigate recordings switch off for that time, so the footage covers only the time the camera watches. It also turns the switch back on if you switch it off while the camera watches.</p>
+
+<p>For round-the-clock recording, pick one:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>You want</th>
+      <th>Set</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vigie to watch and Frigate to record this camera all the time (a street, a garden)</td>
+      <td><code class="language-plaintext highlighter-rouge">privacy: {watch_during: [disarmed, night, away, vacation, visit, triggered]}</code></td>
+    </tr>
+    <tr>
+      <td>Vigie private while disarmed, Frigate recording all the same</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {pause_in_privacy: false}</code></td>
+    </tr>
+    <tr>
+      <td>Every camera watching and recording all the time</td>
+      <td>House privacy off (Vigie tools › Settings)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Good to know:</p>
+
+<ul>
+  <li><strong>Only the recording stops.</strong> Frigate still receives the camera’s stream, so its own live view and detection go on. A camera with a shutter, set in <code class="language-plaintext highlighter-rouge">privacy.switch</code>, films nothing while the shutter is closed.</li>
+  <li><strong>The recordings switch must be enabled</strong> in Home Assistant. Without it, Vigie can’t pause the recording.</li>
+  <li><strong>Footage already recorded</strong> stays in Frigate until its retention deletes it.</li>
+</ul>
+
+<h2 id="frigates-detections">Frigate’s detections</h2>
+
+<p>They need <code class="language-plaintext highlighter-rouge">detect: {enabled: true}</code> in Frigate, with the objects to track, and hardware that can keep up. Vigie can use them in two ways, together or apart.</p>
+
+<h3 id="as-a-sensor-to-set-off-the-alarm">As a sensor, to set off the alarm</h3>
+
+<p>Add the camera’s occupancy sensor to the zone, like any <a href="/ha/vigie/configuration/#presence-sensors">presence sensor</a>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">sensors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person_occupancy</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">check: true</code> needs a <a href="/ha/vigie/setup/#gemini-vision-model">vision model</a>, which confirms the detection before the countdown. With <code class="language-plaintext highlighter-rouge">trust</code>, Frigate’s word is enough. With <code class="language-plaintext highlighter-rouge">record</code>, you get pictures and a notification, never an alarm.</p>
+
+<h3 id="on-the-timeline-to-look-back">On the timeline, to look back</h3>
+
+<p>With <code class="language-plaintext highlighter-rouge">frigate: {events: true}</code>, each of Frigate’s review items shows on the camera’s timeline with what Frigate saw, its thumbnail and ▶ to play the footage. Vigie looks for them every minute, once they have ended. <strong>They never set off the alarm or send a notification:</strong> for that, use the sensor above. It is a good way to compare Frigate’s detection with your cameras’ own before trusting it.</p>
+
+<h2 id="variations">Variations</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Case</th>
+      <th>How</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Frigate only records; Vigie captures from the camera itself</td>
+      <td>Keep <code class="language-plaintext highlighter-rouge">image:</code> on the camera’s integration, set <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code>, leave <code class="language-plaintext highlighter-rouge">separate_queues</code> off</td>
+    </tr>
+    <tr>
+      <td>A doorbell that uploads its own clips and is also recorded</td>
+      <td><code class="language-plaintext highlighter-rouge">recordings:</code> and <code class="language-plaintext highlighter-rouge">frigate:</code> on the same camera</td>
+    </tr>
+    <tr>
+      <td>Only some cameras in Frigate</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate:</code> only on those zones: the others work as usual</td>
+    </tr>
+    <tr>
+      <td>No copy of incident footage</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {copy: false}</code>. Frigate’s retention then decides how long the video lasts</td>
+    </tr>
+    <tr>
+      <td>A longer or shorter copy</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {before: 120, max: 3600}</code> (seconds)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Disk:</strong> Frigate’s footage takes what its retention says. Vigie’s copies take about 1.3 MB a minute per camera for a sub-stream (<a href="/ha/vigie/configuration/#disk-use">Disk use</a>).</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>What you see</th>
+      <th>Do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Overview: “Frigate’s integration isn’t loaded”</td>
+      <td>Check that the integration is added in <strong>Settings › Devices &amp; services</strong> and that Frigate is running</td>
+    </tr>
+    <tr>
+      <td>Overview: “the image entity isn’t Frigate’s”</td>
+      <td>Name the camera: <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code></td>
+    </tr>
+    <tr>
+      <td>Overview: “there are several Frigates”</td>
+      <td>Point <code class="language-plaintext highlighter-rouge">image</code> at a camera entity of the Frigate that records this camera</td>
+    </tr>
+    <tr>
+      <td>No footage while disarmed</td>
+      <td>Expected with house privacy: <a href="#recording-and-privacy">Recording and privacy</a></td>
+    </tr>
+    <tr>
+      <td>Holes in the footage (amber marks)</td>
+      <td>Check <code class="language-plaintext highlighter-rouge">record.continuous</code>, then Frigate’s logs: too many or too heavy streams for the machine drop segments</td>
+    </tr>
+    <tr>
+      <td>A camera’s still images look old</td>
+      <td>Compare the clock the camera writes on its picture with the time shown. Set <code class="language-plaintext highlighter-rouge">image</code> back to the camera’s integration if Frigate lags</td>
+    </tr>
+    <tr>
+      <td>No detections on the timeline</td>
+      <td>Detection must be on in Frigate and <code class="language-plaintext highlighter-rouge">frigate.events</code> set in Vigie</td>
+    </tr>
+    <tr>
+      <td>No live video</td>
+      <td>The panel shows why when you hover “no live video”. Frigate’s restream (port 8554) must be reachable from Home Assistant</td>
+    </tr>
+  </tbody>
+</table>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/setup/"><small>Previous</small>External services</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/panel/"><small>Next</small>The panel and the cards</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/frigate.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
+
+
+  </body>
+
+</html>

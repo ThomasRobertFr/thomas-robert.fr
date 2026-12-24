@@ -3,7 +3,7 @@ title: "Moving from Alarmo to Vigie"
 nav-title: "Migrating from Alarmo"
 permalink: "/ha/vigie/migrating-from-alarmo/"
 integration: "vigie"
-source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/migrating-from-alarmo.md"
+source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/migrating-from-alarmo.md"
 ---
 
 Vigie is a complete alarm panel (`alarm_control_panel.vigie`): it does not sit on top of Alarmo, and the two should not run together. This guide moves an Alarmo setup over. Plan for one restart, and keep Alarmo installed until Vigie has been armed and disarmed once.

@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -113,17 +113,17 @@
         
           
           
-          
-        
-          
-        
-          
-          
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
             
           
+          
+        
+          
+          
+          
+        
           
         
           
@@ -134,10 +134,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +155,13 @@
           
         
           
+          
+          
         
           
           
+          
+        
           
         
           
@@ -194,9 +194,9 @@
           
         
           
+          
+          
         
-          
-          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -275,19 +285,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -319,6 +319,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -348,11 +360,9 @@
         
           
         
-          
-          
-          
         
         
+          
         
           
         
@@ -366,14 +376,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
             
           
+          
+        
           
         
           
@@ -414,8 +424,6 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -449,6 +457,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -491,19 +509,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -535,6 +543,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -562,10 +582,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -640,6 +656,8 @@
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/automations/">Automations</a></li>
@@ -647,6 +665,8 @@
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
                 
                 <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
@@ -671,7 +691,7 @@
 <ul>
   <li><strong>A Home Assistant alarm setup ends up as a pile of automations</strong> that nobody wants to touch again. In Vigie the logic is built in and tested; you only describe your house in one YAML file.</li>
   <li><strong>Handling false alarms was a mess too:</strong> virtual sensors, more automations, extra integrations. Vigie handles them itself: each sensor is trusted, only recorded, or confirmed by a vision model.</li>
-  <li><strong>Frigate was too demanding for my cheap cameras.</strong> Vigie works from still images and the cameras’ own detection, so it runs on the cameras you already have. If you’re lucky to have Frigate you can build on top of it.</li>
+  <li><strong>Frigate was too demanding for my cheap cameras.</strong> Vigie works from still images and the cameras’ own detection, so it runs on the cameras you already have. If you’re lucky to have Frigate you can <a href="/ha/vigie/frigate/">build on top of it</a>.</li>
   <li><strong>I started accumulating integrations to make it work</strong>: Alarmo, Frigate, LLM Vision, Google Drive Uploader, WhatsApp.</li>
 </ul>
 
@@ -932,7 +952,7 @@
 <h2 id="quick-start">Quick start</h2>
 
 <ol>
-  <li><strong>Install Vigie.</strong> In HACS, add <code class="language-plaintext highlighter-rouge">https://github.com/ThomasRobertFr/homeassistant_vigie</code> as a custom repository (type <em>Integration</em>) and install it. Or copy <code class="language-plaintext highlighter-rouge">custom_components/vigie/</code> into <code class="language-plaintext highlighter-rouge">/config/custom_components/</code>.</li>
+  <li><strong>Install Vigie.</strong> Search for <strong>Vigie</strong> in HACS and install it. If HACS doesn’t list it yet, add <code class="language-plaintext highlighter-rouge">https://github.com/ThomasRobertFr/homeassistant_vigie</code> as a custom repository (type <em>Integration</em>) first. Or copy <code class="language-plaintext highlighter-rouge">custom_components/vigie_alarm/</code> into <code class="language-plaintext highlighter-rouge">/config/custom_components/</code>.</li>
   <li><strong>Add it:</strong> <strong>Settings › Devices &amp; services › Add integration › Vigie</strong>. Two panels appear in the sidebar, <strong>Vigie</strong> and <strong>Vigie tools</strong>, and a notification says Vigie has no configuration yet.</li>
   <li><strong>Fill in what Vigie needs</strong> in <strong>Vigie tools › Settings</strong>. Type <code class="language-plaintext highlighter-rouge">required</code> in the search box: only the settings that must be set are left.
     <ul>
@@ -952,7 +972,7 @@
     <p><img src="/ha/vigie/assets/overview.png" alt="Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night" /></p>
   </li>
   <li>
-    <p><strong>Add the cards to a dashboard:</strong> <code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-row-card</code> and <code class="language-plaintext highlighter-rouge">custom:vigie-sensors-card</code>. <a href="/ha/vigie/panel/#dashboard-cards">The cards</a></p>
+    <p><strong>Add the cards to a dashboard:</strong> <code class="language-plaintext highlighter-rouge">custom:vigie-alarm-keypad-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-alarm-row-card</code> and <code class="language-plaintext highlighter-rouge">custom:vigie-alarm-sensors-card</code>. <a href="/ha/vigie/panel/#dashboard-cards">The cards</a></p>
 
     <p><img src="/ha/vigie/assets/cards.png" width="560" alt="The dashboard cards: the keypad, armed away, with a kitchen window bypassed; the alarm in one row; a row of icons for the doors and windows of each zone, the kitchen window open, then the cameras, sirens and internet all working" /></p>
   </li>
@@ -981,6 +1001,7 @@
   <li><a href="/ha/vigie/configuration/">Configuration</a>: zones, cameras, presence sensors, sirens, notifications, disk use.</li>
   <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a>: the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.</li>
   <li><a href="/ha/vigie/setup/">External services</a>: the vision model, Google Drive, WhatsApp, Google Assistant.</li>
+  <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a>, if you have it or want it: footage in the panel, incident video, detections.</li>
 </ol>
 
 <p><strong>Using it:</strong></p>
@@ -1022,12 +1043,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>

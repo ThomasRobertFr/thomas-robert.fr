@@ -83,7 +83,7 @@
   for (const m of list) pick.add(new Option(m.label, m.name));
   const chosen = list.find((m) => m.name === (q.get("moment") || "")) || list[0];
   pick.value = chosen.name;
-  const url = (view, m) => "?" + new URLSearchParams([...(view ? [["view", view]] : []), ...(m ? [["moment", m]] : []), ...(q.has("embed") ? [["embed", "1"]] : [])]);
+  const url = (view, m) => "?" + new URLSearchParams([...(view ? [["view", view]] : []), ...(m ? [["moment", m]] : []), ...(q.has("embed") ? [["embed", "1"]] : []), ...(q.has("cameras") ? [["cameras", q.get("cameras")]] : [])]);
   document.getElementById("nav-panel").href = url("", pick.value);
   document.getElementById("nav-tools").href = url("tools", pick.value);
   pick.onchange = () => { location.href = url(tools ? "tools" : "", pick.value); };
@@ -93,14 +93,14 @@
   window.DEMO_OFFSET = at * 1000 - Date.now();
   const load = (src) => new Promise((ok, ko) => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: ko })));
   await load("clock.js?v=4afb4af9d3");
-  await load("fake_ha.js?v=9c719c7c00");
+  await load("fake_ha.js?v=ee5b08a86b");
   // "Demo · Dec 12, 21:37", following the demo clock
   const note = document.getElementById("demo-note"), at2 = (n) => String(n).padStart(2, "0");
   const tick = () => {
     const d = new Date();
     note.textContent = `Demo · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${at2(d.getHours())}:${at2(d.getMinutes())}`;
     const own = frame.contentDocument?.getElementById("demo-pick");
-    if (own) own.dataset.tip = `${note.textContent}<br>Nothing here reaches a real house`;
+    if (own) own.dataset.tip = `${note.textContent}\nNothing here reaches a real house`;
   };
   // embedded: the moment picker as a pill of the panel's own header, before its help (a phone hides only the word)
   if (q.has("embed")) frame.addEventListener("load", () => {

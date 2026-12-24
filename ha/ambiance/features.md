@@ -46,8 +46,8 @@ Actions take the room as their **target**: its device, its room light, or an are
 
 | Action | What it does |
 |---|---|
-| `ambiance.room_on` | Turns the room on in auto, from any mode, dimmer back to 0. Options: `transition`, `preset`. |
-| `ambiance.room_off` | Turns every lamp off. Option: `transition`. |
+| `ambiance.room_on` | Turns the room on in auto, from any mode, dimmer back to 0. Options: `transition`, `preset`, `skip` (see [wall relays](#wall-relays)). |
+| `ambiance.room_off` | Turns every lamp off. Options: `transition`, `skip`. |
 | `ambiance.room_toggle` | Off if any lamp is on, else `room_on`. Meant for wall switches. |
 | `ambiance.set_preset` | Applies a preset (`preset`). |
 | `ambiance.set_auto` | Back to auto, if the room is on. |
@@ -57,7 +57,25 @@ Actions take the room as their **target**: its device, its room light, or an are
 | `ambiance.wake` | A wake-up ramp from off; see [wake-up](/ha/ambiance/room-file/#wake-up). Options: `duration`, `start`, `order`, `ease`. |
 | `ambiance.capture` | Returns the lamps' current states as lamp targets, ready to paste into the room file. |
 | `ambiance.preview` / `preview_end` | Shows given lamp targets on the lamps without changing the mode, then puts the room back. The editor's **Show in room** uses it. |
-| `ambiance.reload` | Re-reads the room files: every room, or the targeted ones. |
+| `ambiance.reload` | Re-reads the room files: every room, or the targeted ones. Admin users only. |
+
+### Wall relays
+
+A wall switch's relay can be a lamp of the room (it feeds some lamps, and Ambiance turns it on and off with the rest) and drive the room through an automation. That automation needs two precautions, or it can loop, with the room turning on and off endlessly:
+
+- **`skip` the relay**, so that a press never sends a command back to the relay. On a slow network such a command can land after the next press, undo it, and look like a new press.
+- **Ignore the changes Ambiance caused**: every command Ambiance sends has a context with a `parent_id`; a press at the switch has none. Home Assistant gives any change in the 5 seconds after a command that command's context, so a press in those 5 seconds is ignored too.
+
+```yaml
+triggers:
+  - {trigger: state, entity_id: light.wall_relay, from: "off", to: "on", id: "on"}
+  - {trigger: state, entity_id: light.wall_relay, from: "on", to: "off", id: "off"}
+conditions:
+  - "{{ trigger.to_state.context.parent_id is none }}"
+actions:
+  - action: "ambiance.room_{{ trigger.id }}"
+    data: {room: kitchen, skip: light.wall_relay}
+```
 
 ## Test mode
 

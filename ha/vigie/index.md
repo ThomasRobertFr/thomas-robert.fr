@@ -19,7 +19,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/README.
 
 - **A Home Assistant alarm setup ends up as a pile of automations** that nobody wants to touch again. In Vigie the logic is built in and tested; you only describe your house in one YAML file.
 - **Handling false alarms was a mess too:** virtual sensors, more automations, extra integrations. Vigie handles them itself: each sensor is trusted, only recorded, or confirmed by a vision model.
-- **Frigate was too demanding for my cheap cameras.** Vigie works from still images and the cameras' own detection, so it runs on the cameras you already have. If you're lucky to have Frigate you can build on top of it.
+- **Frigate was too demanding for my cheap cameras.** Vigie works from still images and the cameras' own detection, so it runs on the cameras you already have. If you're lucky to have Frigate you can [build on top of it](/ha/vigie/frigate/).
 - **I started accumulating integrations to make it work**: Alarmo, Frigate, LLM Vision, Google Drive Uploader, WhatsApp.
 
 The result is one integration centralizing everything.
@@ -247,7 +247,7 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
 
 ## Quick start
 
-1. **Install Vigie.** In HACS, add `https://github.com/ThomasRobertFr/homeassistant_vigie` as a custom repository (type *Integration*) and install it. Or copy `custom_components/vigie/` into `/config/custom_components/`.
+1. **Install Vigie.** Search for **Vigie** in HACS and install it. If HACS doesn't list it yet, add `https://github.com/ThomasRobertFr/homeassistant_vigie` as a custom repository (type *Integration*) first. Or copy `custom_components/vigie_alarm/` into `/config/custom_components/`.
 2. **Add it:** **Settings › Devices & services › Add integration › Vigie**. Two panels appear in the sidebar, **Vigie** and **Vigie tools**, and a notification says Vigie has no configuration yet.
 3. **Fill in what Vigie needs** in **Vigie tools › Settings**. Type `required` in the search box: only the settings that must be set are left.
    - **Codes** (`alarm.codes`): a name and a code for each resident. Write `!secret alarm_code` to keep the code in `secrets.yaml`.
@@ -261,7 +261,7 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
 5. **Check it** in **Vigie tools › Overview**: each zone with its parts, what each one does when you're away or asleep, and what is missing or unavailable. Then **Vigie tools › Tests** to hear the speakers and get a test notification.
 
    ![Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night](/ha/vigie/assets/overview.png)
-6. **Add the cards to a dashboard:** `custom:vigie-keypad-card`, `custom:vigie-row-card` and `custom:vigie-sensors-card`. [The cards](/ha/vigie/panel/#dashboard-cards)
+6. **Add the cards to a dashboard:** `custom:vigie-alarm-keypad-card`, `custom:vigie-alarm-row-card` and `custom:vigie-alarm-sensors-card`. [The cards](/ha/vigie/panel/#dashboard-cards)
 
    <img src="/ha/vigie/assets/cards.png" width="560" alt="The dashboard cards: the keypad, armed away, with a kitchen window bypassed; the alarm in one row; a row of icons for the doors and windows of each zone, the kitchen window open, then the cameras, sirens and internet all working">
 
@@ -285,6 +285,7 @@ The full documentation is on [www.thomas-robert.fr/ha/vigie](https://www.thomas-
 1. [Configuration](/ha/vigie/configuration/): zones, cameras, presence sensors, sirens, notifications, disk use.
 2. [Modes, visits and rehearsals](/ha/vigie/modes/): the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.
 3. [External services](/ha/vigie/setup/): the vision model, Google Drive, WhatsApp, Google Assistant.
+4. [Vigie with Frigate](/ha/vigie/frigate/), if you have it or want it: footage in the panel, incident video, detections.
 
 **Using it:**
 - [The panel and the cards](/ha/vigie/panel/): what each page shows, the dashboard cards, entities and services.

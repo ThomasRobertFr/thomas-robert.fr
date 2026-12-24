@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
+  try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
+  <meta name="color-scheme" content="light dark">
+  <title>Upgrading Vigie | Thomas Robert</title>
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Upgrading Vigie" />
+<meta name="author" content="Thomas Robert" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<meta name="twitter:description" property="og:description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
+<link rel="canonical" href="https://www.thomas-robert.fr/ha/vigie/upgrading/" />
+<meta property="og:url" content="https://www.thomas-robert.fr/ha/vigie/upgrading/" />
+<meta property="og:site_name" content="Thomas Robert" />
+<meta property="og:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
+<meta name="twitter:title" content="Upgrading Vigie" />
+<meta name="twitter:site" content="@ThomasR_Fr" />
+<meta name="twitter:creator" content="@ThomasR_Fr" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Upgrading Vigie","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/upgrading/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+
+  
+  
+
+  
+  
+
+  
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
+
+  <link rel="icon" href="/data/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/data/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/data/images/apple-touch-icon.png">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZT5Q4JLB04"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZT5Q4JLB04');
+  </script>
+  
+</head>
+
+
+  <body>
+
+    <nav id="header" class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <div class="lang-selector lang-selector-header">
+        
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+      </div>
+      <button type="button" class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/en/" data-href-fr="/" data-href-en="/en/">
+        <span class="navbar-brand-title" aria-label="Thomas Robert"><span aria-hidden="true">T<span class="brand-more">homas </span>R<span class="brand-more">obert</span></span></span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="nav navbar-nav navbar-right">
+        
+
+        
+        
+        
+        
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
+            
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/fr/fiches/">Fiches</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="fr" hidden><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+        
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/">Home</a></li>
+            
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
+            
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+            <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
+            
+            <li  data-nav-lang="en"><a href="/ha/">Home Assistant</a></li>
+            
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+        
+        
+
+        
+
+        <li class="lang-selector lang-selector-nav">
+          
+
+
+<a href="#" data-set-lang="fr" title="Français">
+
+  <svg class="flag" viewBox="0 0 30 30" role="img" aria-label="Français"><title>Français</title><rect width="10" height="30" fill="#002395"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ed2939"/></svg>
+</a>
+
+
+<a href="#" data-set-lang="en" title="English" class="current-lang">
+
+  <svg class="flag" viewBox="15 0 30 30" role="img" aria-label="English"><title>English</title><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0V30M0,15H60" stroke="#fff" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#c8102e" stroke-width="6"/></svg>
+</a>
+<span class="theme-switch">
+  <button type="button" class="theme-current" aria-haspopup="true" aria-expanded="false" title="Theme" aria-label="Theme">
+    <span class="ti ti-auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>
+    <span class="ti ti-light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>
+    <span class="ti ti-dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>
+  </button>
+  <ul class="theme-menu" hidden>
+    <li><button type="button" data-theme-choice="auto"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg></span>System</button></li>
+    <li><button type="button" data-theme-choice="light"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></g></svg></span>Light</button></li>
+    <li><button type="button" data-theme-choice="dark"><span class="ti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor"/></svg></span>Dark</button></li>
+  </ul>
+</span>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main id="main" class="layout-ha-doc">
+        
+
+
+
+
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+<div class="ha-doc">
+    <div class="ha-doc-bar">
+        <div class="ha-doc-bar-inner">
+            <a class="ha-doc-crumb" href="/ha/">Home Assistant</a>
+            <span class="ha-doc-crumb-sep">/</span>
+            <a class="ha-doc-crumb ha-doc-crumb-name" href="/ha/vigie/">Vigie</a>
+            <button class="ha-doc-menu-toggle" type="button" aria-expanded="false" aria-controls="ha-doc-sidebar"><i class="fa fa-bars"></i> Pages</button>
+            <a class="btn btn-info btn-sm ha-doc-demo" href="/ha/demo/#vigie"><i class="fa fa-play-circle"></i> Live demo</a>
+            <a class="ha-doc-github" href="https://github.com/ThomasRobertFr/homeassistant_vigie" title="Vigie on GitHub"><i class="fa fa-github"></i><span> GitHub</span></a>
+        </div>
+    </div>
+
+    <div class="ha-doc-grid">
+        <nav class="ha-doc-sidebar" id="ha-doc-sidebar" aria-label="Vigie documentation">
+            <div id="ha-doc-search" class="ha-doc-search"></div>
+            <ul class="ha-doc-pages">
+                
+                <li><a href="/ha/vigie/">Overview</a></li>
+                
+                <li><a href="/ha/vigie/configuration/">Configuration</a></li>
+                
+                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                
+                <li><a href="/ha/vigie/setup/">External services</a></li>
+                
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
+                <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
+                
+                <li><a href="/ha/vigie/automations/">Automations</a></li>
+                
+                <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
+                
+                <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li class="active"><a href="/ha/vigie/upgrading/">Upgrading</a></li>
+                
+                <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
+                
+                <li><a href="/ha/vigie/development/">Development</a></li>
+                
+            </ul>
+        </nav>
+
+        <article class="ha-doc-content" data-pagefind-body>
+            <h1 class="ha-doc-title">Upgrading Vigie</h1>
+            <p>What to do after an update, and what changes in your configuration.</p>
+
+<ul>
+  <li><a href="#in-short">In short</a></li>
+  <li><a href="#from-1x-to-20">From 1.x to 2.0</a></li>
+  <li><a href="#after-200">After 2.0.0</a>
+    <ul>
+      <li><a href="#old-forms-still-accepted">Old forms, still accepted</a></li>
+      <li><a href="#stricter-checks">Stricter checks</a></li>
+      <li><a href="#different-defaults">Different defaults</a></li>
+      <li><a href="#different-behaviour">Different behaviour</a></li>
+    </ul>
+  </li>
+  <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
+</ul>
+
+<h2 id="in-short">In short</h2>
+
+<p><strong>From 2.0.0 on, the alarm that ran before an update runs after it.</strong> (From 1.x, you add Vigie once more: <a href="#from-1x-to-20">see below</a>.) Vigie converts the old forms of your settings, and starts with what an older version accepted.</p>
+
+<p>When something is to be changed, Vigie says it in three places: a notification, the top of <strong>Vigie tools › Settings</strong>, and Home Assistant’s log. Each line names the setting and what to write instead. It never shows a value.</p>
+
+<ul>
+  <li><strong>An old form</strong> (<em>replaced by…</em>): press <strong>Save the new forms</strong>, or save any other change. Vigie writes the new form.</li>
+  <li><strong>A value to fix</strong> (a code without quotes, an empty section…): the alarm runs, but Vigie refuses every save until it is fixed. The refusal says how. When there are several, fix them all, then save once, in the form or in the YAML.</li>
+  <li><strong>Something in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:</strong> fix it there, then restart.</li>
+</ul>
+
+<h2 id="from-1x-to-20">From 1.x to 2.0</h2>
+
+<p>2.0.0 changes the integration’s domain from <code class="language-plaintext highlighter-rouge">vigie</code> to <code class="language-plaintext highlighter-rouge">vigie_alarm</code>, as another integration already uses <code class="language-plaintext highlighter-rouge">vigie</code>. Home Assistant sees a new integration, so you add it once more. <strong>The alarm is off between steps 1 and 4.</strong></p>
+
+<ol>
+  <li>In <strong>Settings › Devices &amp; services</strong>, delete the <strong>Vigie</strong> entry. Your configuration and your journal stay on the disk. If you skip this step, the new entities are named <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_2</code>, and so on.</li>
+  <li>Update Vigie in HACS. It goes in <code class="language-plaintext highlighter-rouge">custom_components/vigie_alarm/</code>. Remove <code class="language-plaintext highlighter-rouge">custom_components/vigie/</code> if it is still there.</li>
+  <li>Restart Home Assistant.</li>
+  <li>In <strong>Settings › Devices &amp; services</strong>, choose <strong>Add integration › Vigie</strong>. Vigie finds its configuration and its journal under their old names (<code class="language-plaintext highlighter-rouge">.storage/vigie.config</code>, <code class="language-plaintext highlighter-rouge">.storage/vigie.journal</code>) and takes them over. The alarm starts.</li>
+  <li>Change the names in your automations, scripts and dashboards:</li>
+</ol>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>1.x</th>
+      <th>2.0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Actions</td>
+      <td><code class="language-plaintext highlighter-rouge">vigie.*</code></td>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.*</code></td>
+    </tr>
+    <tr>
+      <td>Bus event</td>
+      <td><code class="language-plaintext highlighter-rouge">vigie_event</code></td>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm_event</code></td>
+    </tr>
+    <tr>
+      <td>Cards</td>
+      <td><code class="language-plaintext highlighter-rouge">custom:vigie-keypad-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-row-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-sensors-card</code></td>
+      <td><code class="language-plaintext highlighter-rouge">custom:vigie-alarm-keypad-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-alarm-row-card</code>, <code class="language-plaintext highlighter-rouge">custom:vigie-alarm-sensors-card</code></td>
+    </tr>
+    <tr>
+      <td>The panel’s address</td>
+      <td><code class="language-plaintext highlighter-rouge">/vigie</code></td>
+      <td><code class="language-plaintext highlighter-rouge">/vigie_alarm</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The entities keep their names (<code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, <code class="language-plaintext highlighter-rouge">event.vigie</code>…).</p>
+
+<h2 id="after-200">After 2.0.0</h2>
+
+<h3 id="old-forms-still-accepted">Old forms, still accepted</h3>
+
+<p>Vigie converts them each time it starts, and a save writes the new form. When a setting is there under both its old and its new key, the new one wins; the old one only fills in what the new one leaves out.</p>
+
+<p><strong>The countdown’s warnings</strong> (1.0.0’s form): <code class="language-plaintext highlighter-rouge">entry.warnings</code>, <code class="language-plaintext highlighter-rouge">messages.last60</code> and <code class="language-plaintext highlighter-rouge">messages.last30</code> are now in <code class="language-plaintext highlighter-rouge">messages.entry_warning</code>.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before</span>
+<span class="na">entry</span><span class="pi">:</span>
+  <span class="na">zone</span><span class="pi">:</span> <span class="s">living_room</span>
+  <span class="na">warnings</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span> <span class="nv">message</span><span class="pi">:</span> <span class="s2">"</span><span class="s">One</span><span class="nv"> </span><span class="s">minute</span><span class="nv"> </span><span class="s">before</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">siren."</span><span class="pi">}</span>
+<span class="c1"># after</span>
+<span class="na">entry</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">zone</span><span class="pi">:</span> <span class="nv">living_room</span><span class="pi">}</span>
+<span class="na">messages</span><span class="pi">:</span>
+  <span class="na">entry_warning</span><span class="pi">:</span>
+    <span class="na">before</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">before</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span> <span class="nv">text</span><span class="pi">:</span> <span class="s2">"</span><span class="s">One</span><span class="nv"> </span><span class="s">minute</span><span class="nv"> </span><span class="s">before</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">siren."</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">warnings: []</code> (none) becomes <code class="language-plaintext highlighter-rouge">entry_warning: {enabled: false}</code>.</p>
+
+<p><strong>A camera’s privacy:</strong> <code class="language-plaintext highlighter-rouge">drive</code> is now <code class="language-plaintext highlighter-rouge">auto</code>, and <code class="language-plaintext highlighter-rouge">normal_when</code> is now <code class="language-plaintext highlighter-rouge">watch_during</code>, the list of the situations when the camera watches (<a href="/ha/vigie/configuration/#camera-privacy">Camera privacy</a>).</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">normal_when</span><span class="pi">:</span> <span class="nv">away</span><span class="pi">}</span>
+<span class="c1"># after</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">,</span> <span class="nv">triggered</span><span class="pi">]}</span>
+</code></pre></div></div>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before: something else moves the shutter</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">drive</span><span class="pi">:</span> <span class="nv">false</span><span class="pi">}</span>
+<span class="c1"># after</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">auto</span><span class="pi">:</span> <span class="nv">false</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before: never private</span>
+<span class="na">privacy</span><span class="pi">:</span>
+<span class="c1"># after</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">disarmed</span><span class="pi">,</span> <span class="nv">night</span><span class="pi">,</span> <span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">,</span> <span class="nv">triggered</span><span class="pi">]}</span>
+</code></pre></div></div>
+
+<p><strong>Vigie’s own alarm sounds, named by their address:</strong> <code class="language-plaintext highlighter-rouge">/vigie_static/sounds/…</code> is now <code class="language-plaintext highlighter-rouge">/vigie_alarm_static/sounds/…</code> (<code class="language-plaintext highlighter-rouge">sounds.alarm.speaker</code>).</p>
+
+<p><strong>Settings that do nothing any more:</strong> <code class="language-plaintext highlighter-rouge">person_check.stuck_reset_after</code>, and a sensor’s <code class="language-plaintext highlighter-rouge">stuck_reload</code>. Vigie ignores them and a save removes them.</p>
+
+<h3 id="stricter-checks">Stricter checks</h3>
+
+<p>A save refuses these; an older version accepted them. A configuration that has one still starts, as follows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Refused in a save</th>
+      <th>What Vigie does with it at a start</th>
+      <th>Write</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">alarm.codes[].code</code></td>
+      <td>A code without quotes, in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> too</td>
+      <td>Uses the number YAML reads. <strong>If the code starts with 0, it is another number: the code you type is refused</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">alarm_code: "012345"</code></td>
+    </tr>
+    <tr>
+      <td>Any on/off setting</td>
+      <td>A text or a number (<code class="language-plaintext highlighter-rouge">"false"</code>, <code class="language-plaintext highlighter-rouge">0</code>)</td>
+      <td>Any text counts as true, even <code class="language-plaintext highlighter-rouge">"false"</code>; <code class="language-plaintext highlighter-rouge">0</code> as false</td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> or <code class="language-plaintext highlighter-rouge">false</code>, without quotes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code></td>
+      <td>An empty section (<code class="language-plaintext highlighter-rouge">{}</code>)</td>
+      <td>Off</td>
+      <td>Its settings, or no section</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gemini</code>, <code class="language-plaintext highlighter-rouge">openai</code></td>
+      <td>An empty section, <code class="language-plaintext highlighter-rouge">gemini</code> without <code class="language-plaintext highlighter-rouge">api_key</code>, or an empty one beside the other</td>
+      <td>Off; the other one is used</td>
+      <td>Its settings, or no section</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lights.exclude</code>, <code class="language-plaintext highlighter-rouge">lights.ignore_automations</code></td>
+      <td>What is not an entity (nor <code class="language-plaintext highlighter-rouge">*suffix</code>, for <code class="language-plaintext highlighter-rouge">exclude</code>); <code class="language-plaintext highlighter-rouge">*</code> alone</td>
+      <td><code class="language-plaintext highlighter-rouge">*</code> leaves out every light; the rest has no effect</td>
+      <td><code class="language-plaintext highlighter-rouge">[light.porch, "*_floodlight"]</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">zones.&lt;key&gt;</code></td>
+      <td>A key with an accent, or digits only</td>
+      <td>Uses it; some of its entities may be missing</td>
+      <td><code class="language-plaintext highlighter-rouge">entree: {name: Entrée}</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">zones.&lt;key&gt;.sirens</code></td>
+      <td>A zone named like another zone’s second siren (<code class="language-plaintext highlighter-rouge">hall_2</code> beside a <code class="language-plaintext highlighter-rouge">hall</code> with two sirens)</td>
+      <td>Gives one of the two sirens another name; both sound (2.0.0 lost one)</td>
+      <td>Another key for the zone</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night.sirens_for</code></td>
+      <td>Longer than the siren’s own sound, in a house without cameras</td>
+      <td>The siren stops by itself, sooner</td>
+      <td>At most <code class="language-plaintext highlighter-rouge">sounds.alarm.….duration</code> or <code class="language-plaintext highlighter-rouge">length</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">messages</code></td>
+      <td>A placeholder with a format or a part of it (<code class="language-plaintext highlighter-rouge">{seconds_left:03d}</code>, <code class="language-plaintext highlighter-rouge">{who[0]}</code>)</td>
+      <td>Says it; Vigie’s own words if that fails</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">messages</code> (1.0.0)</td>
+      <td>A number; <code class="language-plaintext highlighter-rouge">{label}</code> where the message has none</td>
+      <td>Says the number; Vigie’s own words</td>
+      <td>A text in quotes, without <code class="language-plaintext highlighter-rouge">{label}</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">notifications</code></td>
+      <td>A placeholder with a part of it (<code class="language-plaintext highlighter-rouge">{zone[0]}</code>)</td>
+      <td>Sends it; Vigie’s own words if that fails</td>
+      <td><code class="language-plaintext highlighter-rouge">{zone}</code> (a format is fine: <code class="language-plaintext highlighter-rouge">{likelihood:.0%}</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A zone’s key can’t be changed in the form: in <strong>Settings › YAML</strong>, write the zone under its new key, and change it in <code class="language-plaintext highlighter-rouge">entry.zone</code>, <code class="language-plaintext highlighter-rouge">night.zone</code>, <code class="language-plaintext highlighter-rouge">garden.zone</code> and the messages’ <code class="language-plaintext highlighter-rouge">speakers</code>.</p>
+
+<p><strong>Google Home’s PIN</strong> (<code class="language-plaintext highlighter-rouge">google_assistant.pin_secret</code>) is in quotes too in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. Without them it works as YAML reads it: another PIN when it starts with 0.</p>
+
+<p>A save also refuses a new code or API key written as a value: write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>. One already there can stay (<a href="/ha/vigie/configuration/#editing-the-configuration">Secrets</a>).</p>
+
+<h3 id="different-defaults">Different defaults</h3>
+
+<ul>
+  <li><strong>House privacy is on by default,</strong> and covers every camera, with or without a shutter: private while the alarm is off, and at night too in a <code class="language-plaintext highlighter-rouge">night: "off"</code> zone (Vigie takes and shows no image of it). After an update, the house privacy switch stays as it was. For a camera that must always watch, set its <code class="language-plaintext highlighter-rouge">watch_during</code> to every situation, as above.</li>
+  <li><strong>An on/off setting left empty</strong> (<code class="language-plaintext highlighter-rouge">capture:</code>) takes its default; it meant <code class="language-plaintext highlighter-rouge">false</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">normal_when: away</code> at night:</strong> the camera stays private when armed at night, until the alarm goes off. 2.0.0 opened its shutter and only left out the move to its normal preset. To have it watch at night, add <code class="language-plaintext highlighter-rouge">night</code> to its <code class="language-plaintext highlighter-rouge">watch_during</code>.</li>
+</ul>
+
+<h3 id="different-behaviour">Different behaviour</h3>
+
+<ul>
+  <li><strong>With house privacy off, a camera you closed by hand stays closed until the next arming,</strong> as in 2.0.0. It also opens when you turn house privacy off, or when Home Assistant restarts while armed.</li>
+  <li><strong>A resident coming home no longer stops an alarm that is going off:</strong> someone may be inside. They get a notification with the alarm’s buttons, and Vigie disarms once the alarm is over. From armed, or during a countdown, coming home disarms as before.</li>
+  <li><strong>Someone confirmed indoors though no main door opened</strong> gets a countdown of 20 s, not the full <code class="language-plaintext highlighter-rouge">alarm.entry</code>. Set <code class="language-plaintext highlighter-rouge">alarm.entry_no_door</code> to the value of <code class="language-plaintext highlighter-rouge">alarm.entry</code> to keep the full delay.</li>
+  <li><strong>Vigie pings every camera whose integration gives its address,</strong> and tells you when one stops answering while armed. 2.0.0 only watched the cameras with a <code class="language-plaintext highlighter-rouge">ping</code> entity. A watched camera lost during an alarm is a strong sign, which can start the sirens again. For a camera that sleeps (on battery) or never answers pings, write <code class="language-plaintext highlighter-rouge">ping: false</code>.</li>
+  <li><strong>During a countdown or an alarm, a camera’s person detection with <code class="language-plaintext highlighter-rouge">check: true</code> is checked by the vision model</strong> before it counts. It was trusted at once. It still is when the model or the camera’s image can’t be reached. With <code class="language-plaintext highlighter-rouge">check: trust</code> it needs no check, but it then also sets the alarm off by itself while armed away.</li>
+  <li><strong>A detection that stays on is no longer reset:</strong> <code class="language-plaintext highlighter-rouge">stuck_reload</code> does nothing any more. While its sensor stays on, a new person isn’t noticed. If your camera has this problem, reload its integration with an automation.</li>
+  <li><strong>The <code class="language-plaintext highlighter-rouge">vigie_alarm.privacy</code> action:</strong> <code class="language-plaintext highlighter-rouge">away</code> does nothing any more. Without <code class="language-plaintext highlighter-rouge">rooms</code> or <code class="language-plaintext highlighter-rouge">all</code>, <code class="language-plaintext highlighter-rouge">on: true</code> makes every camera Vigie drives private, with house privacy off too.</li>
+</ul>
+
+<h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
+
+<p>An old form, or a value now refused in a save, is accepted at a start for at least <strong>6 months</strong> after the release that replaces it. It is dropped only in a major version (3.0, 4.0…), and this page then says what to change before updating.</p>
+
+
+            <footer class="ha-doc-footer" data-pagefind-ignore>
+                <nav class="ha-doc-prevnext">
+                    
+                    <a class="prev" href="/ha/vigie/how-it-works/"><small>Previous</small>How it works</a>
+                    
+                    
+                    <a class="next" href="/ha/vigie/migrating-from-alarmo/"><small>Next</small>Migrating from Alarmo</a>
+                    
+                </nav>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/upgrading.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+            </footer>
+        </article>
+
+        <aside class="ha-doc-toc" aria-label="On this page">
+            <div class="ha-doc-toc-inner">
+                <p class="ha-doc-toc-title">On this page</p>
+                <ul></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script defer src="/pagefind/pagefind-ui.js"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+
+    </main>
+
+    <script defer src="/assets/js/trianglify.min.js"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
+
+
+  </body>
+
+</html>

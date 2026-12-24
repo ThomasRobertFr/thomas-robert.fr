@@ -3,7 +3,7 @@ title: "Modes, visits and rehearsals"
 nav-title: "Modes, visits and rehearsals"
 permalink: "/ha/vigie/modes/"
 integration: "vigie"
-source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/modes.md"
+source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/modes.md"
 ---
 
 Besides the alarm states, a few modes change what Vigie lets through: muting the sirens, a silent alarm, a visit, a rehearsal. Each is switched from **Vigie tools › Settings** (or **Tests** for the rehearsal), and survives a restart.
@@ -51,7 +51,7 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 - The WhatsApp alert groups are held.
 - Turned on during an alarm, the sirens stop at once.
 - **Silence the house**, a button of the alarm's notifications, turns it on until that alarm is over (never for the next one).
-- On, or for 1, 2 or 3 hours. Its entity: `binary_sensor.vigie_silent_alarm`. From an automation: `switch.vigie_silent_alarm` or `vigie.silent` ([Automations](/ha/vigie/automations/)).
+- On, or for 1, 2 or 3 hours. Its entity: `binary_sensor.vigie_silent_alarm`. From an automation: `switch.vigie_silent_alarm` or `vigie_alarm.silent` ([Automations](/ha/vigie/automations/)).
 
 ## Visits
 
@@ -64,7 +64,7 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 - the NFC visitor card ([below](#the-visitor-card));
 - "Hey Google, disarm the alarm" ([below](#google-assistant));
 - **Vigie tools › Settings › Visitor mode** (on, or 1, 2 or 3 hours).
-- an automation calling `vigie.visit` (`action: start`), a wall button say, named in the notification by its `source`;
+- an automation calling `vigie_alarm.visit` (`action: start`), a wall button say, named in the notification by its `source`;
 - **It's me / a visitor** on a person detected during a countdown (as long as someone moves).
 
 **Its own messages** are said in the entry zone even though a visit is silent: `visit_start`, `visit_ending` before its end (5 and 2 min, `messages.visit_ending.before`; also sent to your phone, 5 min before the end only, if you turn on `notifications.visit_ending` (`notifications.visit_ending.before`); each once, even when the visit is extended) and `visit_over` when the alarm is on again.
@@ -75,7 +75,7 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 
 **Ending:**
 - by itself, or from the panel: armed again at once, what is still open bypassed;
-- the visitor leaving ("arm" with their code, Google "arm the alarm", a visitor chat's "end", `vigie.visit` with `action: end`): through the exit delay;
+- the visitor leaving ("arm" with their code, Google "arm the alarm", a visitor chat's "end", `vigie_alarm.visit` with `action: end`): through the exit delay;
 - a resident's code, or coming home: disarmed;
 - **"Not expected → alarm"** on the visit's notification: the visit ends and the alarm goes off, as a real one.
 
@@ -125,13 +125,13 @@ The PIN lives only in `secrets.yaml` (`google_assistant.pin_secret`, default `go
 
 ## Rehearsal
 
-**Vigie tools › Tests › Rehearse a break-in** (3 min from the panel, 2 to 10 with the `vigie.drill` service), only while disarmed. A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups' messages (to your test chat).
+**Vigie tools › Tests › Rehearse a break-in** (3 min from the panel, 2 to 10 with the `vigie_alarm.drill` service), only while disarmed, and not when everyone just left (`arming.leave_after`: the house is about to arm). A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups' messages (to your test chat).
 
 - **Held back:** sirens, speech, chimes, lights, LEDs, and anything that would arm, disarm or trigger. Each is journalled ("🧪 drill, held back: …").
 - **The blinds open** so the cameras see something, and close again at the end.
 - **Every phone notification is marked 🧪**, with no buttons, and never replaces a real one.
 - **Its own folder:** `drill_<date>_<time>`, locally and on Drive.
-- **It ends** after its duration, with **Stop**, "stop" in the test chat, or at once on anything real: an arm or disarm request, a resident leaving or coming home, night mode.
+- **It ends** after its duration, with **Stop**, "stop" in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode.
 - **Cost:** the vision model at the alarm's rate, about $0.08 a minute for six cameras with Gemini. The **cheap** box uses the fast model instead.
 
 ## Presence simulation
@@ -160,4 +160,4 @@ vacation:
 - The silent alarm and visits don't stop it: a cleaner inside sees the house as on any evening.
 - A restart never runs a step twice. A step due while HA was down is not caught up.
 - A light it turns on is never taken for an intruder's.
-- Test: `vigie.vacation_run` with `scenario` runs one now, whatever the alarm state.
+- Test: `vigie_alarm.vacation_run` with `scenario` runs one now, whatever the alarm state.

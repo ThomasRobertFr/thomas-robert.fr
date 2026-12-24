@@ -3,7 +3,7 @@ title: "WhatsApp"
 nav-title: "WhatsApp"
 permalink: "/ha/vigie/whatsapp/"
 integration: "vigie"
-source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/whatsapp.md"
+source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/whatsapp.md"
 ---
 
 What Vigie posts, who can send it commands, and how to check it works. Setting it up (WAHA, keys, chats): [setup.md](/ha/vigie/setup/#whatsapp-alert-groups-and-visitor-chats).
@@ -54,6 +54,6 @@ A visit asked for from a chat keeps its end and its chat across restarts. A remi
 
 - **Health:** Vigie asks WAHA for its session status 60 s after startup, daily at 12:00, after a failed send, and from the panel. Only `WORKING` sends and receives; `SCAN_QR_CODE` means the account was unlinked (the phone's WhatsApp not opened for about two weeks). When it goes bad, you get a **phone** notification saying the alert groups wouldn't be told, every day at noon while it lasts, and another when it's back.
 - **Vigie tools › Metrics › WhatsApp:** status, messages sent and failed today, the last error, the last message sent and the last one received (proof that the webhook works).
-- **`vigie.whatsapp_test`** (`chat: test`, `alert` or `visitor`): a test message to every chat of that kind.
-- **`vigie.whatsapp_simulate`** (optional `session`, from the panel's journal): replays into the test chat what the alert groups would have got from that alarm, each message prefixed with its time ("🧪 [+0:30] …"). If nothing would have been sent, it says why (night mode, disarmed after 12 s…). Without a past alarm, a live run.
+- **`vigie_alarm.whatsapp_test`** (`chat: test`, `alert` or `visitor`): a test message to every chat of that kind.
+- **`vigie_alarm.whatsapp_simulate`** (optional `session`, from the panel's journal): replays into the test chat what the alert groups would have got from that alarm, each message prefixed with its time ("🧪 [+0:30] …"). If nothing would have been sent, it says why (night mode, disarmed after 12 s…). Without a past alarm, a live run.
 - A failed send is journalled, never retried, and never blocks anything else.

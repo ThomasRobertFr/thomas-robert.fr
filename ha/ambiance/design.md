@@ -36,7 +36,7 @@ Repository tools:
 - **One engine.** Everything that computes a lamp state (the room, the editor's preview, the card, the checker) goes through `engine.py`. It stays free of Home Assistant imports, so it's tested and run anywhere; so are `yamlio.py` and `rooms.py`.
 - **The file is the user's.** The editor merges its changes into the loaded YAML document instead of rewriting it, so comments, quoting and layout survive. A file that changed on disk since it was loaded isn't overwritten. Only rooms that changed are written, through a temporary file and a rename.
 - **A bad file never breaks a running room.** A reload that fails keeps the previous settings and raises a Repairs issue; the issue goes away with the next good reload.
-- **Ambiance knows its own commands.** Each command it sends carries its own context, so any other command on a lamp is a manual change.
+- **Ambiance knows its own commands.** Each command it sends carries its own context, so any other command on a lamp is a manual change. Those contexts all have a parent, so automations can recognise them too ([wall relays](/ha/ambiance/features/#wall-relays)).
 
 ## Editor saves
 
@@ -58,7 +58,7 @@ The integration tests (adding rooms, entities, actions, reload and Repairs, edit
 
 ```bash
 uv run -p 3.14 --no-project --with pytest-homeassistant-custom-component \
-  --with home-assistant-frontend --with ruamel.yaml --with pyyaml \
+  --with home-assistant-frontend --with ruamel.yaml --with pyyaml --with habluetooth==7.2.1 \
   pytest -p no:cacheprovider -p pytest_homeassistant_custom_component -o asyncio_mode=auto tests/ambiance -q
 ```
 

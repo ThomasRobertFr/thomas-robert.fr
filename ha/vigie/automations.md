@@ -3,7 +3,7 @@ title: "Automations: Vigie's events and entities"
 nav-title: "Automations"
 permalink: "/ha/vigie/automations/"
 integration: "vigie"
-source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/automations.md"
+source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/automations.md"
 ---
 
 Vigie tells your own automations what it does: an event for each thing that happens, and entities for its state. Use them to flash a light at the countdown, block your wall buttons during an alarm, or turn the sirens on once you trust Vigie. Their names and fields are stable: new ones may be added, none is renamed.
@@ -17,7 +17,7 @@ Vigie tells your own automations what it does: an event for each thing that happ
 
 Every event is fired twice, with the same data:
 
-- **`vigie_event` on Home Assistant's event bus**, for YAML automations (`trigger: event`, `event_type: vigie_event`, filtered with `event_data: {type: …}`);
+- **`vigie_alarm_event` on Home Assistant's event bus**, for YAML automations (`trigger: event`, `event_type: vigie_alarm_event`, filtered with `event_data: {type: …}`);
 - **the `event.vigie` entity**, which the automation editor offers ("Vigie event, event type: countdown"). Its state is the time of the last event; the data are its attributes.
 
 A rehearsal's events are fired too, with `rehearsal: true`. A restart replays none: it only fires `resumed` when it finds the countdown or the alarm going on.
@@ -79,7 +79,7 @@ Its `type`, its own fields (below), then the **context**, the same on every even
 | `type` | When | Its fields |
 |---|---|---|
 | `garden_level` | The garden watch changes level | `level`: 0 over, 1 warning, 2 alarm sound (the full alarm is a `triggered` event) |
-| `tamper` | A watched camera, siren or the internet is lost, or back | `what` (`camera`, `siren`, `internet`), `key` (the zone or siren), `lost` |
+| `tamper` | A watched camera, siren, contact or the internet is lost, or back | `what` (`camera`, `siren`, `contact`, `internet`), `key` (the zone, siren or contact entity), `lost` |
 | `visit_started` | A visit starts | `source`, `until` (epoch s, or null: no end), `stopped_alarm` (it stopped a countdown or an alarm) |
 | `visit_ended` | A visit ends | `reason`, `minutes`, `exit_delay` (the exit delay runs before the house is armed again) |
 | `rehearsal` | A rehearsal starts or ends (its own events come in between, with `rehearsal: true`) | `on`, `minutes`, `reason` (how it ended: `time over`, `stopped`, `aborted: …`) |
@@ -96,18 +96,19 @@ What your automations can read or switch. Entity ids are the same in every langu
 | `alarm_control_panel.vigie` | The alarm. Attributes: `arm_mode`, `open_sensors`, `bypassed_sensors`, `changed_by`, `trigger_reason` and `trigger_zone` (while it goes off), `visit`, `visit_until`, `visit_limit` |
 | `binary_sensor.vigie_lockdown` | **On while the house must not respond:** an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you're home) and during the silent alarm. Attribute `since` |
 | `binary_sensor.vigie_sirens` | The sirens should be on (also while muted) |
-| `binary_sensor.vigie_problem` | Something Vigie needs is failing now. Attribute `issues`: `camera_lost:<zone>`, `siren_lost:<key>`, `internet`, `whatsapp` |
+| `binary_sensor.vigie_problem` | Something Vigie needs is failing now. Attribute `issues`: `camera_lost:<zone>`, `siren_lost:<key>`, `contact_lost:<entity>`, `internet`, `whatsapp` |
 | `sensor.vigie_burglary_likelihood` | The last summary's likelihood (%), while its incident goes on. Attributes `text`, `image`, `at`, `incident` |
 | `sensor.vigie_level` | 0 quiet, 1 countdown, 2 garden watch, 3 alarm |
 | `binary_sensor.vigie_silent_alarm` | The silent alarm or a visit is on. Attributes `until`, `visitor` |
 | `switch.vigie_sounds` | The sirens really sound. **Admins and automations only** |
-| `switch.vigie_silent_alarm` | The silent alarm, without an end (`vigie.silent` sets one). **Admins and automations only**. Never ends or replaces a visit |
-| `switch.vigie_privacy` | House privacy (the cameras' shutters) |
+| `switch.vigie_silent_alarm` | The silent alarm, without an end (`vigie_alarm.silent` sets one). **Admins and automations only**. Never ends or replaces a visit |
+| `switch.vigie_privacy` | House privacy: the cameras private while disarmed (on by default) |
+| `switch.vigie_<zone>_privacy` | A camera without a shutter, kept private by Vigie: on while private |
 | `event.vigie` | The events above |
 
 **Never expose `switch.vigie_sounds` or `switch.vigie_silent_alarm` to a voice assistant:** anyone near a speaker could silence the alarm. They are config entities, so Assist and Google leave them out unless you add them.
 
-Arm and disarm with `alarm_control_panel.*` actions. Start or end a visit with `vigie.visit`, the silent alarm with `vigie.silent` ([services](/ha/vigie/panel/#services)).
+Arm and disarm with `alarm_control_panel.*` actions. Start or end a visit with `vigie_alarm.visit`, the silent alarm with `vigie_alarm.silent` ([services](/ha/vigie/panel/#services)).
 
 ## Visits and the silent alarm
 
@@ -136,7 +137,7 @@ conditions:
 ```yaml
 triggers:
   - trigger: event
-    event_type: vigie_event
+    event_type: vigie_alarm_event
     event_data: {type: countdown}
 actions:
   - action: light.turn_on
@@ -149,7 +150,7 @@ actions:
 ```yaml
 triggers:
   - trigger: event
-    event_type: vigie_event
+    event_type: vigie_alarm_event
     event_data: {type: check_result, result: nobody}
 actions:
   - action: notify.mobile_app_phone
@@ -162,7 +163,7 @@ actions:
 ```yaml
 triggers:
   - trigger: event
-    event_type: vigie_event
+    event_type: vigie_alarm_event
     event_data: {type: visit_started}
 actions:
   - action: tts.speak

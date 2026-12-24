@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -112,12 +112,6 @@
         
         
           
-        
-          
-          
-          
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -127,6 +121,16 @@
           
         
           
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -134,10 +138,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +159,9 @@
           
         
           
-          
-          
         
+          
+          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -277,19 +287,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -321,6 +321,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -350,11 +362,11 @@
         
           
         
-          
-          
-          
         
         
+          
+        
+          
         
           
           
@@ -363,10 +375,6 @@
             <li  data-nav-lang="en"><a href="/en/">Home</a></li>
             
           
-          
-        
-          
-        
           
         
           
@@ -389,14 +397,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
             
           
+          
+        
           
         
           
@@ -451,6 +459,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -495,19 +513,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -539,6 +547,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -566,10 +586,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -644,6 +660,8 @@
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/automations/">Automations</a></li>
@@ -651,6 +669,8 @@
                 <li class="active"><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
                 
                 <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
@@ -743,8 +763,8 @@
 <ul>
   <li><strong>Health:</strong> Vigie asks WAHA for its session status 60 s after startup, daily at 12:00, after a failed send, and from the panel. Only <code class="language-plaintext highlighter-rouge">WORKING</code> sends and receives; <code class="language-plaintext highlighter-rouge">SCAN_QR_CODE</code> means the account was unlinked (the phone’s WhatsApp not opened for about two weeks). When it goes bad, you get a <strong>phone</strong> notification saying the alert groups wouldn’t be told, every day at noon while it lasts, and another when it’s back.</li>
   <li><strong>Vigie tools › Metrics › WhatsApp:</strong> status, messages sent and failed today, the last error, the last message sent and the last one received (proof that the webhook works).</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">vigie.whatsapp_test</code></strong> (<code class="language-plaintext highlighter-rouge">chat: test</code>, <code class="language-plaintext highlighter-rouge">alert</code> or <code class="language-plaintext highlighter-rouge">visitor</code>): a test message to every chat of that kind.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">vigie.whatsapp_simulate</code></strong> (optional <code class="language-plaintext highlighter-rouge">session</code>, from the panel’s journal): replays into the test chat what the alert groups would have got from that alarm, each message prefixed with its time (“🧪 [+0:30] …”). If nothing would have been sent, it says why (night mode, disarmed after 12 s…). Without a past alarm, a live run.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">vigie_alarm.whatsapp_test</code></strong> (<code class="language-plaintext highlighter-rouge">chat: test</code>, <code class="language-plaintext highlighter-rouge">alert</code> or <code class="language-plaintext highlighter-rouge">visitor</code>): a test message to every chat of that kind.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">vigie_alarm.whatsapp_simulate</code></strong> (optional <code class="language-plaintext highlighter-rouge">session</code>, from the panel’s journal): replays into the test chat what the alert groups would have got from that alarm, each message prefixed with its time (“🧪 [+0:30] …”). If nothing would have been sent, it says why (night mode, disarmed after 12 s…). Without a past alarm, a live run.</li>
   <li>A failed send is journalled, never retried, and never blocks anything else.</li>
 </ul>
 
@@ -758,7 +778,7 @@
                     <a class="next" href="/ha/vigie/how-it-works/"><small>Next</small>How it works</a>
                     
                 </nav>
-                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/whatsapp.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/whatsapp.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
             </footer>
         </article>
 
@@ -772,12 +792,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>

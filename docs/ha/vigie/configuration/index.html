@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -113,17 +113,17 @@
         
           
           
-          
-        
-          
-        
-          
-          
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
             
           
+          
+        
+          
+          
+          
+        
           
         
           
@@ -134,10 +134,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +155,13 @@
           
         
           
+          
+          
         
           
           
+          
+        
           
         
           
@@ -194,9 +194,9 @@
           
         
           
+          
+          
         
-          
-          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -275,19 +285,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -319,6 +319,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -348,11 +360,9 @@
         
           
         
-          
-          
-          
         
         
+          
         
           
         
@@ -366,14 +376,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
             
           
+          
+        
           
         
           
@@ -414,8 +424,6 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -449,6 +457,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -491,19 +509,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -535,6 +543,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -562,10 +582,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -640,6 +656,8 @@
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/automations/">Automations</a></li>
@@ -647,6 +665,8 @@
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
                 
                 <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
@@ -663,7 +683,11 @@
   <li><a href="#editing-the-configuration">Editing the configuration</a></li>
   <li><a href="#a-minimal-configuration">A minimal configuration</a></li>
   <li><a href="#zones">Zones</a></li>
-  <li><a href="#cameras">Cameras</a></li>
+  <li><a href="#cameras">Cameras</a>
+    <ul>
+      <li><a href="#camera-privacy">Camera privacy</a></li>
+    </ul>
+  </li>
   <li><a href="#presence-sensors">Presence sensors</a></li>
   <li><a href="#sirens">Sirens</a></li>
   <li><a href="#notifications">Notifications</a></li>
@@ -672,7 +696,7 @@
   <li><a href="#other-settings">Other settings</a></li>
 </ul>
 
-<p>What each setting changes in Vigie’s behaviour: <a href="/ha/vigie/how-it-works/">How it works</a>.</p>
+<p>What each setting changes in Vigie’s behaviour: <a href="/ha/vigie/how-it-works/">How it works</a>. What to change after an update: <a href="/ha/vigie/upgrading/">Upgrading</a>.</p>
 
 <h2 id="editing-the-configuration">Editing the configuration</h2>
 
@@ -683,6 +707,12 @@
   <li><strong>YAML:</strong> the whole configuration as one text, each setting with its help as a comment. <strong>Check</strong> tests it, <strong>Save</strong> saves it.</li>
 </ul>
 
+<p>Short forms (<code class="language-plaintext highlighter-rouge">frigate: true</code>, <code class="language-plaintext highlighter-rouge">notify: [notify.mobile_app_phone]</code>, an empty <code class="language-plaintext highlighter-rouge">contacts:</code>) are accepted in the YAML. Vigie saves them written out, so the form and the YAML show each setting.</p>
+
+<p>A YAML exported from an older Vigie can be pasted as it is, and an older saved version restored: Vigie converts its old keys (<code class="language-plaintext highlighter-rouge">entry.warnings</code>, a camera’s <code class="language-plaintext highlighter-rouge">privacy: {normal_when, drive}</code>…) and saves the current ones. When a setting is there under both its old and its new key, the new one wins; the old one only fills in what the new one leaves out.</p>
+
+<p>A section marked <em>off</em> in the form (<code class="language-plaintext highlighter-rouge">garden</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code>, <code class="language-plaintext highlighter-rouge">gemini</code>…) shows its fields once turned on, and is saved with them: Vigie refuses one that is there without the settings it needs.</p>
+
 <p>When you save:</p>
 
 <ul>
@@ -691,9 +721,22 @@
   <li><strong>History</strong> keeps the last 20 versions, to go back to one.</li>
 </ul>
 
-<p><strong>Secrets:</strong> write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code> as a value (a code, an API key). The value stays in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>; Vigie only stores and shows the reference.</p>
+<p><strong>Secrets:</strong> the alarm codes, the API keys and WhatsApp’s <code class="language-plaintext highlighter-rouge">webhook_id</code> and <code class="language-plaintext highlighter-rouge">hmac_key</code> go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. In Vigie, write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>: it stores and shows the reference only. Vigie refuses to save the value itself, because its configuration may be copied, backed up or put in git. <code class="language-plaintext highlighter-rouge">secrets.yaml</code> is read at each save: a key you just added works at once.</p>
 
-<p><strong>If Vigie refuses its configuration at startup</strong> (after an update, say), the alarm doesn’t run. A notification says why, and Settings stays available to fix it.</p>
+<p>A configuration that already holds such a value still starts, and its other settings can be saved. To fix it, put the value in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and write the reference. The old value stays in the history and in any copy, so change the code or the key too. Going back to a version that holds it is refused.</p>
+
+<p><strong>Alarm codes are in quotes</strong>, in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> too: <code class="language-plaintext highlighter-rouge">alarm_code: "012345"</code>. Without them, YAML reads a number, and another one when the code starts with 0: Vigie refuses to save with it.</p>
+
+<p><strong>After an update</strong>, a configuration that an older version accepted still starts, even when Vigie would no longer save it. Vigie then says what to change in the log, in a notification and at the top of Settings:</p>
+
+<ul>
+  <li><strong>An old form of a setting</strong> still works, and any save writes the new one: <strong>Save the new forms</strong> does it when you have nothing else to change.</li>
+  <li><strong>A value Vigie would now refuse</strong> must be fixed: until then every save is refused, with the setting’s name and what to do.</li>
+</ul>
+
+<p>Each old form and what replaces it: <a href="/ha/vigie/upgrading/">Upgrading</a>.</p>
+
+<p><strong>If Vigie refuses its configuration at startup</strong>, the alarm doesn’t run. A notification says why, and Settings stays available to fix it.</p>
 
 <p>The examples below are YAML. The form has the same sections and names.</p>
 
@@ -768,7 +811,7 @@
   </tbody>
 </table>
 
-<p>At least one contact in the house must be a main door. The zone’s key (<code class="language-plaintext highlighter-rouge">living_room</code>) names its entities and its capture folder, so it can’t be changed once the zone is added.</p>
+<p>At least one contact in the house must be a main door. The zone’s key (<code class="language-plaintext highlighter-rouge">living_room</code>) is lowercase letters without accents, digits and <code class="language-plaintext highlighter-rouge">_</code>, not digits only. It names the zone’s entities and its capture folder, so it can’t be changed once the zone is added; <code class="language-plaintext highlighter-rouge">name</code> is what is shown.</p>
 
 <h2 id="cameras">Cameras</h2>
 
@@ -777,13 +820,55 @@
     <span class="na">camera</span><span class="pi">:</span>
       <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room_snapshot</span>        <span class="c1"># a fast still image: any camera.* entity</span>
       <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>                 <span class="c1"># optional: one HD frame from the stream</span>
-      <span class="na">ping</span><span class="pi">:</span> <span class="s">binary_sensor.ping_living_room_cam</span>  <span class="c1"># optional: notices the camera going offline</span>
+      <span class="na">signal</span><span class="pi">:</span> <span class="s">sensor.living_room_cam_rssi</span>       <span class="c1"># optional: its Wi-Fi signal (dBm), shown in its health</span>
 </code></pre></div></div>
 
 <ul>
   <li>Only <code class="language-plaintext highlighter-rouge">image</code> is required. Without <code class="language-plaintext highlighter-rouge">hd</code>, the checks and the evidence use the still images.</li>
+  <li><strong>Its address:</strong> Vigie pings each camera every 5 s, to notice it going offline (<a href="/ha/vigie/how-it-works/#tampering">Tampering</a>) and to measure its network. It takes the address from the camera’s own integration. Set <code class="language-plaintext highlighter-rouge">host: 192.168.1.40</code> when there is none to take: a camera behind a video recorder, or an integration without an address. Vigie’s settings page notes the cameras it can’t ping.</li>
+  <li><strong>Another liveness sensor:</strong> <code class="language-plaintext highlighter-rouge">ping: binary_sensor.…</code> decides whether the camera is reachable, instead of Vigie’s ping (which still measures the times).</li>
+  <li><strong>A camera that sleeps</strong> (on battery) or never answers pings: <code class="language-plaintext highlighter-rouge">ping: false</code>. Vigie doesn’t ping it, and doesn’t tell when it stops answering.</li>
   <li><strong>Slow or fast camera:</strong> the timeouts suit Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). Change them with <code class="language-plaintext highlighter-rouge">timeouts: {direct, hd, hd_hold}</code>, in seconds.</li>
+  <li><strong>A camera captured more or less often than the others:</strong> <code class="language-plaintext highlighter-rouge">every</code> and <code class="language-plaintext highlighter-rouge">hd_every</code> (seconds) replace the global <code class="language-plaintext highlighter-rouge">capture.every</code> and <code class="language-plaintext highlighter-rouge">capture.hd_every</code> for that camera. <code class="language-plaintext highlighter-rouge">every</code> is at most 30 s, and <code class="language-plaintext highlighter-rouge">hd_every</code> at least <code class="language-plaintext highlighter-rouge">every</code>: when you raise <code class="language-plaintext highlighter-rouge">every</code> above the global <code class="language-plaintext highlighter-rouge">capture.hd_every</code>, set <code class="language-plaintext highlighter-rouge">hd_every</code> too. They apply at the next restart.</li>
+  <li><strong>Still images that don’t come from the camera itself</strong> (e.g. a video recorder’s latest frame, while <code class="language-plaintext highlighter-rouge">hd</code> still reads the camera): <code class="language-plaintext highlighter-rouge">separate_queues: true</code>. By default a camera serves one request at a time, so a still image waits behind a slow HD frame and the capture skips its slots meanwhile. With separate queues, still images and HD frames each have their own queue: the capture keeps the same rhythm (an image every <code class="language-plaintext highlighter-rouge">capture.every</code>, an HD frame in place of one every <code class="language-plaintext highlighter-rouge">capture.hd_every</code>), but a still image no longer waits for an HD frame being taken. Leave it off when both come from the camera: most cameras can’t take two requests at once.</li>
+  <li><strong>A live video in the panel</strong> instead of Vigie’s images: <code class="language-plaintext highlighter-rouge">live: image</code> plays the video of the <code class="language-plaintext highlighter-rouge">image</code> entity (e.g. a video recorder’s restream), <code class="language-plaintext highlighter-rouge">live: hd</code> that of the <code class="language-plaintext highlighter-rouge">hd</code> entity. The panel opens it through Home Assistant’s camera API (WebRTC, else HLS), only while the camera is on screen; Vigie’s images go on underneath and show whenever the video is down. <code class="language-plaintext highlighter-rouge">hd</code> opens one more stream on the camera for as long as it is watched, which may slow its HD frames. <code class="language-plaintext highlighter-rouge">captures</code> (the default), or a <code class="language-plaintext highlighter-rouge">live</code> naming an entity the camera doesn’t have: Vigie’s images only. Details: <a href="/ha/vigie/panel/#vigie-watching-the-house">the panel</a>.</li>
   <li><strong>A camera that uploads its own clips by FTP</strong> (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one.</li>
+  <li><strong>A camera recorded all the time by <a href="https://frigate.video">Frigate</a></strong> (through Frigate’s Home Assistant integration): <code class="language-plaintext highlighter-rouge">frigate: true</code>, or <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code> to name its Frigate camera. The whole setup, step by step: <a href="/ha/vigie/frigate/">Vigie with Frigate</a>. With <code class="language-plaintext highlighter-rouge">true</code> (or <code class="language-plaintext highlighter-rouge">{}</code>), the name is that of the <code class="language-plaintext highlighter-rouge">image</code> entity when that entity is Frigate’s; otherwise the Overview tab says what is missing. Absent, empty or <code class="language-plaintext highlighter-rouge">false</code>: off.
+    <ul>
+      <li>When an incident ends, Vigie copies each such camera’s footage of it, from <code class="language-plaintext highlighter-rouge">before</code> (60 s) before its start to its end, at most <code class="language-plaintext highlighter-rouge">max</code> (30 min), into its own storage (<code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code>, about 1.3 MB a minute for a sub-stream) and the incident’s Drive folder. The copy is kept and deleted with the incident (<code class="language-plaintext highlighter-rouge">retention.keep</code>), whatever Frigate’s own retention. <code class="language-plaintext highlighter-rouge">copy: false</code>: no copy.</li>
+      <li><code class="language-plaintext highlighter-rouge">events: true</code> (off by default, needs detection on in Frigate): Frigate’s detections (its review items) become the camera’s events, as traces like a doorbell’s clips: on its timeline with Frigate’s thumbnail (copied, kept <code class="language-plaintext highlighter-rouge">retention.recordings</code>), ▶ playing the footage.</li>
+      <li><code class="language-plaintext highlighter-rouge">pause_in_privacy</code> (on by default): Frigate stops recording the camera while it is private and records again when it leaves privacy (see <a href="#camera-privacy">Camera privacy</a>). Vigie then owns the camera’s Frigate recordings switch: it keeps it on whenever the camera isn’t private. <code class="language-plaintext highlighter-rouge">false</code>: Vigie leaves it alone.</li>
+      <li>Vigie measures how much of the footage is missing and keeps it with the cameras’ health (<a href="/ha/vigie/panel/#monitoring">Monitoring</a>). It expects continuous recording in Frigate (<code class="language-plaintext highlighter-rouge">record.continuous</code>): with motion-only recording, the rest counts as missing.</li>
+      <li>Vigie never deletes Frigate’s files.</li>
+      <li>It can sit beside <code class="language-plaintext highlighter-rouge">recordings</code> on the same camera: a doorbell can upload its clips and be recorded by Frigate.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="camera-privacy">Camera privacy</h3>
+
+<p>While house privacy is on (the default), each camera watches only in the situations of its <code class="language-plaintext highlighter-rouge">watch_during</code> and is private the rest of the time: Vigie takes no image of it, the panel shows none, and Frigate doesn’t record it. The rules: <a href="/ha/vigie/how-it-works/#camera-privacy">Camera privacy</a>.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">camera</span><span class="pi">:</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room_snapshot</span>
+      <span class="na">privacy</span><span class="pi">:</span>                                  <span class="c1"># optional</span>
+        <span class="na">switch</span><span class="pi">:</span> <span class="s">switch.living_room_privacy</span>      <span class="c1"># the camera's privacy mode (its shutter): on closes it</span>
+        <span class="na">preset_select</span><span class="pi">:</span> <span class="s">select.living_room_move_to_preset</span>
+        <span class="na">private_preset</span><span class="pi">:</span> <span class="s">Wall</span>                    <span class="c1"># it turns there before going private</span>
+  <span class="na">street</span><span class="pi">:</span>
+    <span class="na">camera</span><span class="pi">:</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">camera.doorbell</span>
+      <span class="na">privacy</span><span class="pi">:</span>
+        <span class="na">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">disarmed</span><span class="pi">,</span> <span class="nv">night</span><span class="pi">,</span> <span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">,</span> <span class="nv">triggered</span><span class="pi">]</span>   <span class="c1"># never private</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">watch_during</code>:</strong> when the camera watches, among <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">night</code>, <code class="language-plaintext highlighter-rouge">away</code>, <code class="language-plaintext highlighter-rouge">vacation</code>, <code class="language-plaintext highlighter-rouge">visit</code> (a visit while armed) and <code class="language-plaintext highlighter-rouge">triggered</code> (the alarm going off, whatever the mode). Default: <code class="language-plaintext highlighter-rouge">[night, away, vacation, visit, triggered]</code>, so private while disarmed; in a zone set to <code class="language-plaintext highlighter-rouge">night: off</code>, without <code class="language-plaintext highlighter-rouge">night</code>, so private at night too. With <code class="language-plaintext highlighter-rouge">disarmed</code> in it, the camera is never private. Without <code class="language-plaintext highlighter-rouge">triggered</code> or <code class="language-plaintext highlighter-rouge">away</code>, the camera gives an alarm no images, checks or evidence.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">switch</code>:</strong> the camera’s privacy switch (a Tapo’s privacy mode): Vigie closes and opens it. Without one, the camera has no shutter and Vigie keeps it private itself (its state is <code class="language-plaintext highlighter-rouge">switch.vigie_&lt;zone&gt;_privacy</code>). The camera still films then: clips it uploads on its own (<code class="language-plaintext highlighter-rouge">recordings</code>) still show on its timeline.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">auto</code></strong> (default true): Vigie makes the camera private or not after <code class="language-plaintext highlighter-rouge">watch_during</code>. <code class="language-plaintext highlighter-rouge">false</code>: never on its own; the panel’s button, its switch or your automations do it. A camera left private that way stays dark during an alarm.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">preset_select</code>, <code class="language-plaintext highlighter-rouge">private_preset</code>, <code class="language-plaintext highlighter-rouge">normal_preset</code>:</strong> a camera that can turn goes to <code class="language-plaintext highlighter-rouge">private_preset</code> before going private (none: it doesn’t move), and back to <code class="language-plaintext highlighter-rouge">normal_preset</code> (<code class="language-plaintext highlighter-rouge">Normal</code>) when it starts watching.</li>
 </ul>
 
 <h2 id="presence-sensors">Presence sensors</h2>
@@ -959,7 +1044,7 @@
     </tr>
     <tr>
       <td>where</td>
-      <td><code class="language-plaintext highlighter-rouge">speakers</code>: zone keys (<code class="language-plaintext highlighter-rouge">garden</code>: the garden’s speakers), instead of the default ones</td>
+      <td><code class="language-plaintext highlighter-rouge">speakers</code>: zone keys (<code class="language-plaintext highlighter-rouge">garden</code>: with a garden watch, the garden warning’s speakers), instead of the default ones</td>
       <td><code class="language-plaintext highlighter-rouge">targets</code>, instead of <code class="language-plaintext highlighter-rouge">notify.targets</code></td>
     </tr>
     <tr>
@@ -982,8 +1067,9 @@
 
 <ul>
   <li><strong>Every kind can be turned off</strong>, the alarm’s own ones too. Turning off <code class="language-plaintext highlighter-rouge">welcome</code> or <code class="language-plaintext highlighter-rouge">night_door</code> leaves a resident walking in with no spoken warning before the siren; turning off <code class="language-plaintext highlighter-rouge">countdown</code> or <code class="language-plaintext highlighter-rouge">triggered</code> leaves you without the alarm’s notifications and their buttons.</li>
-  <li><strong>Placeholders:</strong> each kind lists its own; any other is refused. A literal brace is doubled: <code class="language-plaintext highlighter-rouge">{{</code>.</li>
+  <li><strong>Placeholders:</strong> each kind lists its own; any other is refused. A literal brace is doubled: <code class="language-plaintext highlighter-rouge">{{</code>. A spoken message takes the name alone (<code class="language-plaintext highlighter-rouge">{seconds_left}</code>); a notification’s <code class="language-plaintext highlighter-rouge">title</code> or <code class="language-plaintext highlighter-rouge">message</code> may format it (<code class="language-plaintext highlighter-rouge">{likelihood:.0%}</code>).</li>
   <li><strong>Timed kinds</strong> (<code class="language-plaintext highlighter-rouge">entry_warning</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>) take <code class="language-plaintext highlighter-rouge">before</code>: a list of seconds, or of <code class="language-plaintext highlighter-rouge">{before, text}</code> for a text of its own. A time that doesn’t fit (a 60 s warning in a 45 s countdown) is skipped. For none at all, turn the kind off (<code class="language-plaintext highlighter-rouge">enabled: false</code>).</li>
+  <li><strong>Without internet:</strong> the messages whose words are known in advance are generated at startup, and again when a setting that applies at once changes them (<code class="language-plaintext highlighter-rouge">alarm.entry</code>), so a cloud voice still says them.</li>
   <li><strong>A spoken message turned off</strong> is a mute of its own. The filters apply in this order: the <a href="/ha/vigie/modes/#rehearsal">rehearsal</a>, the <a href="/ha/vigie/modes/#silent-alarm">silent alarm</a> (visits included), the message’s own <code class="language-plaintext highlighter-rouge">enabled</code>, <a href="/ha/vigie/modes/#sounds-off">sounds off</a> (sirens only). The visit’s own messages (<code class="language-plaintext highlighter-rouge">visit_start</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>, <code class="language-plaintext highlighter-rouge">visit_over</code>) are said during the visit.</li>
   <li><strong>New kinds that are on by default</strong> start talking after an update: <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">open_at_arming</code>, the visit messages, <code class="language-plaintext highlighter-rouge">person_seen</code>, <code class="language-plaintext highlighter-rouge">tamper</code>. Turn off the ones you don’t want.</li>
 </ul>
@@ -1005,6 +1091,13 @@
       <td><code class="language-plaintext highlighter-rouge">welcome</code></td>
       <td>A countdown starts while away.</td>
       <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">no_door</code></td>
+      <td>Instead of the welcome: someone is indoors while away though no main door opened (<code class="language-plaintext highlighter-rouge">alarm.entry_no_door</code>).</td>
+      <td>every zone’s speakers</td>
       <td><code class="language-plaintext highlighter-rouge">{seconds_left}</code></td>
       <td>on</td>
     </tr>
@@ -1139,7 +1232,7 @@
 
 <h3 id="notifications-1">Notifications</h3>
 
-<p>The level shown is the one Vigie gives; some kinds vary (a summary is <code class="language-plaintext highlighter-rouge">alarm</code> from a 40 % likelihood, else <code class="language-plaintext highlighter-rouge">important</code>).</p>
+<p>The level shown is the one Vigie gives. Four kinds vary, their highest is shown: <code class="language-plaintext highlighter-rouge">summary</code> (<code class="language-plaintext highlighter-rouge">alarm</code> from a 40 % likelihood, else <code class="language-plaintext highlighter-rouge">important</code>), <code class="language-plaintext highlighter-rouge">person_detected</code> (<code class="language-plaintext highlighter-rouge">info</code> from a sensor with <code class="language-plaintext highlighter-rouge">check: record</code>), <code class="language-plaintext highlighter-rouge">disarmed</code> (<code class="language-plaintext highlighter-rouge">important</code> after a countdown or an alarm, else <code class="language-plaintext highlighter-rouge">info</code>) and <code class="language-plaintext highlighter-rouge">whatsapp_visit</code> (<code class="language-plaintext highlighter-rouge">important</code> when the end is postponed, else <code class="language-plaintext highlighter-rouge">info</code>).</p>
 
 <table>
   <thead>
@@ -1154,7 +1247,7 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">countdown</code></td>
-      <td>A countdown starts, with its Disarm (and at night I’m leaving) buttons.</td>
+      <td>A countdown starts, with its Disarm, Alarm now (and at night I’m leaving) buttons.</td>
       <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{labels}</code>, <code class="language-plaintext highlighter-rouge">{seconds}</code></td>
       <td>on</td>
@@ -1164,6 +1257,13 @@
       <td>The alarm goes off.</td>
       <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{reason}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">home_during_alarm</code></td>
+      <td>A resident comes home while the alarm goes off: it is not disarmed.</td>
+      <td>alarm</td>
+      <td>–</td>
       <td>on</td>
     </tr>
     <tr>
@@ -1190,14 +1290,14 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">no_image</code></td>
       <td>A detection the camera gave no image for: not checked.</td>
-      <td>important</td>
+      <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{zone}</code>, <code class="language-plaintext highlighter-rouge">{state}</code></td>
       <td>on</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">llm_unavailable</code></td>
       <td>A detection the vision model couldn’t check.</td>
-      <td>important</td>
+      <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{zone}</code>, <code class="language-plaintext highlighter-rouge">{state}</code></td>
       <td>on</td>
     </tr>
@@ -1258,9 +1358,23 @@
       <td>on</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">contacts_lost</code></td>
+      <td>Door or window contacts unreachable, while armed or at arming.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{labels}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">contacts_back</code></td>
+      <td>Every lost contact is reachable again.</td>
+      <td>info</td>
+      <td> </td>
+      <td>on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">changes_seen</code></td>
       <td>A camera check sees signs of a burglary.</td>
-      <td>info</td>
+      <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{zones}</code>, <code class="language-plaintext highlighter-rouge">{changes}</code></td>
       <td>on</td>
     </tr>
@@ -1302,7 +1416,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">bypassed</code></td>
       <td>Armed with contacts open: ignored until disarmed.</td>
-      <td>info</td>
+      <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{labels}</code></td>
       <td>on</td>
     </tr>
@@ -1316,7 +1430,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">disarmed</code></td>
       <td>Disarmed from away or vacation: who and how.</td>
-      <td>info</td>
+      <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{who}</code>, <code class="language-plaintext highlighter-rouge">{how}</code></td>
       <td>on</td>
     </tr>
@@ -1344,7 +1458,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">visit_person</code></td>
       <td>Someone seen during a visit (recorded, no alert).</td>
-      <td>info</td>
+      <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{zone}</code></td>
       <td>off</td>
     </tr>
@@ -1428,7 +1542,7 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">whatsapp_visit</code></td>
       <td>A visit or silent alarm ended or extended from WhatsApp.</td>
-      <td>info</td>
+      <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{name}</code></td>
       <td>on</td>
     </tr>
@@ -1488,7 +1602,12 @@
     <tr>
       <td>Camera health</td>
       <td>a file per day, 30 days (<code class="language-plaintext highlighter-rouge">retention.metrics</code>)</td>
-      <td>about 1 MB a day</td>
+      <td>about 1 MB a day, 0.3 MB more with Frigate cameras</td>
+    </tr>
+    <tr>
+      <td>Frigate footage (<code class="language-plaintext highlighter-rouge">camera.frigate</code>)</td>
+      <td>each incident’s, with the incident (45 days)</td>
+      <td>about 1.3 MB a minute per camera</td>
     </tr>
   </tbody>
 </table>
@@ -1496,14 +1615,14 @@
 <ul>
   <li><strong>More costs disk fast:</strong> a day of every image (<code class="language-plaintext highlighter-rouge">retention.full: 86400</code>) is about 1.2 GB per camera.</li>
   <li><strong>To use less:</strong> shorten <code class="language-plaintext highlighter-rouge">retention</code>, or capture less often (<code class="language-plaintext highlighter-rouge">capture</code>).</li>
-  <li><strong>To stop capturing a camera at some moments,</strong> use its privacy settings (<code class="language-plaintext highlighter-rouge">camera.privacy</code>): a camera with its shutter closed isn’t captured.</li>
+  <li><strong>To stop capturing a camera at some moments,</strong> use its privacy (<a href="#camera-privacy">Camera privacy</a>): a private camera isn’t captured.</li>
 </ul>
 
 <p>The <strong>Monitoring</strong> tab of Vigie tools shows what each category takes.</p>
 
 <h2 id="other-settings">Other settings</h2>
 
-<p>Each one has its help and default in the editor. Unknown keys are refused, so a typo never goes unnoticed.</p>
+<p>Each one has its help and default in the editor. Unknown keys are refused, and so is a key written twice in a section, so a typo never goes unnoticed. An on/off setting takes <code class="language-plaintext highlighter-rouge">true</code> or <code class="language-plaintext highlighter-rouge">false</code>, without quotes (<code class="language-plaintext highlighter-rouge">"false"</code> is refused); left empty, it takes its default.</p>
 
 <table>
   <thead>
@@ -1566,7 +1685,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">lights</code></td>
-      <td>Lights never turned off during an alarm (floodlights, decorations)</td>
+      <td><code class="language-plaintext highlighter-rouge">exclude</code>: lights never turned off during an alarm (floodlights, decorations), as entities or <code class="language-plaintext highlighter-rouge">"*&lt;suffix&gt;"</code>. <code class="language-plaintext highlighter-rouge">ignore_automations</code>: automations that may switch lights</td>
       <td> </td>
     </tr>
     <tr>
@@ -1637,7 +1756,7 @@
                     <a class="next" href="/ha/vigie/modes/"><small>Next</small>Modes, visits and rehearsals</a>
                     
                 </nav>
-                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/configuration.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/configuration.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
             </footer>
         </article>
 
@@ -1651,12 +1770,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>

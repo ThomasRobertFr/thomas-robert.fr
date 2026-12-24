@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -112,12 +112,6 @@
         
         
           
-        
-          
-          
-          
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -127,6 +121,16 @@
           
         
           
+          
+          
+        
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -134,10 +138,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +159,9 @@
           
         
           
-          
-          
         
+          
+          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -277,19 +287,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -321,6 +321,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -350,11 +362,11 @@
         
           
         
-          
-          
-          
         
         
+          
+        
+          
         
           
           
@@ -363,10 +375,6 @@
             <li  data-nav-lang="en"><a href="/en/">Home</a></li>
             
           
-          
-        
-          
-        
           
         
           
@@ -389,14 +397,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/publications/">Publications</a></li>
             
           
+          
+        
           
         
           
@@ -451,6 +459,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -495,19 +513,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -539,6 +547,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -566,10 +586,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -644,6 +660,8 @@
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li><a href="/ha/vigie/automations/">Automations</a></li>
@@ -651,6 +669,8 @@
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
                 
                 <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
@@ -772,7 +792,7 @@
   <li>The WhatsApp alert groups are held.</li>
   <li>Turned on during an alarm, the sirens stop at once.</li>
   <li><strong>Silence the house</strong>, a button of the alarm’s notifications, turns it on until that alarm is over (never for the next one).</li>
-  <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> or <code class="language-plaintext highlighter-rouge">vigie.silent</code> (<a href="/ha/vigie/automations/">Automations</a>).</li>
+  <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> or <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> (<a href="/ha/vigie/automations/">Automations</a>).</li>
 </ul>
 
 <h2 id="visits">Visits</h2>
@@ -787,7 +807,7 @@
   <li>the NFC visitor card (<a href="#the-visitor-card">below</a>);</li>
   <li>“Hey Google, disarm the alarm” (<a href="#google-assistant">below</a>);</li>
   <li><strong>Vigie tools › Settings › Visitor mode</strong> (on, or 1, 2 or 3 hours).</li>
-  <li>an automation calling <code class="language-plaintext highlighter-rouge">vigie.visit</code> (<code class="language-plaintext highlighter-rouge">action: start</code>), a wall button say, named in the notification by its <code class="language-plaintext highlighter-rouge">source</code>;</li>
+  <li>an automation calling <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code> (<code class="language-plaintext highlighter-rouge">action: start</code>), a wall button say, named in the notification by its <code class="language-plaintext highlighter-rouge">source</code>;</li>
   <li><strong>It’s me / a visitor</strong> on a person detected during a countdown (as long as someone moves).</li>
 </ul>
 
@@ -800,7 +820,7 @@
 <p><strong>Ending:</strong></p>
 <ul>
   <li>by itself, or from the panel: armed again at once, what is still open bypassed;</li>
-  <li>the visitor leaving (“arm” with their code, Google “arm the alarm”, a visitor chat’s “end”, <code class="language-plaintext highlighter-rouge">vigie.visit</code> with <code class="language-plaintext highlighter-rouge">action: end</code>): through the exit delay;</li>
+  <li>the visitor leaving (“arm” with their code, Google “arm the alarm”, a visitor chat’s “end”, <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code> with <code class="language-plaintext highlighter-rouge">action: end</code>): through the exit delay;</li>
   <li>a resident’s code, or coming home: disarmed;</li>
   <li><strong>“Not expected → alarm”</strong> on the visit’s notification: the visit ends and the alarm goes off, as a real one.</li>
 </ul>
@@ -889,14 +909,14 @@
 
 <h2 id="rehearsal">Rehearsal</h2>
 
-<p><strong>Vigie tools › Tests › Rehearse a break-in</strong> (3 min from the panel, 2 to 10 with the <code class="language-plaintext highlighter-rouge">vigie.drill</code> service), only while disarmed. A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups’ messages (to your test chat).</p>
+<p><strong>Vigie tools › Tests › Rehearse a break-in</strong> (3 min from the panel, 2 to 10 with the <code class="language-plaintext highlighter-rouge">vigie_alarm.drill</code> service), only while disarmed, and not when everyone just left (<code class="language-plaintext highlighter-rouge">arming.leave_after</code>: the house is about to arm). A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups’ messages (to your test chat).</p>
 
 <ul>
   <li><strong>Held back:</strong> sirens, speech, chimes, lights, LEDs, and anything that would arm, disarm or trigger. Each is journalled (“🧪 drill, held back: …”).</li>
   <li><strong>The blinds open</strong> so the cameras see something, and close again at the end.</li>
   <li><strong>Every phone notification is marked 🧪</strong>, with no buttons, and never replaces a real one.</li>
   <li><strong>Its own folder:</strong> <code class="language-plaintext highlighter-rouge">drill_&lt;date&gt;_&lt;time&gt;</code>, locally and on Drive.</li>
-  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, or at once on anything real: an arm or disarm request, a resident leaving or coming home, night mode.</li>
+  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode.</li>
   <li><strong>Cost:</strong> the vision model at the alarm’s rate, about $0.08 a minute for six cameras with Gemini. The <strong>cheap</strong> box uses the fast model instead.</li>
 </ul>
 
@@ -928,7 +948,7 @@
   <li>The silent alarm and visits don’t stop it: a cleaner inside sees the house as on any evening.</li>
   <li>A restart never runs a step twice. A step due while HA was down is not caught up.</li>
   <li>A light it turns on is never taken for an intruder’s.</li>
-  <li>Test: <code class="language-plaintext highlighter-rouge">vigie.vacation_run</code> with <code class="language-plaintext highlighter-rouge">scenario</code> runs one now, whatever the alarm state.</li>
+  <li>Test: <code class="language-plaintext highlighter-rouge">vigie_alarm.vacation_run</code> with <code class="language-plaintext highlighter-rouge">scenario</code> runs one now, whatever the alarm state.</li>
 </ul>
 
 
@@ -941,7 +961,7 @@
                     <a class="next" href="/ha/vigie/setup/"><small>Next</small>External services</a>
                     
                 </nav>
-                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/modes.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/modes.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
             </footer>
         </article>
 
@@ -955,12 +975,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>

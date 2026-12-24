@@ -184,7 +184,7 @@ const hhmm = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad(
 const parseHHMM = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
 const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const lstar = (pct) => { const y = Math.max(0, pct) / 100; return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const KF_KEYS = ["at", "name", "fade", "ease"];
 const EASES = ["linear", "ease", "ease-in", "ease-out", "ease-in-out"];
@@ -766,7 +766,7 @@ function duplicateKeyframe() {
 // ------------------------------------------------------------------ panels
 function renderTabs() {
   $("tabs").innerHTML = Object.keys(S.cfg).map((k) =>
-    `<button data-k="${k}" class="${k === S.room ? "on" : ""}">${esc(S.names[k] || k)}</button>`).join(" ");
+    `<button data-k="${esc(k)}" class="${k === S.room ? "on" : ""}">${esc(S.names[k] || k)}</button>`).join(" ");
   $("tabs").querySelectorAll("button").forEach((b) => b.onclick = () => {
     if (b.dataset.k === S.room) return;
     stopPlay(); setLive(false);
@@ -956,25 +956,25 @@ function renderLampTable(kf) {
     const mode = obj?.effect ? "fx" : obj?.rgb ? "rgb" : obj?.k != null ? "k" : "none";
     let ctl = "";
     if (on && caps.dim) {
-      ctl += `<input type="range" min="1" max="100" value="${Math.round(b)}" data-l="${lamp}" data-f="b">
-              <input type="number" min="1" max="100" value="${Math.round(b)}" data-l="${lamp}" data-f="bn"> %`;
+      ctl += `<input type="range" min="1" max="100" value="${Math.round(b)}" data-l="${esc(lamp)}" data-f="b">
+              <input type="number" min="1" max="100" value="${Math.round(b)}" data-l="${esc(lamp)}" data-f="bn"> %`;
       if (caps.ct || caps.col || !caps.known) {
-        ctl += ` <select data-l="${lamp}" data-f="mode">
+        ctl += ` <select data-l="${esc(lamp)}" data-f="mode">
           <option value="none" ${mode === "none" ? "selected" : ""}>—</option>
           ${caps.ct || !caps.known ? `<option value="k" ${mode === "k" ? "selected" : ""}>White</option>` : ""}
           ${caps.col || !caps.known ? `<option value="rgb" ${mode === "rgb" ? "selected" : ""}>Colour</option>` : ""}
           ${caps.effects.length || mode === "fx" ? `<option value="fx" ${mode === "fx" ? "selected" : ""}>Effect</option>` : ""}</select>`;
       }
-      if (mode === "k") ctl += ` <input class="k" type="range" min="${caps.kmin}" max="${caps.kmax}" step="10" value="${obj.k}" data-l="${lamp}" data-f="k"> <span class="small">${obj.k} K</span>`;
-      if (mode === "rgb") ctl += ` <input type="color" value="${toHex(obj.rgb)}" data-l="${lamp}" data-f="rgb">`;
+      if (mode === "k") ctl += ` <input class="k" type="range" min="${caps.kmin}" max="${caps.kmax}" step="10" value="${esc(obj.k)}" data-l="${esc(lamp)}" data-f="k"> <span class="small">${esc(obj.k)} K</span>`;
+      if (mode === "rgb") ctl += ` <input type="color" value="${toHex(obj.rgb)}" data-l="${esc(lamp)}" data-f="rgb">`;
       if (mode === "fx") {
         const list = caps.effects.includes(obj.effect) || !obj.effect ? caps.effects : [obj.effect, ...caps.effects];
-        ctl += ` <select data-l="${lamp}" data-f="fx">${list.map((e) => `<option ${e === obj.effect ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`
+        ctl += ` <select data-l="${esc(lamp)}" data-f="fx">${list.map((e) => `<option ${e === obj.effect ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`
           + (caps.known && obj.effect && !caps.effects.includes(obj.effect) ? ' <span class="warnbox small">unknown to the lamp</span>' : "");
       }
     } else if (on) ctl = '<span class="muted small">on (on/off)</span>';
-    return `<tr><td class="name">${esc(lampName(lamp))}<div class="small muted">${lamp}</div></td>
-      <td><label><input type="checkbox" data-l="${lamp}" data-f="on" ${on ? "checked" : ""}> on</label></td><td>${ctl}</td></tr>`;
+    return `<tr><td class="name">${esc(lampName(lamp))}<div class="small muted">${esc(lamp)}</div></td>
+      <td><label><input type="checkbox" data-l="${esc(lamp)}" data-f="on" ${on ? "checked" : ""}> on</label></td><td>${ctl}</td></tr>`;
   });
   $("lampTable").innerHTML = rows.join("");
   $("lampTable").querySelectorAll("[data-f]").forEach((inp) => {
@@ -1025,9 +1025,9 @@ function renderRoom() {
 function renderLights() {
   const r = room();
   const rows = lampKeys().map((lamp) => `<tr>
-      <td style="width:30%"><input type="text" value="${lamp}" data-ren="${lamp}" title="short name (used in the YAML)"></td>
-      <td><input type="text" list="haLights" value="${esc(r.lights[lamp])}" data-ent="${lamp}"><div class="small muted">${esc(S.lights[r.lights[lamp]]?.name || (Object.keys(S.lights).length ? "⚠ unknown in HA" : ""))}</div></td>
-      <td><button class="danger" data-rm="${lamp}" title="Remove from the room">✕</button></td></tr>`).join("");
+      <td style="width:30%"><input type="text" value="${esc(lamp)}" data-ren="${esc(lamp)}" title="short name (used in the YAML)"></td>
+      <td><input type="text" list="haLights" value="${esc(r.lights[lamp])}" data-ent="${esc(lamp)}"><div class="small muted">${esc(S.lights[r.lights[lamp]]?.name || (Object.keys(S.lights).length ? "⚠ unknown in HA" : ""))}</div></td>
+      <td><button class="danger" data-rm="${esc(lamp)}" title="Remove from the room">✕</button></td></tr>`).join("");
   $("lightsPanel").innerHTML = `<h2>Lamps</h2>
     <table class="lights" style="width:100%">${rows}</table>
     <div class="row" style="margin-top:8px"><input type="text" list="haLights" id="newLight" placeholder="light.… to add" style="flex:1"><button id="addLight">Add</button></div>

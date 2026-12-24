@@ -72,7 +72,9 @@ An **Ambiance** panel in the sidebar draws each room's day with the real engine.
 
 ## Installation
 
-- **HACS/Marketplace:** add `https://github.com/ThomasRobertFr/homeassistant_ambiance` as a custom repository (type *Integration*), install **Ambiance**, then restart Home Assistant.
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ThomasRobertFr&repository=homeassistant_ambiance&category=integration)
+
+- **HACS:** search for **Ambiance** in HACS (or use the button above) and install it, then restart Home Assistant. If HACS doesn't list it yet, add `https://github.com/ThomasRobertFr/homeassistant_ambiance` as a custom repository (type *Integration*) first.
 - **By hand:** copy `custom_components/ambiance/` into your config's `custom_components/` folder, then restart.
 
 ## Quick start

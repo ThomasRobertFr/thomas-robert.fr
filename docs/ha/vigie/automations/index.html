@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -113,17 +113,17 @@
         
           
           
-          
-        
-          
-        
-          
-          
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
             
           
+          
+        
+          
+          
+          
+        
           
         
           
@@ -134,10 +134,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +155,13 @@
           
         
           
+          
+          
         
           
           
+          
+        
           
         
           
@@ -194,9 +194,9 @@
           
         
           
+          
+          
         
-          
-          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -275,19 +285,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -319,6 +319,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -348,11 +360,9 @@
         
           
         
-          
-          
-          
         
         
+          
         
           
         
@@ -366,14 +376,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
             
           
+          
+        
           
         
           
@@ -414,8 +424,6 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -449,6 +457,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -491,19 +509,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -535,6 +543,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -562,10 +582,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -640,6 +656,8 @@
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
+                <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a></li>
+                
                 <li><a href="/ha/vigie/panel/">The panel and the cards</a></li>
                 
                 <li class="active"><a href="/ha/vigie/automations/">Automations</a></li>
@@ -647,6 +665,8 @@
                 <li><a href="/ha/vigie/whatsapp/">WhatsApp</a></li>
                 
                 <li><a href="/ha/vigie/how-it-works/">How it works</a></li>
+                
+                <li><a href="/ha/vigie/upgrading/">Upgrading</a></li>
                 
                 <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a></li>
                 
@@ -671,7 +691,7 @@
 <p>Every event is fired twice, with the same data:</p>
 
 <ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">vigie_event</code> on Home Assistant’s event bus</strong>, for YAML automations (<code class="language-plaintext highlighter-rouge">trigger: event</code>, <code class="language-plaintext highlighter-rouge">event_type: vigie_event</code>, filtered with <code class="language-plaintext highlighter-rouge">event_data: {type: …}</code>);</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">vigie_alarm_event</code> on Home Assistant’s event bus</strong>, for YAML automations (<code class="language-plaintext highlighter-rouge">trigger: event</code>, <code class="language-plaintext highlighter-rouge">event_type: vigie_alarm_event</code>, filtered with <code class="language-plaintext highlighter-rouge">event_data: {type: …}</code>);</li>
   <li><strong>the <code class="language-plaintext highlighter-rouge">event.vigie</code> entity</strong>, which the automation editor offers (“Vigie event, event type: countdown”). Its state is the time of the last event; the data are its attributes.</li>
 </ul>
 
@@ -884,8 +904,8 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">tamper</code></td>
-      <td>A watched camera, siren or the internet is lost, or back</td>
-      <td><code class="language-plaintext highlighter-rouge">what</code> (<code class="language-plaintext highlighter-rouge">camera</code>, <code class="language-plaintext highlighter-rouge">siren</code>, <code class="language-plaintext highlighter-rouge">internet</code>), <code class="language-plaintext highlighter-rouge">key</code> (the zone or siren), <code class="language-plaintext highlighter-rouge">lost</code></td>
+      <td>A watched camera, siren, contact or the internet is lost, or back</td>
+      <td><code class="language-plaintext highlighter-rouge">what</code> (<code class="language-plaintext highlighter-rouge">camera</code>, <code class="language-plaintext highlighter-rouge">siren</code>, <code class="language-plaintext highlighter-rouge">contact</code>, <code class="language-plaintext highlighter-rouge">internet</code>), <code class="language-plaintext highlighter-rouge">key</code> (the zone, siren or contact entity), <code class="language-plaintext highlighter-rouge">lost</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">visit_started</code></td>
@@ -938,7 +958,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code></td>
-      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code>: <code class="language-plaintext highlighter-rouge">camera_lost:&lt;zone&gt;</code>, <code class="language-plaintext highlighter-rouge">siren_lost:&lt;key&gt;</code>, <code class="language-plaintext highlighter-rouge">internet</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code></td>
+      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code>: <code class="language-plaintext highlighter-rouge">camera_lost:&lt;zone&gt;</code>, <code class="language-plaintext highlighter-rouge">siren_lost:&lt;key&gt;</code>, <code class="language-plaintext highlighter-rouge">contact_lost:&lt;entity&gt;</code>, <code class="language-plaintext highlighter-rouge">internet</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">sensor.vigie_burglary_likelihood</code></td>
@@ -958,11 +978,15 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code></td>
-      <td>The silent alarm, without an end (<code class="language-plaintext highlighter-rouge">vigie.silent</code> sets one). <strong>Admins and automations only</strong>. Never ends or replaces a visit</td>
+      <td>The silent alarm, without an end (<code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> sets one). <strong>Admins and automations only</strong>. Never ends or replaces a visit</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">switch.vigie_privacy</code></td>
-      <td>House privacy (the cameras’ shutters)</td>
+      <td>House privacy: the cameras private while disarmed (on by default)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_&lt;zone&gt;_privacy</code></td>
+      <td>A camera without a shutter, kept private by Vigie: on while private</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">event.vigie</code></td>
@@ -973,7 +997,7 @@
 
 <p><strong>Never expose <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code> or <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> to a voice assistant:</strong> anyone near a speaker could silence the alarm. They are config entities, so Assist and Google leave them out unless you add them.</p>
 
-<p>Arm and disarm with <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code> actions. Start or end a visit with <code class="language-plaintext highlighter-rouge">vigie.visit</code>, the silent alarm with <code class="language-plaintext highlighter-rouge">vigie.silent</code> (<a href="/ha/vigie/panel/#services">services</a>).</p>
+<p>Arm and disarm with <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code> actions. Start or end a visit with <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code>, the silent alarm with <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> (<a href="/ha/vigie/panel/#services">services</a>).</p>
 
 <h2 id="visits-and-the-silent-alarm">Visits and the silent alarm</h2>
 
@@ -1002,7 +1026,7 @@
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
-    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_alarm_event</span>
     <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">countdown</span><span class="pi">}</span>
 <span class="na">actions</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">light.turn_on</span>
@@ -1014,7 +1038,7 @@
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
-    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_alarm_event</span>
     <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">check_result</span><span class="pi">,</span> <span class="nv">result</span><span class="pi">:</span> <span class="nv">nobody</span><span class="pi">}</span>
 <span class="na">actions</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">notify.mobile_app_phone</span>
@@ -1026,7 +1050,7 @@
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
-    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_alarm_event</span>
     <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">visit_started</span><span class="pi">}</span>
 <span class="na">actions</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">tts.speak</span>
@@ -1052,7 +1076,7 @@
                     <a class="next" href="/ha/vigie/whatsapp/"><small>Next</small>WhatsApp</a>
                     
                 </nav>
-                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie/docs/automations.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
+                <p class="ha-doc-source"><a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_components/vigie_alarm/docs/automations.md"><i class="fa fa-github"></i> View this page on GitHub</a></p>
             </footer>
         </article>
 
@@ -1066,12 +1090,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>

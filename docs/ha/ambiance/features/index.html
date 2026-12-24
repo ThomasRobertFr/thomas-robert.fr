@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797456523">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -113,17 +113,17 @@
         
           
           
-          
-        
-          
-        
-          
-          
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="fr" hidden><a href="/">Accueil</a></li>
             
           
+          
+        
+          
+          
+          
+        
           
         
           
@@ -134,10 +134,6 @@
             
             <li  data-nav-lang="fr" hidden><a href="/fr/cv/">CV</a></li>
             
-          
-          
-        
-          
           
           
         
@@ -159,9 +155,13 @@
           
         
           
+          
+          
         
           
           
+          
+        
           
         
           
@@ -194,9 +194,9 @@
           
         
           
+          
+          
         
-          
-          
           
         
           
@@ -233,6 +233,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -275,19 +285,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -319,6 +319,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -348,11 +360,9 @@
         
           
         
-          
-          
-          
         
         
+          
         
           
         
@@ -366,14 +376,14 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
             <li  data-nav-lang="en"><a href="/en/resume/">CV</a></li>
             
           
+          
+        
           
         
           
@@ -414,8 +424,6 @@
           
         
           
-        
-          
           
             <!-- unless page.layout == "onepage" and page.url == a_page.url or a_page.parent -->
             
@@ -449,6 +457,16 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
         
           
         
@@ -491,19 +509,9 @@
           
         
           
-        
-          
-          
-          
-        
-          
-        
-          
           
           
         
-          
-          
           
         
           
@@ -535,6 +543,18 @@
           
         
           
+          
+          
+        
+          
+          
+          
+        
+          
+        
+          
+          
+          
         
           
           
@@ -562,10 +582,6 @@
         
           
         
-          
-        
-          
-          
           
         
         
@@ -724,11 +740,11 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">ambiance.room_on</code></td>
-      <td>Turns the room on in auto, from any mode, dimmer back to 0. Options: <code class="language-plaintext highlighter-rouge">transition</code>, <code class="language-plaintext highlighter-rouge">preset</code>.</td>
+      <td>Turns the room on in auto, from any mode, dimmer back to 0. Options: <code class="language-plaintext highlighter-rouge">transition</code>, <code class="language-plaintext highlighter-rouge">preset</code>, <code class="language-plaintext highlighter-rouge">skip</code> (see <a href="#wall-relays">wall relays</a>).</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">ambiance.room_off</code></td>
-      <td>Turns every lamp off. Option: <code class="language-plaintext highlighter-rouge">transition</code>.</td>
+      <td>Turns every lamp off. Options: <code class="language-plaintext highlighter-rouge">transition</code>, <code class="language-plaintext highlighter-rouge">skip</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">ambiance.room_toggle</code></td>
@@ -768,10 +784,29 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">ambiance.reload</code></td>
-      <td>Re-reads the room files: every room, or the targeted ones.</td>
+      <td>Re-reads the room files: every room, or the targeted ones. Admin users only.</td>
     </tr>
   </tbody>
 </table>
+
+<h3 id="wall-relays">Wall relays</h3>
+
+<p>A wall switch’s relay can be a lamp of the room (it feeds some lamps, and Ambiance turns it on and off with the rest) and drive the room through an automation. That automation needs two precautions, or it can loop, with the room turning on and off endlessly:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">skip</code> the relay</strong>, so that a press never sends a command back to the relay. On a slow network such a command can land after the next press, undo it, and look like a new press.</li>
+  <li><strong>Ignore the changes Ambiance caused</strong>: every command Ambiance sends has a context with a <code class="language-plaintext highlighter-rouge">parent_id</code>; a press at the switch has none. Home Assistant gives any change in the 5 seconds after a command that command’s context, so a press in those 5 seconds is ignored too.</li>
+</ul>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="pi">{</span><span class="nv">trigger</span><span class="pi">:</span> <span class="nv">state</span><span class="pi">,</span> <span class="nv">entity_id</span><span class="pi">:</span> <span class="nv">light.wall_relay</span><span class="pi">,</span> <span class="nv">from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span><span class="pi">,</span> <span class="nv">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span><span class="pi">,</span> <span class="nv">id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span><span class="pi">}</span>
+  <span class="pi">-</span> <span class="pi">{</span><span class="nv">trigger</span><span class="pi">:</span> <span class="nv">state</span><span class="pi">,</span> <span class="nv">entity_id</span><span class="pi">:</span> <span class="nv">light.wall_relay</span><span class="pi">,</span> <span class="nv">from</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span><span class="pi">,</span> <span class="nv">to</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span><span class="pi">,</span> <span class="nv">id</span><span class="pi">:</span> <span class="s2">"</span><span class="s">off"</span><span class="pi">}</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">trigger.to_state.context.parent_id</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">none</span><span class="nv"> </span><span class="s">}}"</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s2">"</span><span class="s">ambiance.room_{{</span><span class="nv"> </span><span class="s">trigger.id</span><span class="nv"> </span><span class="s">}}"</span>
+    <span class="na">data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">room</span><span class="pi">:</span> <span class="nv">kitchen</span><span class="pi">,</span> <span class="nv">skip</span><span class="pi">:</span> <span class="nv">light.wall_relay</span><span class="pi">}</span>
+</code></pre></div></div>
 
 <h2 id="test-mode">Test mode</h2>
 
@@ -818,12 +853,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1797456523"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1797456523"></script>
+<script defer src="/assets/js/main.js?v=1798124721"></script>
 
 
   </body>
