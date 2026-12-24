@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -694,6 +694,7 @@
       <li><a href="#different-behaviour">Different behaviour</a></li>
     </ul>
   </li>
+  <li><a href="#after-210">After 2.1.0</a></li>
   <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
 </ul>
 
@@ -911,6 +912,16 @@
   <li><strong>The <code class="language-plaintext highlighter-rouge">vigie_alarm.privacy</code> action:</strong> <code class="language-plaintext highlighter-rouge">away</code> does nothing any more. Without <code class="language-plaintext highlighter-rouge">rooms</code> or <code class="language-plaintext highlighter-rouge">all</code>, <code class="language-plaintext highlighter-rouge">on: true</code> makes every camera Vigie drives private, with house privacy off too.</li>
 </ul>
 
+<h2 id="after-210">After 2.1.0</h2>
+
+<p>Nothing to change in your settings. What behaves differently:</p>
+
+<ul>
+  <li><strong>Summaries rate a stranger higher.</strong> The vision model can’t know who a person is, so it no longer calls them a resident. Someone still in the house 2 minutes into an alarm, not disarmed, counts as a possible burglary (about 30 to 50%), someone opening drawers or carrying things as a likely one. The WhatsApp alert groups get these summaries too. If it is you, disarm. A <code class="language-plaintext highlighter-rouge">prompts.summary</code> of your own is kept as it is.</li>
+  <li><strong>Frigate’s video goes to Drive during the incident,</strong> with that of the last <code class="language-plaintext highlighter-rouge">drive.backfill</code> before it, when Home Assistant can read Frigate’s recordings folder (<code class="language-plaintext highlighter-rouge">frigate.files</code>, the add-on’s by default). It takes more room on Drive and on your disk: about 1.3 MB a minute per camera. <code class="language-plaintext highlighter-rouge">frigate: {copy: false}</code> turns it off, with the clips after the incident.</li>
+  <li><strong>Pictures an outage holds back are sent later,</strong> in <code class="language-plaintext highlighter-rouge">late_&lt;time&gt;.tar.gz</code> archives, and you get a notification when they are (<code class="language-plaintext highlighter-rouge">drive_back</code>).</li>
+</ul>
+
 <h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
 
 <p>An old form, or a value now refused in a save, is accepted at a start for at least <strong>6 months</strong> after the release that replaces it. It is dropped only in a major version (3.0, 4.0…), and this page then says what to change before updating.</p>
@@ -939,12 +950,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

@@ -80,7 +80,9 @@ openai:
 
 ## Google Drive (off-site copies)
 
-From the start of a countdown until the alarm ends, every capture image goes to a Drive folder named after the incident (`incident_<date>_<time>`). So do the last 30 minutes before it (`drive.backfill`), as 5-minute archives. An `incident.html` report in the folder opens in a browser once the folder is downloaded. Nothing is uploaded outside an incident.
+From the start of a countdown until the alarm ends, every capture image goes to a Drive folder named after the incident (`incident_<date>_<time>`). So do the last 30 minutes before it (`drive.backfill`), as 5-minute archives. Cameras recorded by [Frigate](/ha/vigie/frigate/) on the same machine send their video too, both ways, in files of about 10 s. An `incident.html` report in the folder opens in a browser once the folder is downloaded. Nothing is uploaded outside an incident.
+
+**If the internet or Drive goes down meanwhile,** Vigie keeps what it couldn't send and looks for Drive again every 10 to 30 s. Once it answers, the new pictures go first, live, and the missed ones follow as `late_<time>.tar.gz` archives. You're notified at both ends. A Home Assistant restart in between forgets what was waiting: those pictures are then only on its disk.
 
 Vigie uses an OAuth client of your own with the narrowest scope, `drive.file`. With it, Vigie only sees the files and folders it created. So **Vigie's root folder must be created through the API** (step 5): a folder made in Drive's web page is invisible to it.
 

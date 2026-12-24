@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -858,7 +858,7 @@
 
 <h3 id="keeps-evidence-in-the-cloud">Keeps evidence in the cloud</h3>
 
-<p>The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.</p>
+<p>The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken. If the internet goes down, what is missing follows once it is back.</p>
 
 <p><img src="/ha/vigie/assets/incident.png" alt="The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing" /></p>
 
@@ -868,7 +868,7 @@
   <ul>
     <li><strong>Capture:</strong> an image every 10 s and an HD frame every 20 s per camera.</li>
     <li><strong>Retention:</strong> every image for 1 h, then one per 30 min up to 24 h (about 60 MB per camera in all); an event’s or incident’s pictures for 45 days (all configurable).</li>
-    <li><strong>Off-site:</strong> during an incident, each picture goes to the incident’s Drive folder as it is taken.</li>
+    <li><strong>Off-site:</strong> during an incident, each picture goes to the incident’s Drive folder as it is taken. So does the video of the cameras <a href="/ha/vigie/frigate/">Frigate</a> records on the same machine.</li>
     <li><strong>The panel</strong> shows each camera’s timeline, the journal grouped by arm session, and every vision-model check with its pictures.</li>
   </ul>
 
@@ -1043,12 +1043,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -838,7 +838,9 @@
 
 <h2 id="google-drive-off-site-copies">Google Drive (off-site copies)</h2>
 
-<p>From the start of a countdown until the alarm ends, every capture image goes to a Drive folder named after the incident (<code class="language-plaintext highlighter-rouge">incident_&lt;date&gt;_&lt;time&gt;</code>). So do the last 30 minutes before it (<code class="language-plaintext highlighter-rouge">drive.backfill</code>), as 5-minute archives. An <code class="language-plaintext highlighter-rouge">incident.html</code> report in the folder opens in a browser once the folder is downloaded. Nothing is uploaded outside an incident.</p>
+<p>From the start of a countdown until the alarm ends, every capture image goes to a Drive folder named after the incident (<code class="language-plaintext highlighter-rouge">incident_&lt;date&gt;_&lt;time&gt;</code>). So do the last 30 minutes before it (<code class="language-plaintext highlighter-rouge">drive.backfill</code>), as 5-minute archives. Cameras recorded by <a href="/ha/vigie/frigate/">Frigate</a> on the same machine send their video too, both ways, in files of about 10 s. An <code class="language-plaintext highlighter-rouge">incident.html</code> report in the folder opens in a browser once the folder is downloaded. Nothing is uploaded outside an incident.</p>
+
+<p><strong>If the internet or Drive goes down meanwhile,</strong> Vigie keeps what it couldn’t send and looks for Drive again every 10 to 30 s. Once it answers, the new pictures go first, live, and the missed ones follow as <code class="language-plaintext highlighter-rouge">late_&lt;time&gt;.tar.gz</code> archives. You’re notified at both ends. A Home Assistant restart in between forgets what was waiting: those pictures are then only on its disk.</p>
 
 <p>Vigie uses an OAuth client of your own with the narrowest scope, <code class="language-plaintext highlighter-rouge">drive.file</code>. With it, Vigie only sees the files and folders it created. So <strong>Vigie’s root folder must be created through the API</strong> (step 5): a folder made in Drive’s web page is invisible to it.</p>
 
@@ -972,12 +974,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

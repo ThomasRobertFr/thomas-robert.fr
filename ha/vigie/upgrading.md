@@ -15,6 +15,7 @@ What to do after an update, and what changes in your configuration.
   - [Stricter checks](#stricter-checks)
   - [Different defaults](#different-defaults)
   - [Different behaviour](#different-behaviour)
+- [After 2.1.0](#after-210)
 - [How long old forms are accepted](#how-long-old-forms-are-accepted)
 
 ## In short
@@ -136,6 +137,14 @@ A save also refuses a new code or API key written as a value: write `!secret <ke
 - **During a countdown or an alarm, a camera's person detection with `check: true` is checked by the vision model** before it counts. It was trusted at once. It still is when the model or the camera's image can't be reached. With `check: trust` it needs no check, but it then also sets the alarm off by itself while armed away.
 - **A detection that stays on is no longer reset:** `stuck_reload` does nothing any more. While its sensor stays on, a new person isn't noticed. If your camera has this problem, reload its integration with an automation.
 - **The `vigie_alarm.privacy` action:** `away` does nothing any more. Without `rooms` or `all`, `on: true` makes every camera Vigie drives private, with house privacy off too.
+
+## After 2.1.0
+
+Nothing to change in your settings. What behaves differently:
+
+- **Summaries rate a stranger higher.** The vision model can't know who a person is, so it no longer calls them a resident. Someone still in the house 2 minutes into an alarm, not disarmed, counts as a possible burglary (about 30 to 50%), someone opening drawers or carrying things as a likely one. The WhatsApp alert groups get these summaries too. If it is you, disarm. A `prompts.summary` of your own is kept as it is.
+- **Frigate's video goes to Drive during the incident,** with that of the last `drive.backfill` before it, when Home Assistant can read Frigate's recordings folder (`frigate.files`, the add-on's by default). It takes more room on Drive and on your disk: about 1.3 MB a minute per camera. `frigate: {copy: false}` turns it off, with the clips after the incident.
+- **Pictures an outage holds back are sent later,** in `late_<time>.tar.gz` archives, and you get a notification when they are (`drive_back`).
 
 ## How long old forms are accepted
 

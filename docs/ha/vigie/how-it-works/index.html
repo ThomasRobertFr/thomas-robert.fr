@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -1063,7 +1063,7 @@
   <li><strong>Signs</strong> (away): the alarm going off, a person seen by a camera check, confirmed by the person check or detected by a trusted sensor (<code class="language-plaintext highlighter-rouge">check: trust</code>, or a person sensor the model can’t check), any contact opening, a light switched on.</li>
   <li><strong>Strong signs:</strong> a watched camera or siren going offline, the internet going down.</li>
   <li><strong>Camera checks:</strong> the strong model gets three images per camera: the room just before the incident, the still images of the last seconds tiled into one, and the latest HD frame. A round at once, then after 10, 15, 30, 60, 90 s, then every 2 min (<code class="language-plaintext highlighter-rouge">triggered.check_backoff</code>). <strong>Each camera has its own pace:</strong> someone seen on it starts it again from 10 s, and brings the others back to 30 s, since a camera can miss a person. It also reports signs of a burglary (a drawer opened, objects moved): that camera is looked at again sooner and the summary is told, but they are never a sign: the alarm itself changes the house. Zones with <code class="language-plaintext highlighter-rouge">check: false</code> (a doorbell facing the street) are only captured.</li>
-  <li><strong>Summaries:</strong> <code class="language-plaintext highlighter-rouge">summary.first_after</code> (30 s) after the alarm goes off, then every <code class="language-plaintext highlighter-rouge">summary.every</code> (2 min), the strong model looks at up to <code class="language-plaintext highlighter-rouge">summary.max_images</code> pictures together, with the events in between and its previous summary, and says how likely a burglary is.</li>
+  <li><strong>Summaries:</strong> <code class="language-plaintext highlighter-rouge">summary.first_after</code> (30 s) after the alarm goes off, then every <code class="language-plaintext highlighter-rouge">summary.every</code> (2 min), the strong model looks at up to <code class="language-plaintext highlighter-rouge">summary.max_images</code> pictures together, with the events in between and its previous summary, and says how likely a burglary is. It is told how long the alarm has been going off: it can’t know who a person is, so someone still there after 2 minutes without a disarm counts as at least possible (30 to 50%), someone opening drawers or carrying things as likely. If it is you, disarm. The wording is <code class="language-plaintext highlighter-rouge">prompts.summary</code>.</li>
   <li><strong>Wall buttons and remotes:</strong> Vigie doesn’t touch your automations. To block them during an away alarm, give them a condition on the alarm state. Lights listed in <code class="language-plaintext highlighter-rouge">lights.exclude</code> (floodlights, decorative lights) are left alone.</li>
 </ul>
 
@@ -1356,12 +1356,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

@@ -124,6 +124,7 @@ zones:
 - **A live video in the panel** instead of Vigie's images: `live: image` plays the video of the `image` entity (e.g. a video recorder's restream), `live: hd` that of the `hd` entity. The panel opens it through Home Assistant's camera API (WebRTC, else HLS), only while the camera is on screen; Vigie's images go on underneath and show whenever the video is down. `hd` opens one more stream on the camera for as long as it is watched, which may slow its HD frames. `captures` (the default), or a `live` naming an entity the camera doesn't have: Vigie's images only. Details: [the panel](/ha/vigie/panel/#vigie-watching-the-house).
 - **A camera that uploads its own clips by FTP** (a doorbell): `recordings: /media/doorbell` reads a Reolink layout; `recordings: {path, folders, time}` describes another one.
 - **A camera recorded all the time by [Frigate](https://frigate.video)** (through Frigate's Home Assistant integration): `frigate: true`, or `frigate: {camera: living_room}` to name its Frigate camera. The whole setup, step by step: [Vigie with Frigate](/ha/vigie/frigate/). With `true` (or `{}`), the name is that of the `image` entity when that entity is Frigate's; otherwise the Overview tab says what is missing. Absent, empty or `false`: off.
+  - During an incident, Vigie sends Frigate's own files (about 10 s each, `<zone>_<date>_<time>_seg.mp4`) to the incident's Drive folder as Frigate writes them, 15 to 45 s after the fact, and those of the last `drive.backfill` as archives. It reads them from `files` (`/media/frigate/recordings`, the Frigate add-on's folder) and asks Frigate nothing. They stay in `<storage.root>/footage/<incident>/` too, as hard links: no extra room until Frigate deletes its own. Without that folder (Frigate on another machine), only the clips below.
   - When an incident ends, Vigie copies each such camera's footage of it, from `before` (60 s) before its start to its end, at most `max` (30 min), into its own storage (`<storage.root>/footage/<incident>/`, about 1.3 MB a minute for a sub-stream) and the incident's Drive folder. The copy is kept and deleted with the incident (`retention.keep`), whatever Frigate's own retention. `copy: false`: no copy.
   - `events: true` (off by default, needs detection on in Frigate): Frigate's detections (its review items) become the camera's events, as traces like a doorbell's clips: on its timeline with Frigate's thumbnail (copied, kept `retention.recordings`), ▶ playing the footage.
   - `pause_in_privacy` (on by default): Frigate stops recording the camera while it is private and records again when it leaves privacy (see [Camera privacy](#camera-privacy)). Vigie then owns the camera's Frigate recordings switch: it keeps it on whenever the camera isn't private. `false`: Vigie leaves it alone.
@@ -333,7 +334,8 @@ The level shown is the one Vigie gives. Four kinds vary, their highest is shown:
 | `garden` | Someone in the garden while armed: the first level. | important | `{what}` | on |
 | `garden_still` | Still someone in the garden: the outdoor siren. | important | `{minutes}` | on |
 | `garden_clear` | Nobody left in the garden: the watch is over. | info | – | on |
-| `drive_failed` | Pictures failed to upload to Drive. | important | `{error}` | on |
+| `drive_failed` | Drive is out of reach, or refuses pictures. | important | `{error}` | on |
+| `drive_back` | Drive answers again: what an outage held back is sent. | info | `{files}` | on |
 | `whatsapp_down` | Vigie's WhatsApp is down. | important | `{text}` | on |
 | `whatsapp_up` | Vigie's WhatsApp is back. | info | – | on |
 | `whatsapp_keepalive` | The weekly reminder to open WhatsApp Business. | info | – | on |
@@ -367,7 +369,7 @@ The cameras are captured all the time, so an incident has the pictures from befo
 | Events and incidents | their pictures, 45 days | depends on how many |
 | Visits | their capture, 15 days | |
 | Camera health | a file per day, 30 days (`retention.metrics`) | about 1 MB a day, 0.3 MB more with Frigate cameras |
-| Frigate footage (`camera.frigate`) | each incident's, with the incident (45 days) | about 1.3 MB a minute per camera |
+| Frigate footage (`camera.frigate`) | each incident's and of the 30 min before it, with the incident (45 days) | about 1.3 MB a minute per camera, twice that during the incident (files and clips) |
 
 - **More costs disk fast:** a day of every image (`retention.full: 86400`) is about 1.2 GB per camera.
 - **To use less:** shorten `retention`, or capture less often (`capture`).

@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -707,8 +707,8 @@
     </tr>
     <tr>
       <td><strong>Incident footage kept</strong></td>
-      <td>Each incident’s video, from a minute before it, kept as long as the incident and sent to its Drive folder if <a href="/ha/vigie/setup/#google-drive-off-site-copies">Drive</a> is set up</td>
-      <td><code class="language-plaintext highlighter-rouge">frigate.copy</code> (on by default)</td>
+      <td>Each incident’s video, kept as long as the incident. If <a href="/ha/vigie/setup/#google-drive-off-site-copies">Drive</a> is set up, Frigate’s files go there during the incident, with those of the 30 min before it, then clips of 5 min once it is over</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate.copy</code> (on by default), <code class="language-plaintext highlighter-rouge">frigate.files</code></td>
     </tr>
     <tr>
       <td><strong>Recording stops in privacy</strong></td>
@@ -921,6 +921,10 @@
       <td><code class="language-plaintext highlighter-rouge">frigate:</code> only on those zones: the others work as usual</td>
     </tr>
     <tr>
+      <td>Frigate’s recordings are elsewhere than <code class="language-plaintext highlighter-rouge">/media/frigate/recordings</code></td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {files: /media/nvr/recordings}</code>, the folder as Home Assistant sees it. On another machine: nothing to set, the video comes as clips after the incident</td>
+    </tr>
+    <tr>
       <td>No copy of incident footage</td>
       <td><code class="language-plaintext highlighter-rouge">frigate: {copy: false}</code>. Frigate’s retention then decides how long the video lasts</td>
     </tr>
@@ -1002,12 +1006,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

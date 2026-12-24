@@ -48,7 +48,7 @@ flowchart LR
 | `core/panel_state.py` | The panel's `vigie_alarm/state` and `vigie_alarm/config` answers, built from plain data: `panel.py` and `config_panel.py` give them Home Assistant's states, the UI demo its generated week's. |
 | `__init__.py`, `services.py` | Setup and the services (all admin-only; their choices from `core/service_options.py`). |
 | `vigie.py` | The `Vigie` class: start, stop, `handle()` (the filters) and `_execute()` (one branch per command). |
-| `listeners.py`, `journal.py`, `bus.py` (the public events), `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `frigate.py`, `purge.py`, `health.py`, `ping.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
+| `listeners.py`, `journal.py`, `bus.py` (the public events), `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `resend.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `frigate.py`, `purge.py`, `health.py`, `ping.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
 | `sirens.py` | `Sirens`, an object of its own (`Vigie.sirens`): it gets Home Assistant, the configuration, the journal and the background tasks, and knows nothing else of Vigie. |
 | `base.py` | Typing only: the attributes and methods one mixin calls on another, for pyright. |
 | `alarm_control_panel.py`, `binary_sensor.py`, `sensor.py`, `switch.py`, `event.py` | The entities: no polling, written at every Vigie update. |

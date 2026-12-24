@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798124721">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -835,6 +835,7 @@
   <li><strong>A camera that uploads its own clips by FTP</strong> (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one.</li>
   <li><strong>A camera recorded all the time by <a href="https://frigate.video">Frigate</a></strong> (through Frigate’s Home Assistant integration): <code class="language-plaintext highlighter-rouge">frigate: true</code>, or <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code> to name its Frigate camera. The whole setup, step by step: <a href="/ha/vigie/frigate/">Vigie with Frigate</a>. With <code class="language-plaintext highlighter-rouge">true</code> (or <code class="language-plaintext highlighter-rouge">{}</code>), the name is that of the <code class="language-plaintext highlighter-rouge">image</code> entity when that entity is Frigate’s; otherwise the Overview tab says what is missing. Absent, empty or <code class="language-plaintext highlighter-rouge">false</code>: off.
     <ul>
+      <li>During an incident, Vigie sends Frigate’s own files (about 10 s each, <code class="language-plaintext highlighter-rouge">&lt;zone&gt;_&lt;date&gt;_&lt;time&gt;_seg.mp4</code>) to the incident’s Drive folder as Frigate writes them, 15 to 45 s after the fact, and those of the last <code class="language-plaintext highlighter-rouge">drive.backfill</code> as archives. It reads them from <code class="language-plaintext highlighter-rouge">files</code> (<code class="language-plaintext highlighter-rouge">/media/frigate/recordings</code>, the Frigate add-on’s folder) and asks Frigate nothing. They stay in <code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code> too, as hard links: no extra room until Frigate deletes its own. Without that folder (Frigate on another machine), only the clips below.</li>
       <li>When an incident ends, Vigie copies each such camera’s footage of it, from <code class="language-plaintext highlighter-rouge">before</code> (60 s) before its start to its end, at most <code class="language-plaintext highlighter-rouge">max</code> (30 min), into its own storage (<code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code>, about 1.3 MB a minute for a sub-stream) and the incident’s Drive folder. The copy is kept and deleted with the incident (<code class="language-plaintext highlighter-rouge">retention.keep</code>), whatever Frigate’s own retention. <code class="language-plaintext highlighter-rouge">copy: false</code>: no copy.</li>
       <li><code class="language-plaintext highlighter-rouge">events: true</code> (off by default, needs detection on in Frigate): Frigate’s detections (its review items) become the camera’s events, as traces like a doorbell’s clips: on its timeline with Frigate’s thumbnail (copied, kept <code class="language-plaintext highlighter-rouge">retention.recordings</code>), ▶ playing the footage.</li>
       <li><code class="language-plaintext highlighter-rouge">pause_in_privacy</code> (on by default): Frigate stops recording the camera while it is private and records again when it leaves privacy (see <a href="#camera-privacy">Camera privacy</a>). Vigie then owns the camera’s Frigate recordings switch: it keeps it on whenever the camera isn’t private. <code class="language-plaintext highlighter-rouge">false</code>: Vigie leaves it alone.</li>
@@ -1506,9 +1507,16 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">drive_failed</code></td>
-      <td>Pictures failed to upload to Drive.</td>
+      <td>Drive is out of reach, or refuses pictures.</td>
       <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{error}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">drive_back</code></td>
+      <td>Drive answers again: what an outage held back is sent.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{files}</code></td>
       <td>on</td>
     </tr>
     <tr>
@@ -1606,8 +1614,8 @@
     </tr>
     <tr>
       <td>Frigate footage (<code class="language-plaintext highlighter-rouge">camera.frigate</code>)</td>
-      <td>each incident’s, with the incident (45 days)</td>
-      <td>about 1.3 MB a minute per camera</td>
+      <td>each incident’s and of the 30 min before it, with the incident (45 days)</td>
+      <td>about 1.3 MB a minute per camera, twice that during the incident (files and clips)</td>
     </tr>
   </tbody>
 </table>
@@ -1770,12 +1778,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798124721"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798124721"></script>
+<script defer src="/assets/js/main.js?v=1798128128"></script>
 
 
   </body>

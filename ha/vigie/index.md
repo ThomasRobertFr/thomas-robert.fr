@@ -182,7 +182,7 @@ Details: [notifications](/ha/vigie/how-it-works/#notifications), [WhatsApp](/ha/
 
 ### Keeps evidence in the cloud
 
-The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken.
+The cameras are captured to local disk all the time. As soon as a countdown starts, Vigie uploads the past 30 minutes to Google Drive, then every new picture as it is taken. If the internet goes down, what is missing follows once it is back.
 
 ![The panel during a break-in: the incident on every camera's timeline, one camera unplugged, the others still capturing](/ha/vigie/assets/incident.png)
 
@@ -191,7 +191,7 @@ The cameras are captured to local disk all the time. As soon as a countdown star
 
 - **Capture:** an image every 10 s and an HD frame every 20 s per camera.
 - **Retention:** every image for 1 h, then one per 30 min up to 24 h (about 60 MB per camera in all); an event's or incident's pictures for 45 days (all configurable).
-- **Off-site:** during an incident, each picture goes to the incident's Drive folder as it is taken.
+- **Off-site:** during an incident, each picture goes to the incident's Drive folder as it is taken. So does the video of the cameras [Frigate](/ha/vigie/frigate/) records on the same machine.
 - **The panel** shows each camera's timeline, the journal grouped by arm session, and every vision-model check with its pictures.
 
 Details: [disk use](/ha/vigie/configuration/#disk-use), [the panel](/ha/vigie/panel/).

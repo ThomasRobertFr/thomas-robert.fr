@@ -21,7 +21,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 | Possibility | What you get | Turned on by |
 |---|---|---|
 | **Footage in the panel** | Any past moment on a camera's timeline: a still at once, then ▶ plays the video, every camera in sync if you like. [The panel](/ha/vigie/panel/#vigie-watching-the-house) | `frigate: true` |
-| **Incident footage kept** | Each incident's video, from a minute before it, kept as long as the incident and sent to its Drive folder if [Drive](/ha/vigie/setup/#google-drive-off-site-copies) is set up | `frigate.copy` (on by default) |
+| **Incident footage kept** | Each incident's video, kept as long as the incident. If [Drive](/ha/vigie/setup/#google-drive-off-site-copies) is set up, Frigate's files go there during the incident, with those of the 30 min before it, then clips of 5 min once it is over | `frigate.copy` (on by default), `frigate.files` |
 | **Recording stops in privacy** | A private camera isn't recorded | `frigate.pause_in_privacy` (on by default) |
 | **Missing footage in camera health** | What Frigate failed to record, per camera and minute. [Monitoring](/ha/vigie/panel/#monitoring) | `frigate: true` |
 | **Still images from Frigate** | Vigie captures Frigate's latest frame instead of asking the camera | `image:` set to Frigate's camera entity |
@@ -168,6 +168,7 @@ With `frigate: {events: true}`, each of Frigate's review items shows on the came
 | Frigate only records; Vigie captures from the camera itself | Keep `image:` on the camera's integration, set `frigate: {camera: living_room}`, leave `separate_queues` off |
 | A doorbell that uploads its own clips and is also recorded | `recordings:` and `frigate:` on the same camera |
 | Only some cameras in Frigate | `frigate:` only on those zones: the others work as usual |
+| Frigate's recordings are elsewhere than `/media/frigate/recordings` | `frigate: {files: /media/nvr/recordings}`, the folder as Home Assistant sees it. On another machine: nothing to set, the video comes as clips after the incident |
 | No copy of incident footage | `frigate: {copy: false}`. Frigate's retention then decides how long the video lasts |
 | A longer or shorter copy | `frigate: {before: 120, max: 3600}` (seconds) |
 
