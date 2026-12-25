@@ -29,14 +29,15 @@ Besides the alarm states, a few modes change what Vigie lets through: muting the
 | Vision checks, summaries, garden watch | ✓ | ✓ | ✓ | none: a detection is part of the visit | ✓ |
 | A presence, the alarm going off | ✓ | ✓ | ✓ | presence only: activity, never a countdown | held back |
 | WhatsApp alert groups | ✓ (away) | to the test chat instead | held | held | to the test chat |
+| [Fire and leaks](/ha/vigie/how-it-works/#fire-and-leaks) | ✓ | sirens muted, chats to the test chat | ✓ | ✓ | ✓, a real one ends the rehearsal |
 
-The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups' gate, a spoken message's own `enabled` ([Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)), sounds off. Once one post of an incident to the alert groups is held, the whole incident is.
+The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups' gate, a spoken message's own `enabled` ([Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)), sounds off. Fire and leaks go through the last one only. Once one post of an incident to the alert groups is held, the whole incident is.
 
 ## Sounds off
 
 **Sounds** can be turned off, for example while you don't yet know how often false alarms happen. **Vigie starts with the sounds off**: turn them on once you trust it. From an automation: `switch.vigie_sounds`.
 
-- **Muted:** the sirens only (Zigbee sirens, `siren.*`, the speakers' alarm sound, the garden's). Each one is journalled and notified at low priority: "🔇 Vigie (sounds muted): would have played …".
+- **Muted:** the sirens only (Zigbee sirens, `siren.*`, the speakers' alarm sound, the garden's), for a fire or a leak too. Each one is journalled and notified at low priority: "🔇 Vigie (sounds muted): would have played …".
 - **Never muted:** spoken messages and the entry chime (a message can be turned off on its own: `messages.<kind>.enabled`).
 - The WhatsApp alert groups get nothing while the sounds are off: the test chat gets it instead, so a false alarm never reaches them.
 
@@ -49,6 +50,7 @@ The filters apply in this order: the rehearsal, the silent alarm (visits include
 - Skipped: spoken messages, chimes, sirens, lights (the entrance light still comes on), blinds, camera LEDs. One journal line per batch.
 - Turned off during an alarm, what it held back comes at once: the sirens (if sounds are on), the camera LEDs.
 - The WhatsApp alert groups are held.
+- **A fire or a leak is not silenced:** its voice, sirens and messages go on.
 - Turned on during an alarm, the sirens stop at once.
 - **Silence the house**, a button of the alarm's notifications, turns it on until that alarm is over (never for the next one).
 - On, or for 1, 2 or 3 hours. Its entity: `binary_sensor.vigie_silent_alarm`. From an automation: `switch.vigie_silent_alarm` or `vigie_alarm.silent` ([Automations](/ha/vigie/automations/)).
@@ -131,7 +133,7 @@ The PIN lives only in `secrets.yaml` (`google_assistant.pin_secret`, default `go
 - **The blinds open** so the cameras see something, and close again at the end.
 - **Every phone notification is marked 🧪**, with no buttons, and never replaces a real one.
 - **Its own folder:** `drill_<date>_<time>`, locally and on Drive.
-- **It ends** after its duration, with **Stop**, "stop" in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode.
+- **It ends** after its duration, with **Stop**, "stop" in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode, a smoke or leak detector going off.
 - **Cost:** the vision model at the alarm's rate, about $0.08 a minute for six cameras with Gemini. The **cheap** box uses the fast model instead.
 
 ## Presence simulation

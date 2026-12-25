@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -684,6 +684,7 @@
   <li><a href="#how-they-fit-together">How they fit together</a></li>
   <li><a href="#the-standard-setup">The standard setup</a></li>
   <li><a href="#recording-and-privacy">Recording and privacy</a></li>
+  <li><a href="#when-frigate-fails">When Frigate fails</a></li>
   <li><a href="#frigates-detections">Frigate’s detections</a></li>
   <li><a href="#variations">Variations</a></li>
   <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -724,6 +725,11 @@
       <td><strong>Still images from Frigate</strong></td>
       <td>Vigie captures Frigate’s latest frame instead of asking the camera</td>
       <td><code class="language-plaintext highlighter-rouge">image:</code> set to Frigate’s camera entity</td>
+    </tr>
+    <tr>
+      <td><strong>A backup when Frigate fails</strong></td>
+      <td>The camera’s own snapshot, when Frigate is stopped, slow or frozen</td>
+      <td><a href="#when-frigate-fails"><code class="language-plaintext highlighter-rouge">fallback</code></a></td>
     </tr>
     <tr>
       <td><strong>Live video in the panel</strong></td>
@@ -878,6 +884,27 @@
   <li><strong>Footage already recorded</strong> stays in Frigate until its retention deletes it.</li>
 </ul>
 
+<h2 id="when-frigate-fails">When Frigate fails</h2>
+
+<p>With <code class="language-plaintext highlighter-rouge">image:</code> on Frigate, its failures are Vigie’s too. The dangerous one is silent: when a camera’s stream stops, or Frigate itself is stuck, it keeps answering with an old picture. Vigie refuses one that stays the same for 5 s, and leaves its copies out of every check.</p>
+
+<p>Give each camera another source:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">camera</span><span class="pi">:</span>
+      <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room</span>              <span class="c1"># Frigate's</span>
+      <span class="na">fallback</span><span class="pi">:</span> <span class="s">camera.living_room_snapshot</span>  <span class="c1"># the camera's own still, from its integration</span>
+      <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Vigie uses it at once</strong> when Frigate’s image fails, at an image every 5 s, and takes fewer HD frames: both reach the camera. The panel says “backup image”.</li>
+  <li><strong>While armed, your phone is told</strong> when Frigate gives no live image of two cameras or more for 90 s, or when a camera gives none from any source.</li>
+  <li><strong>Detections by Frigate stop</strong> meanwhile, and nothing is recorded: keep the camera’s own detection as a sensor too.</li>
+  <li><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code> has the issue <code class="language-plaintext highlighter-rouge">frigate</code>: an automation can restart Frigate when it stays frozen.</li>
+</ul>
+
 <h2 id="frigates-detections">Frigate’s detections</h2>
 
 <p>They need <code class="language-plaintext highlighter-rouge">detect: {enabled: true}</code> in Frigate, with the objects to track, and hardware that can keep up. Vigie can use them in two ways, together or apart.</p>
@@ -897,6 +924,8 @@
 <h3 id="on-the-timeline-to-look-back">On the timeline, to look back</h3>
 
 <p>With <code class="language-plaintext highlighter-rouge">frigate: {events: true}</code>, each of Frigate’s review items shows on the camera’s timeline with what Frigate saw, its thumbnail and ▶ to play the footage. Vigie looks for them every minute, once they have ended. <strong>They never set off the alarm or send a notification:</strong> for that, use the sensor above. It is a good way to compare Frigate’s detection with your cameras’ own before trusting it.</p>
+
+<p><strong>With the sensor above too, a detection is one event:</strong> the one its check made, with its verdict (“Pet”, “Human”…), Vigie’s pictures, then Frigate’s, and “detected by Frigate” in its details. Frigate’s part joins it within about a minute. “Frigate · person” alone is a detection without a verdict: Vigie wasn’t watching the zone, or only took pictures. A detection by the camera itself stays an event of its own, so you can compare the two.</p>
 
 <h2 id="variations">Variations</h2>
 
@@ -1006,12 +1035,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

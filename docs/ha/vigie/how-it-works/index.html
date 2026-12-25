@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -686,6 +686,7 @@
   <li><a href="#the-person-check">The person check</a></li>
   <li><a href="#the-garden">The garden</a></li>
   <li><a href="#the-alarm-going-off">The alarm going off</a></li>
+  <li><a href="#fire-and-leaks">Fire and leaks</a></li>
   <li><a href="#notifications">Notifications</a></li>
   <li><a href="#tampering">Tampering</a></li>
   <li><a href="#arming-and-disarming">Arming and disarming</a></li>
@@ -694,17 +695,30 @@
 
 <h2 id="alarm-states">Alarm states</h2>
 
-<p>Vigie is the alarm: <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>. “Armed” means away, vacation or night; the mode only changes what each event does.</p>
+<p>Vigie is the alarm: <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>. “Armed” means away, vacation, night or home; the mode only changes what each event does.</p>
+
+<p><strong>Home mode</strong> (<code class="language-plaintext highlighter-rouge">armed_home</code>) is for arming while you are in and awake, at any hour. What this page says of the night applies to it (every contact starts the countdown, nobody indoors sets anything off, <code class="language-plaintext highlighter-rouge">watch_during: night</code>), except:</p>
+
+<ul>
+  <li><strong>No schedule:</strong> <code class="language-plaintext highlighter-rouge">night.at</code> and <code class="language-plaintext highlighter-rouge">night.wake_at</code> leave it alone. You arm it and disarm it yourself; changing between home and night takes a code.</li>
+  <li><strong>The garden isn’t watched:</strong> the person there may be you.</li>
+  <li><strong>Every zone’s sirens ring,</strong> <code class="language-plaintext highlighter-rouge">night: "off"</code> ones too: nobody is asleep. As at night, once, for <code class="language-plaintext highlighter-rouge">night.sirens_for</code>.</li>
+  <li><strong>The messages</strong> are said in the entry zone, not the night zone: <code class="language-plaintext highlighter-rouge">home_door</code> instead of <code class="language-plaintext highlighter-rouge">night_door</code>, <code class="language-plaintext highlighter-rouge">armed</code> instead of <code class="language-plaintext highlighter-rouge">night_armed</code>, <code class="language-plaintext highlighter-rouge">night_intrusion</code>. <code class="language-plaintext highlighter-rouge">tamper</code> is said on every zone’s speakers.</li>
+</ul>
+
+<p>Every contact counts, in every mode: there is no list of contacts per mode.</p>
 
 <pre><code class="language-mermaid">stateDiagram-v2
   [*] --&gt; disarmed
   disarmed --&gt; arming: arm away or vacation
-  disarmed --&gt; armed: night time, night mode
+  disarmed --&gt; armed: night time, night or home mode
   arming --&gt; armed: exit delay over
   armed --&gt; pending: a main door, any contact at night, or a person (away)
   pending --&gt; triggered: entry delay over, or another contact (away)
   armed --&gt; triggered: another contact (away), the garden watch
   triggered --&gt; armed: trigger time over
+  disarmed --&gt; triggered: vigie_alarm.trigger
+  triggered --&gt; disarmed: trigger time over, if it went off while disarmed
   arming --&gt; disarmed: disarm
   armed --&gt; disarmed: disarm
   pending --&gt; disarmed: disarm
@@ -721,7 +735,7 @@
   <tbody>
     <tr>
       <td>Exit delay (<code class="language-plaintext highlighter-rouge">alarm.exit</code>)</td>
-      <td>90 s away and vacation, none at night</td>
+      <td>90 s away and vacation, none at night and home</td>
     </tr>
     <tr>
       <td>Entry delay (<code class="language-plaintext highlighter-rouge">alarm.entry</code>; at night <code class="language-plaintext highlighter-rouge">alarm.entry_night</code> if set)</td>
@@ -732,7 +746,7 @@
       <td>20 s</td>
     </tr>
     <tr>
-      <td>Trigger time (<code class="language-plaintext highlighter-rouge">alarm.trigger_time</code>), then back to armed</td>
+      <td>Trigger time (<code class="language-plaintext highlighter-rouge">alarm.trigger_time</code>), then back to armed (to disarmed if it went off while disarmed)</td>
       <td>30 min</td>
     </tr>
   </tbody>
@@ -763,8 +777,12 @@
       <td>The alarm goes off (<a href="#the-alarm-going-off">below</a>). A garden watch ends.</td>
     </tr>
     <tr>
+      <td>disarmed or arming → triggered</td>
+      <td>Only by the <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> service: <a href="#set-off-by-an-automation">the alarm with people home</a>. An exit delay is given up.</td>
+    </tr>
+    <tr>
       <td>triggered → armed</td>
-      <td>The incident ends: sirens, checks and uploads stop. “✅ Alarm over”: how long, who was seen, the last summary’s likelihood, the Drive folder. Cameras recorded by Frigate (<code class="language-plaintext highlighter-rouge">camera.frigate</code>): their footage of the incident is copied to Vigie’s storage and the Drive folder, half a minute later.</td>
+      <td>The incident ends: sirens, checks and uploads stop. “✅ Alarm over”: how long, who was seen, the last summary’s likelihood, the Drive folder. Cameras recorded by Frigate (<code class="language-plaintext highlighter-rouge">camera.frigate</code>): their footage of the incident is copied to Vigie’s storage and the Drive folder, half a minute later. An alarm that went off while disarmed ends the same way, back to disarmed.</td>
     </tr>
     <tr>
       <td>any → disarmed</td>
@@ -919,7 +937,7 @@
   </tbody>
 </table>
 
-<p>Disarmed, while arming, and indoors at night: nothing. A detection less than <code class="language-plaintext highlighter-rouge">person_check.lock</code> (45 s) after the zone’s last check only adds its pictures; the last one is checked when the lock ends, on the pictures of its moment, so a cat never hides whoever comes after it.</p>
+<p>Disarmed, while arming, and indoors at night: nothing. A detection less than <code class="language-plaintext highlighter-rouge">person_check.lock</code> (45 s) after the zone’s last check only adds its pictures; the last one is checked when the lock ends, on the pictures of its moment, so a cat never hides whoever comes after it. A check needs a live picture taken after the detection: the capture’s, else a new one from <code class="language-plaintext highlighter-rouge">image</code>, its <code class="language-plaintext highlighter-rouge">fallback</code>, then an HD frame. Without any, you get “no image”, never “nobody”. That check completes the detection’s event on the timeline.</p>
 
 <p><strong>Trusted</strong> (during a countdown or the alarm): a presence, notified once per zone and incident (“🚨 Person detected — &lt;zone&gt;”), with the capture’s latest picture.</p>
 
@@ -949,12 +967,12 @@
 
 <h2 id="the-garden">The garden</h2>
 
-<p>The garden is not an alarm sensor: the person may be you coming home. Vigie warns first and rings later.</p>
+<p>The garden is not an alarm sensor: the person may be you coming home. Vigie warns first and rings later. In home mode, it isn’t watched.</p>
 
 <pre><code class="language-mermaid">stateDiagram-v2
   direction LR
   [*] --&gt; idle
-  idle --&gt; warning: a person confirmed, armed
+  idle --&gt; warning: a person confirmed, armed (not home mode)
   warning --&gt; sound: still seen after level2_after
   sound --&gt; alarm: still seen after alarm_after
   warning --&gt; idle: nobody for end_after, or disarm
@@ -1049,6 +1067,34 @@
   </tbody>
 </table>
 
+<h3 id="set-off-by-an-automation">Set off by an automation</h3>
+
+<p><code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> with a <code class="language-plaintext highlighter-rouge">reason</code> sets off a real alarm in any state, disarmed included: a panic button (<a href="/ha/vigie/automations/#recipes">recipe</a>). While away or on vacation, it is the alarm of the “Away, vacation” column. <strong>When people are home</strong> (disarmed, during the exit delay, in night or home mode, during a visit, which ends), it reacts in its own way:</p>
+
+<ul>
+  <li><strong>Sirens:</strong> every zone’s, stopping and starting again with the signs, as away. A light switched on is not a sign.</li>
+  <li><strong>Cameras:</strong> they leave privacy; capture, checks, summaries and notifications as for any alarm.</li>
+  <li><strong>Nothing else in the house:</strong> nothing is said, the blinds and the lights are left alone, so that people can get out.</li>
+  <li><strong>The WhatsApp alert groups</strong> are told after <code class="language-plaintext highlighter-rouge">whatsapp.start_after</code>, with the reason, in night and home mode too.</li>
+  <li><strong>It stops</strong> with a disarm, or at the end of the trigger time. The house is then as before: disarmed, in night or home mode, or armed (after a visit). Everyone leaving doesn’t stop it: the empty house is armed once it is over. No visit can start meanwhile, so a visitor’s code doesn’t stop it either.</li>
+</ul>
+
+<p><strong>A night or home mode alarm going off already</strong> becomes this one: every siren again, for a new trigger time, and the alert groups told <code class="language-plaintext highlighter-rouge">start_after</code> later. During any other alarm, the service does nothing.</p>
+
+<p>The sounds switch and the silent alarm apply as usual: <strong>with the sounds off, a panic button makes no noise</strong>, and the alert groups are not told.</p>
+
+<h4 id="testing-it">Testing it</h4>
+
+<ol>
+  <li><strong>Quietly first:</strong> turn the <a href="/ha/vigie/modes/#sounds-off">sounds off</a> (<code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>), disarmed and with someone home, then press the button. The phones get “Alarm triggered” with your reason and “Would have played” for the sirens; the alert groups get nothing.</li>
+  <li><strong>Disarm</strong> with a code or the notification’s <strong>Disarm (false alarm)</strong>, and turn the sounds back on.</li>
+  <li><strong>Then for real,</strong> if you want to hear it: warn the neighbours and the alert groups. Disarm before <code class="language-plaintext highlighter-rouge">whatsapp.start_after</code> (30 s) and the groups hear nothing.</li>
+</ol>
+
+<p>The test leaves a session in the journal: <code class="language-plaintext highlighter-rouge">vigie_alarm.delete_session</code> removes it, with its pictures and Drive folder if <code class="language-plaintext highlighter-rouge">pictures: true</code>.</p>
+
+<h3 id="sirens-and-signs">Sirens and signs</h3>
+
 <pre><code class="language-mermaid">stateDiagram-v2
   direction LR
   [*] --&gt; ringing: the alarm goes off
@@ -1088,6 +1134,36 @@
   A-&gt;&gt;V: disarmed, or trigger time over
   Note over V: everything stops
 </code></pre>
+
+<h2 id="fire-and-leaks">Fire and leaks</h2>
+
+<p>A smoke or leak detector of a zone (<code class="language-plaintext highlighter-rouge">detectors</code>) works in <strong>every alarm state, disarmed included</strong>, beside the alarm: it never arms, disarms or triggers it, closes a blind or turns a light off. How to set it up: <a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>.</p>
+
+<pre><code class="language-mermaid">flowchart LR
+  D["A detector goes off"] --&gt; S["What &lt;code&gt;shut_off&lt;/code&gt; lists&lt;br/&gt;is shut off, and tried again"]
+  D --&gt; N["&lt;b&gt;Notifications&lt;/b&gt;&lt;br/&gt;each entry of &lt;code&gt;notify&lt;/code&gt;,&lt;br/&gt;after its delay"]
+  D --&gt; V["&lt;b&gt;Voice&lt;/b&gt;&lt;br/&gt;every zone's speakers"]
+  D --&gt; R["&lt;b&gt;Sirens&lt;/b&gt;&lt;br/&gt;every zone's"]
+  D --&gt; C["&lt;b&gt;Recording&lt;/b&gt;&lt;br/&gt;every camera, to its own&lt;br/&gt;Drive folder"]
+</code></pre>
+
+<ul>
+  <li><strong>Which steps, and when,</strong> depend on the situation at the detection: <code class="language-plaintext highlighter-rouge">night</code> (night mode), <code class="language-plaintext highlighter-rouge">away</code> (armed away or vacation, or disarmed with every resident out), <code class="language-plaintext highlighter-rouge">home</code> (anything else, and any visit). It is looked at again when another detector goes off.</li>
+  <li><strong>Voice and sirens alternate:</strong> the sirens pause while the message is said. The pause is estimated from the message’s length. Every zone’s sirens sound, those of a zone with <code class="language-plaintext highlighter-rouge">night: "off"</code> and the garden’s too.</li>
+  <li><strong>The warning stops</strong> when someone presses <strong>I’ve seen it</strong> (on the notification or the keypad card, no code), when a code is typed to disarm, when every detector is clear, or when the steps’ <code class="language-plaintext highlighter-rouge">duration</code> is over. In that last case, the phones already told are told once more.</li>
+  <li><strong>Another detector going off</strong> during the warning adds its own steps: what sounds goes on, the phones are told again at once, and the voice says the new place next. With several detectors on, each message names one of them, in turn.</li>
+  <li><strong>Once it was seen or every detector was clear,</strong> another detector starts the warning again, and so does the same one after being clear for a minute.</li>
+  <li><strong>The cameras:</strong> those that watch when the alarm goes off (<code class="language-plaintext highlighter-rouge">privacy.watch_during</code>) leave privacy, whatever the state, then go private again. A camera that was private has no pictures from before. The recording ends <code class="language-plaintext highlighter-rouge">record_for</code> after the last detector went off, even if it is still on. It has its own session in the journal, kept like an incident’s.</li>
+  <li><strong>No vision model</strong> looks at these pictures.</li>
+  <li><strong>With an intrusion alarm at the same time,</strong> both go on: disarming without a code, or the alarm ending, stops neither the fire’s sirens nor its recording.</li>
+  <li><strong>The silent alarm and visits don’t silence it.</strong> With the sounds off, the sirens are muted and the chats’ messages go to the test chat; the voice and the phones go on. A rehearsal ends when a real detector goes off.</li>
+  <li><strong>After a restart</strong> it goes on where it was, without telling anyone twice. A detector that went off meanwhile counts.</li>
+  <li><strong>A detector unavailable for 10 minutes</strong> is notified, in any alarm state. For one that is unavailable whenever it has nothing to say, turn the <code class="language-plaintext highlighter-rouge">detector_lost</code> notification off: it still counts when it goes from unavailable to on. <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code> and the Overview go on listing it.</li>
+</ul>
+
+<p>Vigie adds to a detector’s own siren, it doesn’t replace it: it needs Home Assistant, the network and power.</p>
+
+<p><strong>To try it,</strong> turn the <a href="/ha/vigie/modes/#sounds-off">sounds off</a> and press the detector’s test button. What <code class="language-plaintext highlighter-rouge">shut_off</code> lists is really shut off.</p>
 
 <h2 id="notifications">Notifications</h2>
 
@@ -1178,6 +1254,11 @@
       <td>once, then “back”</td>
     </tr>
     <tr>
+      <td>🙈 Vigie can’t see, 📵 Frigate gives no more images</td>
+      <td>images stopped while armed</td>
+      <td>once, then “back”</td>
+    </tr>
+    <tr>
       <td>🚨 Alarm still going off</td>
       <td>HA restarted during an alarm</td>
       <td>–</td>
@@ -1206,6 +1287,7 @@
   <li><strong>Cameras:</strong> Vigie pings them every 5 s; a camera is down after 3 pings lost in a row, up at the first answer (or as its <code class="language-plaintext highlighter-rouge">camera.ping</code> entity says, if it has one). With <code class="language-plaintext highlighter-rouge">ping: false</code>, a camera is not pinged and never counts as lost. Those that answer at arming are watched; the others get one alert and are watched once they answer. No answer for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code> (60 s): “📵 Camera unreachable”, then “back” when it answers.</li>
   <li><strong>Sirens:</strong> watched through their availability in HA. For a Zigbee2MQTT siren, turn on Z2M’s per-device availability so a dead one shows within a minute or two. Only <code class="language-plaintext highlighter-rouge">unavailable</code> counts: <code class="language-plaintext highlighter-rouge">unknown</code> (available, no state sent yet) is reachable, so the short gap while HA restarts is no alert. Unavailable for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code>: “🔕 Siren unreachable”, then “back”. Unreachable at arming: “🔕 Sirens unreachable at arming”.</li>
   <li><strong>Contacts:</strong> one that is <code class="language-plaintext highlighter-rouge">unavailable</code> in HA can’t set the alarm off. Unavailable for <code class="language-plaintext highlighter-rouge">tamper.lost_after</code> while armed (also after a restart), or at arming: “🚪 Contacts unreachable”, one notification naming all of them, then “back” once they all are.</li>
+  <li><strong>Images:</strong> a camera that answers pings but gives no live image for 60 s (longer when its images are far apart: 2.5 times <code class="language-plaintext highlighter-rouge">capture.every</code>, or <code class="language-plaintext highlighter-rouge">capture.hd_every</code> when only its HD frames are left) while armed: “🙈 Vigie can’t see”. Two Frigate cameras or more without their images for 90 s: “📵 Frigate gives no more images”, once for all of them, while Vigie uses the cameras’ own if they have some (<code class="language-plaintext highlighter-rouge">fallback</code>, <code class="language-plaintext highlighter-rouge">hd</code>); “back” once one of them is live again. Neither is a sign, nor counts as tampering. Private cameras and those that don’t answer pings are left out, and so are the first 90 s after a start, after privacy or once a camera answers again. A camera whose privacy switch doesn’t answer is told too: Vigie takes no image of it.</li>
   <li><strong>Internet</strong> (<code class="language-plaintext highlighter-rouge">tamper.internet_ping</code>, for example a ping of 1.1.1.1): lost for <code class="language-plaintext highlighter-rouge">internet_lost_after</code> (60 s) while armed: “🌐 Internet down”.</li>
   <li>A reconnection is journalled but not counted: a session’s tamper count is one per loss (a camera, a siren, the internet) or switched-on light.</li>
   <li>While the alarm goes off, each of these is a strong sign, except a lost contact (a radio outage takes them all). <strong>None sets the alarm off on its own</strong>: a Wi-Fi or router failure must not make noise.</li>
@@ -1224,7 +1306,7 @@
   <tbody>
     <tr>
       <td>The last of <code class="language-plaintext highlighter-rouge">arming.residents</code> has been away for <code class="language-plaintext highlighter-rouge">leave_after</code> (60 s)</td>
-      <td>arms away, from disarmed or night mode</td>
+      <td>arms away, from disarmed, night or home mode</td>
     </tr>
     <tr>
       <td>The first resident comes home</td>
@@ -1236,7 +1318,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">night.wake_at</code></td>
-      <td>disarms night mode</td>
+      <td>disarms night mode (never home mode)</td>
     </tr>
     <tr>
       <td>Arming again in the same mode during the exit delay</td>
@@ -1274,7 +1356,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">night</code></td>
-      <td>armed night, its exit delay and its entry countdown</td>
+      <td>armed night or home, its exit delay and its entry countdown</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">away</code>, <code class="language-plaintext highlighter-rouge">vacation</code></td>
@@ -1286,7 +1368,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">triggered</code></td>
-      <td>the alarm going off, whatever the mode</td>
+      <td>the alarm going off, whatever the mode, and <a href="#fire-and-leaks">a fire or a leak</a>, whatever the alarm’s state</td>
     </tr>
   </tbody>
 </table>
@@ -1318,6 +1400,10 @@
     <tr>
       <td>Home Assistant restarts</td>
       <td>a minute in, each camera Vigie drives is set as its <code class="language-plaintext highlighter-rouge">watch_during</code> wants (one whose switch doesn’t answer yet is left as it is). House privacy off and disarmed: nothing changes</td>
+    </tr>
+    <tr>
+      <td>A fire or a leak</td>
+      <td>each camera Vigie drives with <code class="language-plaintext highlighter-rouge">triggered</code> in its <code class="language-plaintext highlighter-rouge">watch_during</code> opens, and stays open until the recording ends. Those it opened then go private again, unless the situation has them watch</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">auto: false</code></td>
@@ -1356,12 +1442,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

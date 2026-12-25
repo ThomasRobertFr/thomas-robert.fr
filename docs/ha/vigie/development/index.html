@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -750,6 +750,10 @@
       <td>The rules of each feature, apart from their HA side.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/hazards.py</code></td>
+      <td>Fire, leaks and the house’s own hazards: a state machine of its own, beside the engine’s. <code class="language-plaintext highlighter-rouge">hazards.py</code> feeds it, runs its commands, and keeps the sirens, the capture and the privacy it shares with the alarm from ending with the other’s.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">core/tolerance.py</code></td>
       <td>What a public release accepted and a save now refuses: a warning at a start.</td>
     </tr>
@@ -794,7 +798,7 @@
       <td>The <code class="language-plaintext highlighter-rouge">Vigie</code> class: start, stop, <code class="language-plaintext highlighter-rouge">handle()</code> (the filters) and <code class="language-plaintext highlighter-rouge">_execute()</code> (one branch per command).</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">listeners.py</code>, <code class="language-plaintext highlighter-rouge">journal.py</code>, <code class="language-plaintext highlighter-rouge">bus.py</code> (the public events), <code class="language-plaintext highlighter-rouge">leds.py</code>, <code class="language-plaintext highlighter-rouge">capture.py</code>, <code class="language-plaintext highlighter-rouge">cameras.py</code>, <code class="language-plaintext highlighter-rouge">cloud.py</code>, <code class="language-plaintext highlighter-rouge">resend.py</code>, <code class="language-plaintext highlighter-rouge">incident.py</code>, <code class="language-plaintext highlighter-rouge">privacy.py</code>, <code class="language-plaintext highlighter-rouge">tts.py</code>, <code class="language-plaintext highlighter-rouge">doors.py</code>, <code class="language-plaintext highlighter-rouge">recordings.py</code>, <code class="language-plaintext highlighter-rouge">frigate.py</code>, <code class="language-plaintext highlighter-rouge">purge.py</code>, <code class="language-plaintext highlighter-rouge">health.py</code>, <code class="language-plaintext highlighter-rouge">ping.py</code>, <code class="language-plaintext highlighter-rouge">whatsapp.py</code>, <code class="language-plaintext highlighter-rouge">household.py</code>, <code class="language-plaintext highlighter-rouge">vacation.py</code>, <code class="language-plaintext highlighter-rouge">card.py</code>, <code class="language-plaintext highlighter-rouge">drill.py</code>, <code class="language-plaintext highlighter-rouge">testing.py</code></td>
+      <td><code class="language-plaintext highlighter-rouge">listeners.py</code>, <code class="language-plaintext highlighter-rouge">journal.py</code>, <code class="language-plaintext highlighter-rouge">bus.py</code> (the public events), <code class="language-plaintext highlighter-rouge">leds.py</code>, <code class="language-plaintext highlighter-rouge">capture.py</code>, <code class="language-plaintext highlighter-rouge">cameras.py</code>, <code class="language-plaintext highlighter-rouge">cloud.py</code>, <code class="language-plaintext highlighter-rouge">resend.py</code>, <code class="language-plaintext highlighter-rouge">incident.py</code>, <code class="language-plaintext highlighter-rouge">privacy.py</code>, <code class="language-plaintext highlighter-rouge">tts.py</code>, <code class="language-plaintext highlighter-rouge">doors.py</code>, <code class="language-plaintext highlighter-rouge">recordings.py</code>, <code class="language-plaintext highlighter-rouge">frigate.py</code>, <code class="language-plaintext highlighter-rouge">purge.py</code>, <code class="language-plaintext highlighter-rouge">health.py</code>, <code class="language-plaintext highlighter-rouge">ping.py</code>, <code class="language-plaintext highlighter-rouge">sources.py</code>, <code class="language-plaintext highlighter-rouge">whatsapp.py</code>, <code class="language-plaintext highlighter-rouge">household.py</code>, <code class="language-plaintext highlighter-rouge">vacation.py</code>, <code class="language-plaintext highlighter-rouge">card.py</code>, <code class="language-plaintext highlighter-rouge">drill.py</code>, <code class="language-plaintext highlighter-rouge">hazards.py</code>, <code class="language-plaintext highlighter-rouge">testing.py</code></td>
       <td>One mixin of <code class="language-plaintext highlighter-rouge">Vigie</code> each, named after its topic.</td>
     </tr>
     <tr>
@@ -806,7 +810,7 @@
       <td>Typing only: the attributes and methods one mixin calls on another, for pyright.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.py</code>, <code class="language-plaintext highlighter-rouge">binary_sensor.py</code>, <code class="language-plaintext highlighter-rouge">sensor.py</code>, <code class="language-plaintext highlighter-rouge">switch.py</code>, <code class="language-plaintext highlighter-rouge">event.py</code></td>
+      <td><code class="language-plaintext highlighter-rouge">alarm_control_panel.py</code>, <code class="language-plaintext highlighter-rouge">binary_sensor.py</code>, <code class="language-plaintext highlighter-rouge">sensor.py</code>, <code class="language-plaintext highlighter-rouge">switch.py</code>, <code class="language-plaintext highlighter-rouge">button.py</code>, <code class="language-plaintext highlighter-rouge">event.py</code></td>
       <td>The entities: no polling, written at every Vigie update.</td>
     </tr>
     <tr>
@@ -833,7 +837,7 @@
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./tools/vigie_check.sh
 </code></pre></div></div>
 
-<p>It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, <code class="language-plaintext highlighter-rouge">pyrightconfig.json</code>) and the scripts’ syntax. Beside them it runs, inside a real Home Assistant, <code class="language-plaintext highlighter-rouge">tests/vigie/test_config_store.py</code> (the configuration’s Store and editor commands), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_safety.py</code> (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart) and <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_drill.py</code> (the rehearsal, and what something real does meanwhile). <strong>All must pass with nothing reported</strong>: pyright’s 0 errors is the rule, not a goal. Then restart HA and check its log for <code class="language-plaintext highlighter-rouge">vigie</code> errors.</p>
+<p>It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, <code class="language-plaintext highlighter-rouge">pyrightconfig.json</code>) and the scripts’ syntax. Beside them it runs, inside a real Home Assistant, <code class="language-plaintext highlighter-rouge">tests/vigie/test_config_store.py</code> (the configuration’s Store and editor commands), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_images.py</code> (a camera’s images failing), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_safety.py</code> (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart) <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_drill.py</code> (the rehearsal, and what something real does meanwhile) and <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_hazards.py</code> (a fire or a leak with an intrusion, a visit, a restart). <strong>All must pass with nothing reported</strong>: pyright’s 0 errors is the rule, not a goal. Then restart HA and check its log for <code class="language-plaintext highlighter-rouge">vigie</code> errors.</p>
 
 <h2 id="working-on-the-panel">Working on the panel</h2>
 
@@ -928,12 +932,12 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

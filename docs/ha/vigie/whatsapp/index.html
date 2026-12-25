@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -688,7 +688,8 @@
 <p>Being in a chat is the permission: there is no list of people. <code class="language-plaintext highlighter-rouge">alert_chats</code> and <code class="language-plaintext highlighter-rouge">visitor_chats</code> each take one chat id or a list.</p>
 
 <ul>
-  <li><strong>Alert groups</strong> (<code class="language-plaintext highlighter-rouge">alert_chats</code>): whoever should know, such as family, friends or neighbours, plus you and Vigie’s number. Posts go there <strong>only for an alarm going off while away or on vacation</strong>: never at night, never for a countdown.</li>
+  <li><strong>Alert groups</strong> (<code class="language-plaintext highlighter-rouge">alert_chats</code>): whoever should know, such as family, friends or neighbours, plus you and Vigie’s number. Posts go there <strong>only for an alarm going off while away or on vacation</strong>: never at night or in home mode, never for a countdown. The exception is an alarm set off by <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> (<a href="/ha/vigie/how-it-works/#set-off-by-an-automation">a panic button</a>): they are told of it in any state.</li>
+  <li><strong>Fire and leaks</strong> go where <code class="language-plaintext highlighter-rouge">hazards.&lt;key&gt;.notify</code> says: the alert groups, or any chat (<a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>). A chat named only there receives the messages and can’t send commands. One message per detection: what, where, when.</li>
   <li><strong>Visitor chats</strong> (<code class="language-plaintext highlighter-rouge">visitor_chats</code>): a cleaner, guests. Nothing is posted there except answers, the visit’s reminder and its end.</li>
   <li><strong>The test chat</strong> (<code class="language-plaintext highlighter-rouge">test_chat</code>): your own chat with Vigie’s number. Every command works there, and it gets what the alert groups would have got while their posts are held.</li>
 </ul>
@@ -696,12 +697,14 @@
 <h2 id="what-the-alert-groups-get">What the alert groups get</h2>
 
 <ol>
-  <li><strong><code class="language-plaintext highlighter-rouge">whatsapp.start_after</code> (30 s) after the alarm goes off</strong>, if it still is: a message naming the home (<code class="language-plaintext highlighter-rouge">whatsapp.home</code>), saying a summary with pictures follows every 2 minutes, to call the police if they notice anything, and to answer “stop” for a false alarm. Someone who set it off by mistake has usually disarmed by then, and the groups never hear of it.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">whatsapp.start_after</code> (30 s) after the alarm goes off</strong>, if it still is: a message naming the home (<code class="language-plaintext highlighter-rouge">whatsapp.home</code>), saying a summary with pictures follows every 2 minutes, to call the police if they notice anything, and to answer “stop” for a false alarm. For one set off by <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> with people home, it gives the reason and asks them to call home, then the emergency services. Someone who set it off by mistake has usually disarmed by then, and the groups never hear of it.</li>
   <li><strong>Every summary:</strong> the vision model’s key picture, captioned “🧠 Likely burglary (80%) — …”, then up to <code class="language-plaintext highlighter-rouge">summary_collages</code> (2) mosaics of 4 pictures, each labelled with its zone. The mosaics favour pictures with a person, then one per camera not shown yet.</li>
   <li><strong>“✅ Alarm disarmed by …”</strong> when someone disarms it. Nothing when the trigger time runs out.</li>
 </ol>
 
 <p><strong>Held</strong> while the sounds are off (a false alarm must not reach the groups) and while the silent alarm or a visit is on. What they would have got goes to the test chat. A whole incident or none of it: once one post is held, the rest of that incident is too, so turning the sounds on mid-alarm never starts a feed of pictures without its first message.</p>
+
+<p>A fire’s or a leak’s message is also held to the test chat while the sounds are off, but not by the silent alarm or a visit.</p>
 
 <h2 id="keeping-whatsapp-business-alive">Keeping WhatsApp Business alive</h2>
 
@@ -792,12 +795,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

@@ -37,6 +37,7 @@ flowchart LR
 | `core/clients.py` | The vision model's and Google Drive's HTTP clients. |
 | `core/sessions.py`, `core/area.py` | Arm sessions, event statuses, the panel's glow; which zone timeline an event goes on. |
 | `core/visit.py`, `core/presence.py`, `core/vacation.py`, `core/doors.py`, `core/recordings.py`, `core/frigate.py`, `core/whatsapp.py` | The rules of each feature, apart from their HA side. |
+| `core/hazards.py` | Fire, leaks and the house's own hazards: a state machine of its own, beside the engine's. `hazards.py` feeds it, runs its commands, and keeps the sirens, the capture and the privacy it shares with the alarm from ending with the other's. |
 | `core/tolerance.py` | What a public release accepted and a save now refuses: a warning at a start. |
 | `core/schema.py` | The configuration's layout for the editor: sections and keys, from `config.py`'s declarations (plus the keys parsers read by hand). |
 | `core/document.py` | The configuration as a document: YAML in and out (`!secret` kept as references), an older one converted (`current`: a document goes through it before `parse_config`, which takes the current shape only), the short forms written out (`expand`), the commented YAML, changes by path. |
@@ -48,10 +49,10 @@ flowchart LR
 | `core/panel_state.py` | The panel's `vigie_alarm/state` and `vigie_alarm/config` answers, built from plain data: `panel.py` and `config_panel.py` give them Home Assistant's states, the UI demo its generated week's. |
 | `__init__.py`, `services.py` | Setup and the services (all admin-only; their choices from `core/service_options.py`). |
 | `vigie.py` | The `Vigie` class: start, stop, `handle()` (the filters) and `_execute()` (one branch per command). |
-| `listeners.py`, `journal.py`, `bus.py` (the public events), `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `resend.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `frigate.py`, `purge.py`, `health.py`, `ping.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
+| `listeners.py`, `journal.py`, `bus.py` (the public events), `leds.py`, `capture.py`, `cameras.py`, `cloud.py`, `resend.py`, `incident.py`, `privacy.py`, `tts.py`, `doors.py`, `recordings.py`, `frigate.py`, `purge.py`, `health.py`, `ping.py`, `sources.py`, `whatsapp.py`, `household.py`, `vacation.py`, `card.py`, `drill.py`, `hazards.py`, `testing.py` | One mixin of `Vigie` each, named after its topic. |
 | `sirens.py` | `Sirens`, an object of its own (`Vigie.sirens`): it gets Home Assistant, the configuration, the journal and the background tasks, and knows nothing else of Vigie. |
 | `base.py` | Typing only: the attributes and methods one mixin calls on another, for pyright. |
-| `alarm_control_panel.py`, `binary_sensor.py`, `sensor.py`, `switch.py`, `event.py` | The entities: no polling, written at every Vigie update. |
+| `alarm_control_panel.py`, `binary_sensor.py`, `sensor.py`, `switch.py`, `button.py`, `event.py` | The entities: no polling, written at every Vigie update. |
 | `panel.py`, `www/` | The two sidebar panels and their websocket commands. `www/vendor/`: hls.js (the footage player, and a live video's HLS where the browser has no player of its own; loaded only when a video plays), unmodified, with its licence. |
 | `cards/vigie-alarm-cards.js` | The dashboard cards, loaded on every dashboard by `__init__.py`. |
 | `tools/vigie_ui/` | The panel without Home Assistant, to work on it: see [Working on the panel](#working-on-the-panel). |
@@ -63,7 +64,7 @@ flowchart LR
 ./tools/vigie_check.sh
 ```
 
-It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, `pyrightconfig.json`) and the scripts' syntax. Beside them it runs, inside a real Home Assistant, `tests/vigie/test_config_store.py` (the configuration's Store and editor commands), `tests/vigie/test_ha_safety.py` (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart) and `tests/vigie/test_ha_drill.py` (the rehearsal, and what something real does meanwhile). **All must pass with nothing reported**: pyright's 0 errors is the rule, not a goal. Then restart HA and check its log for `vigie` errors.
+It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, `pyrightconfig.json`) and the scripts' syntax. Beside them it runs, inside a real Home Assistant, `tests/vigie/test_config_store.py` (the configuration's Store and editor commands), `tests/vigie/test_ha_images.py` (a camera's images failing), `tests/vigie/test_ha_safety.py` (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart) `tests/vigie/test_ha_drill.py` (the rehearsal, and what something real does meanwhile) and `tests/vigie/test_ha_hazards.py` (a fire or a leak with an intrusion, a visit, a restart). **All must pass with nothing reported**: pyright's 0 errors is the rule, not a goal. Then restart HA and check its log for `vigie` errors.
 
 ## Working on the panel
 

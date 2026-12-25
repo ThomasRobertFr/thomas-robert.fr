@@ -12,6 +12,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 - [How they fit together](#how-they-fit-together)
 - [The standard setup](#the-standard-setup)
 - [Recording and privacy](#recording-and-privacy)
+- [When Frigate fails](#when-frigate-fails)
 - [Frigate's detections](#frigates-detections)
 - [Variations](#variations)
 - [Troubleshooting](#troubleshooting)
@@ -25,6 +26,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 | **Recording stops in privacy** | A private camera isn't recorded | `frigate.pause_in_privacy` (on by default) |
 | **Missing footage in camera health** | What Frigate failed to record, per camera and minute. [Monitoring](/ha/vigie/panel/#monitoring) | `frigate: true` |
 | **Still images from Frigate** | Vigie captures Frigate's latest frame instead of asking the camera | `image:` set to Frigate's camera entity |
+| **A backup when Frigate fails** | The camera's own snapshot, when Frigate is stopped, slow or frozen | [`fallback`](#when-frigate-fails) |
 | **Live video in the panel** | The camera's live stream instead of Vigie's images | `live: image` |
 | **Detections that set off the alarm** | Frigate's person detection as a zone sensor | [`sensors`](#as-a-sensor-to-set-off-the-alarm) |
 | **Detections on the timeline** | What Frigate saw, with its thumbnail and footage | `frigate.events` (off by default) |
@@ -140,6 +142,26 @@ Good to know:
 - **The recordings switch must be enabled** in Home Assistant. Without it, Vigie can't pause the recording.
 - **Footage already recorded** stays in Frigate until its retention deletes it.
 
+## When Frigate fails
+
+With `image:` on Frigate, its failures are Vigie's too. The dangerous one is silent: when a camera's stream stops, or Frigate itself is stuck, it keeps answering with an old picture. Vigie refuses one that stays the same for 5 s, and leaves its copies out of every check.
+
+Give each camera another source:
+
+```yaml
+zones:
+  living_room:
+    camera:
+      image: camera.living_room              # Frigate's
+      fallback: camera.living_room_snapshot  # the camera's own still, from its integration
+      hd: camera.living_room_hd
+```
+
+- **Vigie uses it at once** when Frigate's image fails, at an image every 5 s, and takes fewer HD frames: both reach the camera. The panel says "backup image".
+- **While armed, your phone is told** when Frigate gives no live image of two cameras or more for 90 s, or when a camera gives none from any source.
+- **Detections by Frigate stop** meanwhile, and nothing is recorded: keep the camera's own detection as a sensor too.
+- `binary_sensor.vigie_problem` has the issue `frigate`: an automation can restart Frigate when it stays frozen.
+
 ## Frigate's detections
 
 They need `detect: {enabled: true}` in Frigate, with the objects to track, and hardware that can keep up. Vigie can use them in two ways, together or apart.
@@ -160,6 +182,8 @@ zones:
 ### On the timeline, to look back
 
 With `frigate: {events: true}`, each of Frigate's review items shows on the camera's timeline with what Frigate saw, its thumbnail and ▶ to play the footage. Vigie looks for them every minute, once they have ended. **They never set off the alarm or send a notification:** for that, use the sensor above. It is a good way to compare Frigate's detection with your cameras' own before trusting it.
+
+**With the sensor above too, a detection is one event:** the one its check made, with its verdict ("Pet", "Human"…), Vigie's pictures, then Frigate's, and "detected by Frigate" in its details. Frigate's part joins it within about a minute. "Frigate · person" alone is a detection without a verdict: Vigie wasn't watching the zone, or only took pictures. A detection by the camera itself stays an event of its own, so you can compare the two.
 
 ## Variations
 

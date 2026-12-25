@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -695,6 +695,7 @@
     </ul>
   </li>
   <li><a href="#after-210">After 2.1.0</a></li>
+  <li><a href="#after-220">After 2.2.0</a></li>
   <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
 </ul>
 
@@ -922,6 +923,21 @@
   <li><strong>Pictures an outage holds back are sent later,</strong> in <code class="language-plaintext highlighter-rouge">late_&lt;time&gt;.tar.gz</code> archives, and you get a notification when they are (<code class="language-plaintext highlighter-rouge">drive_back</code>).</li>
 </ul>
 
+<h2 id="after-220">After 2.2.0</h2>
+
+<p>Nothing to change in your settings. What behaves differently:</p>
+
+<ul>
+  <li><strong>An old image is no longer taken for a live one.</strong> When a camera’s <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s, Vigie refuses a still image that stays the same for 5 s, and a check without any live image says “no image”, never “nobody”. <code class="language-plaintext highlighter-rouge">frozen: false</code> turns this off for a camera. Give each Frigate camera a <a href="/ha/vigie/frigate/#when-frigate-fails"><code class="language-plaintext highlighter-rouge">fallback</code></a>, its own still image: Vigie uses it when Frigate fails.</li>
+  <li><strong>New notifications while armed,</strong> on by default: <code class="language-plaintext highlighter-rouge">frigate_down</code> and <code class="language-plaintext highlighter-rouge">frigate_back</code>, <code class="language-plaintext highlighter-rouge">camera_blind</code> and <code class="language-plaintext highlighter-rouge">camera_sees</code>. <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code> has the matching issues <code class="language-plaintext highlighter-rouge">frigate</code>, <code class="language-plaintext highlighter-rouge">fallback:&lt;zone&gt;</code> and <code class="language-plaintext highlighter-rouge">blind:&lt;zone&gt;</code>: an automation that acts on any problem sees them too.</li>
+  <li><strong>A detection by Frigate is one event</strong> when its sensor is in the zone’s <code class="language-plaintext highlighter-rouge">sensors</code> and <code class="language-plaintext highlighter-rouge">frigate.events</code> is on: the check’s, with Frigate’s thumbnail.</li>
+  <li><strong>Home mode is new</strong> (<code class="language-plaintext highlighter-rouge">armed_home</code>): the alarm armed by hand while you are in and awake (<a href="/ha/vigie/how-it-works/#alarm-states">how it works</a>). <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> now supports it, so dashboards and voice assistants may offer it. The cards show its button only once you add it to their <code class="language-plaintext highlighter-rouge">modes</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> is new:</strong> it sets off a real alarm in any state, disarmed included, for a panic button (<a href="/ha/vigie/how-it-works/#set-off-by-an-automation">how it works</a>). An alarm set off while disarmed ends with the event <code class="language-plaintext highlighter-rouge">alarm_over</code>, back to disarmed, without a <code class="language-plaintext highlighter-rouge">disarmed</code> event, and its <code class="language-plaintext highlighter-rouge">arm_mode</code> is null.</li>
+  <li><strong>Fire and leaks are new:</strong> give a zone <code class="language-plaintext highlighter-rouge">detectors</code> and Vigie warns in every alarm state (<a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>). Without one, nothing changes. A camera with <code class="language-plaintext highlighter-rouge">triggered</code> in its <code class="language-plaintext highlighter-rouge">watch_during</code> (the default) then leaves privacy for the recording, even while you’re home. An automation that sent a smoke or leak detector to <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> can go.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">hide_empty</code> is new on a zone:</strong> its card leaves the panel while it has nothing to show.</li>
+  <li><strong>What doesn’t answer is no longer shown as fine.</strong> The row and sensors cards name the contacts that are unavailable, and Monitoring lists them, with the sirens and cameras, armed or not.</li>
+</ul>
+
 <h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
 
 <p>An old form, or a value now refused in a save, is accepted at a start for at least <strong>6 months</strong> after the release that replaces it. It is dropped only in a major version (3.0, 4.0…), and this page then says what to change before updating.</p>
@@ -950,12 +966,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -765,17 +765,25 @@
       <td>held</td>
       <td>to the test chat</td>
     </tr>
+    <tr>
+      <td><a href="/ha/vigie/how-it-works/#fire-and-leaks">Fire and leaks</a></td>
+      <td>✓</td>
+      <td>sirens muted, chats to the test chat</td>
+      <td>✓</td>
+      <td>✓</td>
+      <td>✓, a real one ends the rehearsal</td>
+    </tr>
   </tbody>
 </table>
 
-<p>The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups’ gate, a spoken message’s own <code class="language-plaintext highlighter-rouge">enabled</code> (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>), sounds off. Once one post of an incident to the alert groups is held, the whole incident is.</p>
+<p>The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups’ gate, a spoken message’s own <code class="language-plaintext highlighter-rouge">enabled</code> (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>), sounds off. Fire and leaks go through the last one only. Once one post of an incident to the alert groups is held, the whole incident is.</p>
 
 <h2 id="sounds-off">Sounds off</h2>
 
 <p><strong>Sounds</strong> can be turned off, for example while you don’t yet know how often false alarms happen. <strong>Vigie starts with the sounds off</strong>: turn them on once you trust it. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>.</p>
 
 <ul>
-  <li><strong>Muted:</strong> the sirens only (Zigbee sirens, <code class="language-plaintext highlighter-rouge">siren.*</code>, the speakers’ alarm sound, the garden’s). Each one is journalled and notified at low priority: “🔇 Vigie (sounds muted): would have played …”.</li>
+  <li><strong>Muted:</strong> the sirens only (Zigbee sirens, <code class="language-plaintext highlighter-rouge">siren.*</code>, the speakers’ alarm sound, the garden’s), for a fire or a leak too. Each one is journalled and notified at low priority: “🔇 Vigie (sounds muted): would have played …”.</li>
   <li><strong>Never muted:</strong> spoken messages and the entry chime (a message can be turned off on its own: <code class="language-plaintext highlighter-rouge">messages.&lt;kind&gt;.enabled</code>).</li>
   <li>The WhatsApp alert groups get nothing while the sounds are off: the test chat gets it instead, so a false alarm never reaches them.</li>
 </ul>
@@ -790,6 +798,7 @@
   <li>Skipped: spoken messages, chimes, sirens, lights (the entrance light still comes on), blinds, camera LEDs. One journal line per batch.</li>
   <li>Turned off during an alarm, what it held back comes at once: the sirens (if sounds are on), the camera LEDs.</li>
   <li>The WhatsApp alert groups are held.</li>
+  <li><strong>A fire or a leak is not silenced:</strong> its voice, sirens and messages go on.</li>
   <li>Turned on during an alarm, the sirens stop at once.</li>
   <li><strong>Silence the house</strong>, a button of the alarm’s notifications, turns it on until that alarm is over (never for the next one).</li>
   <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> or <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> (<a href="/ha/vigie/automations/">Automations</a>).</li>
@@ -916,7 +925,7 @@
   <li><strong>The blinds open</strong> so the cameras see something, and close again at the end.</li>
   <li><strong>Every phone notification is marked 🧪</strong>, with no buttons, and never replaces a real one.</li>
   <li><strong>Its own folder:</strong> <code class="language-plaintext highlighter-rouge">drill_&lt;date&gt;_&lt;time&gt;</code>, locally and on Drive.</li>
-  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode.</li>
+  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode, a smoke or leak detector going off.</li>
   <li><strong>Cost:</strong> the vision model at the alarm’s rate, about $0.08 a minute for six cameras with Gemini. The <strong>cheap</strong> box uses the fast model instead.</li>
 </ul>
 
@@ -975,12 +984,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

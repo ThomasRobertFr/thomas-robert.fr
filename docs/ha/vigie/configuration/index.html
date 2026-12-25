@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -690,6 +690,7 @@
   </li>
   <li><a href="#presence-sensors">Presence sensors</a></li>
   <li><a href="#sirens">Sirens</a></li>
+  <li><a href="#fire-and-leaks">Fire and leaks</a></li>
   <li><a href="#notifications">Notifications</a></li>
   <li><a href="#night-mode">Night mode</a></li>
   <li><a href="#disk-use">Disk use</a></li>
@@ -797,12 +798,20 @@
       <td>What detects someone: <a href="#presence-sensors">Presence sensors</a></td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">detectors</code></td>
+      <td>Smoke, leak… detectors: <a href="#fire-and-leaks">Fire and leaks</a></td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">sirens</code></td>
       <td><a href="#sirens">Sirens</a></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">speakers</code></td>
       <td>Speakers for the spoken messages, each with its volume</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hide_empty</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code>: its card is left out of the <a href="/ha/vigie/panel/">Vigie panel</a> while it has nothing to show in the period on screen, no door open and no detector on. Useful for a zone with nothing but leak detectors</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">night</code></td>
@@ -831,13 +840,15 @@
   <li><strong>Slow or fast camera:</strong> the timeouts suit Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). Change them with <code class="language-plaintext highlighter-rouge">timeouts: {direct, hd, hd_hold}</code>, in seconds.</li>
   <li><strong>A camera captured more or less often than the others:</strong> <code class="language-plaintext highlighter-rouge">every</code> and <code class="language-plaintext highlighter-rouge">hd_every</code> (seconds) replace the global <code class="language-plaintext highlighter-rouge">capture.every</code> and <code class="language-plaintext highlighter-rouge">capture.hd_every</code> for that camera. <code class="language-plaintext highlighter-rouge">every</code> is at most 30 s, and <code class="language-plaintext highlighter-rouge">hd_every</code> at least <code class="language-plaintext highlighter-rouge">every</code>: when you raise <code class="language-plaintext highlighter-rouge">every</code> above the global <code class="language-plaintext highlighter-rouge">capture.hd_every</code>, set <code class="language-plaintext highlighter-rouge">hd_every</code> too. They apply at the next restart.</li>
   <li><strong>Still images that don’t come from the camera itself</strong> (e.g. a video recorder’s latest frame, while <code class="language-plaintext highlighter-rouge">hd</code> still reads the camera): <code class="language-plaintext highlighter-rouge">separate_queues: true</code>. By default a camera serves one request at a time, so a still image waits behind a slow HD frame and the capture skips its slots meanwhile. With separate queues, still images and HD frames each have their own queue: the capture keeps the same rhythm (an image every <code class="language-plaintext highlighter-rouge">capture.every</code>, an HD frame in place of one every <code class="language-plaintext highlighter-rouge">capture.hd_every</code>), but a still image no longer waits for an HD frame being taken. Leave it off when both come from the camera: most cameras can’t take two requests at once.</li>
+  <li><strong>When those still images fail:</strong> <code class="language-plaintext highlighter-rouge">fallback</code> names another camera entity for the same view, e.g. the camera’s own snapshot when <code class="language-plaintext highlighter-rouge">image</code> is a video recorder’s. Vigie asks it at once when <code class="language-plaintext highlighter-rouge">image</code> fails, in turn with the HD frames, and goes back to <code class="language-plaintext highlighter-rouge">image</code> once it is live again. Without it, only the HD frames are left.</li>
+  <li><strong>Frozen images:</strong> a video recorder that lost a camera keeps serving its last image. When <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s, Vigie refuses a still image that stays the same for 5 s. <code class="language-plaintext highlighter-rouge">frozen: true</code> does it for another recorder, <code class="language-plaintext highlighter-rouge">frozen: false</code> never.</li>
   <li><strong>A live video in the panel</strong> instead of Vigie’s images: <code class="language-plaintext highlighter-rouge">live: image</code> plays the video of the <code class="language-plaintext highlighter-rouge">image</code> entity (e.g. a video recorder’s restream), <code class="language-plaintext highlighter-rouge">live: hd</code> that of the <code class="language-plaintext highlighter-rouge">hd</code> entity. The panel opens it through Home Assistant’s camera API (WebRTC, else HLS), only while the camera is on screen; Vigie’s images go on underneath and show whenever the video is down. <code class="language-plaintext highlighter-rouge">hd</code> opens one more stream on the camera for as long as it is watched, which may slow its HD frames. <code class="language-plaintext highlighter-rouge">captures</code> (the default), or a <code class="language-plaintext highlighter-rouge">live</code> naming an entity the camera doesn’t have: Vigie’s images only. Details: <a href="/ha/vigie/panel/#vigie-watching-the-house">the panel</a>.</li>
   <li><strong>A camera that uploads its own clips by FTP</strong> (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one.</li>
   <li><strong>A camera recorded all the time by <a href="https://frigate.video">Frigate</a></strong> (through Frigate’s Home Assistant integration): <code class="language-plaintext highlighter-rouge">frigate: true</code>, or <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code> to name its Frigate camera. The whole setup, step by step: <a href="/ha/vigie/frigate/">Vigie with Frigate</a>. With <code class="language-plaintext highlighter-rouge">true</code> (or <code class="language-plaintext highlighter-rouge">{}</code>), the name is that of the <code class="language-plaintext highlighter-rouge">image</code> entity when that entity is Frigate’s; otherwise the Overview tab says what is missing. Absent, empty or <code class="language-plaintext highlighter-rouge">false</code>: off.
     <ul>
       <li>During an incident, Vigie sends Frigate’s own files (about 10 s each, <code class="language-plaintext highlighter-rouge">&lt;zone&gt;_&lt;date&gt;_&lt;time&gt;_seg.mp4</code>) to the incident’s Drive folder as Frigate writes them, 15 to 45 s after the fact, and those of the last <code class="language-plaintext highlighter-rouge">drive.backfill</code> as archives. It reads them from <code class="language-plaintext highlighter-rouge">files</code> (<code class="language-plaintext highlighter-rouge">/media/frigate/recordings</code>, the Frigate add-on’s folder) and asks Frigate nothing. They stay in <code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code> too, as hard links: no extra room until Frigate deletes its own. Without that folder (Frigate on another machine), only the clips below.</li>
       <li>When an incident ends, Vigie copies each such camera’s footage of it, from <code class="language-plaintext highlighter-rouge">before</code> (60 s) before its start to its end, at most <code class="language-plaintext highlighter-rouge">max</code> (30 min), into its own storage (<code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code>, about 1.3 MB a minute for a sub-stream) and the incident’s Drive folder. The copy is kept and deleted with the incident (<code class="language-plaintext highlighter-rouge">retention.keep</code>), whatever Frigate’s own retention. <code class="language-plaintext highlighter-rouge">copy: false</code>: no copy.</li>
-      <li><code class="language-plaintext highlighter-rouge">events: true</code> (off by default, needs detection on in Frigate): Frigate’s detections (its review items) become the camera’s events, as traces like a doorbell’s clips: on its timeline with Frigate’s thumbnail (copied, kept <code class="language-plaintext highlighter-rouge">retention.recordings</code>), ▶ playing the footage.</li>
+      <li><code class="language-plaintext highlighter-rouge">events: true</code> (off by default, needs detection on in Frigate): Frigate’s detections (its review items) become the camera’s events, as traces like a doorbell’s clips: on its timeline with Frigate’s thumbnail (copied, kept <code class="language-plaintext highlighter-rouge">retention.recordings</code>), ▶ playing the footage. One whose Frigate sensor already made an event (a <code class="language-plaintext highlighter-rouge">check</code>) joins it.</li>
       <li><code class="language-plaintext highlighter-rouge">pause_in_privacy</code> (on by default): Frigate stops recording the camera while it is private and records again when it leaves privacy (see <a href="#camera-privacy">Camera privacy</a>). Vigie then owns the camera’s Frigate recordings switch: it keeps it on whenever the camera isn’t private. <code class="language-plaintext highlighter-rouge">false</code>: Vigie leaves it alone.</li>
       <li>Vigie measures how much of the footage is missing and keeps it with the cameras’ health (<a href="/ha/vigie/panel/#monitoring">Monitoring</a>). It expects continuous recording in Frigate (<code class="language-plaintext highlighter-rouge">record.continuous</code>): with motion-only recording, the rest counts as missing.</li>
       <li>Vigie never deletes Frigate’s files.</li>
@@ -866,7 +877,7 @@
 </code></pre></div></div>
 
 <ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">watch_during</code>:</strong> when the camera watches, among <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">night</code>, <code class="language-plaintext highlighter-rouge">away</code>, <code class="language-plaintext highlighter-rouge">vacation</code>, <code class="language-plaintext highlighter-rouge">visit</code> (a visit while armed) and <code class="language-plaintext highlighter-rouge">triggered</code> (the alarm going off, whatever the mode). Default: <code class="language-plaintext highlighter-rouge">[night, away, vacation, visit, triggered]</code>, so private while disarmed; in a zone set to <code class="language-plaintext highlighter-rouge">night: off</code>, without <code class="language-plaintext highlighter-rouge">night</code>, so private at night too. With <code class="language-plaintext highlighter-rouge">disarmed</code> in it, the camera is never private. Without <code class="language-plaintext highlighter-rouge">triggered</code> or <code class="language-plaintext highlighter-rouge">away</code>, the camera gives an alarm no images, checks or evidence.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">watch_during</code>:</strong> when the camera watches, among <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">night</code>, <code class="language-plaintext highlighter-rouge">away</code>, <code class="language-plaintext highlighter-rouge">vacation</code>, <code class="language-plaintext highlighter-rouge">visit</code> (a visit while armed) and <code class="language-plaintext highlighter-rouge">triggered</code> (the alarm going off, whatever the mode; a fire or a leak, whatever the alarm’s state). Default: <code class="language-plaintext highlighter-rouge">[night, away, vacation, visit, triggered]</code>, so private while disarmed; in a zone set to <code class="language-plaintext highlighter-rouge">night: off</code>, without <code class="language-plaintext highlighter-rouge">night</code>, so private at night too. With <code class="language-plaintext highlighter-rouge">disarmed</code> in it, the camera is never private. Without <code class="language-plaintext highlighter-rouge">triggered</code> or <code class="language-plaintext highlighter-rouge">away</code>, the camera gives an alarm no images, checks or evidence.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">switch</code>:</strong> the camera’s privacy switch (a Tapo’s privacy mode): Vigie closes and opens it. Without one, the camera has no shutter and Vigie keeps it private itself (its state is <code class="language-plaintext highlighter-rouge">switch.vigie_&lt;zone&gt;_privacy</code>). The camera still films then: clips it uploads on its own (<code class="language-plaintext highlighter-rouge">recordings</code>) still show on its timeline.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">auto</code></strong> (default true): Vigie makes the camera private or not after <code class="language-plaintext highlighter-rouge">watch_during</code>. <code class="language-plaintext highlighter-rouge">false</code>: never on its own; the panel’s button, its switch or your automations do it. A camera left private that way stays dark during an alarm.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">preset_select</code>, <code class="language-plaintext highlighter-rouge">private_preset</code>, <code class="language-plaintext highlighter-rouge">normal_preset</code>:</strong> a camera that can turn goes to <code class="language-plaintext highlighter-rouge">private_preset</code> before going private (none: it doesn’t move), and back to <code class="language-plaintext highlighter-rouge">normal_preset</code> (<code class="language-plaintext highlighter-rouge">Normal</code>) when it starts watching.</li>
@@ -939,6 +950,82 @@
   <li><strong>Zigbee2MQTT sirens</strong> exposed as separate entities: the NEO NAS-AB02B2 is found from <code class="language-plaintext highlighter-rouge">switch.&lt;id&gt;_alarm</code>. For another model, name its entities: <code class="language-plaintext highlighter-rouge">{entity: switch.…, duration: number.…, melody: select.…, volume: select.…}</code>.</li>
   <li><strong>A speaker playing an alarm sound</strong> (<code class="language-plaintext highlighter-rouge">media_player.*</code>), with the sound files that ship with Vigie. Useful for a camera with a speaker, whose own siren often can’t be held on.</li>
 </ul>
+
+<h2 id="fire-and-leaks">Fire and leaks</h2>
+
+<p>Put each detector in its zone (the zone needs no camera) and say which hazard it is:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+  <span class="na">kitchen</span><span class="pi">:</span>
+    <span class="na">detectors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.kitchen_smoke</span><span class="pi">,</span> <span class="nv">hazard</span><span class="pi">:</span> <span class="nv">fire</span><span class="pi">}</span>                     <span class="c1"># name: the zone's, when left out</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.kitchen_leak</span><span class="pi">,</span> <span class="nv">hazard</span><span class="pi">:</span> <span class="nv">leak</span><span class="pi">,</span> <span class="nv">name</span><span class="pi">:</span> <span class="nv">Under the sink</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p>That is enough: <code class="language-plaintext highlighter-rouge">fire</code> and <code class="language-plaintext highlighter-rouge">leak</code> are built in. These are their defaults, to change in <code class="language-plaintext highlighter-rouge">hazards</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">hazards</span><span class="pi">:</span>
+  <span class="na">fire</span><span class="pi">:</span>
+    <span class="na">warn_default</span><span class="pi">:</span>
+      <span class="na">voice</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">0</span><span class="pi">,</span> <span class="nv">duration</span><span class="pi">:</span> <span class="nv">1800</span><span class="pi">,</span> <span class="nv">every</span><span class="pi">:</span> <span class="nv">45</span><span class="pi">}</span>
+      <span class="na">sirens</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">0</span><span class="pi">,</span> <span class="nv">duration</span><span class="pi">:</span> <span class="nv">1800</span><span class="pi">}</span>
+    <span class="na">notify</span><span class="pi">:</span> <span class="pi">[{</span><span class="nv">to</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">phones</span><span class="pi">],</span> <span class="nv">level</span><span class="pi">:</span> <span class="nv">alarm</span><span class="pi">}]</span>
+    <span class="na">record_for</span><span class="pi">:</span> <span class="m">1800</span>
+  <span class="na">leak</span><span class="pi">:</span>
+    <span class="na">warn_default</span><span class="pi">:</span>
+      <span class="na">voice</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span> <span class="nv">duration</span><span class="pi">:</span> <span class="nv">1800</span><span class="pi">,</span> <span class="nv">every</span><span class="pi">:</span> <span class="nv">45</span><span class="pi">}</span>
+      <span class="na">sirens</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">600</span><span class="pi">,</span> <span class="nv">duration</span><span class="pi">:</span> <span class="nv">600</span><span class="pi">}</span>
+    <span class="na">notify</span><span class="pi">:</span> <span class="pi">[{</span><span class="nv">to</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">phones</span><span class="pi">],</span> <span class="nv">level</span><span class="pi">:</span> <span class="nv">important</span><span class="pi">}]</span>
+    <span class="na">record_for</span><span class="pi">:</span> <span class="m">1800</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">warn_default</code></strong> says what sounds, in seconds: <code class="language-plaintext highlighter-rouge">after</code> the detection, for a <code class="language-plaintext highlighter-rouge">duration</code> from its own start. <code class="language-plaintext highlighter-rouge">every</code> is the time from one message to the next (at least 15; 0: said once). A step left out never comes.</li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">warn_home</code>, <code class="language-plaintext highlighter-rouge">warn_night</code>, <code class="language-plaintext highlighter-rouge">warn_away</code></strong> replace <code class="language-plaintext highlighter-rouge">warn_default</code> in their situation. <strong>Each starts from nothing:</strong> only the steps written in it happen. So <code class="language-plaintext highlighter-rouge">warn_away: {}</code> means notifications only.</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">hazards</span><span class="pi">:</span>
+  <span class="na">leak</span><span class="pi">:</span>
+    <span class="na">warn_night</span><span class="pi">:</span>
+      <span class="na">voice</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">120</span><span class="pi">}</span>      <span class="c1"># no sirens at night</span>
+    <span class="na">warn_away</span><span class="pi">:</span> <span class="pi">{}</span>              <span class="c1"># nobody home: notifications only</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">notify</code></strong> is a list; writing it replaces the default one, so keep <code class="language-plaintext highlighter-rouge">phones</code> in it. In each entry:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">to</code>: <code class="language-plaintext highlighter-rouge">phones</code> (<code class="language-plaintext highlighter-rouge">notify.targets</code>), <code class="language-plaintext highlighter-rouge">groups</code> (<code class="language-plaintext highlighter-rouge">whatsapp.alert_chats</code>), a <code class="language-plaintext highlighter-rouge">notify.*</code> or <code class="language-plaintext highlighter-rouge">script.*</code> action, a WhatsApp chat id. A chat named only here can’t command Vigie.</li>
+      <li><code class="language-plaintext highlighter-rouge">when</code>: among <code class="language-plaintext highlighter-rouge">home</code>, <code class="language-plaintext highlighter-rouge">night</code>, <code class="language-plaintext highlighter-rouge">away</code>. Left out: all.</li>
+      <li><code class="language-plaintext highlighter-rouge">after</code>: seconds, unless someone has seen it by then. Left out: at once for phones, <code class="language-plaintext highlighter-rouge">whatsapp.start_after</code> for chats.</li>
+      <li><code class="language-plaintext highlighter-rouge">level</code>: the phones’ <a href="#notifications">level</a>.</li>
+    </ul>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="na">notify</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">to</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">phones</span><span class="pi">]}</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">to</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">groups</span><span class="pi">],</span> <span class="nv">when</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">away</span><span class="pi">],</span> <span class="nv">after</span><span class="pi">:</span> <span class="nv">300</span><span class="pi">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">shut_off</code></strong> lists what Vigie shuts off at the detection, in every situation: a <code class="language-plaintext highlighter-rouge">switch</code>, a <code class="language-plaintext highlighter-rouge">valve</code>, a <code class="language-plaintext highlighter-rouge">fan</code>… It asks again every <code class="language-plaintext highlighter-rouge">retry_every</code> (15 s) until the entity is in the state wanted, at most <code class="language-plaintext highlighter-rouge">tries</code> (5) times, then sends an alarm notification. <code class="language-plaintext highlighter-rouge">to</code> is <code class="language-plaintext highlighter-rouge">closed</code> for a valve and <code class="language-plaintext highlighter-rouge">off</code> for the others when left out. Vigie never opens it again.</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="na">shut_off</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">switch.water_main</span><span class="pi">}</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">valve.garden</span><span class="pi">,</span> <span class="nv">tries</span><span class="pi">:</span> <span class="nv">10</span><span class="pi">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>A hazard of your own</strong> (a gas detector, a freezer, leaks that can wait) has any other key, a <code class="language-plaintext highlighter-rouge">name</code> and a <code class="language-plaintext highlighter-rouge">warn_default</code>. Its other keys default to the leak’s.</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">hazards</span><span class="pi">:</span>
+  <span class="na">small_leak</span><span class="pi">:</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Small leak</span>
+    <span class="na">warn_default</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">voice</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">after</span><span class="pi">:</span> <span class="nv">300</span><span class="pi">}}</span>
+    <span class="na">warn_night</span><span class="pi">:</span> <span class="pi">{}</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>The words</strong> are the messages <code class="language-plaintext highlighter-rouge">fire</code>, <code class="language-plaintext highlighter-rouge">leak</code> and <code class="language-plaintext highlighter-rouge">hazard</code> (your own ones), with their speakers and volume: <a href="#spoken-messages">Spoken messages</a>. By default every zone’s speakers say them.</li>
+</ul>
+
+<p>What follows from a detection, step by step: <a href="/ha/vigie/how-it-works/#fire-and-leaks">How it works</a>.</p>
 
 <h2 id="notifications">Notifications</h2>
 
@@ -1067,7 +1154,7 @@
 </table>
 
 <ul>
-  <li><strong>Every kind can be turned off</strong>, the alarm’s own ones too. Turning off <code class="language-plaintext highlighter-rouge">welcome</code> or <code class="language-plaintext highlighter-rouge">night_door</code> leaves a resident walking in with no spoken warning before the siren; turning off <code class="language-plaintext highlighter-rouge">countdown</code> or <code class="language-plaintext highlighter-rouge">triggered</code> leaves you without the alarm’s notifications and their buttons.</li>
+  <li><strong>Every kind can be turned off</strong>, the alarm’s own ones too. Turning off <code class="language-plaintext highlighter-rouge">welcome</code>, <code class="language-plaintext highlighter-rouge">night_door</code> or <code class="language-plaintext highlighter-rouge">home_door</code> leaves a resident walking in with no spoken warning before the siren; turning off <code class="language-plaintext highlighter-rouge">countdown</code> or <code class="language-plaintext highlighter-rouge">triggered</code> leaves you without the alarm’s notifications and their buttons.</li>
   <li><strong>Placeholders:</strong> each kind lists its own; any other is refused. A literal brace is doubled: <code class="language-plaintext highlighter-rouge">{{</code>. A spoken message takes the name alone (<code class="language-plaintext highlighter-rouge">{seconds_left}</code>); a notification’s <code class="language-plaintext highlighter-rouge">title</code> or <code class="language-plaintext highlighter-rouge">message</code> may format it (<code class="language-plaintext highlighter-rouge">{likelihood:.0%}</code>).</li>
   <li><strong>Timed kinds</strong> (<code class="language-plaintext highlighter-rouge">entry_warning</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>) take <code class="language-plaintext highlighter-rouge">before</code>: a list of seconds, or of <code class="language-plaintext highlighter-rouge">{before, text}</code> for a text of its own. A time that doesn’t fit (a 60 s warning in a 45 s countdown) is skipped. For none at all, turn the kind off (<code class="language-plaintext highlighter-rouge">enabled: false</code>).</li>
   <li><strong>Without internet:</strong> the messages whose words are known in advance are generated at startup, and again when a setting that applies at once changes them (<code class="language-plaintext highlighter-rouge">alarm.entry</code>), so a cloud voice still says them.</li>
@@ -1131,9 +1218,16 @@
       <td>on</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">home_door</code></td>
+      <td>A contact opens in home mode (the countdown).</td>
+      <td>the entry zone</td>
+      <td><code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">night_intrusion</code></td>
-      <td>The alarm going off at night, once.</td>
-      <td>the night zone</td>
+      <td>The alarm going off at night or in home mode, once.</td>
+      <td>the night zone, or the entry zone in home mode</td>
       <td>–</td>
       <td>on</td>
     </tr>
@@ -1174,7 +1268,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">armed</code></td>
-      <td>The exit delay is over: armed away.</td>
+      <td>The exit delay is over: armed away. Home mode armed.</td>
       <td>the entry zone</td>
       <td>–</td>
       <td>off</td>
@@ -1222,6 +1316,27 @@
       <td>on</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">fire</code></td>
+      <td>A detector of the fire hazard goes off: said again and again (hazards.fire.warn_….voice).</td>
+      <td>every zone’s speakers</td>
+      <td><code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">leak</code></td>
+      <td>A detector of the leak hazard goes off (hazards.leak.warn_….voice).</td>
+      <td>every zone’s speakers</td>
+      <td><code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code></td>
+      <td>A detector of a hazard of your own goes off.</td>
+      <td>every zone’s speakers</td>
+      <td><code class="language-plaintext highlighter-rouge">{hazard}</code>, <code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">test</code></td>
       <td>The Tests tab’s test message.</td>
       <td>the speaker picked</td>
@@ -1233,7 +1348,7 @@
 
 <h3 id="notifications-1">Notifications</h3>
 
-<p>The level shown is the one Vigie gives. Four kinds vary, their highest is shown: <code class="language-plaintext highlighter-rouge">summary</code> (<code class="language-plaintext highlighter-rouge">alarm</code> from a 40 % likelihood, else <code class="language-plaintext highlighter-rouge">important</code>), <code class="language-plaintext highlighter-rouge">person_detected</code> (<code class="language-plaintext highlighter-rouge">info</code> from a sensor with <code class="language-plaintext highlighter-rouge">check: record</code>), <code class="language-plaintext highlighter-rouge">disarmed</code> (<code class="language-plaintext highlighter-rouge">important</code> after a countdown or an alarm, else <code class="language-plaintext highlighter-rouge">info</code>) and <code class="language-plaintext highlighter-rouge">whatsapp_visit</code> (<code class="language-plaintext highlighter-rouge">important</code> when the end is postponed, else <code class="language-plaintext highlighter-rouge">info</code>).</p>
+<p>The level shown is the one Vigie gives. Six kinds vary, their highest is shown: <code class="language-plaintext highlighter-rouge">hazard</code> and <code class="language-plaintext highlighter-rouge">hazard_unseen</code> (set, with who gets them, in <a href="#fire-and-leaks"><code class="language-plaintext highlighter-rouge">hazards</code></a> only), <code class="language-plaintext highlighter-rouge">summary</code> (<code class="language-plaintext highlighter-rouge">alarm</code> from a 40 % likelihood, else <code class="language-plaintext highlighter-rouge">important</code>), <code class="language-plaintext highlighter-rouge">person_detected</code> (<code class="language-plaintext highlighter-rouge">info</code> from a sensor with <code class="language-plaintext highlighter-rouge">check: record</code>), <code class="language-plaintext highlighter-rouge">disarmed</code> (<code class="language-plaintext highlighter-rouge">important</code> after a countdown or an alarm, else <code class="language-plaintext highlighter-rouge">info</code>) and <code class="language-plaintext highlighter-rouge">whatsapp_visit</code> (<code class="language-plaintext highlighter-rouge">important</code> when the end is postponed, else <code class="language-plaintext highlighter-rouge">info</code>).</p>
 
 <table>
   <thead>
@@ -1248,7 +1363,7 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">countdown</code></td>
-      <td>A countdown starts, with its Disarm, Alarm now (and at night I’m leaving) buttons.</td>
+      <td>A countdown starts, with its Disarm, Alarm now (and at night or in home mode I’m leaving) buttons.</td>
       <td>alarm</td>
       <td><code class="language-plaintext highlighter-rouge">{labels}</code>, <code class="language-plaintext highlighter-rouge">{seconds}</code></td>
       <td>on</td>
@@ -1352,6 +1467,34 @@
       <td>on</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">camera_blind</code></td>
+      <td>While armed: cameras that answer but give no live image, from any source.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">camera_sees</code></td>
+      <td>Those cameras give live images again.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">frigate_down</code></td>
+      <td>While armed: Frigate gives no live image of two cameras or more. It says whether the cameras’ own are used.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">frigate_back</code></td>
+      <td>Frigate’s images are live again.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{zones}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">sirens_down</code></td>
       <td>Sirens unreachable at arming.</td>
       <td>info</td>
@@ -1402,7 +1545,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">incident_over</code></td>
-      <td>The trigger time is over: back to armed, with what was seen and the Drive link.</td>
+      <td>The trigger time is over: back to armed (or disarmed, as before the alarm), with what was seen and the Drive link.</td>
       <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{minutes}</code>, <code class="language-plaintext highlighter-rouge">{zones}</code>, <code class="language-plaintext highlighter-rouge">{label}</code>, <code class="language-plaintext highlighter-rouge">{likelihood}</code>, <code class="language-plaintext highlighter-rouge">{folder}</code></td>
       <td>on</td>
@@ -1506,6 +1649,41 @@
       <td>on</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code></td>
+      <td>A smoke, leak… detector goes off. Who gets it and its level: hazards.&lt;key&gt;.notify.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{hazard}</code>, <code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard_unseen</code></td>
+      <td>The voice and the sirens of a hazard ended and nobody has seen it. To the same phones.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{hazard}</code>, <code class="language-plaintext highlighter-rouge">{label}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard_over</code></td>
+      <td>A hazard’s recording ended, with its Drive link.</td>
+      <td>info</td>
+      <td><code class="language-plaintext highlighter-rouge">{hazard}</code>, <code class="language-plaintext highlighter-rouge">{label}</code>, <code class="language-plaintext highlighter-rouge">{folder}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">shut_off_failed</code></td>
+      <td>What a hazard shuts off (hazards.&lt;key&gt;.shut_off) didn’t answer.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{hazard}</code>, <code class="language-plaintext highlighter-rouge">{name}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">detector_lost</code></td>
+      <td>A smoke, leak… detector is unavailable for a while, in any alarm state.</td>
+      <td>important</td>
+      <td><code class="language-plaintext highlighter-rouge">{labels}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">drive_failed</code></td>
       <td>Drive is out of reach, or refuses pictures.</td>
       <td>important</td>
@@ -1572,6 +1750,7 @@
 <ul>
   <li><strong><code class="language-plaintext highlighter-rouge">night.zone</code></strong> is where the night messages are said (“Kitchen window open, night alarm”), on its speakers. Without one, nobody hears a warning at night: the phones still get the countdown notification.</li>
   <li><strong>A zone’s <code class="language-plaintext highlighter-rouge">night</code></strong> decides whether its sirens ring at night: <code class="language-plaintext highlighter-rouge">"off"</code> where someone sleeps.</li>
+  <li><strong>Home mode</strong> (<code class="language-plaintext highlighter-rouge">armed_home</code>) uses <code class="language-plaintext highlighter-rouge">alarm.entry_night</code> and <code class="language-plaintext highlighter-rouge">night.sirens_for</code>, but not the times, the zone nor the zones’ <code class="language-plaintext highlighter-rouge">night: "off"</code> for the sirens. See <a href="/ha/vigie/how-it-works/#alarm-states">how it works</a>.</li>
 </ul>
 
 <h2 id="disk-use">Disk use</h2>
@@ -1670,6 +1849,11 @@
       <td><code class="language-plaintext highlighter-rouge">triggered</code></td>
       <td>The alarm going off: how long the sirens last after the last sign, the voice message’s rhythm</td>
       <td><a href="/ha/vigie/how-it-works/#the-alarm-going-off">The alarm going off</a></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazards</code></td>
+      <td>Smoke, leaks and dangers of your own: how people are warned, who is told, what is shut off</td>
+      <td><a href="#fire-and-leaks">Fire and leaks</a></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">blinds</code></td>
@@ -1778,12 +1962,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

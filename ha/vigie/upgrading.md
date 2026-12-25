@@ -16,6 +16,7 @@ What to do after an update, and what changes in your configuration.
   - [Different defaults](#different-defaults)
   - [Different behaviour](#different-behaviour)
 - [After 2.1.0](#after-210)
+- [After 2.2.0](#after-220)
 - [How long old forms are accepted](#how-long-old-forms-are-accepted)
 
 ## In short
@@ -145,6 +146,19 @@ Nothing to change in your settings. What behaves differently:
 - **Summaries rate a stranger higher.** The vision model can't know who a person is, so it no longer calls them a resident. Someone still in the house 2 minutes into an alarm, not disarmed, counts as a possible burglary (about 30 to 50%), someone opening drawers or carrying things as a likely one. The WhatsApp alert groups get these summaries too. If it is you, disarm. A `prompts.summary` of your own is kept as it is.
 - **Frigate's video goes to Drive during the incident,** with that of the last `drive.backfill` before it, when Home Assistant can read Frigate's recordings folder (`frigate.files`, the add-on's by default). It takes more room on Drive and on your disk: about 1.3 MB a minute per camera. `frigate: {copy: false}` turns it off, with the clips after the incident.
 - **Pictures an outage holds back are sent later,** in `late_<time>.tar.gz` archives, and you get a notification when they are (`drive_back`).
+
+## After 2.2.0
+
+Nothing to change in your settings. What behaves differently:
+
+- **An old image is no longer taken for a live one.** When a camera's `image` is Frigate's, Vigie refuses a still image that stays the same for 5 s, and a check without any live image says "no image", never "nobody". `frozen: false` turns this off for a camera. Give each Frigate camera a [`fallback`](/ha/vigie/frigate/#when-frigate-fails), its own still image: Vigie uses it when Frigate fails.
+- **New notifications while armed,** on by default: `frigate_down` and `frigate_back`, `camera_blind` and `camera_sees`. `binary_sensor.vigie_problem` has the matching issues `frigate`, `fallback:<zone>` and `blind:<zone>`: an automation that acts on any problem sees them too.
+- **A detection by Frigate is one event** when its sensor is in the zone's `sensors` and `frigate.events` is on: the check's, with Frigate's thumbnail.
+- **Home mode is new** (`armed_home`): the alarm armed by hand while you are in and awake ([how it works](/ha/vigie/how-it-works/#alarm-states)). `alarm_control_panel.vigie` now supports it, so dashboards and voice assistants may offer it. The cards show its button only once you add it to their `modes`.
+- **`vigie_alarm.trigger` is new:** it sets off a real alarm in any state, disarmed included, for a panic button ([how it works](/ha/vigie/how-it-works/#set-off-by-an-automation)). An alarm set off while disarmed ends with the event `alarm_over`, back to disarmed, without a `disarmed` event, and its `arm_mode` is null.
+- **Fire and leaks are new:** give a zone `detectors` and Vigie warns in every alarm state ([Fire and leaks](/ha/vigie/configuration/#fire-and-leaks)). Without one, nothing changes. A camera with `triggered` in its `watch_during` (the default) then leaves privacy for the recording, even while you're home. An automation that sent a smoke or leak detector to `vigie_alarm.trigger` can go.
+- **`hide_empty` is new on a zone:** its card leaves the panel while it has nothing to show.
+- **What doesn't answer is no longer shown as fine.** The row and sensors cards name the contacts that are unavailable, and Monitoring lists them, with the sirens and cameras, armed or not.
 
 ## How long old forms are accepted
 

@@ -25,6 +25,8 @@ The live images and Frigate's frames they show are refused to other users too.
 
 **An action that fails** says why at the bottom right, and stays there until you close it. When the connection to Home Assistant is lost, it may or may not have been done: check.
 
+**When Home Assistant doesn't answer,** the top bar says "Alarm state unknown" and dims the rest: it is what was known last.
+
 **When Vigie isn't running,** the page says so and dims what it showed: the alarm is off. If its configuration was refused, **Vigie tools › Settings** says why and still works, to fix it.
 
 ### Vigie: watching the house
@@ -33,21 +35,23 @@ The live images and Frigate's frames they show are refused to other users too.
 
 | Part | Shows |
 |---|---|
-| **Top bar** | The alarm state, who is home, the internet. While they apply: the countdown, the alarm and its time left, tampering, the silent alarm, the latest burglary likelihood, the garden watch, bypassed contacts. **?** opens this documentation |
+| **Top bar** | The alarm state, who is home, the internet (with an internet ping configured). While they apply: a fire or a leak, the countdown, the alarm and its time left, tampering, the silent alarm, the latest burglary likelihood, the garden watch, bypassed contacts. **?** opens this documentation |
 | **Period bar** | The time shown: live by default (the last `panel.timeline_hours`) |
-| **Cameras** | One card per zone: its picture, its sirens and contacts, and a timeline of its events. A zone without a camera has its timeline only |
-| **Journal** | One entry per arm session (its mode, times and counts), each followed by its parts: a countdown, the alarm, the garden watch, a visit |
+| **Cameras** | One card per zone: its picture, its sirens and contacts, and a timeline of its events. A zone without a camera has its timeline only. A zone with [`hide_empty`](/ha/vigie/configuration/#zones) shows only while it has something to show |
+| **Journal** | One entry per arm session (its mode, times and counts), each followed by its parts: a countdown, the alarm, the garden watch, a visit. A fire or a leak has an entry of its own: the detectors, whether someone has seen it, what didn't shut off |
 
 #### On a camera's picture
 
 - **Top left:** the picture's time, or a glowing dot when it is live. Next to it, what Vigie made of the camera:
   - live, "Checking…" while a person check runs, then its verdict for a minute. Nothing while disarmed, when no check runs;
   - on a past event, that event's status.
-- **Bottom right:** the event's LLM check, images and clip, or "not answering".
+- **Bottom right:** the event's LLM check, images and clip, or "not answering" (at once for a camera whose ping fails; its dot is then grey), or "backup image" when its usual image fails or is frozen (`camera.fallback`).
 
 When every camera Vigie captures falls silent (Vigie or Home Assistant restarted), the page asks for the live images again, every 15 s at most.
 
 An event without a picture of its own (a camera back online) shows the nearest capture image.
+
+The dot of a live picture also makes the camera private, or shows it again. The yellow dot of an open contact marks it closed, for one whose "closed" message was lost. Both ask first.
 
 #### Timelines
 
@@ -81,7 +85,7 @@ With `camera.frigate` set ([Vigie with Frigate](/ha/vigie/frigate/)), Frigate's 
 - **The newest 10 minutes** are read again every minute, so recent footage takes a moment to show.
 - **When Frigate doesn't answer,** the footage not read yet isn't marked as missing. The panel asks again after a minute.
 - **Opening an alarm** in the journal puts these cameras on its start.
-- **Frigate's detections** are on the timeline too with `frigate.events` ("Frigate · person").
+- **Frigate's detections** are on the timeline too with `frigate.events` ("Frigate · person"). One that Vigie checked is a single event with its verdict ([how](/ha/vigie/frigate/#on-the-timeline-to-look-back)).
 
 In the viewer, ← → move by 10 s through Frigate's frames.
 
@@ -145,9 +149,9 @@ The configuration shown as the house it describes, to check it before relying on
 
 ![Vigie tools › Overview: the house, then a card per zone with what each part does in the mode picked](/ha/vigie/assets/overview.png)
 
-- **Health:** what is wrong now (an entity missing or unavailable, a contact open, the sounds off, the silent alarm or a visit on), and what the configuration leaves out (a camera without a ping, a zone without a siren, no main door, no residents…).
-- **The house:** residents and whether they're home, the delays, the night times, the entry and garden zones, the vision model, notifications, WhatsApp, Drive, the codes (by name), the presence simulation.
-- **A card per zone:** its camera, contacts, presence sensors, sirens and speakers, each with its live state. Pick a mode (away, a countdown, night): each part then says what it would do, a door starting the countdown, a window ringing at once, a sensor asking the vision model. The answer comes from Vigie's own rules, so it can't be wrong about them.
+- **Health:** what is wrong now (an entity missing or unavailable, a contact open, the sounds off, the silent alarm or a visit on, a hazard nobody is told of), and what the configuration leaves out (a camera without a ping, a zone without a siren, no main door, no residents…).
+- **The house:** residents and whether they're home, the delays, the night times, the entry and garden zones, the vision model, notifications, WhatsApp, Drive, the codes (by name), the smoke and leak detectors with what they shut off, the presence simulation.
+- **A card per zone:** its camera, contacts, presence sensors, smoke and leak detectors, sirens and speakers, each with its live state. Pick a mode (away, a countdown, night, home): each part then says what it would do, a door starting the countdown, a window ringing at once, a sensor asking the vision model, a leak detector starting the voice after a minute. The answer comes from Vigie's own rules, so it can't be wrong about them.
 
 Each card's ⚙ opens its settings; **Add a zone** adds one. A click on a name opens the entity in Home Assistant.
 
@@ -161,13 +165,14 @@ Each card's ⚙ opens its settings; **Add a zone** adds one. A click on a name o
   - **Lists** (codes, phones, chats…) are edited item by item.
   - **Optional sections** (garden, WhatsApp, the vision model, Drive…) are turned on and off with their button.
   - **Zones** are edited one at a time. Pick the zone's area first: its entities are listed first, and **From the area** adds every one that fits.
+  - **Hazards** (fire, leaks, your own): the voice and the sirens each have a switch. A situation (home, night, away) follows the default until you tick **its own**, which starts with both off; the words beside it sum it up ("Voice after 120 s").
   - **Spoken messages and notifications** are each a table of every kind, by subject. [Spoken messages and notifications](/ha/vigie/configuration/#spoken-messages-and-notifications)
 
 #### Monitoring
 
 From the answer to the details:
 
-- **Is everything working?** What is wrong now, if anything, and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model's checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine's stages, the models' calls and tokens, WhatsApp's chats, what Vigie keeps on the disk, by category, and for how long.
+- **Is everything working?** What is wrong now, armed or not (a fire or a leak, a camera, siren or contact that doesn't answer, the sounds off…), and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model's checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine's stages, the models' calls and tokens, WhatsApp's chats, what Vigie keeps on the disk, by category, and for how long.
 - **Camera health:** [below](#camera-health).
 - **Activity:** what happened, in plain words, newest first, each row with the type of its [events](/ha/vigie/automations/#events) (on a narrow screen, once the row is open). Open a row for its picture, what the vision model saw, and each event as automations get it: its fields, the context, and a trigger to copy.
   - **AI requests:** the last 60 calls to the vision model. Open one for its pictures, prompt and answer.
@@ -246,6 +251,7 @@ What to check before relying on the alarm, by question:
 - **For everyone:** they only read states and call `alarm_control_panel.*`, so they work for non-admin users, such as a wall tablet.
 - **Their look:** Bubble Card's when it's installed, else a lookalike of their own (`bubble: false` forces it).
 - **Their language:** French or English, from the user's.
+- **The arm buttons** of the keypad and the row are yours to choose: edit the card, then pick the modes and drag them in order (`modes` in YAML). The other options are in YAML only.
 
 <img src="/ha/vigie/assets/cards.png" width="560" alt="The three cards without Bubble Card: the keypad, armed away, with a kitchen window bypassed; the alarm in one row; the sensors card, a row of icons for each zone's doors and windows, the kitchen window open, then the cameras, sirens and internet all working">
 
@@ -261,27 +267,31 @@ What to check before relying on the alarm, by question:
 | Visit | **Arm again** (through the exit delay, as the visitor leaves), and when the visit ends |
 | Countdown, alarm | Red, the countdown, the keypad |
 
-Any request that fails shows why under the dots, with a shake: a wrong code, a locked code, a visitor's code used for something it can't do, a lost connection.
+A fire or a leak shows above it in every state, with **I've seen it** (no code) while the house is being warned.
+
+<img src="/ha/vigie/assets/hazard.png" width="280" alt="The keypad card, disarmed, with a leak under the sink on a red line above it, and the button I've seen it">
+
+Any request that fails shows why, under the dots with a shake, or alone when the keypad isn't shown (arming, "I've seen it"): a wrong code, a locked code, a visitor's code used for something it can't do, a lost connection.
 
 | Option | Default |
 |---|---|
 | `entity` | `alarm_control_panel.vigie` |
-| `modes` | `[armed_night, armed_away, armed_vacation]` |
+| `modes` | `[armed_night, armed_away, armed_vacation]`; also `armed_home` |
 
 ### Row
 
-`custom:vigie-alarm-row-card`: the alarm in one line. Its state, tinted by mode; a line of detail (what is open, the delay left, the visit's end); only the buttons the state allows. A hold opens the alarm's details.
+`custom:vigie-alarm-row-card`: the alarm in one line. Its state, tinted by mode; a line of detail (a fire or a leak first, what is open, the contacts that don't answer, the delay left, the visit's end); only the buttons the state allows. A hold opens the alarm's details.
 
 | Option | Default |
 |---|---|
 | `entity` | `alarm_control_panel.vigie` |
-| `modes` | `[armed_night, armed_away]` |
+| `modes` | `[armed_night, armed_away]`; also `armed_home`, `armed_vacation` |
 | `privacy` | `switch.vigie_privacy` (`false`: no privacy button) |
 | `tap` | `#alarme`: the pop-up a tap opens |
 
 ### Sensors
 
-`custom:vigie-alarm-sensors-card`: a row per zone with an icon per contact, orange when open, dashed when bypassed, red when unavailable (a tap opens it). Then the health: cameras and sirens reachable, the internet, sounds off.
+`custom:vigie-alarm-sensors-card`: a row per zone with an icon per contact, orange when open, dashed when bypassed, red when unavailable (a tap opens it), and in words what is open and what doesn't answer. A fire or a leak shows above. Then the health: cameras and sirens reachable, the internet, sounds off.
 
 | Option | Default |
 |---|---|
@@ -295,7 +305,9 @@ Any request that fails shows why under the dots, with a shake: a wrong code, a l
 | `alarm_control_panel.vigie` | The alarm. `armed_custom_bypass` ("Visit") during a visit; attributes `arm_mode`, `trigger_reason` and `trigger_zone` (while it goes off), `visit`, `visit_until`, `visit_limit` |
 | `alarm_control_panel.vigie_google` | What Google Assistant sees ([Google Assistant](/ha/vigie/modes/#google-assistant)) |
 | `sensor.vigie_level` | 0 quiet, 1 countdown, 2 garden watch, 3 alarm. Attributes: incident, sirens, sustain end, garden level, lost cameras, internet, sounds |
-| `binary_sensor.vigie_sirens` | The sirens should be on (also while muted) |
+| `binary_sensor.vigie_sirens` | The alarm's sirens should be on (also while muted) |
+| `binary_sensor.vigie_hazard_<key>` | A detector of this hazard is on ([Fire and leaks](/ha/vigie/how-it-works/#fire-and-leaks)). Attributes `name`, `labels`, `warning` |
+| `button.vigie_hazard_seen` | "I've seen it": a fire's or a leak's voice and sirens stop. For every user |
 | `binary_sensor.vigie_garden_watch` | The garden watch is running |
 | `binary_sensor.vigie_camera_<zone>_unreachable` | A watched camera stopped answering pings |
 | `binary_sensor.vigie_siren_<key>_unreachable` | A watched siren is unavailable in HA |
@@ -330,6 +342,7 @@ Entity ids are the same in every language. What automations can use, and Vigie's
 | `vigie_alarm.drill` | Starts (`minutes`, `cheap`) or stops the [rehearsal](/ha/vigie/modes/#rehearsal) |
 | `vigie_alarm.visit` | Starts (`action: start`, optional `minutes`) or ends (`action: end`, through the exit delay unless `exit_delay: false`) a [visit](/ha/vigie/modes/#visits), named `source` in the journal and the notifications. For an automation: a wall button, say |
 | `vigie_alarm.silent` | The [silent alarm](/ha/vigie/modes/#silent-alarm) on (`action: on`, optional `minutes`) or off, named `source`. Never ends or replaces a visit |
+| `vigie_alarm.trigger` | Sets off a **real alarm**, in any state, disarmed included, for a `reason` shown in the notification, the journal and the alert groups' message ([what it does](/ha/vigie/how-it-works/#set-off-by-an-automation)). Ends a visit first |
 | `vigie_alarm.privacy` | Camera privacy on or off by hand, until the situation next changes (`on`; `rooms`, `all`, or neither: every camera Vigie drives) |
 | `vigie_alarm.mark_closed` | Sets back to closed a contact whose "closed" message was lost (its next real opening still counts) |
 | `vigie_alarm.capture_test` | Sends some cameras' capture to Drive for `seconds`, as during an incident; `backfill` minutes adds the archives |

@@ -230,6 +230,36 @@ Details: [arming](/ha/vigie/how-it-works/#arming-and-disarming), [visits](/ha/vi
 
 </details>
 
+### Warns of fire and leaks, even disarmed
+
+Give Vigie your smoke and leak detectors and it uses what it already has: the speakers say what is wrong and where, the sirens wake you up, your phones and the people you choose are told, and every camera is recorded. It can also shut the water off, and checks that it is.
+
+<img src="/ha/vigie/assets/hazard.png" width="300" alt="The keypad card, disarmed, with a leak under the sink on a red line above it, and the button I've seen it">
+
+<details markdown="1">
+<summary>How it works</summary>
+
+```mermaid
+flowchart LR
+  D["A detector goes off,<br/>whatever the alarm's state"] --> S["Water or gas shut off,<br/>tried again until it is"]
+  D --> N["Phones and<br/>WhatsApp chats"]
+  D --> V["Voice: what, and where"]
+  V --> R["Sirens, between<br/>two messages"]
+  D --> C["Every camera recorded<br/>to its own Drive folder"]
+  N --> X["I've seen it:<br/>voice and sirens stop"]
+```
+
+- **Smoke:** the sirens and the voice at once. **A leak:** your phone at once, the voice after 1 min, the sirens after 10 min.
+- **Yours to set,** apart for when you're home, asleep or away: which steps, when, for how long, and who is told.
+- **It is not an intrusion:** the alarm stays as it was, the blinds and the lights are left alone, and disarming doesn't silence a fire unless you type your code.
+- **Your own hazards** too: a gas detector, a freezer, leaks that can wait until morning.
+
+It adds to your detectors' own sirens, it doesn't replace them: it needs Home Assistant, the network and power.
+
+Details: [setting it up](/ha/vigie/configuration/#fire-and-leaks), [what happens then](/ha/vigie/how-it-works/#fire-and-leaks).
+
+</details>
+
 ### And also
 
 - **Pretends you're home** on vacation: scheduled lights and blinds, at random times.
@@ -241,7 +271,7 @@ Details: [arming](/ha/vigie/how-it-works/#arming-and-disarming), [visits](/ha/vi
 
 - **The base:** door and window contacts, a speaker with TTS, sirens, cameras, and the HA Companion app on your phones. Your presence sensors (PIRs, the cameras' own detection) are trusted, or only recorded, sensor by sensor.
 - **A vision model, if your sensors give false alarms** (pets, cheap cameras, shadows, rain). It also watches the cameras during an alarm and writes the summaries. A cloud model (Gemini, OpenAI) costs a few euros at most; a [local model](/ha/vigie/setup/#an-openai-compatible-or-local-model) keeps the pictures at home.
-- **Optional:** [Google Drive](/ha/vigie/setup/#google-drive-off-site-copies) for off-site copies, [WhatsApp](/ha/vigie/setup/#whatsapp-alert-groups-and-visitor-chats) (through WAHA) for alert groups, [Google Assistant](/ha/vigie/setup/#google-assistant).
+- **Optional:** smoke and leak detectors, and a valve Vigie can close ([fire and leaks](/ha/vigie/configuration/#fire-and-leaks)), [Google Drive](/ha/vigie/setup/#google-drive-off-site-copies) for off-site copies, [WhatsApp](/ha/vigie/setup/#whatsapp-alert-groups-and-visitor-chats) (through WAHA) for alert groups, [Google Assistant](/ha/vigie/setup/#google-assistant).
 
 Vigie also runs without cameras (doors and sirens only), but you lose most of what makes it different. Requires Home Assistant 2026.x.
 
@@ -272,6 +302,7 @@ Then: [cameras, presence sensors and notifications](/ha/vigie/configuration/), a
 - **The sirens start muted.** Turn "Sounds" on in Vigie tools › Settings once you've watched for false alarms for a while. [Sounds](/ha/vigie/modes/#sounds-off)
 - **Privacy and cost.** With a cloud model, pictures of your home go to its provider; an alarm costs about $0.08 a minute with Gemini. A local model keeps them at home. [Setup](/ha/vigie/setup/#gemini-vision-model)
 - **Disk.** About 60 MB per camera with the default retention; more if you keep more. [Capture and retention](/ha/vigie/configuration/#disk-use)
+- **Not a certified fire alarm.** Keep detectors that ring on their own: Vigie warns only while Home Assistant, the network and power are up. [Fire and leaks](/ha/vigie/how-it-works/#fire-and-leaks)
 - **Who can silence it.** Several things can start a visit or disarm: only enable the ones you need. [Visits](/ha/vigie/modes/#visits)
 - **WhatsApp through WAHA** uses an unofficial protocol. Use a dedicated number.
 
@@ -282,7 +313,7 @@ Tested with Tapo cameras, a Reolink doorbell, NEO Zigbee sirens, Google and Nest
 The full documentation is on [www.thomas-robert.fr/ha/vigie](https://www.thomas-robert.fr/ha/vigie/), with a [live demo](https://www.thomas-robert.fr/ha/demo/#vigie). The same pages are in this repository:
 
 **Setting it up**, in this order:
-1. [Configuration](/ha/vigie/configuration/): zones, cameras, presence sensors, sirens, notifications, disk use.
+1. [Configuration](/ha/vigie/configuration/): zones, cameras, presence sensors, sirens, fire and leaks, notifications, disk use.
 2. [Modes, visits and rehearsals](/ha/vigie/modes/): the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.
 3. [External services](/ha/vigie/setup/): the vision model, Google Drive, WhatsApp, Google Assistant.
 4. [Vigie with Frigate](/ha/vigie/frigate/), if you have it or want it: footage in the panel, incident video, detections.

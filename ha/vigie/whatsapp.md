@@ -12,17 +12,20 @@ What Vigie posts, who can send it commands, and how to check it works. Setting i
 
 Being in a chat is the permission: there is no list of people. `alert_chats` and `visitor_chats` each take one chat id or a list.
 
-- **Alert groups** (`alert_chats`): whoever should know, such as family, friends or neighbours, plus you and Vigie's number. Posts go there **only for an alarm going off while away or on vacation**: never at night, never for a countdown.
+- **Alert groups** (`alert_chats`): whoever should know, such as family, friends or neighbours, plus you and Vigie's number. Posts go there **only for an alarm going off while away or on vacation**: never at night or in home mode, never for a countdown. The exception is an alarm set off by `vigie_alarm.trigger` ([a panic button](/ha/vigie/how-it-works/#set-off-by-an-automation)): they are told of it in any state.
+- **Fire and leaks** go where `hazards.<key>.notify` says: the alert groups, or any chat ([Fire and leaks](/ha/vigie/configuration/#fire-and-leaks)). A chat named only there receives the messages and can't send commands. One message per detection: what, where, when.
 - **Visitor chats** (`visitor_chats`): a cleaner, guests. Nothing is posted there except answers, the visit's reminder and its end.
 - **The test chat** (`test_chat`): your own chat with Vigie's number. Every command works there, and it gets what the alert groups would have got while their posts are held.
 
 ## What the alert groups get
 
-1. **`whatsapp.start_after` (30 s) after the alarm goes off**, if it still is: a message naming the home (`whatsapp.home`), saying a summary with pictures follows every 2 minutes, to call the police if they notice anything, and to answer "stop" for a false alarm. Someone who set it off by mistake has usually disarmed by then, and the groups never hear of it.
+1. **`whatsapp.start_after` (30 s) after the alarm goes off**, if it still is: a message naming the home (`whatsapp.home`), saying a summary with pictures follows every 2 minutes, to call the police if they notice anything, and to answer "stop" for a false alarm. For one set off by `vigie_alarm.trigger` with people home, it gives the reason and asks them to call home, then the emergency services. Someone who set it off by mistake has usually disarmed by then, and the groups never hear of it.
 2. **Every summary:** the vision model's key picture, captioned "🧠 Likely burglary (80%) — …", then up to `summary_collages` (2) mosaics of 4 pictures, each labelled with its zone. The mosaics favour pictures with a person, then one per camera not shown yet.
 3. **"✅ Alarm disarmed by …"** when someone disarms it. Nothing when the trigger time runs out.
 
 **Held** while the sounds are off (a false alarm must not reach the groups) and while the silent alarm or a visit is on. What they would have got goes to the test chat. A whole incident or none of it: once one post is held, the rest of that incident is too, so turning the sounds on mid-alarm never starts a feed of pictures without its first message.
+
+A fire's or a leak's message is also held to the test chat while the sounds are off, but not by the silent alarm or a visit.
 
 ## Keeping WhatsApp Business alive
 

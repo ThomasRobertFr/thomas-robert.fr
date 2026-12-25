@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -711,11 +711,11 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">state</code></td>
-      <td>The alarm’s state: <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_night</code>, <code class="language-plaintext highlighter-rouge">armed_vacation</code>, <code class="language-plaintext highlighter-rouge">pending</code> (the countdown) or <code class="language-plaintext highlighter-rouge">triggered</code>. A visit keeps the armed state: see <code class="language-plaintext highlighter-rouge">visit</code></td>
+      <td>The alarm’s state: <code class="language-plaintext highlighter-rouge">disarmed</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_home</code>, <code class="language-plaintext highlighter-rouge">armed_night</code>, <code class="language-plaintext highlighter-rouge">armed_vacation</code>, <code class="language-plaintext highlighter-rouge">pending</code> (the countdown) or <code class="language-plaintext highlighter-rouge">triggered</code>. A visit keeps the armed state: see <code class="language-plaintext highlighter-rouge">visit</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">arm_mode</code></td>
-      <td><code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_night</code> or <code class="language-plaintext highlighter-rouge">armed_vacation</code>; null when disarmed</td>
+      <td><code class="language-plaintext highlighter-rouge">armed_away</code>, <code class="language-plaintext highlighter-rouge">armed_home</code>, <code class="language-plaintext highlighter-rouge">armed_night</code> or <code class="language-plaintext highlighter-rouge">armed_vacation</code>; null when disarmed, and while an alarm set off from disarmed (<code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code>) goes off</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">visit</code></td>
@@ -792,7 +792,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">alarm_over</code></td>
-      <td>The trigger time is over: back to armed</td>
+      <td>The trigger time is over: back to armed, or to disarmed if the alarm went off while disarmed (no <code class="language-plaintext highlighter-rouge">disarmed</code> event then)</td>
       <td><code class="language-plaintext highlighter-rouge">ended</code> (the incident that ended), <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">zones</code> (where someone was seen)</td>
     </tr>
     <tr>
@@ -918,6 +918,26 @@
       <td><code class="language-plaintext highlighter-rouge">reason</code>, <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">exit_delay</code> (the exit delay runs before the house is armed again)</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code></td>
+      <td>A smoke, leak… detector goes off</td>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code> (<code class="language-plaintext highlighter-rouge">fire</code>, <code class="language-plaintext highlighter-rouge">leak</code>, or your own key), <code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">entity</code>, <code class="language-plaintext highlighter-rouge">label</code>, <code class="language-plaintext highlighter-rouge">situation</code> (<code class="language-plaintext highlighter-rouge">home</code>, <code class="language-plaintext highlighter-rouge">night</code>, <code class="language-plaintext highlighter-rouge">away</code>)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard_seen</code></td>
+      <td>Someone has seen it: the voice and the sirens stop</td>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code>, <code class="language-plaintext highlighter-rouge">by</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard_shut_off</code></td>
+      <td>Something it shuts off is in the state wanted, or didn’t answer</td>
+      <td><code class="language-plaintext highlighter-rouge">hazard</code>, <code class="language-plaintext highlighter-rouge">entity</code>, <code class="language-plaintext highlighter-rouge">done</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hazard_over</code></td>
+      <td>Its recording is over</td>
+      <td><code class="language-plaintext highlighter-rouge">hazards</code>, <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">ended</code> (its folder)</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">rehearsal</code></td>
       <td>A rehearsal starts or ends (its own events come in between, with <code class="language-plaintext highlighter-rouge">rehearsal: true</code>)</td>
       <td><code class="language-plaintext highlighter-rouge">on</code>, <code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">reason</code> (how it ended: <code class="language-plaintext highlighter-rouge">time over</code>, <code class="language-plaintext highlighter-rouge">stopped</code>, <code class="language-plaintext highlighter-rouge">aborted: …</code>)</td>
@@ -950,15 +970,23 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code></td>
-      <td><strong>On while the house must not respond:</strong> an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you’re home) and during the silent alarm. Attribute <code class="language-plaintext highlighter-rouge">since</code></td>
+      <td><strong>On while the house must not respond:</strong> an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you’re home), during the silent alarm and for an alarm <a href="/ha/vigie/how-it-works/#set-off-by-an-automation">set off with people home</a>. Attribute <code class="language-plaintext highlighter-rouge">since</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_sirens</code></td>
-      <td>The sirens should be on (also while muted)</td>
+      <td>The alarm’s sirens should be on (also while muted)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_hazard_&lt;key&gt;</code></td>
+      <td>A detector of this hazard (<code class="language-plaintext highlighter-rouge">fire</code>, <code class="language-plaintext highlighter-rouge">leak</code>, your own) is on. Attributes <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">labels</code>, <code class="language-plaintext highlighter-rouge">warning</code> (nobody has seen it yet)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">button.vigie_hazard_seen</code></td>
+      <td>“I’ve seen it”: the voice and the sirens stop. For every user, without a code</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code></td>
-      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code>: <code class="language-plaintext highlighter-rouge">camera_lost:&lt;zone&gt;</code>, <code class="language-plaintext highlighter-rouge">siren_lost:&lt;key&gt;</code>, <code class="language-plaintext highlighter-rouge">contact_lost:&lt;entity&gt;</code>, <code class="language-plaintext highlighter-rouge">internet</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code></td>
+      <td>Something Vigie needs is failing now. Attribute <code class="language-plaintext highlighter-rouge">issues</code>: <code class="language-plaintext highlighter-rouge">camera_lost:&lt;zone&gt;</code>, <code class="language-plaintext highlighter-rouge">siren_lost:&lt;key&gt;</code>, <code class="language-plaintext highlighter-rouge">contact_lost:&lt;entity&gt;</code>, <code class="language-plaintext highlighter-rouge">detector_lost:&lt;entity&gt;</code>, <code class="language-plaintext highlighter-rouge">internet</code>, <code class="language-plaintext highlighter-rouge">whatsapp</code>, <code class="language-plaintext highlighter-rouge">frigate</code> (no live image from two of its cameras or more), <code class="language-plaintext highlighter-rouge">fallback:&lt;zone&gt;</code> (its usual image fails, seen another way), <code class="language-plaintext highlighter-rouge">blind:&lt;zone&gt;</code> (no live image at all)</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">sensor.vigie_burglary_likelihood</code></td>
@@ -997,7 +1025,7 @@
 
 <p><strong>Never expose <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code> or <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> to a voice assistant:</strong> anyone near a speaker could silence the alarm. They are config entities, so Assist and Google leave them out unless you add them.</p>
 
-<p>Arm and disarm with <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code> actions. Start or end a visit with <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code>, the silent alarm with <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> (<a href="/ha/vigie/panel/#services">services</a>).</p>
+<p>Arm and disarm with <code class="language-plaintext highlighter-rouge">alarm_control_panel.*</code> actions. Start or end a visit with <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code>, the silent alarm with <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code>, and set the alarm off with <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> (<a href="/ha/vigie/panel/#services">services</a>). <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_trigger</code> only works while armed, and takes no reason.</p>
 
 <h2 id="visits-and-the-silent-alarm">Visits and the silent alarm</h2>
 
@@ -1020,6 +1048,35 @@
       <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
         <span class="na">entity_id</span><span class="pi">:</span> <span class="s">binary_sensor.vigie_lockdown</span>
         <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">on"</span>
+</code></pre></div></div>
+
+<p><strong>A panic button</strong> (<a href="/ha/vigie/how-it-works/#set-off-by-an-automation">what the alarm does then</a>), whether the alarm is on or off:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity_id</span><span class="pi">:</span> <span class="s">event.bedroom_button</span>
+    <span class="na">not_from</span><span class="pi">:</span> <span class="s">unavailable</span>
+<span class="na">conditions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">condition</span><span class="pi">:</span> <span class="s">state</span>
+    <span class="na">entity_id</span><span class="pi">:</span> <span class="s">event.bedroom_button</span>
+    <span class="na">attribute</span><span class="pi">:</span> <span class="s">event_type</span>
+    <span class="na">state</span><span class="pi">:</span> <span class="s">long_press</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">vigie_alarm.trigger</span>
+    <span class="na">data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">reason</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Panic</span><span class="nv"> </span><span class="s">button,</span><span class="nv"> </span><span class="s">bedroom"</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p>An automation can call it; a dashboard button pressed by a non-admin user is refused. To let them, have the button toggle a helper (<code class="language-plaintext highlighter-rouge">input_button</code>) that this automation watches. <a href="/ha/vigie/how-it-works/#testing-it">Test it</a> before relying on it.</p>
+
+<p><strong>A smoke or leak detector</strong> needs no automation: put it in its zone (<a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>). To add something of your own, such as every light on so that people can get out:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">triggers</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">trigger</span><span class="pi">:</span> <span class="s">event</span>
+    <span class="na">event_type</span><span class="pi">:</span> <span class="s">vigie_alarm_event</span>
+    <span class="na">event_data</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">type</span><span class="pi">:</span> <span class="nv">hazard</span><span class="pi">,</span> <span class="nv">hazard</span><span class="pi">:</span> <span class="nv">fire</span><span class="pi">}</span>
+<span class="na">actions</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">action</span><span class="pi">:</span> <span class="s">light.turn_on</span>
+    <span class="na">target</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entity_id</span><span class="pi">:</span> <span class="nv">all</span><span class="pi">}</span>
 </code></pre></div></div>
 
 <p><strong>A light flashes red at the countdown:</strong></p>
@@ -1090,12 +1147,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>

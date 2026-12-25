@@ -28,8 +28,8 @@ Its `type`, its own fields (below), then the **context**, the same on every even
 
 | Field | Value |
 |---|---|
-| `state` | The alarm's state: `disarmed`, `arming`, `armed_away`, `armed_night`, `armed_vacation`, `pending` (the countdown) or `triggered`. A visit keeps the armed state: see `visit` |
-| `arm_mode` | `armed_away`, `armed_night` or `armed_vacation`; null when disarmed |
+| `state` | The alarm's state: `disarmed`, `arming`, `armed_away`, `armed_home`, `armed_night`, `armed_vacation`, `pending` (the countdown) or `triggered`. A visit keeps the armed state: see `visit` |
+| `arm_mode` | `armed_away`, `armed_home`, `armed_night` or `armed_vacation`; null when disarmed, and while an alarm set off from disarmed (`vigie_alarm.trigger`) goes off |
 | `visit` | A visit is going on |
 | `visit_source` | Who started it (a code's name, the visitor card, a WhatsApp sender…); null without a visit |
 | `silent` | The silent alarm is on. Never true during a visit |
@@ -50,7 +50,7 @@ Its `type`, its own fields (below), then the **context**, the same on every even
 | `disarmed` | Disarmed | `by`, `from` (the state it left) |
 | `countdown` | The entry countdown starts | `reason` (`contact` or `presence`), `opened` (the contact's name), `entity`, `zone`, `deadline` (epoch s), `delay` (s) |
 | `triggered` | The alarm goes off | `reason` (as in the notification), `zone` (what set it off, if known) |
-| `alarm_over` | The trigger time is over: back to armed | `ended` (the incident that ended), `minutes`, `zones` (where someone was seen) |
+| `alarm_over` | The trigger time is over: back to armed, or to disarmed if the alarm went off while disarmed (no `disarmed` event then) | `ended` (the incident that ended), `minutes`, `zones` (where someone was seen) |
 | `house_empty` | The last resident has left | `arms_in` (s before Vigie arms away; null when it won't: already armed away), `open` (names of the contacts open now) |
 | `resumed` | Home Assistant restarted during the countdown or the alarm, and Vigie took it up again | `sirens` (they sound again: someone was seen recently) |
 | `lockdown` | Lockdown starts or ends | `on` |
@@ -82,6 +82,10 @@ Its `type`, its own fields (below), then the **context**, the same on every even
 | `tamper` | A watched camera, siren, contact or the internet is lost, or back | `what` (`camera`, `siren`, `contact`, `internet`), `key` (the zone, siren or contact entity), `lost` |
 | `visit_started` | A visit starts | `source`, `until` (epoch s, or null: no end), `stopped_alarm` (it stopped a countdown or an alarm) |
 | `visit_ended` | A visit ends | `reason`, `minutes`, `exit_delay` (the exit delay runs before the house is armed again) |
+| `hazard` | A smoke, leak… detector goes off | `hazard` (`fire`, `leak`, or your own key), `zone`, `entity`, `label`, `situation` (`home`, `night`, `away`) |
+| `hazard_seen` | Someone has seen it: the voice and the sirens stop | `hazard`, `by` |
+| `hazard_shut_off` | Something it shuts off is in the state wanted, or didn't answer | `hazard`, `entity`, `done` |
+| `hazard_over` | Its recording is over | `hazards`, `minutes`, `ended` (its folder) |
 | `rehearsal` | A rehearsal starts or ends (its own events come in between, with `rehearsal: true`) | `on`, `minutes`, `reason` (how it ended: `time over`, `stopped`, `aborted: …`) |
 | `code_refused` | A wrong code, or a code that can't do that | `what` (`disarm`…), `reason`, `user`, `locked` (every code now locked for a while) |
 
@@ -94,9 +98,11 @@ What your automations can read or switch. Entity ids are the same in every langu
 | Entity | For an automation |
 |---|---|
 | `alarm_control_panel.vigie` | The alarm. Attributes: `arm_mode`, `open_sensors`, `bypassed_sensors`, `changed_by`, `trigger_reason` and `trigger_zone` (while it goes off), `visit`, `visit_until`, `visit_limit` |
-| `binary_sensor.vigie_lockdown` | **On while the house must not respond:** an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you're home) and during the silent alarm. Attribute `since` |
-| `binary_sensor.vigie_sirens` | The sirens should be on (also while muted) |
-| `binary_sensor.vigie_problem` | Something Vigie needs is failing now. Attribute `issues`: `camera_lost:<zone>`, `siren_lost:<key>`, `contact_lost:<entity>`, `internet`, `whatsapp` |
+| `binary_sensor.vigie_lockdown` | **On while the house must not respond:** an away or vacation alarm going off, not silent. A rehearsal counts (it rehearses your automations too). Off at night (you're home), during the silent alarm and for an alarm [set off with people home](/ha/vigie/how-it-works/#set-off-by-an-automation). Attribute `since` |
+| `binary_sensor.vigie_sirens` | The alarm's sirens should be on (also while muted) |
+| `binary_sensor.vigie_hazard_<key>` | A detector of this hazard (`fire`, `leak`, your own) is on. Attributes `name`, `labels`, `warning` (nobody has seen it yet) |
+| `button.vigie_hazard_seen` | "I've seen it": the voice and the sirens stop. For every user, without a code |
+| `binary_sensor.vigie_problem` | Something Vigie needs is failing now. Attribute `issues`: `camera_lost:<zone>`, `siren_lost:<key>`, `contact_lost:<entity>`, `detector_lost:<entity>`, `internet`, `whatsapp`, `frigate` (no live image from two of its cameras or more), `fallback:<zone>` (its usual image fails, seen another way), `blind:<zone>` (no live image at all) |
 | `sensor.vigie_burglary_likelihood` | The last summary's likelihood (%), while its incident goes on. Attributes `text`, `image`, `at`, `incident` |
 | `sensor.vigie_level` | 0 quiet, 1 countdown, 2 garden watch, 3 alarm |
 | `binary_sensor.vigie_silent_alarm` | The silent alarm or a visit is on. Attributes `until`, `visitor` |
@@ -108,7 +114,7 @@ What your automations can read or switch. Entity ids are the same in every langu
 
 **Never expose `switch.vigie_sounds` or `switch.vigie_silent_alarm` to a voice assistant:** anyone near a speaker could silence the alarm. They are config entities, so Assist and Google leave them out unless you add them.
 
-Arm and disarm with `alarm_control_panel.*` actions. Start or end a visit with `vigie_alarm.visit`, the silent alarm with `vigie_alarm.silent` ([services](/ha/vigie/panel/#services)).
+Arm and disarm with `alarm_control_panel.*` actions. Start or end a visit with `vigie_alarm.visit`, the silent alarm with `vigie_alarm.silent`, and set the alarm off with `vigie_alarm.trigger` ([services](/ha/vigie/panel/#services)). `alarm_control_panel.alarm_trigger` only works while armed, and takes no reason.
 
 ## Visits and the silent alarm
 
@@ -130,6 +136,37 @@ conditions:
       - condition: state
         entity_id: binary_sensor.vigie_lockdown
         state: "on"
+```
+
+**A panic button** ([what the alarm does then](/ha/vigie/how-it-works/#set-off-by-an-automation)), whether the alarm is on or off:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.bedroom_button
+    not_from: unavailable
+conditions:
+  - condition: state
+    entity_id: event.bedroom_button
+    attribute: event_type
+    state: long_press
+actions:
+  - action: vigie_alarm.trigger
+    data: {reason: "Panic button, bedroom"}
+```
+
+An automation can call it; a dashboard button pressed by a non-admin user is refused. To let them, have the button toggle a helper (`input_button`) that this automation watches. [Test it](/ha/vigie/how-it-works/#testing-it) before relying on it.
+
+**A smoke or leak detector** needs no automation: put it in its zone ([Fire and leaks](/ha/vigie/configuration/#fire-and-leaks)). To add something of your own, such as every light on so that people can get out:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: vigie_alarm_event
+    event_data: {type: hazard, hazard: fire}
+actions:
+  - action: light.turn_on
+    target: {entity_id: all}
 ```
 
 **A light flashes red at the countdown:**

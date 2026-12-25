@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798128128">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798237101">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -930,6 +930,37 @@
 
 </details>
 
+<h3 id="warns-of-fire-and-leaks-even-disarmed">Warns of fire and leaks, even disarmed</h3>
+
+<p>Give Vigie your smoke and leak detectors and it uses what it already has: the speakers say what is wrong and where, the sirens wake you up, your phones and the people you choose are told, and every camera is recorded. It can also shut the water off, and checks that it is.</p>
+
+<p><img src="/ha/vigie/assets/hazard.png" width="300" alt="The keypad card, disarmed, with a leak under the sink on a red line above it, and the button I've seen it" /></p>
+
+<details>
+  <summary>How it works</summary>
+
+  <pre><code class="language-mermaid">flowchart LR
+  D["A detector goes off,&lt;br/&gt;whatever the alarm's state"] --&gt; S["Water or gas shut off,&lt;br/&gt;tried again until it is"]
+  D --&gt; N["Phones and&lt;br/&gt;WhatsApp chats"]
+  D --&gt; V["Voice: what, and where"]
+  V --&gt; R["Sirens, between&lt;br/&gt;two messages"]
+  D --&gt; C["Every camera recorded&lt;br/&gt;to its own Drive folder"]
+  N --&gt; X["I've seen it:&lt;br/&gt;voice and sirens stop"]
+</code></pre>
+
+  <ul>
+    <li><strong>Smoke:</strong> the sirens and the voice at once. <strong>A leak:</strong> your phone at once, the voice after 1 min, the sirens after 10 min.</li>
+    <li><strong>Yours to set,</strong> apart for when you’re home, asleep or away: which steps, when, for how long, and who is told.</li>
+    <li><strong>It is not an intrusion:</strong> the alarm stays as it was, the blinds and the lights are left alone, and disarming doesn’t silence a fire unless you type your code.</li>
+    <li><strong>Your own hazards</strong> too: a gas detector, a freezer, leaks that can wait until morning.</li>
+  </ul>
+
+  <p>It adds to your detectors’ own sirens, it doesn’t replace them: it needs Home Assistant, the network and power.</p>
+
+  <p>Details: <a href="/ha/vigie/configuration/#fire-and-leaks">setting it up</a>, <a href="/ha/vigie/how-it-works/#fire-and-leaks">what happens then</a>.</p>
+
+</details>
+
 <h3 id="and-also">And also</h3>
 
 <ul>
@@ -944,7 +975,7 @@
 <ul>
   <li><strong>The base:</strong> door and window contacts, a speaker with TTS, sirens, cameras, and the HA Companion app on your phones. Your presence sensors (PIRs, the cameras’ own detection) are trusted, or only recorded, sensor by sensor.</li>
   <li><strong>A vision model, if your sensors give false alarms</strong> (pets, cheap cameras, shadows, rain). It also watches the cameras during an alarm and writes the summaries. A cloud model (Gemini, OpenAI) costs a few euros at most; a <a href="/ha/vigie/setup/#an-openai-compatible-or-local-model">local model</a> keeps the pictures at home.</li>
-  <li><strong>Optional:</strong> <a href="/ha/vigie/setup/#google-drive-off-site-copies">Google Drive</a> for off-site copies, <a href="/ha/vigie/setup/#whatsapp-alert-groups-and-visitor-chats">WhatsApp</a> (through WAHA) for alert groups, <a href="/ha/vigie/setup/#google-assistant">Google Assistant</a>.</li>
+  <li><strong>Optional:</strong> smoke and leak detectors, and a valve Vigie can close (<a href="/ha/vigie/configuration/#fire-and-leaks">fire and leaks</a>), <a href="/ha/vigie/setup/#google-drive-off-site-copies">Google Drive</a> for off-site copies, <a href="/ha/vigie/setup/#whatsapp-alert-groups-and-visitor-chats">WhatsApp</a> (through WAHA) for alert groups, <a href="/ha/vigie/setup/#google-assistant">Google Assistant</a>.</li>
 </ul>
 
 <p>Vigie also runs without cameras (doors and sirens only), but you lose most of what makes it different. Requires Home Assistant 2026.x.</p>
@@ -986,6 +1017,7 @@
   <li><strong>The sirens start muted.</strong> Turn “Sounds” on in Vigie tools › Settings once you’ve watched for false alarms for a while. <a href="/ha/vigie/modes/#sounds-off">Sounds</a></li>
   <li><strong>Privacy and cost.</strong> With a cloud model, pictures of your home go to its provider; an alarm costs about $0.08 a minute with Gemini. A local model keeps them at home. <a href="/ha/vigie/setup/#gemini-vision-model">Setup</a></li>
   <li><strong>Disk.</strong> About 60 MB per camera with the default retention; more if you keep more. <a href="/ha/vigie/configuration/#disk-use">Capture and retention</a></li>
+  <li><strong>Not a certified fire alarm.</strong> Keep detectors that ring on their own: Vigie warns only while Home Assistant, the network and power are up. <a href="/ha/vigie/how-it-works/#fire-and-leaks">Fire and leaks</a></li>
   <li><strong>Who can silence it.</strong> Several things can start a visit or disarm: only enable the ones you need. <a href="/ha/vigie/modes/#visits">Visits</a></li>
   <li><strong>WhatsApp through WAHA</strong> uses an unofficial protocol. Use a dedicated number.</li>
 </ul>
@@ -998,7 +1030,7 @@
 
 <p><strong>Setting it up</strong>, in this order:</p>
 <ol>
-  <li><a href="/ha/vigie/configuration/">Configuration</a>: zones, cameras, presence sensors, sirens, notifications, disk use.</li>
+  <li><a href="/ha/vigie/configuration/">Configuration</a>: zones, cameras, presence sensors, sirens, fire and leaks, notifications, disk use.</li>
   <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a>: the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.</li>
   <li><a href="/ha/vigie/setup/">External services</a>: the vision model, Google Drive, WhatsApp, Google Assistant.</li>
   <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a>, if you have it or want it: footage in the panel, incident video, detections.</li>
@@ -1043,12 +1075,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798128128"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798237101"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798128128"></script>
+<script defer src="/assets/js/main.js?v=1798237101"></script>
 
 
   </body>
