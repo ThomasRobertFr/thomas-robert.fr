@@ -19,8 +19,8 @@ try { document.documentElement.classList.toggle("dark", parent.document.document
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PID monitor</title>
-<!-- Plotly from a CDN, pinned: the panel needs internet access for the charts. -->
-<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<!-- Plotly ships with the integration (www/plotly-*.min.js, MIT), served beside this page: no CDN, no internet needed. -->
+<script src="climate_cruise_pid_plotly-2.35.2.min.js"></script>
 <style>
   :root {
     --bg: #f6f6f4; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd6;
@@ -568,7 +568,7 @@ function setupOutdoor() {
 
 (async () => {
   try {
-    if (!window.Plotly) throw new Error("Plotly didn't load (the panel fetches it from cdn.jsdelivr.net; is there internet access?)");
+    if (!window.Plotly) throw new Error("Plotly didn't load (climate_cruise_pid_plotly-2.35.2.min.js); reload the page");
     const res = await send({ type: "climate_cruise_pid/rooms" });
     S.rooms = res.rooms || [];
     if (!S.rooms.length) throw new Error("No climate_cruise_pid room is running.");

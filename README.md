@@ -70,7 +70,7 @@ After publishing an integration whose panel or demo data changed:
 2. `tools/build.sh _site`, then `python3 -m http.server 4002 -d _site` and look at http://localhost:4002/ha/demo/.
 3. `tools/build.sh`, commit the sources and `docs/` together, push `master`.
 
-The demos load Plotly (PID) and Pyodide with its packages (Ambiance) from CDNs.
+The Ambiance demo loads Pyodide with its packages from a CDN. The PID demo has its own copy of Plotly, which ships with the integration.
 
 The sync adds a content hash to each demo's own scripts (`fake_ha.js?v=…`): Cloudflare has browsers keep `.js` files for a month, against 10 minutes for the HTML and data, so an unversioned script would outlive the page it goes with.
 
