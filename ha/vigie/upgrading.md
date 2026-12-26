@@ -17,6 +17,7 @@ What to do after an update, and what changes in your configuration.
   - [Different behaviour](#different-behaviour)
 - [After 2.1.0](#after-210)
 - [After 2.2.0](#after-220)
+- [After 2.3.0](#after-230)
 - [How long old forms are accepted](#how-long-old-forms-are-accepted)
 
 ## In short
@@ -27,7 +28,7 @@ When something is to be changed, Vigie says it in three places: a notification, 
 
 - **An old form** (*replaced by…*): press **Save the new forms**, or save any other change. Vigie writes the new form.
 - **A value to fix** (a code without quotes, an empty section…): the alarm runs, but Vigie refuses every save until it is fixed. The refusal says how. When there are several, fix them all, then save once, in the form or in the YAML.
-- **Something in `secrets.yaml`:** fix it there, then restart.
+- **Something in `secrets.yaml`:** fix it there, then restart Home Assistant.
 
 ## From 1.x to 2.0
 
@@ -159,6 +160,19 @@ Nothing to change in your settings. What behaves differently:
 - **Fire and leaks are new:** give a zone `detectors` and Vigie warns in every alarm state ([Fire and leaks](/ha/vigie/configuration/#fire-and-leaks)). Without one, nothing changes. A camera with `triggered` in its `watch_during` (the default) then leaves privacy for the recording, even while you're home. An automation that sent a smoke or leak detector to `vigie_alarm.trigger` can go.
 - **`hide_empty` is new on a zone:** its card leaves the panel while it has nothing to show.
 - **What doesn't answer is no longer shown as fine.** The row and sensors cards name the contacts that are unavailable, and Monitoring lists them, with the sirens and cameras, armed or not.
+
+## After 2.3.0
+
+Nothing to change in your settings, unless someone who isn't a Home Assistant admin gets the notifications. What behaves differently:
+
+- **Without internet, person detections can start the countdown.** While you're away with the internet down, the vision model can't check a detection. Three within 45 s now start the countdown, then the alarm ([Without internet](/ha/vigie/how-it-works/#without-internet)). It needs `tamper.internet_ping`. For a camera that often takes a pet for a person, set `offline: record` on its sensor ([settings](/ha/vigie/configuration/#without-internet)); `offline: {enabled: false}` keeps the former behaviour. With a second internet link, set [`offline.ping`](/ha/vigie/configuration/#a-second-internet-link): the model is then still asked when only the main link is cut.
+- **During an alarm without internet,** a `person` sensor counts as a sign at once, instead of after the model was waited for.
+- **Once the internet is back, a new notification** (`internet_recap`, on by default) says what was detected meanwhile and whether the alarm went off. The vision model checks up to 20 detections of the outage first, which costs what the checks would have.
+- **The garden watch without internet** gives its warning at the first detection, and goes no further until the model answers again.
+- **A tap on a notification opens the panel on what it is about.** "Alarm over" used to open the Drive folder: it is now a button of the notification. The panel is for admins only: list the other phones in [`notify.without_panel`](/ha/vigie/configuration/#notifications), and theirs still opens Drive.
+- **The panel follows your Home Assistant user's language,** French or English.
+- **The panel can arm and disarm,** with the same codes as the keypad card.
+- **Settings are applied without restarting Home Assistant:** save, then press **Apply now** while the alarm is disarmed ([how](/ha/vigie/configuration/#editing-the-configuration)). The delays and the few other settings that applied as soon as they were saved now wait for it too.
 
 ## How long old forms are accepted
 

@@ -41,7 +41,7 @@ def version_scripts(out: Path) -> None:
         return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(js.read_bytes()).hexdigest()[:10]}{m.group(3)}'
     for html in out.rglob("*.html"):
         text = html.read_text()
-        new = re.sub(r'(load\(")([\w.-]+\.js)("\))', lambda m: stamp(html, m), text)
+        new = re.sub(r'((?:load\("|import\("\./))([\w.-]+\.js)("\))', lambda m: stamp(html, m), text)
         if new != text:
             html.write_text(new)
 

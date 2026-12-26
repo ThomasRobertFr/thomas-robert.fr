@@ -287,7 +287,7 @@ Vigie also runs without cameras (doors and sirens only), but you lose most of wh
    - **Entry zone** (`entry.zone`): the zone of the front door. Its speaker greets whoever comes in.
 
    **Save**: Vigie checks the configuration first and points at what is wrong.
-4. **Restart Home Assistant.** The alarm starts with the configuration you saved.
+4. **Press Start Vigie**, there in Settings. The alarm starts with the configuration you saved. Later changes wait for **Apply now**, at the same place: no restart of Home Assistant.
 5. **Check it** in **Vigie tools › Overview**: each zone with its parts, what each one does when you're away or asleep, and what is missing or unavailable. Then **Vigie tools › Tests** to hear the speakers and get a test notification.
 
    ![Vigie tools › Overview: the house's settings, then each zone's camera, doors and windows, sensors and sirens, with what each does at night](/ha/vigie/assets/overview.png)

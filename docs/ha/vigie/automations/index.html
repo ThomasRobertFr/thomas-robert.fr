@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -836,8 +836,8 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">person_confirmed</code></td>
-      <td>Vigie concludes someone is in a zone: confirmed by a check, or a trusted sensor during a countdown or an alarm (once per zone)</td>
-      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">source</code> (<code class="language-plaintext highlighter-rouge">check</code> or <code class="language-plaintext highlighter-rouge">trusted</code>), <code class="language-plaintext highlighter-rouge">confidence</code> (0–1, a check’s), <code class="language-plaintext highlighter-rouge">description</code> (a check’s), <code class="language-plaintext highlighter-rouge">image</code></td>
+      <td>Vigie concludes someone is in a zone: confirmed by a check, a trusted sensor during a countdown or an alarm (once per zone), or enough detections without internet</td>
+      <td><code class="language-plaintext highlighter-rouge">zone</code>, <code class="language-plaintext highlighter-rouge">source</code> (<code class="language-plaintext highlighter-rouge">check</code>, <code class="language-plaintext highlighter-rouge">trusted</code>, or <code class="language-plaintext highlighter-rouge">offline</code>: enough detections <a href="/ha/vigie/how-it-works/#without-internet">without internet</a>), <code class="language-plaintext highlighter-rouge">confidence</code> (0–1, a check’s), <code class="language-plaintext highlighter-rouge">description</code> (a check’s), <code class="language-plaintext highlighter-rouge">image</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">llm_unavailable</code></td>
@@ -1147,12 +1147,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>

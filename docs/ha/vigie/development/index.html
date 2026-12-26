@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -750,6 +750,14 @@
       <td>The rules of each feature, apart from their HA side.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/offline.py</code></td>
+      <td>Without internet: which person detections to believe (the rules of <code class="language-plaintext highlighter-rouge">offline</code>). The engine feeds it and decides what follows</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">core/outage.py</code>, <code class="language-plaintext highlighter-rouge">outage.py</code></td>
+      <td>Once the internet is back: what is still to check, and the notification; the checks, and an outage kept over a restart</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">core/hazards.py</code></td>
       <td>Fire, leaks and the house’s own hazards: a state machine of its own, beside the engine’s. <code class="language-plaintext highlighter-rouge">hazards.py</code> feeds it, runs its commands, and keeps the sirens, the capture and the privacy it shares with the alarm from ending with the other’s.</td>
     </tr>
@@ -763,19 +771,15 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">core/document.py</code></td>
-      <td>The configuration as a document: YAML in and out (<code class="language-plaintext highlighter-rouge">!secret</code> kept as references), an older one converted (<code class="language-plaintext highlighter-rouge">current</code>: a document goes through it before <code class="language-plaintext highlighter-rouge">parse_config</code>, which takes the current shape only), the short forms written out (<code class="language-plaintext highlighter-rouge">expand</code>), the commented YAML, changes by path.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">core/settings.py</code></td>
-      <td>Applying a save’s live settings to the running Config.</td>
+      <td>The configuration as a document: YAML in and out (<code class="language-plaintext highlighter-rouge">!secret</code> kept as references), an older one converted (<code class="language-plaintext highlighter-rouge">current</code>: a document goes through it before <code class="language-plaintext highlighter-rouge">parse_config</code>, which takes the current shape only), the short forms written out (<code class="language-plaintext highlighter-rouge">expand</code>), the commented YAML, whole or one part of it (<code class="language-plaintext highlighter-rouge">render_part</code>, <code class="language-plaintext highlighter-rouge">with_part</code>), changes by path.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">config_store.py</code>, <code class="language-plaintext highlighter-rouge">config_panel.py</code></td>
-      <td>The Store (<code class="language-plaintext highlighter-rouge">.storage/vigie_alarm.config</code>: revisions, history) and the editor’s websocket commands.</td>
+      <td>The Store (<code class="language-plaintext highlighter-rouge">.storage/vigie_alarm.config</code>: revisions, history) and the editor’s websocket commands. <code class="language-plaintext highlighter-rouge">vigie_alarm/config_apply</code> reloads the config entry: Vigie has one Config from its start to its unload, never changed in place.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">core/setup.py</code></td>
-      <td>The tools panel’s Overview tab: each zone’s parts, what they do per mode (asked to a throwaway <code class="language-plaintext highlighter-rouge">Engine</code>, not restated), and the problems seen now. <code class="language-plaintext highlighter-rouge">panel.py</code> builds it from the saved configuration while a change waits for a restart.</td>
+      <td>The tools panel’s Overview tab: each zone’s parts, what they do per mode (asked to a throwaway <code class="language-plaintext highlighter-rouge">Engine</code>, not restated), and the problems seen now. <code class="language-plaintext highlighter-rouge">panel.py</code> builds it from the saved configuration while a change isn’t applied.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">core/lang/</code></td>
@@ -837,7 +841,7 @@
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>./tools/vigie_check.sh
 </code></pre></div></div>
 
-<p>It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, <code class="language-plaintext highlighter-rouge">pyrightconfig.json</code>) and the scripts’ syntax. Beside them it runs, inside a real Home Assistant, <code class="language-plaintext highlighter-rouge">tests/vigie/test_config_store.py</code> (the configuration’s Store and editor commands), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_images.py</code> (a camera’s images failing), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_safety.py</code> (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart) <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_drill.py</code> (the rehearsal, and what something real does meanwhile) and <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_hazards.py</code> (a fire or a leak with an intrusion, a visit, a restart). <strong>All must pass with nothing reported</strong>: pyright’s 0 errors is the rule, not a goal. Then restart HA and check its log for <code class="language-plaintext highlighter-rouge">vigie</code> errors.</p>
+<p>It runs the unit tests, ruff, pyright (against Home Assistant from PyPI, <code class="language-plaintext highlighter-rouge">pyrightconfig.json</code>) and the scripts’ syntax. Beside them it runs, inside a real Home Assistant, <code class="language-plaintext highlighter-rouge">tests/vigie/test_config_store.py</code> (the configuration’s Store and editor commands), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_images.py</code> (a camera’s images failing), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_safety.py</code> (the sirens, notifications and arming when a device or service fails, a visit or the silent alarm over a restart), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_drill.py</code> (the rehearsal, and what something real does meanwhile), <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_hazards.py</code> (a fire or a leak with an intrusion, a visit, a restart) and <code class="language-plaintext highlighter-rouge">tests/vigie/test_ha_offline.py</code> (the detections without internet, and what is told once it is back). <strong>All must pass with nothing reported</strong>: pyright’s 0 errors is the rule, not a goal. Then restart HA and check its log for <code class="language-plaintext highlighter-rouge">vigie</code> errors.</p>
 
 <h2 id="working-on-the-panel">Working on the panel</h2>
 
@@ -861,7 +865,7 @@ generator or the house changes. Writes (settings, actions) stay in the page.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">house/</code></td>
-      <td>The demo house: its Vigie configuration (<code class="language-plaintext highlighter-rouge">vigie.yaml</code>), its entities (<code class="language-plaintext highlighter-rouge">entities.yaml</code>: names, areas, devices, states at the start), its cameras’ pictures by hour (<code class="language-plaintext highlighter-rouge">pictures/&lt;zone&gt;/HH_i.jpg</code>, blurred), the fake Frigate footage of its living room (<code class="language-plaintext highlighter-rouge">footage/&lt;zone&gt;/</code>: 40 s of HLS, played from any moment).</td>
+      <td>The demo house: its Vigie configuration (<code class="language-plaintext highlighter-rouge">vigie.yaml</code>), its entities (<code class="language-plaintext highlighter-rouge">entities.yaml</code>: names, areas, devices, states at the start), its cameras’ pictures by hour (<code class="language-plaintext highlighter-rouge">pictures/&lt;zone&gt;/HH_i.jpg</code>, blurred), the fake Frigate footage of its living room (<code class="language-plaintext highlighter-rouge">footage/&lt;zone&gt;/</code>: 40 s of HLS with a faint noise as its sound, played from any moment) and the one clip its garden camera uploads each time (<code class="language-plaintext highlighter-rouge">footage/garden/clip.mp4</code>).</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">sim.py</code>, <code class="language-plaintext highlighter-rouge">texts.py</code></td>
@@ -897,9 +901,10 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
   <li><strong>Entities</strong> set <code class="language-plaintext highlighter-rouge">_attr_*</code> values (in <code class="language-plaintext highlighter-rouge">VigieEntity._read()</code>, before each write), and never override HA’s cached properties (<code class="language-plaintext highlighter-rouge">is_on</code>, <code class="language-plaintext highlighter-rouge">native_value</code>, <code class="language-plaintext highlighter-rouge">available</code>…).</li>
   <li><strong>State-change handlers</strong> take <code class="language-plaintext highlighter-rouge">Event[EventStateChangedData]</code>.</li>
   <li><strong>Schemas</strong> use <code class="language-plaintext highlighter-rouge">probatio</code> (<code class="language-plaintext highlighter-rouge">import probatio as vol</code>): HA’s own voluptuous, which it also installs under the <code class="language-plaintext highlighter-rouge">voluptuous</code> name at runtime.</li>
-  <li><strong>A new setting:</strong> a field in its <code class="language-plaintext highlighter-rouge">core/config.py</code> section (unknown keys are refused) with its default, its <code class="language-plaintext highlighter-rouge">help</code> (the editor and the commented YAML show it) and <code class="language-plaintext highlighter-rouge">unit</code>, and a line in <a href="/ha/vigie/configuration/#other-settings">configuration.md</a>. A key read by a parser by hand is declared in <code class="language-plaintext highlighter-rouge">core/schema.py</code>; <code class="language-plaintext highlighter-rouge">tests/vigie/test_settings.py</code> checks the layout against the parsers. A list setting gets its item (a field, or a record’s fields) in <code class="language-plaintext highlighter-rouge">core/schema.py</code>’s <code class="language-plaintext highlighter-rouge">_ITEMS</code>, so the editor edits it item by item; a new key of a zone goes in <code class="language-plaintext highlighter-rouge">_ZONE</code> (<code class="language-plaintext highlighter-rouge">test_a_zone_has_every_key_its_parser_reads</code> checks it). A secret (a key, a code) gets <code class="language-plaintext highlighter-rouge">secret=True</code> on its reader, or in its <code class="language-plaintext highlighter-rouge">info</code> in <code class="language-plaintext highlighter-rouge">core/schema.py</code>: a save then takes a <code class="language-plaintext highlighter-rouge">!secret</code> reference only, and the journal never says it. Mark it <code class="language-plaintext highlighter-rouge">apply="live"</code> only after checking that every reader takes it from the running Config (<code class="language-plaintext highlighter-rouge">vigie.cfg</code>, <code class="language-plaintext highlighter-rouge">engine.cfg</code>), not a copy made at startup.</li>
+  <li><strong>A new setting:</strong> a field in its <code class="language-plaintext highlighter-rouge">core/config.py</code> section (unknown keys are refused) with its default, its <code class="language-plaintext highlighter-rouge">help</code> (the editor and the commented YAML show it) and <code class="language-plaintext highlighter-rouge">unit</code>, and a line in <a href="/ha/vigie/configuration/#other-settings">configuration.md</a>. A key read by a parser by hand is declared in <code class="language-plaintext highlighter-rouge">core/schema.py</code>; <code class="language-plaintext highlighter-rouge">tests/vigie/test_settings.py</code> checks the layout against the parsers. A new top-level section gets its group and icon in <code class="language-plaintext highlighter-rouge">www/js/config.js</code>’s <code class="language-plaintext highlighter-rouge">CFG_GROUPS</code> (<code class="language-plaintext highlighter-rouge">tests/vigie/test_panel_js.py</code> checks it). A list setting gets its item (a field, or a record’s fields) in <code class="language-plaintext highlighter-rouge">core/schema.py</code>’s <code class="language-plaintext highlighter-rouge">_ITEMS</code>, so the editor edits it item by item; a new key of a zone goes in <code class="language-plaintext highlighter-rouge">_ZONE</code> (<code class="language-plaintext highlighter-rouge">test_a_zone_has_every_key_its_parser_reads</code> checks it). A secret (a key, a code) gets <code class="language-plaintext highlighter-rouge">secret=True</code> on its reader, or in its <code class="language-plaintext highlighter-rouge">info</code> in <code class="language-plaintext highlighter-rouge">core/schema.py</code>: a save then takes a <code class="language-plaintext highlighter-rouge">!secret</code> reference only, and the journal never says it.</li>
   <li><strong>A setting renamed, removed or checked more strictly:</strong> a public release may have saved the old one, and an update never stops an alarm. It needs its conversion (<code class="language-plaintext highlighter-rouge">migrate</code> in <code class="language-plaintext highlighter-rouge">core/messages.py</code>, with its warning in <code class="language-plaintext highlighter-rouge">deprecated</code>) or its tolerance (<code class="language-plaintext highlighter-rouge">stricter</code> in <code class="language-plaintext highlighter-rouge">core/tolerance.py</code>), a line in <a href="/ha/vigie/upgrading/">upgrading.md</a> and a case in <code class="language-plaintext highlighter-rouge">tests/vigie/test_releases.py</code>.</li>
   <li><strong>A new command type</strong> is held back by the rehearsal by default (<code class="language-plaintext highlighter-rouge">core.DRILL_ALLOWED</code>).</li>
+  <li><strong>The panel’s texts</strong> are written in English where they are used, through <code class="language-plaintext highlighter-rouge">$t</code> (<code class="language-plaintext highlighter-rouge">$t`Lost at ${hour}`</code>) or <code class="language-plaintext highlighter-rouge">$n</code> when they count (<code class="language-plaintext highlighter-rouge">$n(3, "# image", "# images")</code>), and <code class="language-plaintext highlighter-rouge">www/js/fr.js</code> gives the French of each, by its English. <code class="language-plaintext highlighter-rouge">tests/vigie/test_panel_i18n.py</code> fails on a text of <code class="language-plaintext highlighter-rouge">$t</code>, <code class="language-plaintext highlighter-rouge">$n</code> or <code class="language-plaintext highlighter-rouge">panel.html</code> without its French, and on a French nobody uses: a text written without <code class="language-plaintext highlighter-rouge">$t</code> is the one thing it can’t see. The settings’ help (<code class="language-plaintext highlighter-rouge">core/config.py</code>, <code class="language-plaintext highlighter-rouge">core/schema.py</code>) is in English only.</li>
   <li><strong>A new language:</strong> a dict per module in <code class="language-plaintext highlighter-rouge">core/lang/</code>, a word list in <code class="language-plaintext highlighter-rouge">core/lang/whatsapp.py</code>, its name in <code class="language-plaintext highlighter-rouge">prompts.LANGUAGES</code>. <code class="language-plaintext highlighter-rouge">tests/vigie/test_i18n.py</code> checks every key exists. Entity ids never depend on the language.</li>
 </ul>
 
@@ -932,12 +937,12 @@ doesn’t answer: a new websocket command or Home Assistant call in <code class=
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>

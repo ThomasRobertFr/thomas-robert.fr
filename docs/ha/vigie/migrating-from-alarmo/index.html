@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -750,7 +750,7 @@
       <li><code class="language-plaintext highlighter-rouge">arming.residents</code> and <code class="language-plaintext highlighter-rouge">night.at</code> if you used automations to arm Alarmo by presence or by time: Vigie does both itself.</li>
     </ul>
   </li>
-  <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong> and restart. Fix any error the persistent notification reports there: Vigie starts only on a configuration it accepts.</li>
+  <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong>, save it, then press <strong>Start Vigie</strong>. Vigie saves and starts only a configuration it accepts: an error names the setting to fix.</li>
   <li><strong>Replace the entity everywhere:</strong> <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarmo</code> (or your area’s entity) → <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, in dashboards, automations, scripts and voice assistants. Replace <code class="language-plaintext highlighter-rouge">alarmo-card</code> with Vigie’s <a href="/ha/vigie/panel/#keypad">keypad card</a>.
     <ul>
       <li>Automations that called <code class="language-plaintext highlighter-rouge">alarmo.arm</code> with <code class="language-plaintext highlighter-rouge">force</code> or <code class="language-plaintext highlighter-rouge">skip_delay</code> use the standard <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_arm_away</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_home</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_night</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_vacation</code>.</li>
@@ -789,12 +789,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>

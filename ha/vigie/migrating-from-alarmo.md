@@ -30,7 +30,7 @@ Vigie is a complete alarm panel (`alarm_control_panel.vigie`): it does not sit o
    - one zone per room, with its contacts (the entrance door `main: true`), sirens and speakers;
    - `alarm:` with your delays and codes;
    - `arming.residents` and `night.at` if you used automations to arm Alarmo by presence or by time: Vigie does both itself.
-2. **Add the Vigie integration** (Settings › Devices & services), write the configuration in **Vigie tools › Settings › YAML** and restart. Fix any error the persistent notification reports there: Vigie starts only on a configuration it accepts.
+2. **Add the Vigie integration** (Settings › Devices & services), write the configuration in **Vigie tools › Settings › YAML**, save it, then press **Start Vigie**. Vigie saves and starts only a configuration it accepts: an error names the setting to fix.
 3. **Replace the entity everywhere:** `alarm_control_panel.alarmo` (or your area's entity) → `alarm_control_panel.vigie`, in dashboards, automations, scripts and voice assistants. Replace `alarmo-card` with Vigie's [keypad card](/ha/vigie/panel/#keypad).
    - Automations that called `alarmo.arm` with `force` or `skip_delay` use the standard `alarm_control_panel.alarm_arm_away` / `alarm_arm_home` / `alarm_arm_night` / `alarm_arm_vacation`.
    - Automations that read Alarmo's attributes: Vigie's entity has `arm_mode`, `delay`, `open_sensors`, `bypassed_sensors` and `changed_by` too; `binary_sensor.vigie_contacts_open` lists the open contacts before arming.

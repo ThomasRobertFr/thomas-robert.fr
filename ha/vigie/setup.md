@@ -15,7 +15,7 @@ Vigie works without any of these. Each one adds a feature:
 | [WhatsApp](#whatsapp-alert-groups-and-visitor-chats) | Alert groups (family, neighbours) with summaries and pictures, "stop" to disarm, visitor chats | Free, needs a second phone number | `whatsapp:` |
 | [Google Assistant](#google-assistant) | "Hey Google, disarm the alarm" starts a visit | Free, needs HA's Google Assistant integration | `google_assistant:` |
 
-Secrets go in `secrets.yaml` and are referenced with `!secret`. The sections below go in the configuration (**Vigie tools › Settings**: turn the section on in the form, or paste it in the YAML); they apply at the next restart.
+Secrets go in `secrets.yaml` and are referenced with `!secret`. The sections below go in the configuration (**Vigie tools › Settings**: turn the section on in the form, or paste it in the YAML); save, then press [**Apply now**](/ha/vigie/configuration/#editing-the-configuration).
 
 ## Gemini (vision model)
 
@@ -57,7 +57,7 @@ While the countdown or the alarm runs, a `kind: person` sensor is always trusted
    ```
    Each list is a fallback chain: if a model fails (quota, overload, timeout), the next one is tried.
 4. Optional: tell Gemini about your home with `prompts.household` (who may come in, pets, the entry delay). It is used in the summaries.
-5. Restart, then test from **Vigie tools › Tests**: under **Do the cameras see?**, "Ask the AI" on a camera's row runs its person check, and on the **All cameras** row one real check of every camera. The result is in the journal, and every call is in **Vigie tools › Monitoring › LLM calls**.
+5. Save, press **Apply now**, then test from **Vigie tools › Tests**: under **Do the cameras see?**, "Ask the AI" on a camera's row runs its person check, and on the **All cameras** row one real check of every camera. The result is in the journal, and every call is in **Vigie tools › Monitoring › LLM calls**.
 
 Today's calls, tokens and errors per model are shown in **Vigie tools › Monitoring**.
 
@@ -116,7 +116,7 @@ Vigie uses an OAuth client of your own with the narrowest scope, `drive.file`. W
      backfill: 1800     # s before the countdown sent with the incident (0: none)
      cleanup: false     # true: incident folders go to Drive's bin after retention.keep (45 days)
    ```
-7. Restart, then run **Vigie tools › Tests › All cameras › Drive upload**: a small file appears in the folder's `tests` sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.
+7. Save, press **Apply now**, then run **Vigie tools › Tests › All cameras › Drive upload**: a small file appears in the folder's `tests` sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.
 
 ## WhatsApp (alert groups and visitor chats)
 
@@ -160,7 +160,7 @@ Being in a chat is the permission. Keep each group's "only admins can add member
      test_chat: !secret whatsapp_my_chat               # optional, recommended
      home: "the Martins'"    # "The alarm at the Martins' has been going off…"
    ```
-6. Restart. Send "help" from your phone to Vigie's number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). **Vigie tools › Tests › Will I be told? › WhatsApp** checks the connection and sends a test message to your test chat; under **Advanced**, another tests the visitor chats, and "Replay to my chat" sends what the alert groups would have got from a past alarm to your test chat.
+6. Save and press **Apply now**. Send "help" from your phone to Vigie's number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). **Vigie tools › Tests › Will I be told? › WhatsApp** checks the connection and sends a test message to your test chat; under **Advanced**, another tests the visitor chats, and "Replay to my chat" sends what the alert groups would have got from a past alarm to your test chat.
 
 Command words follow `language` (English: disarm/stop, status, help, visit, end).
 
@@ -178,7 +178,7 @@ With a `google_assistant:` section, Vigie creates `alarm_control_panel.vigie_goo
      pin_secret: google_alarm_pin   # the secrets.yaml key
    ```
    Optional: add `{name: Google, google: true}` to `alarm.codes` so the journal names "Google" as who started the visit. That code works only through Google, never at the keypad.
-3. Restart. To change the PIN later, edit it in `secrets.yaml`, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.
+3. Restart Home Assistant: its own check of the PIN is only read then. To change the PIN later, edit it in `secrets.yaml`, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.
 
 ## The visitor card (optional)
 

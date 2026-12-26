@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -688,9 +688,18 @@
       <li><a href="#camera-privacy">Camera privacy</a></li>
     </ul>
   </li>
-  <li><a href="#presence-sensors">Presence sensors</a></li>
+  <li><a href="#presence-sensors">Presence sensors</a>
+    <ul>
+      <li><a href="#without-internet">Without internet</a></li>
+    </ul>
+  </li>
   <li><a href="#sirens">Sirens</a></li>
   <li><a href="#fire-and-leaks">Fire and leaks</a></li>
+  <li><a href="#internet">Internet</a>
+    <ul>
+      <li><a href="#a-second-internet-link">A second internet link</a></li>
+    </ul>
+  </li>
   <li><a href="#notifications">Notifications</a></li>
   <li><a href="#night-mode">Night mode</a></li>
   <li><a href="#disk-use">Disk use</a></li>
@@ -704,9 +713,19 @@
 <p><strong>Vigie tools › Settings</strong> shows the configuration in two ways:</p>
 
 <ul>
-  <li><strong>Form:</strong> a card per section and a field per setting, with its help, default and limits. The search box keeps the settings whose name or help matches. Type <code class="language-plaintext highlighter-rouge">required</code> to see only the settings that must be set.</li>
+  <li><strong>Form:</strong> a card per section, grouped by subject (the house, arming, messages, the vision model…), and a field per setting, with its help, default and limits. The search box keeps the settings whose name or help matches. Type <code class="language-plaintext highlighter-rouge">required</code> to see only the settings that must be set.</li>
   <li><strong>YAML:</strong> the whole configuration as one text, each setting with its help as a comment. <strong>Check</strong> tests it, <strong>Save</strong> saves it.</li>
 </ul>
+
+<p><strong>One part as YAML:</strong> in the form, the <strong>YAML</strong> button of a section, of a section inside it, or of a zone or a hazard and its own sections, shows that part alone as YAML, with what you changed and haven’t saved. <strong>Save</strong> saves it with the form’s other changes.</p>
+
+<ul>
+  <li><strong>Keep its first line,</strong> the part’s key (<code class="language-plaintext highlighter-rouge">exit:</code>, <code class="language-plaintext highlighter-rouge">living_room:</code>…): only that key goes there. To rename a zone, edit <code class="language-plaintext highlighter-rouge">zones</code> or the whole YAML.</li>
+  <li><strong>A section whose key is removed or commented out</strong> takes its defaults again, or is off. A zone or a hazard is removed with its <strong>✕</strong> only.</li>
+  <li><strong>Form</strong> goes back to the fields, and drops what you changed in the YAML and haven’t saved.</li>
+</ul>
+
+<p>In both, the syntax is coloured, the lines are numbered, and the line Vigie refuses is marked. Tab indents; Shift+Tab leaves the box.</p>
 
 <p>Short forms (<code class="language-plaintext highlighter-rouge">frigate: true</code>, <code class="language-plaintext highlighter-rouge">notify: [notify.mobile_app_phone]</code>, an empty <code class="language-plaintext highlighter-rouge">contacts:</code>) are accepted in the YAML. Vigie saves them written out, so the form and the YAML show each setting.</p>
 
@@ -718,11 +737,20 @@
 
 <ul>
   <li><strong>Vigie checks everything first.</strong> A configuration it refuses is never saved, and the panel names the wrong setting.</li>
-  <li><strong>Settings marked <em>live</em> apply at once.</strong> The others wait for the next restart, and a <strong>Restart</strong> button shows.</li>
+  <li><strong>What you saved waits for Apply now,</strong> a button beside the revision (and on the Overview tab). Save as many times as you like, then apply once.</li>
   <li><strong>History</strong> keeps the last 20 versions, to go back to one.</li>
 </ul>
 
-<p><strong>Secrets:</strong> the alarm codes, the API keys and WhatsApp’s <code class="language-plaintext highlighter-rouge">webhook_id</code> and <code class="language-plaintext highlighter-rouge">hmac_key</code> go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. In Vigie, write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>: it stores and shows the reference only. Vigie refuses to save the value itself, because its configuration may be copied, backed up or put in git. <code class="language-plaintext highlighter-rouge">secrets.yaml</code> is read at each save: a key you just added works at once.</p>
+<p><strong>Apply now</strong> starts Vigie again on the saved settings, new zones included. Home Assistant goes on.</p>
+
+<ul>
+  <li><strong>It takes a few seconds, with no alarm meanwhile.</strong> Vigie refuses unless the alarm is disarmed, with no rehearsal, fire or leak going on.</li>
+  <li><strong>What Vigie was doing in the background stops:</strong> a camera check, or the files of an incident still going to Drive. It asks first about the files.</li>
+  <li><strong>A configuration Vigie would refuse is not applied,</strong> e.g. when a secret has gone from <code class="language-plaintext highlighter-rouge">secrets.yaml</code>: Vigie goes on with the settings it runs.</li>
+  <li><strong>A restart of Home Assistant applies the saved settings too.</strong> You only need one after an update of Vigie, or to change <a href="/ha/vigie/setup/#google-assistant">Google Home’s PIN</a>.</li>
+</ul>
+
+<p><strong>Secrets:</strong> the alarm codes, the API keys and WhatsApp’s <code class="language-plaintext highlighter-rouge">webhook_id</code> and <code class="language-plaintext highlighter-rouge">hmac_key</code> go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. In Vigie, write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>: it stores and shows the reference only. Vigie refuses to save the value itself, because its configuration may be copied, backed up or put in git. <code class="language-plaintext highlighter-rouge">secrets.yaml</code> is read at each save: a key you just added can be used in that save.</p>
 
 <p>A configuration that already holds such a value still starts, and its other settings can be saved. To fix it, put the value in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and write the reference. The old value stays in the history and in any copy, so change the code or the key too. Going back to a version that holds it is refused.</p>
 
@@ -737,7 +765,7 @@
 
 <p>Each old form and what replaces it: <a href="/ha/vigie/upgrading/">Upgrading</a>.</p>
 
-<p><strong>If Vigie refuses its configuration at startup</strong>, the alarm doesn’t run. A notification says why, and Settings stays available to fix it.</p>
+<p><strong>If Vigie refuses its configuration at startup</strong>, the alarm doesn’t run. A notification says why, and Settings stays available to fix it: save, then press <strong>Start Vigie</strong>.</p>
 
 <p>The examples below are YAML. The form has the same sections and names.</p>
 
@@ -838,12 +866,24 @@
   <li><strong>Another liveness sensor:</strong> <code class="language-plaintext highlighter-rouge">ping: binary_sensor.…</code> decides whether the camera is reachable, instead of Vigie’s ping (which still measures the times).</li>
   <li><strong>A camera that sleeps</strong> (on battery) or never answers pings: <code class="language-plaintext highlighter-rouge">ping: false</code>. Vigie doesn’t ping it, and doesn’t tell when it stops answering.</li>
   <li><strong>Slow or fast camera:</strong> the timeouts suit Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). Change them with <code class="language-plaintext highlighter-rouge">timeouts: {direct, hd, hd_hold}</code>, in seconds.</li>
-  <li><strong>A camera captured more or less often than the others:</strong> <code class="language-plaintext highlighter-rouge">every</code> and <code class="language-plaintext highlighter-rouge">hd_every</code> (seconds) replace the global <code class="language-plaintext highlighter-rouge">capture.every</code> and <code class="language-plaintext highlighter-rouge">capture.hd_every</code> for that camera. <code class="language-plaintext highlighter-rouge">every</code> is at most 30 s, and <code class="language-plaintext highlighter-rouge">hd_every</code> at least <code class="language-plaintext highlighter-rouge">every</code>: when you raise <code class="language-plaintext highlighter-rouge">every</code> above the global <code class="language-plaintext highlighter-rouge">capture.hd_every</code>, set <code class="language-plaintext highlighter-rouge">hd_every</code> too. They apply at the next restart.</li>
+  <li><strong>A camera captured more or less often than the others:</strong> <code class="language-plaintext highlighter-rouge">every</code> and <code class="language-plaintext highlighter-rouge">hd_every</code> (seconds) replace the global <code class="language-plaintext highlighter-rouge">capture.every</code> and <code class="language-plaintext highlighter-rouge">capture.hd_every</code> for that camera. <code class="language-plaintext highlighter-rouge">every</code> is at most 30 s, and <code class="language-plaintext highlighter-rouge">hd_every</code> at least <code class="language-plaintext highlighter-rouge">every</code>: when you raise <code class="language-plaintext highlighter-rouge">every</code> above the global <code class="language-plaintext highlighter-rouge">capture.hd_every</code>, set <code class="language-plaintext highlighter-rouge">hd_every</code> too.</li>
   <li><strong>Still images that don’t come from the camera itself</strong> (e.g. a video recorder’s latest frame, while <code class="language-plaintext highlighter-rouge">hd</code> still reads the camera): <code class="language-plaintext highlighter-rouge">separate_queues: true</code>. By default a camera serves one request at a time, so a still image waits behind a slow HD frame and the capture skips its slots meanwhile. With separate queues, still images and HD frames each have their own queue: the capture keeps the same rhythm (an image every <code class="language-plaintext highlighter-rouge">capture.every</code>, an HD frame in place of one every <code class="language-plaintext highlighter-rouge">capture.hd_every</code>), but a still image no longer waits for an HD frame being taken. Leave it off when both come from the camera: most cameras can’t take two requests at once.</li>
   <li><strong>When those still images fail:</strong> <code class="language-plaintext highlighter-rouge">fallback</code> names another camera entity for the same view, e.g. the camera’s own snapshot when <code class="language-plaintext highlighter-rouge">image</code> is a video recorder’s. Vigie asks it at once when <code class="language-plaintext highlighter-rouge">image</code> fails, in turn with the HD frames, and goes back to <code class="language-plaintext highlighter-rouge">image</code> once it is live again. Without it, only the HD frames are left.</li>
   <li><strong>Frozen images:</strong> a video recorder that lost a camera keeps serving its last image. When <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s, Vigie refuses a still image that stays the same for 5 s. <code class="language-plaintext highlighter-rouge">frozen: true</code> does it for another recorder, <code class="language-plaintext highlighter-rouge">frozen: false</code> never.</li>
   <li><strong>A live video in the panel</strong> instead of Vigie’s images: <code class="language-plaintext highlighter-rouge">live: image</code> plays the video of the <code class="language-plaintext highlighter-rouge">image</code> entity (e.g. a video recorder’s restream), <code class="language-plaintext highlighter-rouge">live: hd</code> that of the <code class="language-plaintext highlighter-rouge">hd</code> entity. The panel opens it through Home Assistant’s camera API (WebRTC, else HLS), only while the camera is on screen; Vigie’s images go on underneath and show whenever the video is down. <code class="language-plaintext highlighter-rouge">hd</code> opens one more stream on the camera for as long as it is watched, which may slow its HD frames. <code class="language-plaintext highlighter-rouge">captures</code> (the default), or a <code class="language-plaintext highlighter-rouge">live</code> naming an entity the camera doesn’t have: Vigie’s images only. Details: <a href="/ha/vigie/panel/#vigie-watching-the-house">the panel</a>.</li>
-  <li><strong>A camera that uploads its own clips by FTP</strong> (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one.</li>
+  <li><strong>A camera that uploads its own clips by FTP</strong> (a doorbell): <code class="language-plaintext highlighter-rouge">recordings: /media/doorbell</code> reads a Reolink layout; <code class="language-plaintext highlighter-rouge">recordings: {path, folders, time}</code> describes another one. Each clip is an event by default (<code class="language-plaintext highlighter-rouge">events</code> below). The panel plays them (<a href="/ha/vigie/panel/#cameras-that-upload-their-own-clips">how</a>). The time in a clip’s name must be that of its first second.
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">events</code>, beside <code class="language-plaintext highlighter-rouge">path</code>: what each upload becomes.
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">true</code> (the default): an event of the camera, “Recording”.</li>
+          <li><code class="language-plaintext highlighter-rouge">person</code> or <code class="language-plaintext highlighter-rouge">motion</code>: the same event, labelled with that type. It is only a label: clips come about a minute after they end, too late for an alarm. To check a detection or set off the alarm, use the zone’s <a href="#presence-sensors">sensors</a>.</li>
+          <li><code class="language-plaintext highlighter-rouge">false</code>: footage only. The clip plays on the camera’s timeline (a thin line shows where), with no event: nothing in the ◀ ▶ arrows, the arm session or the incident report. It still goes to the incident’s Drive folder, its picture can still be used by an incident’s summaries, and it is deleted after <code class="language-plaintext highlighter-rouge">retention.recordings</code>. A picture sent without a clip isn’t shown. Without Home Assistant’s <code class="language-plaintext highlighter-rouge">ffmpeg</code>, or when Frigate records the camera too, these clips aren’t shown either.</li>
+          <li>A change applies to new uploads; those already there keep their type.</li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">reindex: true</code>, beside <code class="language-plaintext highlighter-rouge">path</code> (off by default): Vigie rewrites each new clip with its index first, so it opens faster in the panel, mostly from outside. Nothing is re-encoded, and the camera’s file is replaced only once the copy is proven to hold the same video and sound. It takes no more room, but writes each clip to the disk again. Useful for a camera whose clips have no index (a Reolink); <code class="language-plaintext highlighter-rouge">ffmpeg</code> does it.</li>
+    </ul>
+  </li>
   <li><strong>A camera recorded all the time by <a href="https://frigate.video">Frigate</a></strong> (through Frigate’s Home Assistant integration): <code class="language-plaintext highlighter-rouge">frigate: true</code>, or <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code> to name its Frigate camera. The whole setup, step by step: <a href="/ha/vigie/frigate/">Vigie with Frigate</a>. With <code class="language-plaintext highlighter-rouge">true</code> (or <code class="language-plaintext highlighter-rouge">{}</code>), the name is that of the <code class="language-plaintext highlighter-rouge">image</code> entity when that entity is Frigate’s; otherwise the Overview tab says what is missing. Absent, empty or <code class="language-plaintext highlighter-rouge">false</code>: off.
     <ul>
       <li>During an incident, Vigie sends Frigate’s own files (about 10 s each, <code class="language-plaintext highlighter-rouge">&lt;zone&gt;_&lt;date&gt;_&lt;time&gt;_seg.mp4</code>) to the incident’s Drive folder as Frigate writes them, 15 to 45 s after the fact, and those of the last <code class="language-plaintext highlighter-rouge">drive.backfill</code> as archives. It reads them from <code class="language-plaintext highlighter-rouge">files</code> (<code class="language-plaintext highlighter-rouge">/media/frigate/recordings</code>, the Frigate add-on’s folder) and asks Frigate nothing. They stay in <code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/footage/&lt;incident&gt;/</code> too, as hard links: no extra room until Frigate deletes its own. Without that folder (Frigate on another machine), only the clips below.</li>
@@ -941,6 +981,67 @@
   <span class="na">strong</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">gemini-3.5-flash</span><span class="pi">]</span>
 </code></pre></div></div>
 
+<h3 id="without-internet">Without internet</h3>
+
+<p>While the internet is down, a cloud vision model can’t check anything. Enough detections then start the countdown on their own (<a href="/ha/vigie/how-it-works/#without-internet">what happens</a>). It needs <a href="#internet">an internet ping</a>. The defaults suit most sensors; each one can have its own:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">offline</span><span class="pi">:</span>
+  <span class="na">rule</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">detections</span><span class="pi">:</span> <span class="nv">3</span><span class="pi">,</span> <span class="nv">within</span><span class="pi">:</span> <span class="nv">45</span><span class="pi">}</span>               <span class="c1"># each sensor on its own</span>
+  <span class="na">joint</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">detections</span><span class="pi">:</span> <span class="nv">3</span><span class="pi">,</span> <span class="nv">within</span><span class="pi">:</span> <span class="nv">45</span><span class="pi">,</span> <span class="nv">zones</span><span class="pi">:</span> <span class="nv">1</span><span class="pi">}</span>    <span class="c1"># all of them together</span>
+<span class="na">zones</span><span class="pi">:</span>
+  <span class="na">living_room</span><span class="pi">:</span>
+    <span class="na">sensors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">,</span> <span class="nv">offline</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">detections</span><span class="pi">:</span> <span class="nv">2</span><span class="pi">,</span> <span class="nv">within</span><span class="pi">:</span> <span class="nv">30</span><span class="pi">}}</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_nvr</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">,</span> <span class="nv">offline</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">detections</span><span class="pi">:</span> <span class="nv">1</span><span class="pi">,</span> <span class="nv">on_for</span><span class="pi">:</span> <span class="nv">10</span><span class="pi">}}</span>
+  <span class="na">cat_corner</span><span class="pi">:</span>
+    <span class="na">sensors</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.cat_corner_person</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">,</span> <span class="nv">offline</span><span class="pi">:</span> <span class="nv">record</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p><strong>A rule</strong> (<code class="language-plaintext highlighter-rouge">offline.rule</code>, or a sensor’s <code class="language-plaintext highlighter-rouge">offline</code>, where what you leave out is <code class="language-plaintext highlighter-rouge">offline.rule</code>’s):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Default</th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">detections</code>, <code class="language-plaintext highlighter-rouge">within</code></td>
+      <td>3, 45 s</td>
+      <td>How many detections of the sensor, in how long</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">on_for</code></td>
+      <td>0 s</td>
+      <td>A detection counts once the sensor has stayed on this long</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">apart</code></td>
+      <td>0 s</td>
+      <td>A detection sooner than this after the last one doesn’t count</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>A sensor’s <code class="language-plaintext highlighter-rouge">offline</code></strong> can also be a word: <code class="language-plaintext highlighter-rouge">record</code> (never counts, for a camera that mostly sees pets) or <code class="language-plaintext highlighter-rouge">trust</code> (one detection is enough). <code class="language-plaintext highlighter-rouge">joint: false</code> keeps its detections out of the joint rule. A <code class="language-plaintext highlighter-rouge">motion</code> sensor is on <code class="language-plaintext highlighter-rouge">record</code> unless it has its own <code class="language-plaintext highlighter-rouge">offline</code>.</p>
+
+<p><strong>The joint rule</strong> (<code class="language-plaintext highlighter-rouge">offline.joint</code>): <code class="language-plaintext highlighter-rouge">detections</code>, <code class="language-plaintext highlighter-rouge">within</code>, and <code class="language-plaintext highlighter-rouge">zones</code>, in how many different zones at least. Two sensors of the same zone within 10 s count once: a camera and a video recorder seeing the same cat. <code class="language-plaintext highlighter-rouge">enabled: false</code> turns it off.</p>
+
+<p><strong>Choosing them:</strong> look at a sensor’s past detections on its zone’s timeline.</p>
+
+<ul>
+  <li>It sees pets often: a longer count, or <code class="language-plaintext highlighter-rouge">record</code>.</li>
+  <li>It pulses, a second or two each time: count the detections.</li>
+  <li>It stays on while someone is there (Frigate, many PIRs): <code class="language-plaintext highlighter-rouge">detections: 1</code> with an <code class="language-plaintext highlighter-rouge">on_for</code> longer than what a pet makes. The journal keeps how long each detection lasted (<code class="language-plaintext highlighter-rouge">lasted</code>, in seconds, in <code class="language-plaintext highlighter-rouge">.storage/vigie_alarm.journal</code>).</li>
+  <li>It flickers: <code class="language-plaintext highlighter-rouge">apart</code>.</li>
+</ul>
+
+<p><strong>To try it:</strong> turn the <a href="/ha/vigie/modes/#sounds-off">sounds off</a>, arm away, call <code class="language-plaintext highlighter-rouge">vigie_alarm.simulate</code> with <code class="language-plaintext highlighter-rouge">internet_lost</code>, wait <code class="language-plaintext highlighter-rouge">tamper.internet_lost_after</code>, then walk around. <code class="language-plaintext highlighter-rouge">internet_back</code> ends it.</p>
+
 <h2 id="sirens">Sirens</h2>
 
 <p>A zone’s <code class="language-plaintext highlighter-rouge">sirens</code> can be:</p>
@@ -1027,11 +1128,121 @@
 
 <p>What follows from a detection, step by step: <a href="/ha/vigie/how-it-works/#fire-and-leaks">How it works</a>.</p>
 
+<h2 id="internet">Internet</h2>
+
+<p>Vigie needs to know when the internet is down, for two things: a cut line may be <a href="/ha/vigie/how-it-works/#tampering">tampering</a>, and a cloud vision model can’t be asked meanwhile (<a href="#without-internet">Without internet</a>). Give it a ping:</p>
+
+<ol>
+  <li>In <strong>Settings › Devices &amp; services</strong>, add the <strong>Ping</strong> integration with an address on the internet that always answers, such as <code class="language-plaintext highlighter-rouge">1.1.1.1</code>.</li>
+  <li>Name its <code class="language-plaintext highlighter-rouge">binary_sensor</code> in Vigie’s configuration:</li>
+</ol>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">tamper</span><span class="pi">:</span>
+  <span class="na">internet_ping</span><span class="pi">:</span> <span class="s">binary_sensor.internet</span>
+  <span class="na">internet_lost_after</span><span class="pi">:</span> <span class="m">60</span>        <span class="c1"># s down before the alert</span>
+</code></pre></div></div>
+
+<p>Without it, Vigie notices neither.</p>
+
+<h3 id="a-second-internet-link">A second internet link</h3>
+
+<p>With a backup link (a 4G router, for example), <strong>there is nothing more to set</strong>: the ping above stays on when the backup takes over, so the vision model goes on checking. But Vigie then doesn’t notice that the main line was cut, which may be tampering. To be alerted too, give it a sensor for each question:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">tamper</span><span class="pi">:</span>
+  <span class="na">internet_ping</span><span class="pi">:</span> <span class="s">binary_sensor.main_link</span>     <span class="c1"># does the main link work? Off: tampering</span>
+<span class="na">offline</span><span class="pi">:</span>
+  <span class="na">ping</span><span class="pi">:</span> <span class="s">binary_sensor.internet</span>               <span class="c1"># is there internet, by any link?</span>
+  <span class="na">after</span><span class="pi">:</span> <span class="m">60</span>
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">internet_ping</code></th>
+      <th><code class="language-plaintext highlighter-rouge">offline.ping</code></th>
+      <th>Alert “Internet down”, strong sign</th>
+      <th>Detections</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>on</td>
+      <td>on or off</td>
+      <td>no</td>
+      <td>checked by the model</td>
+    </tr>
+    <tr>
+      <td>off</td>
+      <td>on</td>
+      <td>yes</td>
+      <td>checked by the model</td>
+    </tr>
+    <tr>
+      <td>off</td>
+      <td>off</td>
+      <td>yes</td>
+      <td><a href="#without-internet">their own rules</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong><code class="language-plaintext highlighter-rouge">offline.ping</code></strong> is an ordinary ping of an internet address, for example 8.8.8.8 with Home Assistant’s Ping integration.</p>
+
+<p><strong><code class="language-plaintext highlighter-rouge">tamper.internet_ping</code></strong> can be any <code class="language-plaintext highlighter-rouge">binary_sensor</code> that is on while the main link works, and off when it doesn’t, even on the backup. How to get one depends on what switches the links:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Your setup</th>
+      <th>The sensor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The router’s integration in Home Assistant shows the state of each link</td>
+      <td>That state: no ping needed. If it isn’t a <code class="language-plaintext highlighter-rouge">binary_sensor</code> that is on when the link works, make one with a template (below)</td>
+    </tr>
+    <tr>
+      <td>The router can send an address through a link of your choice (a static route, a policy rule)</td>
+      <td>A ping of that address, always sent through the main link, with no fallback to the other one</td>
+    </tr>
+    <tr>
+      <td>You can only filter what goes through the backup link (its own firewall)</td>
+      <td>A ping of an address that the backup drops. For example, a small Linux router that switches to the backup link and drops the pings to 1.1.1.1 there: 1.1.1.1 answers through the main link only, 8.8.8.8 through both</td>
+    </tr>
+    <tr>
+      <td>The backup box does none of this</td>
+      <td>Perhaps a template on your public IP address, if the main link’s never changes. An address your provider changes would be taken for a cut</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For the routes and the filters, choose an address that nothing else at home needs: neither your DNS server, nor the one <code class="language-plaintext highlighter-rouge">offline.ping</code> uses.</p>
+
+<p>A template, for a router whose sensor names the link in use:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">template</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">binary_sensor</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Main link</span>
+        <span class="na">unique_id</span><span class="pi">:</span> <span class="s">main_link</span>
+        <span class="na">device_class</span><span class="pi">:</span> <span class="s">connectivity</span>
+        <span class="na">state</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">is_state('sensor.router_active_link',</span><span class="nv"> </span><span class="s">'main')</span><span class="nv"> </span><span class="s">}}"</span>
+        <span class="na">availability</span><span class="pi">:</span> <span class="s2">"</span><span class="s">{{</span><span class="nv"> </span><span class="s">has_value('sensor.router_active_link')</span><span class="nv"> </span><span class="s">}}"</span>
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Check it before relying on it:</strong> unplug the main line. <code class="language-plaintext highlighter-rouge">internet_ping</code> must go off and stay off, <code class="language-plaintext highlighter-rouge">offline.ping</code> must be on again once the backup has taken over.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">offline.after</code></strong> (empty: <code class="language-plaintext highlighter-rouge">tamper.internet_lost_after</code>) is how long neither sensor must be on before the detections’ <a href="#without-internet">own rules</a> apply. Make it longer than the switch from one link to the other plus the pings’ interval: Home Assistant’s ping sensors look every 30 s, so 60 s for a switch of 15 s.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">offline.ping</code> unavailable:</strong> <code class="language-plaintext highlighter-rouge">tamper.internet_ping</code> decides alone. Vigie refuses the same sensor in both.</li>
+  <li><strong>To try Vigie’s side:</strong> <code class="language-plaintext highlighter-rouge">vigie_alarm.simulate</code> with <code class="language-plaintext highlighter-rouge">main_link_lost</code> cuts the main link only, <code class="language-plaintext highlighter-rouge">internet_lost</code> both. <code class="language-plaintext highlighter-rouge">internet_back</code> ends either one: don’t forget it, the sensors say nothing until they change.</li>
+</ul>
+
 <h2 id="notifications">Notifications</h2>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">notify</span><span class="pi">:</span>
   <span class="na">targets</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notify.mobile_app_my_phone</span><span class="pi">,</span> <span class="nv">notify.mobile_app_partner_iphone</span><span class="pi">]</span>
   <span class="na">critical</span><span class="pi">:</span> <span class="kc">true</span>      <span class="c1"># iOS: alarm notifications ring through silent mode</span>
+  <span class="na">without_panel</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">notify.mobile_app_partner_iphone</span><span class="pi">]</span>   <span class="c1"># not a Home Assistant admin: a tap never opens the Vigie panel</span>
 </code></pre></div></div>
 
 <p>Each notification goes to every target (or to its kind’s own <code class="language-plaintext highlighter-rouge">targets</code>: <a href="#spoken-messages-and-notifications">below</a>), with the right fields for Android and iOS, so one list works for both:</p>
@@ -1076,6 +1287,7 @@
 <ul>
   <li><strong>Android:</strong> give the <code class="language-plaintext highlighter-rouge">alarm_stream</code> channel a loud sound in the Companion app’s notification settings.</li>
   <li><strong>iOS:</strong> allow the app’s critical alerts.</li>
+  <li><strong>A tap opens the Vigie panel</strong> on what the notification is about (<a href="/ha/vigie/panel/#from-a-notification">From a notification</a>); the Drive folder of “Alarm over” is a button. Only Home Assistant admins can open the panel: list the others’ phones in <code class="language-plaintext highlighter-rouge">without_panel</code>, and a tap there opens the Drive folder when there is one, else the app.</li>
   <li><strong>A <code class="language-plaintext highlighter-rouge">script.*</code> target</strong> receives <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">message</code> and <code class="language-plaintext highlighter-rouge">data</code>, to route notifications your own way.</li>
 </ul>
 
@@ -1157,7 +1369,7 @@
   <li><strong>Every kind can be turned off</strong>, the alarm’s own ones too. Turning off <code class="language-plaintext highlighter-rouge">welcome</code>, <code class="language-plaintext highlighter-rouge">night_door</code> or <code class="language-plaintext highlighter-rouge">home_door</code> leaves a resident walking in with no spoken warning before the siren; turning off <code class="language-plaintext highlighter-rouge">countdown</code> or <code class="language-plaintext highlighter-rouge">triggered</code> leaves you without the alarm’s notifications and their buttons.</li>
   <li><strong>Placeholders:</strong> each kind lists its own; any other is refused. A literal brace is doubled: <code class="language-plaintext highlighter-rouge">{{</code>. A spoken message takes the name alone (<code class="language-plaintext highlighter-rouge">{seconds_left}</code>); a notification’s <code class="language-plaintext highlighter-rouge">title</code> or <code class="language-plaintext highlighter-rouge">message</code> may format it (<code class="language-plaintext highlighter-rouge">{likelihood:.0%}</code>).</li>
   <li><strong>Timed kinds</strong> (<code class="language-plaintext highlighter-rouge">entry_warning</code>, <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>) take <code class="language-plaintext highlighter-rouge">before</code>: a list of seconds, or of <code class="language-plaintext highlighter-rouge">{before, text}</code> for a text of its own. A time that doesn’t fit (a 60 s warning in a 45 s countdown) is skipped. For none at all, turn the kind off (<code class="language-plaintext highlighter-rouge">enabled: false</code>).</li>
-  <li><strong>Without internet:</strong> the messages whose words are known in advance are generated at startup, and again when a setting that applies at once changes them (<code class="language-plaintext highlighter-rouge">alarm.entry</code>), so a cloud voice still says them.</li>
+  <li><strong>Without internet:</strong> the messages whose words are known in advance are generated when Vigie starts or applies its settings, so a cloud voice still says them.</li>
   <li><strong>A spoken message turned off</strong> is a mute of its own. The filters apply in this order: the <a href="/ha/vigie/modes/#rehearsal">rehearsal</a>, the <a href="/ha/vigie/modes/#silent-alarm">silent alarm</a> (visits included), the message’s own <code class="language-plaintext highlighter-rouge">enabled</code>, <a href="/ha/vigie/modes/#sounds-off">sounds off</a> (sirens only). The visit’s own messages (<code class="language-plaintext highlighter-rouge">visit_start</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code>, <code class="language-plaintext highlighter-rouge">visit_over</code>) are said during the visit.</li>
   <li><strong>New kinds that are on by default</strong> start talking after an update: <code class="language-plaintext highlighter-rouge">arming</code>, <code class="language-plaintext highlighter-rouge">open_at_arming</code>, the visit messages, <code class="language-plaintext highlighter-rouge">person_seen</code>, <code class="language-plaintext highlighter-rouge">tamper</code>. Turn off the ones you don’t want.</li>
 </ul>
@@ -1440,9 +1652,16 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">internet_lost</code></td>
-      <td>The internet is down while armed.</td>
+      <td>The internet is down while armed (with a second link: the main one).</td>
       <td>important</td>
       <td><code class="language-plaintext highlighter-rouge">{seconds}</code></td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">internet_recap</code></td>
+      <td>The internet is back: what was detected meanwhile, whether the alarm went off. Nothing happened: not sent.</td>
+      <td>alarm</td>
+      <td><code class="language-plaintext highlighter-rouge">{minutes}</code>, <code class="language-plaintext highlighter-rouge">{detections}</code>, <code class="language-plaintext highlighter-rouge">{zones}</code>, <code class="language-plaintext highlighter-rouge">{reason}</code></td>
       <td>on</td>
     </tr>
     <tr>
@@ -1921,9 +2140,14 @@
       <td><a href="/ha/vigie/modes/#presence-simulation">Presence simulation</a></td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">offline</code></td>
+      <td>How many person detections start the countdown while the internet is down</td>
+      <td><a href="#without-internet">Without internet</a></td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">tamper</code></td>
       <td>When a lost camera or internet counts as tampering</td>
-      <td><a href="/ha/vigie/how-it-works/#tampering">Tampering</a></td>
+      <td><a href="#internet">Internet</a>, <a href="/ha/vigie/how-it-works/#tampering">Tampering</a></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">capture</code>, <code class="language-plaintext highlighter-rouge">retention</code>, <code class="language-plaintext highlighter-rouge">storage</code></td>
@@ -1962,12 +2186,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>

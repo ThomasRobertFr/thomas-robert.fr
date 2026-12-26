@@ -117,7 +117,7 @@ Every setting of `camera.frigate`: [Cameras](/ha/vigie/configuration/#cameras).
 
 ### 4. Check it
 
-After **Save** and a restart:
+After **Save** and **Apply now**:
 
 1. **Vigie tools › Overview** says if a zone's Frigate camera isn't found ([Troubleshooting](#troubleshooting)).
 2. While disarmed, the camera is private: tap the privacy dot on its card (**Toggle privacy**) so that it watches, and wait a minute. It stays so until the alarm's state next changes.

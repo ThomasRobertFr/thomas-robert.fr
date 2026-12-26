@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -696,6 +696,7 @@
   </li>
   <li><a href="#after-210">After 2.1.0</a></li>
   <li><a href="#after-220">After 2.2.0</a></li>
+  <li><a href="#after-230">After 2.3.0</a></li>
   <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
 </ul>
 
@@ -708,7 +709,7 @@
 <ul>
   <li><strong>An old form</strong> (<em>replaced by…</em>): press <strong>Save the new forms</strong>, or save any other change. Vigie writes the new form.</li>
   <li><strong>A value to fix</strong> (a code without quotes, an empty section…): the alarm runs, but Vigie refuses every save until it is fixed. The refusal says how. When there are several, fix them all, then save once, in the form or in the YAML.</li>
-  <li><strong>Something in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:</strong> fix it there, then restart.</li>
+  <li><strong>Something in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:</strong> fix it there, then restart Home Assistant.</li>
 </ul>
 
 <h2 id="from-1x-to-20">From 1.x to 2.0</h2>
@@ -938,6 +939,21 @@
   <li><strong>What doesn’t answer is no longer shown as fine.</strong> The row and sensors cards name the contacts that are unavailable, and Monitoring lists them, with the sirens and cameras, armed or not.</li>
 </ul>
 
+<h2 id="after-230">After 2.3.0</h2>
+
+<p>Nothing to change in your settings, unless someone who isn’t a Home Assistant admin gets the notifications. What behaves differently:</p>
+
+<ul>
+  <li><strong>Without internet, person detections can start the countdown.</strong> While you’re away with the internet down, the vision model can’t check a detection. Three within 45 s now start the countdown, then the alarm (<a href="/ha/vigie/how-it-works/#without-internet">Without internet</a>). It needs <code class="language-plaintext highlighter-rouge">tamper.internet_ping</code>. For a camera that often takes a pet for a person, set <code class="language-plaintext highlighter-rouge">offline: record</code> on its sensor (<a href="/ha/vigie/configuration/#without-internet">settings</a>); <code class="language-plaintext highlighter-rouge">offline: {enabled: false}</code> keeps the former behaviour. With a second internet link, set <a href="/ha/vigie/configuration/#a-second-internet-link"><code class="language-plaintext highlighter-rouge">offline.ping</code></a>: the model is then still asked when only the main link is cut.</li>
+  <li><strong>During an alarm without internet,</strong> a <code class="language-plaintext highlighter-rouge">person</code> sensor counts as a sign at once, instead of after the model was waited for.</li>
+  <li><strong>Once the internet is back, a new notification</strong> (<code class="language-plaintext highlighter-rouge">internet_recap</code>, on by default) says what was detected meanwhile and whether the alarm went off. The vision model checks up to 20 detections of the outage first, which costs what the checks would have.</li>
+  <li><strong>The garden watch without internet</strong> gives its warning at the first detection, and goes no further until the model answers again.</li>
+  <li><strong>A tap on a notification opens the panel on what it is about.</strong> “Alarm over” used to open the Drive folder: it is now a button of the notification. The panel is for admins only: list the other phones in <a href="/ha/vigie/configuration/#notifications"><code class="language-plaintext highlighter-rouge">notify.without_panel</code></a>, and theirs still opens Drive.</li>
+  <li><strong>The panel follows your Home Assistant user’s language,</strong> French or English.</li>
+  <li><strong>The panel can arm and disarm,</strong> with the same codes as the keypad card.</li>
+  <li><strong>Settings are applied without restarting Home Assistant:</strong> save, then press <strong>Apply now</strong> while the alarm is disarmed (<a href="/ha/vigie/configuration/#editing-the-configuration">how</a>). The delays and the few other settings that applied as soon as they were saved now wait for it too.</li>
+</ul>
+
 <h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
 
 <p>An old form, or a value now refused in a save, is accepted at a start for at least <strong>6 months</strong> after the release that replaces it. It is dropped only in a major version (3.0, 4.0…), and this page then says what to change before updating.</p>
@@ -966,12 +982,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>

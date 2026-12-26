@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798237575">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798320615">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -720,7 +720,7 @@
   </tbody>
 </table>
 
-<p>Secrets go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and are referenced with <code class="language-plaintext highlighter-rouge">!secret</code>. The sections below go in the configuration (<strong>Vigie tools › Settings</strong>: turn the section on in the form, or paste it in the YAML); they apply at the next restart.</p>
+<p>Secrets go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and are referenced with <code class="language-plaintext highlighter-rouge">!secret</code>. The sections below go in the configuration (<strong>Vigie tools › Settings</strong>: turn the section on in the form, or paste it in the YAML); save, then press <a href="/ha/vigie/configuration/#editing-the-configuration"><strong>Apply now</strong></a>.</p>
 
 <h2 id="gemini-vision-model">Gemini (vision model)</h2>
 
@@ -813,7 +813,7 @@
     <p>Each list is a fallback chain: if a model fails (quota, overload, timeout), the next one is tried.</p>
   </li>
   <li>Optional: tell Gemini about your home with <code class="language-plaintext highlighter-rouge">prompts.household</code> (who may come in, pets, the entry delay). It is used in the summaries.</li>
-  <li>Restart, then test from <strong>Vigie tools › Tests</strong>: under <strong>Do the cameras see?</strong>, “Ask the AI” on a camera’s row runs its person check, and on the <strong>All cameras</strong> row one real check of every camera. The result is in the journal, and every call is in <strong>Vigie tools › Monitoring › LLM calls</strong>.</li>
+  <li>Save, press <strong>Apply now</strong>, then test from <strong>Vigie tools › Tests</strong>: under <strong>Do the cameras see?</strong>, “Ask the AI” on a camera’s row runs its person check, and on the <strong>All cameras</strong> row one real check of every camera. The result is in the journal, and every call is in <strong>Vigie tools › Monitoring › LLM calls</strong>.</li>
 </ol>
 
 <p>Today’s calls, tokens and errors per model are shown in <strong>Vigie tools › Monitoring</strong>.</p>
@@ -873,7 +873,7 @@
   <span class="na">cleanup</span><span class="pi">:</span> <span class="kc">false</span>     <span class="c1"># true: incident folders go to Drive's bin after retention.keep (45 days)</span>
 </code></pre></div>    </div>
   </li>
-  <li>Restart, then run <strong>Vigie tools › Tests › All cameras › Drive upload</strong>: a small file appears in the folder’s <code class="language-plaintext highlighter-rouge">tests</code> sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.</li>
+  <li>Save, press <strong>Apply now</strong>, then run <strong>Vigie tools › Tests › All cameras › Drive upload</strong>: a small file appears in the folder’s <code class="language-plaintext highlighter-rouge">tests</code> sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.</li>
 </ol>
 
 <h2 id="whatsapp-alert-groups-and-visitor-chats">WhatsApp (alert groups and visitor chats)</h2>
@@ -921,7 +921,7 @@
   <span class="na">home</span><span class="pi">:</span> <span class="s2">"</span><span class="s">the</span><span class="nv"> </span><span class="s">Martins'"</span>    <span class="c1"># "The alarm at the Martins' has been going off…"</span>
 </code></pre></div>    </div>
   </li>
-  <li>Restart. Send “help” from your phone to Vigie’s number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). <strong>Vigie tools › Tests › Will I be told? › WhatsApp</strong> checks the connection and sends a test message to your test chat; under <strong>Advanced</strong>, another tests the visitor chats, and “Replay to my chat” sends what the alert groups would have got from a past alarm to your test chat.</li>
+  <li>Save and press <strong>Apply now</strong>. Send “help” from your phone to Vigie’s number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). <strong>Vigie tools › Tests › Will I be told? › WhatsApp</strong> checks the connection and sends a test message to your test chat; under <strong>Advanced</strong>, another tests the visitor chats, and “Replay to my chat” sends what the alert groups would have got from a past alarm to your test chat.</li>
 </ol>
 
 <p>Command words follow <code class="language-plaintext highlighter-rouge">language</code> (English: disarm/stop, status, help, visit, end).</p>
@@ -943,7 +943,7 @@
 </code></pre></div>    </div>
     <p>Optional: add <code class="language-plaintext highlighter-rouge">{name: Google, google: true}</code> to <code class="language-plaintext highlighter-rouge">alarm.codes</code> so the journal names “Google” as who started the visit. That code works only through Google, never at the keypad.</p>
   </li>
-  <li>Restart. To change the PIN later, edit it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.</li>
+  <li>Restart Home Assistant: its own check of the PIN is only read then. To change the PIN later, edit it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.</li>
 </ol>
 
 <h2 id="the-visitor-card-optional">The visitor card (optional)</h2>
@@ -974,12 +974,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798237575"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798320615"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798237575"></script>
+<script defer src="/assets/js/main.js?v=1798320615"></script>
 
 
   </body>
