@@ -21,7 +21,7 @@
     return both.filter((e, i) => i >= first || (cutoff <= Math.max(e.t || 0, e.clip?.[1] || 0) && (e.t || 0) <= hi));
   }
 
-  const settings = { sounds_on: D.state.sounds_on, camera_loud: D.state.camera_loud, quiet: { ...D.state.quiet } };
+  const settings = { test_mode: { ...D.state.test_mode }, quiet: { ...D.state.quiet } };
   let config = D.config;
 
   // ?cameras=7 (up to 12), Vigie tools only: the Monitoring tab of a bigger house. The kitchen's and the garden's cameras
@@ -242,7 +242,10 @@
     "vigie_alarm/config": () => config,
     "vigie_alarm/config_yaml": (m) => ({ yaml: m.parts?.[m.path] ?? D.config_parts[m.path] ?? `${m.path.split(".").pop()}:\n` }),
     "vigie_alarm/config_check": (m) => ({ changed: m.changes ? Object.keys(m.changes) : [] }),
-    "vigie_alarm/config_apply": () => (config = { ...config, status: { ...config.status, pending: [] } }),
+    "vigie_alarm/config_apply": (m) => {
+      if (D.state.alarm.state !== "disarmed" && !m.armed) throw { code: "armed", message: "demo: armed" };
+      return (config = { ...config, status: { ...config.status, pending: [] } });
+    },
     "vigie_alarm/config_save": configSave,
     "vigie_alarm/setup": () => D.setup,
     "vigie_alarm/llm_calls": (m) => {
@@ -258,9 +261,9 @@
       if (D.pool[m.room]) for (let t = Math.ceil(lo / CAPTURE_EVERY) * CAPTURE_EVERY; t <= hi; t += CAPTURE_EVERY) if (!offline(m.room, t)) images.push(captureAt(m.room, t));
       return { images, since: m.at - CAPTURE_WINDOW, until: m.at + CAPTURE_WINDOW };
     },
-    "vigie_alarm/image": (m) => liveNow(m.room, m.want),
+    "vigie_alarm/image": (m) => liveNow(m.room),
     "vigie_alarm/camera_health": (m) => moreHealth(cameraHealth(m)),
-    "vigie_alarm/set_flag": (m) => { settings[m.flag === "sounds" ? "sounds_on" : "camera_loud"] = m.on; return settings; },
+    "vigie_alarm/set_test_mode": (m) => { settings.test_mode = { on: m.on, noise: m.noise || settings.test_mode.noise }; return settings; },
     "vigie_alarm/set_quiet": (m) => {
       settings.quiet = { mode: m.mode, until: m.mode !== "off" && m.minutes ? now() + m.minutes * 60 : null };
       return settings;
@@ -297,7 +300,8 @@
   const states = {};
   for (const s of D.states) states[s.entity_id] = s;
   ha = document.querySelector("home-assistant") || document.body.appendChild(document.createElement("home-assistant"));
-  ha.hass = { states, user: { is_admin: true, name: "Demo" }, language: "en", locale: { language: "en" },
+  const language = new URLSearchParams(location.search).get("lang") || "en";
+  ha.hass = { states, user: { is_admin: true, name: "Demo" }, language, locale: { language },
     callService: async (domain, service, data, target) => { if (!houseService(domain, service, { ...data, ...target })) toast(`Demo: ${domain}.${service} isn't run`); } };
   if (new URLSearchParams(location.search).has("leak")) {
     const z = [...D.state.cameras, ...D.state.zones].find((x) => (x.detectors || []).some((d) => d.hazard === "leak")), d = z?.detectors.find((x) => x.hazard === "leak");

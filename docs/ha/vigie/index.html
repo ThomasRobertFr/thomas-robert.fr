@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -652,7 +652,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -800,7 +800,7 @@
   [*] --&gt; ringing: the alarm goes off
   ringing --&gt; quiet: no sign for 5 min (away)
   quiet --&gt; ringing: a new sign
-  ringing --&gt; quiet: after 3 min (night)
+  ringing --&gt; quiet: after 3 min (people home)
   ringing --&gt; [*]: disarm
   quiet --&gt; [*]: disarm
 </code></pre>
@@ -809,7 +809,7 @@
     <li><strong>Signs:</strong> a door or window opening, someone detected by a zone’s sensor or seen on a camera, a light switched on.</li>
     <li><strong>Strong signs</strong> (10 min): a camera or siren going offline during the incident, the internet going down. On its own, tampering never sets the alarm off.</li>
     <li><strong>Away:</strong> blinds closed, lights off (turned off again if someone switches one on), the voice message every 45 s.</li>
-    <li><strong>At night:</strong> the sirens ring for 3 minutes, only in the zones where nobody sleeps, and one message is said in the bedroom.</li>
+    <li><strong>With people home:</strong> the sirens ring for 3 minutes (at night, only in the zones where nobody sleeps), one message is said, and the blinds and lights are left alone, so that people can get out.</li>
     <li><strong>Sirens:</strong> any <code class="language-plaintext highlighter-rouge">siren.*</code>, Zigbee2MQTT sirens, or a speaker playing an alarm sound (handy for cameras with a speaker).</li>
   </ul>
 
@@ -916,7 +916,7 @@
 
   <p><strong>Visits:</strong> doors and people never set the alarm off. Everything is recorded in the visit’s own folder, with no sound and few notifications. A visit ends 20 min after the last movement (4 h at most). It starts from:</p>
   <ul>
-    <li>the panel or the keypad card</li>
+    <li>the panel or the keypad card, while armed</li>
     <li>a visitor’s code</li>
     <li>a visitor’s phone joining the Wi-Fi</li>
     <li>a message in a visitor WhatsApp chat</li>
@@ -965,7 +965,9 @@
 
 <ul>
   <li><strong>Pretends you’re home</strong> on vacation: scheduled lights and blinds, at random times.</li>
-  <li><strong>Rehearsal and testing features:</strong> you can make sure everything works without annoying everyone.</li>
+  <li><strong>Test mode:</strong> Vigie runs for days without waking the neighbours, and a test alarm shows you all of it.</li>
+  <li><strong>A silent call for help:</strong> a second code disarms as usual, and discreetly tells the people you chose.</li>
+  <li><strong>Watches its own parts:</strong> you hear about a low battery, a sensor that went quiet or a camera that is down before you leave.</li>
 </ul>
 
 <h2 id="what-you-need">What you need</h2>
@@ -987,16 +989,13 @@
   <li><strong>Add it:</strong> <strong>Settings › Devices &amp; services › Add integration › Vigie</strong>. Two panels appear in the sidebar, <strong>Vigie</strong> and <strong>Vigie tools</strong>, and a notification says Vigie has no configuration yet.</li>
   <li><strong>Fill in what Vigie needs</strong> in <strong>Vigie tools › Settings</strong>. Type <code class="language-plaintext highlighter-rouge">required</code> in the search box: only the settings that must be set are left.
     <ul>
-      <li><strong>Codes</strong> (<code class="language-plaintext highlighter-rouge">alarm.codes</code>): a name and a code for each resident. Write <code class="language-plaintext highlighter-rouge">!secret alarm_code</code> to keep the code in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>.</li>
+      <li><strong>People and codes</strong> (<code class="language-plaintext highlighter-rouge">access</code>): each resident, with a name, a code, and their <code class="language-plaintext highlighter-rouge">person</code> entity to arm when everyone has left. Write <code class="language-plaintext highlighter-rouge">!secret alarm_code</code> to keep the code in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>.</li>
       <li><strong>Phones</strong> (<code class="language-plaintext highlighter-rouge">notify.targets</code>): your phones’ <code class="language-plaintext highlighter-rouge">notify.mobile_app_…</code> services.</li>
       <li><strong>Voice</strong> (<code class="language-plaintext highlighter-rouge">tts.entity</code>): the text-to-speech entity for the spoken messages.</li>
-      <li><strong>Zones</strong>: one per room. Pick the room’s area, and <strong>From the area</strong> adds its doors, windows, sirens and speakers. Mark the front door as a <strong>main</strong> door: it starts the countdown instead of the alarm.</li>
-      <li><strong>Entry zone</strong> (<code class="language-plaintext highlighter-rouge">entry.zone</code>): the zone of the front door. Its speaker greets whoever comes in.</li>
+      <li><strong>Zones</strong>: one per room. Pick the room’s area, and <strong>From the area</strong> adds its doors, windows, sirens and speakers. Mark the front door as a <strong>main</strong> door: it starts the countdown instead of the alarm, and the speaker of its zone greets whoever comes in.</li>
     </ul>
-
-    <p><strong>Save</strong>: Vigie checks the configuration first and points at what is wrong.</p>
   </li>
-  <li><strong>Press Start Vigie</strong>, there in Settings. The alarm starts with the configuration you saved. Later changes wait for <strong>Apply now</strong>, at the same place: no restart of Home Assistant.</li>
+  <li><strong>Press Save and start.</strong> Vigie checks the configuration first and points at what is wrong, then the alarm starts. Later, <strong>Save and apply</strong> uses your changes without restarting Home Assistant.</li>
   <li>
     <p><strong>Check it</strong> in <strong>Vigie tools › Overview</strong>: each zone with its parts, what each one does when you’re away or asleep, and what is missing or unavailable. Then <strong>Vigie tools › Tests</strong> to hear the speakers and get a test notification.</p>
 
@@ -1014,7 +1013,8 @@
 <h2 id="before-you-rely-on-it">Before you rely on it</h2>
 
 <ul>
-  <li><strong>The sirens start muted.</strong> Turn “Sounds” on in Vigie tools › Settings once you’ve watched for false alarms for a while. <a href="/ha/vigie/modes/#sounds-off">Sounds</a></li>
+  <li><strong>It starts in test mode:</strong> the sirens are muted and your alert groups are never told, for a fire too. Turn it off in Vigie tools › Settings once you’ve watched for false alarms for a while. <a href="/ha/vigie/modes/#test-mode">Test mode</a></li>
+  <li><strong>Updating?</strong> What changes in your settings and automations: <a href="/ha/vigie/upgrading/">Upgrading</a>.</li>
   <li><strong>Privacy and cost.</strong> With a cloud model, pictures of your home go to its provider; an alarm costs about $0.08 a minute with Gemini. A local model keeps them at home. <a href="/ha/vigie/setup/#gemini-vision-model">Setup</a></li>
   <li><strong>Disk.</strong> About 60 MB per camera with the default retention; more if you keep more. <a href="/ha/vigie/configuration/#disk-use">Capture and retention</a></li>
   <li><strong>Not a certified fire alarm.</strong> Keep detectors that ring on their own: Vigie warns only while Home Assistant, the network and power are up. <a href="/ha/vigie/how-it-works/#fire-and-leaks">Fire and leaks</a></li>
@@ -1031,7 +1031,7 @@
 <p><strong>Setting it up</strong>, in this order:</p>
 <ol>
   <li><a href="/ha/vigie/configuration/">Configuration</a>: zones, cameras, presence sensors, sirens, fire and leaks, notifications, disk use.</li>
-  <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a>: the sounds start off, how a cleaner or a guest comes in, and the rehearsal that tests everything. Read it before relying on the alarm.</li>
+  <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a>: the test mode it starts in, how a cleaner or a guest comes in, and the test alarm. Read it before relying on the alarm.</li>
   <li><a href="/ha/vigie/setup/">External services</a>: the vision model, Google Drive, WhatsApp, Google Assistant.</li>
   <li><a href="/ha/vigie/frigate/">Vigie with Frigate</a>, if you have it or want it: footage in the panel, incident video, detections.</li>
 </ol>
@@ -1045,6 +1045,7 @@
 <p><strong>Going further:</strong></p>
 <ul>
   <li><a href="/ha/vigie/how-it-works/">How it works</a>: what Vigie does for each event, in each alarm state.</li>
+  <li><a href="/ha/vigie/upgrading/">Upgrading</a>: what to do after an update.</li>
   <li><a href="/ha/vigie/migrating-from-alarmo/">Migrating from Alarmo</a>.</li>
   <li><a href="/ha/vigie/development/">Development</a>: the code layout, checks and conventions. For AI agents: <a href="https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/AGENTS.md">AGENTS.md</a>.</li>
 </ul>
@@ -1075,12 +1076,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

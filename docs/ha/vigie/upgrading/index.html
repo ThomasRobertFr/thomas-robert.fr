@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -656,7 +656,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -697,6 +697,16 @@
   <li><a href="#after-210">After 2.1.0</a></li>
   <li><a href="#after-220">After 2.2.0</a></li>
   <li><a href="#after-230">After 2.3.0</a></li>
+  <li><a href="#after-240">After 2.4.0</a>
+    <ul>
+      <li><a href="#who-can-come-in">Who can come in</a></li>
+      <li><a href="#settings-renamed-or-merged">Settings renamed or merged</a></li>
+      <li><a href="#settings-that-are-gone">Settings that are gone</a></li>
+      <li><a href="#test-mode">Test mode</a></li>
+      <li><a href="#the-entrance-light">The entrance light</a></li>
+      <li><a href="#what-else-behaves-differently">What else behaves differently</a></li>
+    </ul>
+  </li>
   <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
 </ul>
 
@@ -786,7 +796,7 @@
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before</span>
 <span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">normal_when</span><span class="pi">:</span> <span class="nv">away</span><span class="pi">}</span>
 <span class="c1"># after</span>
-<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">,</span> <span class="nv">triggered</span><span class="pi">]}</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">switch</span><span class="pi">:</span> <span class="nv">switch.living_room_privacy</span><span class="pi">,</span> <span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">]}</span>
 </code></pre></div></div>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before: something else moves the shutter</span>
@@ -798,12 +808,12 @@
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before: never private</span>
 <span class="na">privacy</span><span class="pi">:</span>
 <span class="c1"># after</span>
-<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">disarmed</span><span class="pi">,</span> <span class="nv">night</span><span class="pi">,</span> <span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">,</span> <span class="nv">triggered</span><span class="pi">]}</span>
+<span class="na">privacy</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">watch_during</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">disarmed</span><span class="pi">,</span> <span class="nv">home_and_night</span><span class="pi">,</span> <span class="nv">away</span><span class="pi">,</span> <span class="nv">vacation</span><span class="pi">,</span> <span class="nv">visit</span><span class="pi">]}</span>
 </code></pre></div></div>
 
 <p><strong>Vigie’s own alarm sounds, named by their address:</strong> <code class="language-plaintext highlighter-rouge">/vigie_static/sounds/…</code> is now <code class="language-plaintext highlighter-rouge">/vigie_alarm_static/sounds/…</code> (<code class="language-plaintext highlighter-rouge">sounds.alarm.speaker</code>).</p>
 
-<p><strong>Settings that do nothing any more:</strong> <code class="language-plaintext highlighter-rouge">person_check.stuck_reset_after</code>, and a sensor’s <code class="language-plaintext highlighter-rouge">stuck_reload</code>. Vigie ignores them and a save removes them.</p>
+<p><strong>Settings that do nothing any more:</strong> <code class="language-plaintext highlighter-rouge">person_check.stuck_reset_after</code>, a sensor’s <code class="language-plaintext highlighter-rouge">stuck_reload</code>. Vigie ignores them and a save removes them. Those that went later: <a href="#after-240">After 2.4.0</a>.</p>
 
 <h3 id="stricter-checks">Stricter checks</h3>
 
@@ -820,7 +830,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">alarm.codes[].code</code></td>
+      <td><code class="language-plaintext highlighter-rouge">access[].code</code> (before: <code class="language-plaintext highlighter-rouge">alarm.codes</code>)</td>
       <td>A code without quotes, in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> too</td>
       <td>Uses the number YAML reads. <strong>If the code starts with 0, it is another number: the code you type is refused</strong></td>
       <td><code class="language-plaintext highlighter-rouge">alarm_code: "012345"</code></td>
@@ -862,7 +872,7 @@
       <td>Another key for the zone</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">night.sirens_for</code></td>
+      <td><code class="language-plaintext highlighter-rouge">home_and_night.sirens_for</code> (before: <code class="language-plaintext highlighter-rouge">night.sirens_for</code>)</td>
       <td>Longer than the siren’s own sound, in a house without cameras</td>
       <td>The siren stops by itself, sooner</td>
       <td>At most <code class="language-plaintext highlighter-rouge">sounds.alarm.….duration</code> or <code class="language-plaintext highlighter-rouge">length</code></td>
@@ -890,16 +900,16 @@
 
 <p>A zone’s key can’t be changed in the form: in <strong>Settings › YAML</strong>, write the zone under its new key, and change it in <code class="language-plaintext highlighter-rouge">entry.zone</code>, <code class="language-plaintext highlighter-rouge">night.zone</code>, <code class="language-plaintext highlighter-rouge">garden.zone</code> and the messages’ <code class="language-plaintext highlighter-rouge">speakers</code>.</p>
 
-<p><strong>Google Home’s PIN</strong> (<code class="language-plaintext highlighter-rouge">google_assistant.pin_secret</code>) is in quotes too in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. Without them it works as YAML reads it: another PIN when it starts with 0.</p>
+<p><strong>Google Home’s PIN</strong> (the <code class="language-plaintext highlighter-rouge">code</code> of type <code class="language-plaintext highlighter-rouge">google</code>) is in quotes too in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>. Without them it works as YAML reads it (another PIN when it starts with 0), and a save refuses it. A PIN that isn’t in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, isn’t 4 to 8 digits or is a keypad code is refused in a save too; at a start the alarm runs, and Google’s commands are refused.</p>
 
-<p>A save also refuses a new code or API key written as a value: write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>. One already there can stay (<a href="/ha/vigie/configuration/#editing-the-configuration">Secrets</a>).</p>
+<p>A save also refuses a new Gemini or OpenAI key written as a value: write <code class="language-plaintext highlighter-rouge">!secret &lt;key&gt;</code>. One already there can stay (<a href="/ha/vigie/configuration/#editing-the-configuration">Secrets</a>).</p>
 
 <h3 id="different-defaults">Different defaults</h3>
 
 <ul>
   <li><strong>House privacy is on by default,</strong> and covers every camera, with or without a shutter: private while the alarm is off, and at night too in a <code class="language-plaintext highlighter-rouge">night: "off"</code> zone (Vigie takes and shows no image of it). After an update, the house privacy switch stays as it was. For a camera that must always watch, set its <code class="language-plaintext highlighter-rouge">watch_during</code> to every situation, as above.</li>
   <li><strong>An on/off setting left empty</strong> (<code class="language-plaintext highlighter-rouge">capture:</code>) takes its default; it meant <code class="language-plaintext highlighter-rouge">false</code>.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">normal_when: away</code> at night:</strong> the camera stays private when armed at night, until the alarm goes off. 2.0.0 opened its shutter and only left out the move to its normal preset. To have it watch at night, add <code class="language-plaintext highlighter-rouge">night</code> to its <code class="language-plaintext highlighter-rouge">watch_during</code>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">normal_when: away</code> at night:</strong> the camera stays private when armed at night, until the alarm goes off. 2.0.0 opened its shutter and only left out the move to its normal preset. To have it watch at night, add <code class="language-plaintext highlighter-rouge">home_and_night</code> to its <code class="language-plaintext highlighter-rouge">watch_during</code>.</li>
 </ul>
 
 <h3 id="different-behaviour">Different behaviour</h3>
@@ -909,7 +919,7 @@
   <li><strong>A resident coming home no longer stops an alarm that is going off:</strong> someone may be inside. They get a notification with the alarm’s buttons, and Vigie disarms once the alarm is over. From armed, or during a countdown, coming home disarms as before.</li>
   <li><strong>Someone confirmed indoors though no main door opened</strong> gets a countdown of 20 s, not the full <code class="language-plaintext highlighter-rouge">alarm.entry</code>. Set <code class="language-plaintext highlighter-rouge">alarm.entry_no_door</code> to the value of <code class="language-plaintext highlighter-rouge">alarm.entry</code> to keep the full delay.</li>
   <li><strong>Vigie pings every camera whose integration gives its address,</strong> and tells you when one stops answering while armed. 2.0.0 only watched the cameras with a <code class="language-plaintext highlighter-rouge">ping</code> entity. A watched camera lost during an alarm is a strong sign, which can start the sirens again. For a camera that sleeps (on battery) or never answers pings, write <code class="language-plaintext highlighter-rouge">ping: false</code>.</li>
-  <li><strong>During a countdown or an alarm, a camera’s person detection with <code class="language-plaintext highlighter-rouge">check: true</code> is checked by the vision model</strong> before it counts. It was trusted at once. It still is when the model or the camera’s image can’t be reached. With <code class="language-plaintext highlighter-rouge">check: trust</code> it needs no check, but it then also sets the alarm off by itself while armed away.</li>
+  <li><strong>During a countdown or an alarm, a camera’s person detection with <code class="language-plaintext highlighter-rouge">check: ai</code> (before: <code class="language-plaintext highlighter-rouge">true</code>) is checked by the vision model</strong> before it counts. It was trusted at once. It still is when the model or the camera’s image can’t be reached. With <code class="language-plaintext highlighter-rouge">check: trust</code> it needs no check, but it then also sets the alarm off by itself while armed away.</li>
   <li><strong>A detection that stays on is no longer reset:</strong> <code class="language-plaintext highlighter-rouge">stuck_reload</code> does nothing any more. While its sensor stays on, a new person isn’t noticed. If your camera has this problem, reload its integration with an automation.</li>
   <li><strong>The <code class="language-plaintext highlighter-rouge">vigie_alarm.privacy</code> action:</strong> <code class="language-plaintext highlighter-rouge">away</code> does nothing any more. Without <code class="language-plaintext highlighter-rouge">rooms</code> or <code class="language-plaintext highlighter-rouge">all</code>, <code class="language-plaintext highlighter-rouge">on: true</code> makes every camera Vigie drives private, with house privacy off too.</li>
 </ul>
@@ -921,7 +931,7 @@
 <ul>
   <li><strong>Summaries rate a stranger higher.</strong> The vision model can’t know who a person is, so it no longer calls them a resident. Someone still in the house 2 minutes into an alarm, not disarmed, counts as a possible burglary (about 30 to 50%), someone opening drawers or carrying things as a likely one. The WhatsApp alert groups get these summaries too. If it is you, disarm. A <code class="language-plaintext highlighter-rouge">prompts.summary</code> of your own is kept as it is.</li>
   <li><strong>Frigate’s video goes to Drive during the incident,</strong> with that of the last <code class="language-plaintext highlighter-rouge">drive.backfill</code> before it, when Home Assistant can read Frigate’s recordings folder (<code class="language-plaintext highlighter-rouge">frigate.files</code>, the add-on’s by default). It takes more room on Drive and on your disk: about 1.3 MB a minute per camera. <code class="language-plaintext highlighter-rouge">frigate: {copy: false}</code> turns it off, with the clips after the incident.</li>
-  <li><strong>Pictures an outage holds back are sent later,</strong> in <code class="language-plaintext highlighter-rouge">late_&lt;time&gt;.tar.gz</code> archives, and you get a notification when they are (<code class="language-plaintext highlighter-rouge">drive_back</code>).</li>
+  <li><strong>Pictures an outage holds back are sent later,</strong> in <code class="language-plaintext highlighter-rouge">late_&lt;time&gt;.tar.gz</code> archives, and you get a notification when they are.</li>
 </ul>
 
 <h2 id="after-220">After 2.2.0</h2>
@@ -930,11 +940,11 @@
 
 <ul>
   <li><strong>An old image is no longer taken for a live one.</strong> When a camera’s <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s, Vigie refuses a still image that stays the same for 5 s, and a check without any live image says “no image”, never “nobody”. <code class="language-plaintext highlighter-rouge">frozen: false</code> turns this off for a camera. Give each Frigate camera a <a href="/ha/vigie/frigate/#when-frigate-fails"><code class="language-plaintext highlighter-rouge">fallback</code></a>, its own still image: Vigie uses it when Frigate fails.</li>
-  <li><strong>New notifications while armed,</strong> on by default: <code class="language-plaintext highlighter-rouge">frigate_down</code> and <code class="language-plaintext highlighter-rouge">frigate_back</code>, <code class="language-plaintext highlighter-rouge">camera_blind</code> and <code class="language-plaintext highlighter-rouge">camera_sees</code>. <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code> has the matching issues <code class="language-plaintext highlighter-rouge">frigate</code>, <code class="language-plaintext highlighter-rouge">fallback:&lt;zone&gt;</code> and <code class="language-plaintext highlighter-rouge">blind:&lt;zone&gt;</code>: an automation that acts on any problem sees them too.</li>
+  <li><strong>New notifications while armed,</strong> on by default: <code class="language-plaintext highlighter-rouge">frigate_down</code> and <code class="language-plaintext highlighter-rouge">camera_blind</code>, each followed by one when it is over. <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code> has the matching issues <code class="language-plaintext highlighter-rouge">frigate</code>, <code class="language-plaintext highlighter-rouge">fallback:&lt;zone&gt;</code> and <code class="language-plaintext highlighter-rouge">blind:&lt;zone&gt;</code>: an automation that acts on any problem sees them too.</li>
   <li><strong>A detection by Frigate is one event</strong> when its sensor is in the zone’s <code class="language-plaintext highlighter-rouge">sensors</code> and <code class="language-plaintext highlighter-rouge">frigate.events</code> is on: the check’s, with Frigate’s thumbnail.</li>
   <li><strong>Home mode is new</strong> (<code class="language-plaintext highlighter-rouge">armed_home</code>): the alarm armed by hand while you are in and awake (<a href="/ha/vigie/how-it-works/#alarm-states">how it works</a>). <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> now supports it, so dashboards and voice assistants may offer it. The cards show its button only once you add it to their <code class="language-plaintext highlighter-rouge">modes</code>.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> is new:</strong> it sets off a real alarm in any state, disarmed included, for a panic button (<a href="/ha/vigie/how-it-works/#set-off-by-an-automation">how it works</a>). An alarm set off while disarmed ends with the event <code class="language-plaintext highlighter-rouge">alarm_over</code>, back to disarmed, without a <code class="language-plaintext highlighter-rouge">disarmed</code> event, and its <code class="language-plaintext highlighter-rouge">arm_mode</code> is null.</li>
-  <li><strong>Fire and leaks are new:</strong> give a zone <code class="language-plaintext highlighter-rouge">detectors</code> and Vigie warns in every alarm state (<a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>). Without one, nothing changes. A camera with <code class="language-plaintext highlighter-rouge">triggered</code> in its <code class="language-plaintext highlighter-rouge">watch_during</code> (the default) then leaves privacy for the recording, even while you’re home. An automation that sent a smoke or leak detector to <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> can go.</li>
+  <li><strong>Fire and leaks are new:</strong> give a zone <code class="language-plaintext highlighter-rouge">detectors</code> and Vigie warns in every alarm state (<a href="/ha/vigie/configuration/#fire-and-leaks">Fire and leaks</a>). Without one, nothing changes. The cameras then leave privacy for the recording, even while you’re home. An automation that sent a smoke or leak detector to <code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code> can go.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">hide_empty</code> is new on a zone:</strong> its card leaves the panel while it has nothing to show.</li>
   <li><strong>What doesn’t answer is no longer shown as fine.</strong> The row and sensors cards name the contacts that are unavailable, and Monitoring lists them, with the sirens and cameras, armed or not.</li>
 </ul>
@@ -944,14 +954,310 @@
 <p>Nothing to change in your settings, unless someone who isn’t a Home Assistant admin gets the notifications. What behaves differently:</p>
 
 <ul>
-  <li><strong>Without internet, person detections can start the countdown.</strong> While you’re away with the internet down, the vision model can’t check a detection. Three within 45 s now start the countdown, then the alarm (<a href="/ha/vigie/how-it-works/#without-internet">Without internet</a>). It needs <code class="language-plaintext highlighter-rouge">tamper.internet_ping</code>. For a camera that often takes a pet for a person, set <code class="language-plaintext highlighter-rouge">offline: record</code> on its sensor (<a href="/ha/vigie/configuration/#without-internet">settings</a>); <code class="language-plaintext highlighter-rouge">offline: {enabled: false}</code> keeps the former behaviour. With a second internet link, set <a href="/ha/vigie/configuration/#a-second-internet-link"><code class="language-plaintext highlighter-rouge">offline.ping</code></a>: the model is then still asked when only the main link is cut.</li>
+  <li><strong>Without internet, person detections can start the countdown.</strong> While you’re away with the internet down, the vision model can’t check a detection. Three within 45 s now start the countdown, then the alarm (<a href="/ha/vigie/how-it-works/#without-internet">Without internet</a>). It needs <a href="/ha/vigie/configuration/#internet">an internet ping</a>. For a camera that often takes a pet for a person, set <code class="language-plaintext highlighter-rouge">offline: record</code> on its sensor (<a href="/ha/vigie/configuration/#without-internet">settings</a>); <code class="language-plaintext highlighter-rouge">offline: {enabled: false}</code> keeps the former behaviour. With a second internet link, set <a href="/ha/vigie/configuration/#a-second-internet-link"><code class="language-plaintext highlighter-rouge">internet.main_link</code></a> beside <code class="language-plaintext highlighter-rouge">internet.ping</code>: the model is then still asked when only the main link is cut.</li>
   <li><strong>During an alarm without internet,</strong> a <code class="language-plaintext highlighter-rouge">person</code> sensor counts as a sign at once, instead of after the model was waited for.</li>
   <li><strong>Once the internet is back, a new notification</strong> (<code class="language-plaintext highlighter-rouge">internet_recap</code>, on by default) says what was detected meanwhile and whether the alarm went off. The vision model checks up to 20 detections of the outage first, which costs what the checks would have.</li>
   <li><strong>The garden watch without internet</strong> gives its warning at the first detection, and goes no further until the model answers again.</li>
   <li><strong>A tap on a notification opens the panel on what it is about.</strong> “Alarm over” used to open the Drive folder: it is now a button of the notification. The panel is for admins only: list the other phones in <a href="/ha/vigie/configuration/#notifications"><code class="language-plaintext highlighter-rouge">notify.without_panel</code></a>, and theirs still opens Drive.</li>
   <li><strong>The panel follows your Home Assistant user’s language,</strong> French or English.</li>
   <li><strong>The panel can arm and disarm,</strong> with the same codes as the keypad card.</li>
-  <li><strong>Settings are applied without restarting Home Assistant:</strong> save, then press <strong>Apply now</strong> while the alarm is disarmed (<a href="/ha/vigie/configuration/#editing-the-configuration">how</a>). The delays and the few other settings that applied as soon as they were saved now wait for it too.</li>
+  <li><strong>Settings are applied without restarting Home Assistant:</strong> <a href="/ha/vigie/configuration/#editing-the-configuration">how</a>. The delays and the few other settings that applied as soon as they were saved now wait for it too.</li>
+</ul>
+
+<h2 id="after-240">After 2.4.0</h2>
+
+<p>Vigie converts the settings below each time it starts, and a save writes the new forms: <strong>Save the new forms</strong>, in <strong>Vigie tools › Settings</strong>, does it for all of them. One to do by hand before you update: <a href="#the-entrance-light">the entrance light</a>, if you used it.</p>
+
+<h3 id="who-can-come-in">Who can come in</h3>
+
+<p>It is now one list, <code class="language-plaintext highlighter-rouge">access</code> (<a href="/ha/vigie/configuration/#who-can-come-in">Who can come in</a>). It replaces <code class="language-plaintext highlighter-rouge">alarm.codes</code>, <code class="language-plaintext highlighter-rouge">arming.residents</code>, <code class="language-plaintext highlighter-rouge">visitors.devices</code> and <code class="language-plaintext highlighter-rouge">google_assistant</code>. The rest of <code class="language-plaintext highlighter-rouge">visitors</code> is now <code class="language-plaintext highlighter-rouge">visits</code>.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before</span>
+<span class="na">alarm</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entry</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span> <span class="nv">codes</span><span class="pi">:</span> <span class="pi">[{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Alice</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">alarm_code</span><span class="pi">},</span> <span class="pi">{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Cleaner</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">cleaner_code</span><span class="pi">,</span> <span class="nv">visitor</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}]}</span>
+<span class="na">arming</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">residents</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">person.alice</span><span class="pi">],</span> <span class="nv">leave_after</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">}</span>
+<span class="na">visitors</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">devices</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">device_tracker.cleaner_phone</span><span class="pi">:</span> <span class="nv">Cleaner</span><span class="pi">},</span> <span class="nv">card</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>
+<span class="na">google_assistant</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">pin_secret</span><span class="pi">:</span> <span class="nv">google_alarm_pin</span><span class="pi">}</span>
+<span class="c1"># after</span>
+<span class="na">access</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="pi">{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Alice</span><span class="pi">,</span> <span class="nv">type</span><span class="pi">:</span> <span class="nv">resident</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">alarm_code</span><span class="pi">,</span> <span class="nv">presence</span><span class="pi">:</span> <span class="nv">person.alice</span><span class="pi">}</span>
+  <span class="pi">-</span> <span class="pi">{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Cleaner</span><span class="pi">,</span> <span class="nv">type</span><span class="pi">:</span> <span class="nv">visitor</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">cleaner_code</span><span class="pi">,</span> <span class="nv">presence</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">device_tracker.cleaner_phone</span><span class="pi">]}</span>
+  <span class="pi">-</span> <span class="pi">{</span><span class="nv">name</span><span class="pi">:</span> <span class="nv">Google</span><span class="pi">,</span> <span class="nv">type</span><span class="pi">:</span> <span class="nv">google</span><span class="pi">,</span> <span class="nv">code</span><span class="pi">:</span> <span class="kt">!secret</span> <span class="nv">google_alarm_pin</span><span class="pi">}</span>
+<span class="na">alarm</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">entry</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">}</span>
+<span class="na">arming</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">leave_after</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">}</span>
+<span class="na">visits</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">card</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p>A resident is named after their entity (<code class="language-plaintext highlighter-rouge">person.anna_lee</code>: Anna Lee). Only exactly the same name makes one entry: someone whose code has another name gets two, one with the code and one with the presence. Both work; put them together when you like.</p>
+
+<h3 id="settings-renamed-or-merged">Settings renamed or merged</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Before</th>
+      <th>Now</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night.sirens_for</code></td>
+      <td><code class="language-plaintext highlighter-rouge">home_and_night.sirens_for</code>: it was already home mode’s too</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">alarm.entry_night</code></td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.entry_home_and_night</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">messages.night_intrusion</code></td>
+      <td><code class="language-plaintext highlighter-rouge">messages.home_and_night_intrusion</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">night</code> in a camera’s <code class="language-plaintext highlighter-rouge">watch_during</code></td>
+      <td><code class="language-plaintext highlighter-rouge">home_and_night</code></td>
+    </tr>
+    <tr>
+      <td>A zone’s <code class="language-plaintext highlighter-rouge">night: check</code></td>
+      <td><code class="language-plaintext highlighter-rouge">night: silent</code></td>
+    </tr>
+    <tr>
+      <td>A sensor’s <code class="language-plaintext highlighter-rouge">check: true</code></td>
+      <td><code class="language-plaintext highlighter-rouge">check: ai</code> (<code class="language-plaintext highlighter-rouge">false</code> is written <code class="language-plaintext highlighter-rouge">"off"</code>, and both are accepted)</td>
+    </tr>
+    <tr>
+      <td>A zone’s <code class="language-plaintext highlighter-rouge">check: false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">camera.alarm: false</code></td>
+    </tr>
+    <tr>
+      <td>A zone’s <code class="language-plaintext highlighter-rouge">summary: false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">camera.alarm: false</code> leaves a camera out of the checks and the summaries, both together. <strong>Alone, <code class="language-plaintext highlighter-rouge">summary: false</code> does nothing any more:</strong> the camera is then in the summaries</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tamper.internet_ping</code></td>
+      <td><code class="language-plaintext highlighter-rouge">internet.ping</code>; with a second link, <code class="language-plaintext highlighter-rouge">internet.main_link</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">offline.ping</code></td>
+      <td><code class="language-plaintext highlighter-rouge">internet.ping</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tamper.internet_lost_after</code>, <code class="language-plaintext highlighter-rouge">offline.after</code></td>
+      <td><code class="language-plaintext highlighter-rouge">internet.lost_after</code>, one delay for both. When both are set, <code class="language-plaintext highlighter-rouge">tamper.internet_lost_after</code> is kept</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">notifications.bypassed</code>, <code class="language-plaintext highlighter-rouge">cameras_down</code>, <code class="language-plaintext highlighter-rouge">sirens_down</code>, <code class="language-plaintext highlighter-rouge">sensors_weak</code></td>
+      <td><code class="language-plaintext highlighter-rouge">notifications.armed_problems</code>: one notification at arming, a line for each thing wrong. Off if the four were off, and sent to the <code class="language-plaintext highlighter-rouge">targets</code> of <code class="language-plaintext highlighter-rouge">bypassed</code>; words of your own are not kept</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With a second internet link:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># before</span>
+<span class="na">tamper</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">internet_ping</span><span class="pi">:</span> <span class="nv">binary_sensor.main_link</span><span class="pi">,</span> <span class="nv">internet_lost_after</span><span class="pi">:</span> <span class="nv">30</span><span class="pi">}</span>
+<span class="na">offline</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">ping</span><span class="pi">:</span> <span class="nv">binary_sensor.internet</span><span class="pi">,</span> <span class="nv">after</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">}</span>
+<span class="c1"># after</span>
+<span class="na">internet</span><span class="pi">:</span> <span class="pi">{</span><span class="nv">main_link</span><span class="pi">:</span> <span class="nv">binary_sensor.main_link</span><span class="pi">,</span> <span class="nv">ping</span><span class="pi">:</span> <span class="nv">binary_sensor.internet</span><span class="pi">,</span> <span class="nv">lost_after</span><span class="pi">:</span> <span class="nv">30 s</span><span class="pi">}</span>
+</code></pre></div></div>
+
+<p><strong>Look at <code class="language-plaintext highlighter-rouge">internet.lost_after</code> then:</strong> it must be longer than the switch from one link to the other (<a href="/ha/vigie/configuration/#a-second-internet-link">A second internet link</a>). Vigie can also ping by itself: write an address instead of the sensor (<code class="language-plaintext highlighter-rouge">ping: 8.8.8.8</code>).</p>
+
+<p><strong>Durations are written with their unit:</strong> <code class="language-plaintext highlighter-rouge">30 s</code>, <code class="language-plaintext highlighter-rouge">20 min</code>, <code class="language-plaintext highlighter-rouge">4 h</code>, <code class="language-plaintext highlighter-rouge">45 d</code>. A plain number still works, in the unit it had.</p>
+
+<p><strong>New defaults,</strong> for what you left out:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">entry.zone</code></strong> is the zone of the main doors.</li>
+  <li><strong>A camera whose <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s</strong> has <code class="language-plaintext highlighter-rouge">separate_queues</code> on, and shows its live video in the panel (<code class="language-plaintext highlighter-rouge">live: image</code>). <code class="language-plaintext highlighter-rouge">live: captures</code> shows Vigie’s images, as before.</li>
+</ul>
+
+<h3 id="settings-that-are-gone">Settings that are gone</h3>
+
+<p>Vigie ignores them, and a save removes them.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Gone</th>
+      <th>What happens instead</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">triggered</code> in a camera’s <code class="language-plaintext highlighter-rouge">watch_during</code></td>
+      <td>A camera always watches during an alarm, a fire or a leak. <strong>One that didn’t have it now does.</strong> To keep a camera private even then: <code class="language-plaintext highlighter-rouge">auto: false</code>, and close it yourself</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">triggered.strong_sustain</code></td>
+      <td>Twice <code class="language-plaintext highlighter-rouge">triggered.sustain</code>: 10 min by default, as before</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">triggered.siren_refresh</code></td>
+      <td>Vigie works it out from the sirens’ own durations</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden.siren_short</code></td>
+      <td>The spoken warning comes first, then the siren after <code class="language-plaintext highlighter-rouge">garden.level2_after</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">garden.trigger</code></td>
+      <td>Put that sensor in the garden’s zone, with <code class="language-plaintext highlighter-rouge">check: trust</code>. <strong>Until you do, it no longer starts the garden watch</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">person_check.trusted_notify_every</code></td>
+      <td>Always 2 min</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">visits.off_after</code></td>
+      <td>A visitor’s phone on the Wi-Fi counts as activity: the visit ends <code class="language-plaintext highlighter-rouge">visits.idle</code> after it left</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">whatsapp.visit_minutes</code>, <code class="language-plaintext highlighter-rouge">visit_max_minutes</code></td>
+      <td>A visit asked for without a duration is of 1 h, longer while there is activity; <code class="language-plaintext highlighter-rouge">visits.max</code> is the most, for every visit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">notifications.camera_back</code>, <code class="language-plaintext highlighter-rouge">camera_sees</code>, <code class="language-plaintext highlighter-rouge">siren_back</code>, <code class="language-plaintext highlighter-rouge">contacts_back</code>, <code class="language-plaintext highlighter-rouge">frigate_back</code>, <code class="language-plaintext highlighter-rouge">drive_back</code>, <code class="language-plaintext highlighter-rouge">whatsapp_up</code></td>
+      <td>“It is back” follows the setting of its loss (<code class="language-plaintext highlighter-rouge">camera_lost</code>, <code class="language-plaintext highlighter-rouge">camera_blind</code>…): the same phones, and none when the loss is off</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">notifications.armed_quiet</code>, <code class="language-plaintext highlighter-rouge">silent_started</code></td>
+      <td>The panel’s top bar says that test mode is on</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">entrance_light</code></td>
+      <td><a href="#the-entrance-light">An automation</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Refused in a save,</strong> and accepted at a start:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>What Vigie does with it at a start</th>
+      <th>Write</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>An <code class="language-plaintext highlighter-rouge">access[].stay</code> longer than <code class="language-plaintext highlighter-rouge">visits.max</code></td>
+      <td>The visit ends at <code class="language-plaintext highlighter-rouge">visits.max</code></td>
+      <td>A shorter <code class="language-plaintext highlighter-rouge">stay</code>, or a longer <code class="language-plaintext highlighter-rouge">visits.max</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">check: ai</code> on a sensor whose camera has <code class="language-plaintext highlighter-rouge">alarm: false</code></td>
+      <td>The same as before</td>
+      <td>Another <code class="language-plaintext highlighter-rouge">check</code>, or <code class="language-plaintext highlighter-rouge">alarm: true</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="test-mode">Test mode</h3>
+
+<p><a href="/ha/vigie/modes/#test-mode">It</a> replaces the switches made for testing: <strong>Sounds</strong>, <strong>Loud camera alarm sound</strong>, the silent alarm and the rehearsal, which is now the <strong>test alarm</strong>. Vigie converts what you had:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sounds on</td>
+      <td>Test mode off. The camera speakers always play the loud file then, even if you had chosen the quiet one</td>
+    </tr>
+    <tr>
+      <td>Sounds off</td>
+      <td>Test mode on, with the voice only: the same noise as before, for a fire too</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>A test alarm and simulated events need test mode.</strong> <code class="language-plaintext highlighter-rouge">vigie_alarm.test_alarm</code> and <code class="language-plaintext highlighter-rouge">vigie_alarm.simulate</code> are refused without it. A test alarm now makes test mode’s noise: it was always silent. Choose “No noise” to keep it so.</li>
+  <li><strong>The notifications of a simulated event are marked 🧪.</strong></li>
+  <li><strong>These names are gone, with nothing kept of the old ones.</strong> If one of your automations or dashboards uses them, change it:</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>Gone</th>
+      <th>Instead</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code></td>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_test_mode</code>, its opposite, with the attribute <code class="language-plaintext highlighter-rouge">noise</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code>, <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code></td>
+      <td>Nothing: the silent alarm is gone. Disarm, or start a visit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code> (on during a visit)</td>
+      <td>The attributes <code class="language-plaintext highlighter-rouge">visit</code> and <code class="language-plaintext highlighter-rouge">visit_until</code> of <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.drill</code></td>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.test_alarm</code>, with the same fields</td>
+    </tr>
+    <tr>
+      <td>The event <code class="language-plaintext highlighter-rouge">rehearsal</code>, and <code class="language-plaintext highlighter-rouge">rehearsal</code> in every event and on <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code></td>
+      <td><code class="language-plaintext highlighter-rouge">test_alarm</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">silent</code> in every event</td>
+      <td>Nothing</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sounds_on</code> in every event</td>
+      <td><code class="language-plaintext highlighter-rouge">test_mode</code>, and the switch’s <code class="language-plaintext highlighter-rouge">noise</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>“It’s a visitor” replaces “Silence the house”</strong> on the alarm’s notifications: a visit starts, which stops the alarm and leaves the house armed.</li>
+  <li><strong>The notification “Alarm on without sirens” (<code class="language-plaintext highlighter-rouge">armed_quiet</code>) is gone.</strong> The panel’s top bar says that test mode is on.</li>
+</ul>
+
+<h3 id="the-entrance-light">The entrance light</h3>
+
+<p>Vigie no longer turns a light on when a main door opens after dark: <code class="language-plaintext highlighter-rouge">entrance_light</code> does nothing. If you used it, copy <a href="/ha/vigie/automations/#recipes">the recipe</a> and put your door and your light in it, before you update.</p>
+
+<h3 id="what-else-behaves-differently">What else behaves differently</h3>
+
+<ul>
+  <li><strong>Every visit ends by itself,</strong> <code class="language-plaintext highlighter-rouge">visits.max</code> (4 h) after it started at the latest. The panel’s visitor mode had no end, and one from WhatsApp could last 24 h. For longer visits, raise <code class="language-plaintext highlighter-rouge">visits.max</code>.</li>
+  <li><strong>A visit is started from the panel’s alarm window,</strong> with <strong>Start a visit</strong>, while armed: 1 h, longer while there is activity. “Visitor mode” is gone from the settings.</li>
+  <li><strong>Settings are applied while armed too.</strong> <strong>Save and apply</strong> does both; when the alarm is on, it asks first, then comes back as it was after a few seconds (<a href="/ha/vigie/configuration/#editing-the-configuration">when it can’t</a>).</li>
+  <li><strong>The settings have names,</strong> in French or English; hover one for its code name, the YAML’s. The rarely used ones are under <strong>Advanced</strong>.</li>
+  <li><strong>The Overview and Monitoring show the same list</strong> of what is wrong now.</li>
+  <li><strong>When a camera is cut during an alarm, the spoken message is another one:</strong> “You have been filmed. The pictures are already online.” It no longer says that the tampering was noticed.</li>
+  <li><strong>The alarm with people home has one set of rules,</strong> at night and in home mode:
+    <ul>
+      <li><strong>The blinds are left open,</strong> as people may need to get out. They were closed.</li>
+      <li><strong>“Tell the alert groups now” is on its notifications.</strong> The WhatsApp groups are still never told by themselves then.</li>
+      <li><strong>In home mode, no zone is spared:</strong> the cameras of <code class="language-plaintext highlighter-rouge">night: "off"</code> zones are checked too, and <code class="language-plaintext highlighter-rouge">tamper</code> is said in the entry zone only.</li>
+    </ul>
+  </li>
+  <li><strong>A panic button (<code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code>) sets off that same alarm.</strong> Armed, it is the alarm of the mode; disarmed, home mode’s. With people home, the sirens now ring once for <code class="language-plaintext highlighter-rouge">home_and_night.sirens_for</code> (3 min) instead of as long as there are signs, a message is said, and the alert groups are told by the notification’s button instead of by themselves. During a visit while armed away, the alarm is the away one: blinds closed and lights off. While the alarm already goes off, at night too, the action does nothing.</li>
+  <li><strong>While the alarm goes off, a camera is checked in one way.</strong> A detection of a <code class="language-plaintext highlighter-rouge">check: ai</code> sensor brings its camera’s next check forward, instead of starting a person check beside it. For your automations: it is no longer followed by <code class="language-plaintext highlighter-rouge">check_result</code> or <code class="language-plaintext highlighter-rouge">llm_unavailable</code> then, but by <code class="language-plaintext highlighter-rouge">round_person</code> if someone is seen. “Person detected” is for before the alarm, “Person seen” for during it: if you turned one of them off or gave it its own recipients (<code class="language-plaintext highlighter-rouge">person_detected</code>, <code class="language-plaintext highlighter-rouge">person_seen</code>), look at the other. A camera with <code class="language-plaintext highlighter-rouge">alarm: false</code> is never sent to the model during an alarm, even when a sensor of its zone detects someone.</li>
+  <li><strong>Frigate’s video of an incident is kept once.</strong> Its files of about 10 s stay, and are kept without Drive too. The clips of 5 min that came after the incident, with the same video, are only made for a camera whose files Vigie can’t read (Frigate on another machine).</li>
+  <li><strong>The panel shows every image, SD and HD,</strong> live and in the past. The HD button, which was on, is gone.</li>
+  <li><strong>The panel’s ◀ ▶ step from picture to picture,</strong> and the new ⏮ ⏭ at the ends of a timeline from event to event (<a href="/ha/vigie/panel/#on-a-cameras-picture">how</a>). The arrows button is gone. With the keyboard: ← →, and Shift for the events.</li>
+  <li><strong>The alarm codes and WhatsApp’s keys can be written as they are,</strong> without <code class="language-plaintext highlighter-rouge">!secret</code> (<a href="/ha/vigie/configuration/#editing-the-configuration">Secrets</a>).</li>
+  <li><strong>Google’s PIN always goes through the codes’ check:</strong> a wrong one is in the journal and notified, and five in a row lock every code for 2 minutes. Before, only with a <code class="language-plaintext highlighter-rouge">google: true</code> code.</li>
+  <li><strong>The cameras’ losses share a notification,</strong> and so do the sirens’. A camera that comes and goes sounds once, then only updates it (<a href="/ha/vigie/how-it-works/#tampering">Tampering</a>). <code class="language-plaintext highlighter-rouge">tamper.group_for: 0 s</code> gives each its own again.</li>
+  <li><strong>New notification,</strong> on by default: <code class="language-plaintext highlighter-rouge">contact_tampered</code> (a contact’s own tamper switch, while armed). The one at arming also names the sensors with a low battery, an open case or no sign of life (<a href="/ha/vigie/configuration/#sensor-health">Sensor health</a>).</li>
+  <li><strong>The <code class="language-plaintext highlighter-rouge">tamper</code> event has a new <code class="language-plaintext highlighter-rouge">what</code>:</strong> <code class="language-plaintext highlighter-rouge">case</code>, a contact’s case opened (<code class="language-plaintext highlighter-rouge">lost: true</code>) or closed.</li>
+  <li><strong>Vigie has entries in Home Assistant’s Repairs,</strong> and a <a href="/ha/vigie/panel/#repairs-and-diagnostics">diagnostics download</a>.</li>
+  <li><strong>A silent call for help is new</strong> (<code class="language-plaintext highlighter-rouge">duress</code>, <code class="language-plaintext highlighter-rouge">access[].duress_code</code>, <code class="language-plaintext highlighter-rouge">vigie_alarm.duress</code>): off until you say who is told (<a href="/ha/vigie/configuration/#a-silent-call-for-help">how to set it up</a>).</li>
 </ul>
 
 <h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
@@ -982,12 +1288,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

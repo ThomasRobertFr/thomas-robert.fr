@@ -11,7 +11,7 @@ pages:
     url: "/ha/vigie/"
   - title: "Configuration"
     url: "/ha/vigie/configuration/"
-  - title: "Modes, visits and rehearsals"
+  - title: "Modes, visits and test alarms"
     url: "/ha/vigie/modes/"
   - title: "External services"
     url: "/ha/vigie/setup/"

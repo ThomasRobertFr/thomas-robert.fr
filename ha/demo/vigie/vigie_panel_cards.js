@@ -21,7 +21,6 @@
 
 const ALARM = "alarm_control_panel.vigie";
 const CONTACTS = "binary_sensor.vigie_contacts_open";
-const SILENT = "binary_sensor.vigie_silent_alarm";
 const LEVEL = "sensor.vigie_level";
 // The keypad's default buttons; a card's `modes` takes any of ARM_SERVICE's.
 const MODES = ["armed_night", "armed_away", "armed_vacation"];
@@ -38,7 +37,7 @@ const TEXT = {
     disarm: "Désactiver", rearm: "Réactiver l'alarme", by: "par", since: "depuis",
     visit_ends_in: "Fin dans", visit_limit_in: "Fin au plus tard dans", visit_open: "Tant que quelqu'un bouge",
     visit_extended: (t) => `prolongé automatiquement jusqu'à ${t}`, visit_moving: "prolongé tant que quelqu'un bouge",
-    silent: "Alarme silencieuse", sirens_on: "sirènes en cours", now_short: "Sans délai", rearm_short: "Réactiver",
+    sirens_on: "sirènes en cours", now_short: "Sans délai", rearm_short: "Réactiver",
     privacy: "Confidentialité des caméras", n_open: (n) => (n > 1 ? `${n} ouvertes :` : "Ouverte :"),
     n_bypassed: (n) => (n > 1 ? `${n} ignorées :` : "Ignorée :"),
     system: "Système", all_ok: "Tout fonctionne", cam_down: (n) => (n > 1 ? `${n} caméras injoignables` : "1 caméra injoignable"),
@@ -47,7 +46,7 @@ const TEXT = {
     bypassed: "Ignorés :", countdown: "Sirènes dans", ringing: "Sirènes en cours",
     all_closed: "Tout est fermé", no_answer: "Sans réponse :", open: "Ouvert :", code: "Code",
     cameras: "Caméras joignables", sirens: "Sirènes joignables", internet_up: "Internet OK",
-    internet_down: "Internet coupé", main_link_down: "Lien Internet principal coupé", muted: "Sons coupés (sirènes muettes)", no_zones: "Aucune ouverture (redémarrez Vigie)",
+    internet_down: "Internet coupé", main_link_down: "Lien Internet principal coupé", muted: "Mode test (sirènes muettes)", no_zones: "Aucune ouverture (redémarrez Vigie)",
     err_wrong: "Code incorrect", err_locked: "Trop d'essais, réessayez plus tard",
     err_visitor: "Ce code de visiteur ne peut pas faire ça", err_off: "L'alarme est déjà désactivée",
     hazard_seen: "J'ai vu",
@@ -62,7 +61,7 @@ const TEXT = {
     disarm: "Disarm", rearm: "Arm again", by: "by", since: "since",
     visit_ends_in: "Ends in", visit_limit_in: "Ends at the latest in", visit_open: "While someone moves",
     visit_extended: (t) => `extended automatically until ${t}`, visit_moving: "extended while someone moves",
-    silent: "Silent alarm", sirens_on: "sirens on", now_short: "Skip delay", rearm_short: "Arm again",
+    sirens_on: "sirens on", now_short: "Skip delay", rearm_short: "Arm again",
     privacy: "Camera privacy", n_open: (n) => (n > 1 ? `${n} open:` : "Open:"),
     n_bypassed: (n) => (n > 1 ? `${n} bypassed:` : "Bypassed:"),
     system: "System", all_ok: "All working", cam_down: (n) => (n > 1 ? `${n} cameras unreachable` : "1 camera unreachable"),
@@ -71,7 +70,7 @@ const TEXT = {
     bypassed: "Bypassed:", countdown: "Sirens in", ringing: "Sirens on",
     all_closed: "All closed", no_answer: "No answer:", open: "Open:", code: "Code",
     cameras: "Cameras reachable", sirens: "Sirens reachable", internet_up: "Internet up",
-    internet_down: "Internet down", main_link_down: "Main internet link down", muted: "Sounds off (sirens muted)", no_zones: "No contacts (restart Vigie)",
+    internet_down: "Internet down", main_link_down: "Main internet link down", muted: "Test mode (sirens muted)", no_zones: "No contacts (restart Vigie)",
     err_wrong: "Wrong code", err_locked: "Too many tries, try again later",
     err_visitor: "A visitor's code can't do that", err_off: "The alarm is already off",
     hazard_seen: "I've seen it",
@@ -586,9 +585,8 @@ class VigiePlainKeypad extends VigieKeypad {
     const st = hass.states[this._config.entity];
     if (st?.state === "disarmed") this._clearCode();
     this._forgetRefusal(this._state().s);
-    const silent = hass.states[SILENT];
     const open = hass.states[CONTACTS]?.attributes?.labels || [];
-    const sig = JSON.stringify([st?.state, st?.attributes, silent?.state, open, hazardsOn(hass), this._error, this._busy, lang(hass) === TEXT.fr]);
+    const sig = JSON.stringify([st?.state, st?.attributes, open, hazardsOn(hass), this._error, this._busy, lang(hass) === TEXT.fr]);
     if (sig !== this._sig) {
       this._sig = sig;
       this._render();
@@ -600,7 +598,6 @@ class VigiePlainKeypad extends VigieKeypad {
     const { s, a } = this._state();
     const color = COLOR[s] || COLOR.unavailable;
     const mode = a.arm_mode && ARM_SERVICE[a.arm_mode] ? a.arm_mode : null;
-    const silent = this._hass.states[SILENT];
     const showPad = PAD_STATES.includes(s) || (s === "arming" && this._cancelling);
 
     let title = t[s] || s;
@@ -618,9 +615,6 @@ class VigiePlainKeypad extends VigieKeypad {
       note = `<div class="note warn"><ha-icon icon="mdi:door-open"></ha-icon><span>${esc(t.open_warn(open.length))} ${esc(open.join(", "))}</span></div>`;
     } else if (bypassed.length && s.startsWith("armed")) {
       note = `<div class="note"><ha-icon icon="mdi:shield-off-outline"></ha-icon><span>${esc(t.bypassed)} ${esc(bypassed.join(", "))}</span></div>`;
-    }
-    if (silent?.state === "on" && !silent.attributes?.visitor) {
-      note += `<div class="note warn"><ha-icon icon="mdi:incognito"></ha-icon><span>${esc(t.silent)}</span></div>`;
     }
 
     // the clock: the exit delay, the entry countdown, a visit's end (clockOf)
@@ -1060,7 +1054,7 @@ class VigieRowCard extends HTMLElement {
     this._hass = hass;
     const st = hass.states[this._config.entity];
     const sig = JSON.stringify([st?.state, st?.attributes, hass.states[CONTACTS]?.attributes?.labels,
-      hass.states[SILENT]?.state, hass.states[SILENT]?.attributes?.visitor, hass.states[this._config.privacy]?.state, hass.states["binary_sensor.vigie_sirens"]?.state,
+      hass.states[this._config.privacy]?.state, hass.states["binary_sensor.vigie_sirens"]?.state,
       silentContacts(hass), this._hazards(hass), lang(hass) === TEXT.fr]);
     if (sig !== this._sig) {
       this._sig = sig;
@@ -1150,8 +1144,6 @@ class VigieRowCard extends HTMLElement {
       const bypassed = (a.bypassed_sensors || []).map((e) => contactName(hass, e));
       if (bypassed.length) parts = [[`${t.n_bypassed(bypassed.length)} ${bypassed.join(", ")}`]];
     }
-    const silent = hass.states[SILENT];
-    if (silent?.state === "on" && !silent.attributes?.visitor) parts.push([`${parts.length ? " · " : ""}${t.silent}`]);
     const hz = this._hazards(hass).map((h) => [h.name, ...(h.labels?.length ? [h.labels.join(", ")] : [])].join(": ")).join(", ");
     if (hz) {  // first: the line may be cut
       parts = [[hz], [parts.some(([x]) => x) ? " · " : ""], ...parts];

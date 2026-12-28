@@ -8,10 +8,10 @@
   <script>/* theme: the visitor's choice ("light" or "dark", kept in localStorage as site-theme), else their system's (auto) */
   try { var c = localStorage.getItem("site-theme"); c = c === "light" || c === "dark" ? c : "auto"; document.documentElement.dataset.themeChoice = c; document.documentElement.dataset.theme = c === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c; } catch (e) {}</script>
   <meta name="color-scheme" content="light dark">
-  <title>Modes, visits and rehearsals | Thomas Robert</title>
+  <title>Modes, visits and test alarms | Thomas Robert</title>
   <!-- Begin Jekyll SEO tag v2.9.1 -->
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="Modes, visits and rehearsals" />
+<meta property="og:title" content="Modes, visits and test alarms" />
 <meta name="author" content="Thomas Robert" />
 <meta property="og:locale" content="en_US" />
 <meta name="description" content="Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université." />
@@ -23,11 +23,11 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:image" content="https://www.thomas-robert.fr/data/images/photo.jpg" />
-<meta name="twitter:title" content="Modes, visits and rehearsals" />
+<meta name="twitter:title" content="Modes, visits and test alarms" />
 <meta name="twitter:site" content="@ThomasR_Fr" />
 <meta name="twitter:creator" content="@ThomasR_Fr" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Modes, visits and rehearsals","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/modes/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Thomas Robert"},"description":"Thomas Robert, CTO of Heuritech: AI forecasting fashion trends from large-scale image analysis. PhD in deep learning from Sorbonne Université.","headline":"Modes, visits and test alarms","image":"https://www.thomas-robert.fr/data/images/photo.jpg","url":"https://www.thomas-robert.fr/ha/vigie/modes/"}</script>
 <!-- End Jekyll SEO tag -->
 
   
@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -656,7 +656,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li class="active"><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li class="active"><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -680,18 +680,18 @@
         </nav>
 
         <article class="ha-doc-content" data-pagefind-body>
-            <h1 class="ha-doc-title">Modes, visits and rehearsals</h1>
-            <p>Besides the alarm states, a few modes change what Vigie lets through: muting the sirens, a silent alarm, a visit, a rehearsal. Each is switched from <strong>Vigie tools › Settings</strong> (or <strong>Tests</strong> for the rehearsal), and survives a restart.</p>
+            <h1 class="ha-doc-title">Modes, visits and test alarms</h1>
+            <p>Besides the alarm states, a few modes change what Vigie lets through: test mode, a visit, a test alarm. Each is switched from <strong>Vigie tools › Settings</strong> (or <strong>Tests</strong> for the test alarm), and survives a restart.</p>
 
 <ul>
   <li><a href="#the-modes-compared">The modes compared</a></li>
-  <li><a href="#sounds-off">Sounds off</a></li>
-  <li><a href="#silent-alarm">Silent alarm</a></li>
+  <li><a href="#test-mode">Test mode</a></li>
+  <li><a href="#test-alarm">Test alarm</a></li>
+  <li><a href="#simulated-events">Simulated events</a></li>
   <li><a href="#visits">Visits</a></li>
   <li><a href="#visitors-phones-on-the-wi-fi">Visitors’ phones on the Wi-Fi</a></li>
   <li><a href="#the-visitor-card">The visitor card</a></li>
   <li><a href="#google-assistant">Google Assistant</a></li>
-  <li><a href="#rehearsal">Rehearsal</a></li>
   <li><a href="#presence-simulation">Presence simulation</a></li>
 </ul>
 
@@ -702,44 +702,39 @@
     <tr>
       <th> </th>
       <th>Normal</th>
-      <th>Sounds off</th>
-      <th>Silent alarm</th>
+      <th>Test mode</th>
+      <th>Test alarm (in test mode)</th>
       <th>Visit</th>
-      <th>Rehearsal</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Sirens, alarm sounds</td>
-      <td>✓</td>
-      <td>logged, low-priority 🔇 notification</td>
-      <td>skipped</td>
+      <td>✓ always loud</td>
+      <td>with the noise “everything” only, the speakers playing the quiet file; else logged, low-priority 🔇 notification</td>
+      <td>as test mode</td>
       <td>skipped (nothing sets the alarm off)</td>
-      <td>held back</td>
     </tr>
     <tr>
       <td>Speech, chimes</td>
       <td>✓</td>
-      <td>✓</td>
-      <td>skipped</td>
+      <td>✓, unless the noise is “none”</td>
+      <td>as test mode</td>
       <td>skipped, except the visit’s own messages</td>
-      <td>held back</td>
     </tr>
     <tr>
       <td>Lights, blinds, camera LEDs</td>
       <td>✓</td>
       <td>✓</td>
-      <td>skipped (the entrance light still comes on)</td>
-      <td>skipped</td>
       <td>held back</td>
+      <td>skipped</td>
     </tr>
     <tr>
       <td>Capture, Drive, notifications</td>
       <td>✓</td>
       <td>✓</td>
-      <td>✓</td>
-      <td>✓ for the whole visit, its own folder (fewer notifications)</td>
       <td>✓, marked 🧪</td>
+      <td>✓ for the whole visit, its own folder (fewer notifications)</td>
     </tr>
     <tr>
       <td>Vision checks, summaries, garden watch</td>
@@ -747,62 +742,79 @@
       <td>✓</td>
       <td>✓</td>
       <td>none: a detection is part of the visit</td>
-      <td>✓</td>
     </tr>
     <tr>
       <td>A presence, the alarm going off</td>
       <td>✓</td>
       <td>✓</td>
-      <td>✓</td>
-      <td>presence only: activity, never a countdown</td>
       <td>held back</td>
+      <td>presence only: activity, never a countdown</td>
     </tr>
     <tr>
       <td>WhatsApp alert groups</td>
       <td>✓ (away)</td>
       <td>to the test chat instead</td>
-      <td>held</td>
-      <td>held</td>
       <td>to the test chat</td>
+      <td>held</td>
     </tr>
     <tr>
       <td><a href="/ha/vigie/how-it-works/#fire-and-leaks">Fire and leaks</a></td>
       <td>✓</td>
-      <td>sirens muted, chats to the test chat</td>
+      <td>the noise of test mode, chats to the test chat</td>
+      <td>a real one ends the test alarm</td>
       <td>✓</td>
-      <td>✓</td>
-      <td>✓, a real one ends the rehearsal</td>
     </tr>
   </tbody>
 </table>
 
-<p>The filters apply in this order: the rehearsal, the silent alarm (visits included), the alert groups’ gate, a spoken message’s own <code class="language-plaintext highlighter-rouge">enabled</code> (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>), sounds off. Fire and leaks go through the last one only. Once one post of an incident to the alert groups is held, the whole incident is.</p>
+<p>The filters apply in this order: the test alarm, visits, the alert groups’ gate, a spoken message’s own <code class="language-plaintext highlighter-rouge">enabled</code> (<a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a>), test mode’s noise. Fire and leaks go through the last one only. Once one post of an incident to the alert groups is held, the whole incident is.</p>
 
-<h2 id="sounds-off">Sounds off</h2>
+<h2 id="test-mode">Test mode</h2>
 
-<p><strong>Sounds</strong> can be turned off, for example while you don’t yet know how often false alarms happen. <strong>Vigie starts with the sounds off</strong>: turn them on once you trust it. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>.</p>
+<p><strong>For a new installation:</strong> the alarm really arms, for days or weeks, without waking the neighbours. And to see a whole alarm on purpose. <strong>It is on after a first installation</strong>: turn it off once you trust Vigie.</p>
 
-<ul>
-  <li><strong>Muted:</strong> the sirens only (Zigbee sirens, <code class="language-plaintext highlighter-rouge">siren.*</code>, the speakers’ alarm sound, the garden’s), for a fire or a leak too. Each one is journalled and notified at low priority: “🔇 Vigie (sounds muted): would have played …”.</li>
-  <li><strong>Never muted:</strong> spoken messages and the entry chime (a message can be turned off on its own: <code class="language-plaintext highlighter-rouge">messages.&lt;kind&gt;.enabled</code>).</li>
-  <li>The WhatsApp alert groups get nothing while the sounds are off: the test chat gets it instead, so a false alarm never reaches them.</li>
-</ul>
-
-<p><strong>Loud camera alarm sound</strong> picks the sound file the speakers play: loud, or quiet for tests.</p>
-
-<h2 id="silent-alarm">Silent alarm</h2>
-
-<p><strong>The alarm still goes off</strong>, but nothing is seen or heard in the house. Vigie records, checks, uploads, summarises and notifies you as usual. For someone who can’t disarm, or to watch without scaring.</p>
+<p>While it is on:</p>
 
 <ul>
-  <li>Skipped: spoken messages, chimes, sirens, lights (the entrance light still comes on), blinds, camera LEDs. One journal line per batch.</li>
-  <li>Turned off during an alarm, what it held back comes at once: the sirens (if sounds are on), the camera LEDs.</li>
-  <li>The WhatsApp alert groups are held.</li>
-  <li><strong>A fire or a leak is not silenced:</strong> its voice, sirens and messages go on.</li>
-  <li>Turned on during an alarm, the sirens stop at once.</li>
-  <li><strong>Silence the house</strong>, a button of the alarm’s notifications, turns it on until that alarm is over (never for the next one).</li>
-  <li>On, or for 1, 2 or 3 hours. Its entity: <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code>. From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code> or <code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code> (<a href="/ha/vigie/automations/">Automations</a>).</li>
+  <li><strong>The alert groups are never told.</strong> Your test chat gets their messages.</li>
+  <li><strong>You choose the noise,</strong> for everything that sounds: a break-in, a panic button, a fire or a leak.
+    <ul>
+      <li><strong>No noise:</strong> nothing sounds.</li>
+      <li><strong>Voice only:</strong> the spoken messages and the chimes; the sirens and the alarm sounds are muted.</li>
+      <li><strong>Everything, cameras quiet:</strong> the sirens ring, and the speakers play their quiet alarm sound (<code class="language-plaintext highlighter-rouge">sounds.alarm.speaker.quiet</code>).</li>
+    </ul>
+  </li>
+  <li><strong>What is muted</strong> is in the journal and notified at low priority: “🔇 Vigie (test mode): would have played …”.</li>
+  <li><strong>The rest works as usual:</strong> arming, detections, pictures, notifications, lights and blinds. What a hazard shuts off (<code class="language-plaintext highlighter-rouge">shut_off</code>) is really shut off. So a detector can be tried with its own test button.</li>
+  <li><strong>A real alarm’s notification says what is muted.</strong> It isn’t marked 🧪: it may be a real burglar.</li>
+  <li><strong>A <a href="#test-alarm">test alarm</a> and <a href="#simulated-events">simulated events</a> are possible.</strong> Only what comes from them is marked 🧪.</li>
 </ul>
+
+<p>The panel’s top bar says <strong>Test mode</strong> on both pages. It never ends by itself. Turned on or off during an alarm, it applies at once.</p>
+
+<p><strong>Off,</strong> everything sounds, always loud, and nothing can be simulated.</p>
+
+<p>From an automation: <code class="language-plaintext highlighter-rouge">switch.vigie_test_mode</code> (its attribute <code class="language-plaintext highlighter-rouge">noise</code> is <code class="language-plaintext highlighter-rouge">none</code>, <code class="language-plaintext highlighter-rouge">voice</code> or <code class="language-plaintext highlighter-rouge">quiet</code>).</p>
+
+<p>The sound tests (<strong>Vigie tools › Tests</strong>: a chime, a message, a siren for 3 s) work with or without test mode.</p>
+
+<h2 id="test-alarm">Test alarm</h2>
+
+<p><strong>Vigie tools › Tests › Start a test alarm</strong> (3 min from the panel, 2 to 10 with the <code class="language-plaintext highlighter-rouge">vigie_alarm.test_alarm</code> action). Only in <a href="#test-mode">test mode</a>, while disarmed, and not when everyone just left (<code class="language-plaintext highlighter-rouge">arming.leave_after</code>: the house is about to arm). A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups’ messages (to your test chat).</p>
+
+<ul>
+  <li><strong>The noise is test mode’s:</strong> with “everything”, the sirens ring.</li>
+  <li><strong>Held back:</strong> lights, LEDs, blinds, and anything that would arm, disarm or trigger. Each is journalled (“🧪 test alarm, held back: …”).</li>
+  <li><strong>The cameras’ shutters open</strong> so they see something, and close again at the end.</li>
+  <li><strong>Every phone notification is marked 🧪</strong>, with no buttons, and never replaces a real one.</li>
+  <li><strong>Its own folder:</strong> <code class="language-plaintext highlighter-rouge">drill_&lt;date&gt;_&lt;time&gt;</code>, locally and on Drive.</li>
+  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, with test mode, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode, a smoke or leak detector going off.</li>
+  <li><strong>Cost:</strong> the vision model at the alarm’s rate, about $0.08 a minute for six cameras with Gemini. The <strong>cheap</strong> box uses the fast model instead.</li>
+</ul>
+
+<h2 id="simulated-events">Simulated events</h2>
+
+<p><strong>Vigie tools › Tests › Advanced</strong>, or the <code class="language-plaintext highlighter-rouge">vigie_alarm.simulate</code> action: a door opening, someone detected, a camera or the internet lost… Only in <a href="#test-mode">test mode</a>. Vigie reacts as to the real thing, in the alarm’s present state: armed, a simulated door can set the alarm off. The notifications of all that follows from it are marked 🧪, and their buttons work.</p>
 
 <h2 id="visits">Visits</h2>
 
@@ -810,25 +822,25 @@
 
 <p><strong>Started</strong>, only while the alarm is on (disarmed, someone who lives here is home), by:</p>
 <ul>
-  <li>a visitor’s code at the keypad (<code class="language-plaintext highlighter-rouge">alarm.codes[].visitor</code>);</li>
+  <li>a visitor’s code at the keypad (<code class="language-plaintext highlighter-rouge">type: visitor</code> in <a href="/ha/vigie/configuration/#who-can-come-in"><code class="language-plaintext highlighter-rouge">access</code></a>);</li>
   <li>a visitor WhatsApp chat’s “visit” (<a href="/ha/vigie/whatsapp/">WhatsApp</a>);</li>
   <li>a visitor’s phone joining the Wi-Fi (<a href="#visitors-phones-on-the-wi-fi">below</a>);</li>
   <li>the NFC visitor card (<a href="#the-visitor-card">below</a>);</li>
   <li>“Hey Google, disarm the alarm” (<a href="#google-assistant">below</a>);</li>
-  <li><strong>Vigie tools › Settings › Visitor mode</strong> (on, or 1, 2 or 3 hours).</li>
+  <li><strong>Start a visit</strong> in the <a href="/ha/vigie/panel/#the-alarm-at-hand">Vigie panel</a>’s alarm window, while armed (1 h);</li>
   <li>an automation calling <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code> (<code class="language-plaintext highlighter-rouge">action: start</code>), a wall button say, named in the notification by its <code class="language-plaintext highlighter-rouge">source</code>;</li>
-  <li><strong>It’s me / a visitor</strong> on a person detected during a countdown (as long as someone moves).</li>
+  <li><strong>It’s me / a visitor</strong> on a person detected during a countdown, or <strong>It’s a visitor</strong> on the alarm’s notifications (as long as someone moves).</li>
 </ul>
 
 <p><strong>Its own messages</strong> are said in the entry zone even though a visit is silent: <code class="language-plaintext highlighter-rouge">visit_start</code>, <code class="language-plaintext highlighter-rouge">visit_ending</code> before its end (5 and 2 min, <code class="language-plaintext highlighter-rouge">messages.visit_ending.before</code>; also sent to your phone, 5 min before the end only, if you turn on <code class="language-plaintext highlighter-rouge">notifications.visit_ending</code> (<code class="language-plaintext highlighter-rouge">notifications.visit_ending.before</code>); each once, even when the visit is extended) and <code class="language-plaintext highlighter-rouge">visit_over</code> when the alarm is on again.</p>
 
 <p><strong>During a countdown or the alarm</strong> (the visitor set it off, then typed their code or tapped the card), the visit stops it at once: sirens, delays, the countdown notification. The house is armed again in its mode, as a visit.</p>
 
-<p><strong>How long</strong> (<code class="language-plaintext highlighter-rouge">visitors.idle</code>, <code class="language-plaintext highlighter-rouge">visitors.max</code>): a visit ends at the later of the time asked for and <strong>20 min after the last activity</strong>, but <strong>at most 4 h</strong> after it started (or the time asked for, if later). So a cleaner’s visit ends 20 minutes after they leave; a long one goes on while someone moves; and a cat taken for a person can’t keep the house in a visit for ever. Activity is a door or window opening or closing, or an indoor detection (not the garden: passers-by, cats). The panel’s plain “on” has no end.</p>
+<p><strong>How long</strong> (<code class="language-plaintext highlighter-rouge">visits.idle</code>, <code class="language-plaintext highlighter-rouge">visits.max</code>): a visit ends at the later of the time asked for and <strong>20 min after the last activity</strong>, but <strong>at most 4 h</strong> after it started, whoever asked for it. So a cleaner’s visit ends 20 minutes after they leave; a long one goes on while someone moves; and a cat taken for a person can’t keep the house in a visit for ever. Activity is a door or window opening or closing, an indoor detection (not the garden: passers-by, cats), or a visitor’s phone on the Wi-Fi.</p>
 
 <p><strong>Ending:</strong></p>
 <ul>
-  <li>by itself, or from the panel: armed again at once, what is still open bypassed;</li>
+  <li>by itself, or with <strong>End the visit</strong> in the panel’s alarm window: armed again at once, what is still open bypassed;</li>
   <li>the visitor leaving (“arm” with their code, Google “arm the alarm”, a visitor chat’s “end”, <code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code> with <code class="language-plaintext highlighter-rouge">action: end</code>): through the exit delay;</li>
   <li>a resident’s code, or coming home: disarmed;</li>
   <li><strong>“Not expected → alarm”</strong> on the visit’s notification: the visit ends and the alarm goes off, as a real one.</li>
@@ -850,7 +862,7 @@
     </tr>
     <tr>
       <td>Sounds, lights, blinds, LEDs</td>
-      <td>nothing (the entrance light still comes on)</td>
+      <td>nothing</td>
     </tr>
     <tr>
       <td>Capture and Drive</td>
@@ -883,11 +895,11 @@
 
 <h2 id="visitors-phones-on-the-wi-fi">Visitors’ phones on the Wi-Fi</h2>
 
-<p><code class="language-plaintext highlighter-rouge">visitors.devices</code> lists entities (<code class="language-plaintext highlighter-rouge">entity: label</code>) that show a visitor’s phone at home. A phone joining the Wi-Fi <strong>while armed away or vacation</strong> starts a visit with no end. Disarmed or at night, nothing (a guest staying the night would otherwise turn a real break-in into a visit).</p>
+<p>A visitor’s <code class="language-plaintext highlighter-rouge">presence</code>, in <a href="/ha/vigie/configuration/#who-can-come-in"><code class="language-plaintext highlighter-rouge">access</code></a>, lists what shows their phones at home. A phone joining the Wi-Fi <strong>while armed away or vacation</strong> starts a visit. Disarmed or at night, nothing (a guest staying the night would otherwise turn a real break-in into a visit).</p>
 
 <ul>
-  <li>The visit ends <code class="language-plaintext highlighter-rouge">visitors.off_after</code> (15 min) after the last phone left, or at the disarm or night mode, only if the Wi-Fi started it.</li>
-  <li>Turned off by someone else while a phone is still here: not started again until every phone has been gone <code class="language-plaintext highlighter-rouge">off_after</code>.</li>
+  <li><strong>A phone that is here counts as activity:</strong> the visit ends <code class="language-plaintext highlighter-rouge">visits.idle</code> (20 min) after the last one left and nobody moved, and at most <code class="language-plaintext highlighter-rouge">visits.max</code> (4 h) after it started. If the Wi-Fi started it, it also ends at the disarm or in night mode.</li>
+  <li><strong>Ended while a phone is still here</strong> (by you, or by the 4 h): not started again until every phone has been gone <code class="language-plaintext highlighter-rouge">visits.idle</code>.</li>
   <li>A visitor arriving: the phone usually joins within the countdown, which then stops.</li>
   <li><strong>The device:</strong> HA’s Ping integration on the phone’s IP gives a <code class="language-plaintext highlighter-rouge">device_tracker</code> with a “consider home” delay (set a few minutes: a sleeping phone misses pings). Reserve that IP in your router, and keep the phone’s private Wi-Fi address fixed for your network. Any other <code class="language-plaintext highlighter-rouge">device_tracker.*</code> or <code class="language-plaintext highlighter-rouge">binary_sensor.*</code> works too.</li>
   <li><strong>Anyone on your Wi-Fi with that IP silences the house</strong>, like the visitor card.</li>
@@ -895,7 +907,7 @@
 
 <h2 id="the-visitor-card">The visitor card</h2>
 
-<p>With <code class="language-plaintext highlighter-rouge">visitors.card: true</code>, any HA event <code class="language-plaintext highlighter-rouge">vigie_nfc_visitor</code> starts a visit. Typically an NFC card tapped on a phone left in the entrance, whose automation fires the event (on iOS, a Shortcuts NFC automation running the HA app’s <strong>Fire Event</strong>). It never disarms; disarmed, nothing happens.</p>
+<p>With <code class="language-plaintext highlighter-rouge">visits.card: true</code>, any HA event <code class="language-plaintext highlighter-rouge">vigie_nfc_visitor</code> starts a visit. Typically an NFC card tapped on a phone left in the entrance, whose automation fires the event (on iOS, a Shortcuts NFC automation running the HA app’s <strong>Fire Event</strong>). It never disarms; disarmed, nothing happens.</p>
 
 <ul>
   <li>On iOS the phone must be unlocked with its screen on.</li>
@@ -906,7 +918,7 @@
 
 <h2 id="google-assistant">Google Assistant</h2>
 
-<p>With a <code class="language-plaintext highlighter-rouge">google_assistant:</code> section, <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code> is what Google sees (expose it instead of <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>). <strong>Google never arms or disarms the alarm:</strong></p>
+<p>With an entry of type <code class="language-plaintext highlighter-rouge">google</code> in <a href="/ha/vigie/configuration/#who-can-come-in"><code class="language-plaintext highlighter-rouge">access</code></a>, <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code> is what Google sees (expose it instead of <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>). <strong>Google never arms or disarms the alarm:</strong></p>
 
 <ul>
   <li>“Disarm the alarm” with the PIN starts a <strong>visit</strong>.</li>
@@ -914,20 +926,7 @@
   <li>Every armed state shows as armed away; a visit shows as disarmed.</li>
 </ul>
 
-<p>The PIN lives only in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (<code class="language-plaintext highlighter-rouge">google_assistant.pin_secret</code>, default <code class="language-plaintext highlighter-rouge">google_alarm_pin</code>, also HA’s <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>). Change it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. 4 to 8 digits, never a keypad code (Vigie refuses one at startup). Setup: <a href="/ha/vigie/setup/#google-assistant">setup.md</a>.</p>
-
-<h2 id="rehearsal">Rehearsal</h2>
-
-<p><strong>Vigie tools › Tests › Rehearse a break-in</strong> (3 min from the panel, 2 to 10 with the <code class="language-plaintext highlighter-rouge">vigie_alarm.drill</code> service), only while disarmed, and not when everyone just left (<code class="language-plaintext highlighter-rouge">arming.leave_after</code>: the house is about to arm). A whole away alarm runs through the real engine, at the real pace, while the real alarm stays disarmed: camera checks, capture, summaries, and the alert groups’ messages (to your test chat).</p>
-
-<ul>
-  <li><strong>Held back:</strong> sirens, speech, chimes, lights, LEDs, and anything that would arm, disarm or trigger. Each is journalled (“🧪 drill, held back: …”).</li>
-  <li><strong>The blinds open</strong> so the cameras see something, and close again at the end.</li>
-  <li><strong>Every phone notification is marked 🧪</strong>, with no buttons, and never replaces a real one.</li>
-  <li><strong>Its own folder:</strong> <code class="language-plaintext highlighter-rouge">drill_&lt;date&gt;_&lt;time&gt;</code>, locally and on Drive.</li>
-  <li><strong>It ends</strong> after its duration, with <strong>Stop</strong>, “stop” in the test chat, or at once on anything real: an arm or disarm request, a visit asked for (refused, as whenever the alarm is off), a resident leaving or coming home, night mode, a smoke or leak detector going off.</li>
-  <li><strong>Cost:</strong> the vision model at the alarm’s rate, about $0.08 a minute for six cameras with Gemini. The <strong>cheap</strong> box uses the fast model instead.</li>
-</ul>
+<p>The PIN, that entry’s <code class="language-plaintext highlighter-rouge">code</code>, lives only in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (also HA’s <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>). Change it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. 4 to 8 digits, never a keypad code: with a wrong one the alarm runs, and Google’s commands are refused. Five wrong PINs lock every code for 2 minutes. Setup: <a href="/ha/vigie/setup/#google-assistant">setup.md</a>.</p>
 
 <h2 id="presence-simulation">Presence simulation</h2>
 
@@ -935,7 +934,7 @@
 
 <ul>
   <li>starts at <code class="language-plaintext highlighter-rouge">at</code> (HH:MM) or at <code class="language-plaintext highlighter-rouge">sun</code> (<code class="language-plaintext highlighter-rouge">sunrise</code>, <code class="language-plaintext highlighter-rouge">sunset</code>) plus <code class="language-plaintext highlighter-rouge">offset</code> seconds, moved each day by up to ± <code class="language-plaintext highlighter-rouge">random</code> seconds, on its <code class="language-plaintext highlighter-rouge">days</code> (default every day);</li>
-  <li>runs its <code class="language-plaintext highlighter-rouge">steps</code> in order: <code class="language-plaintext highlighter-rouge">{turn_on: [...], brightness: 40}</code>, <code class="language-plaintext highlighter-rouge">{turn_off: [...]}</code>, <code class="language-plaintext highlighter-rouge">{open: [...]}</code>, <code class="language-plaintext highlighter-rouge">{close: [...]}</code>, <code class="language-plaintext highlighter-rouge">{wait: 300}</code> or <code class="language-plaintext highlighter-rouge">{wait: [120, 900]}</code> (random).</li>
+  <li>runs its <code class="language-plaintext highlighter-rouge">steps</code> in order: <code class="language-plaintext highlighter-rouge">{turn_on: [...], brightness: 40}</code>, <code class="language-plaintext highlighter-rouge">{turn_off: [...]}</code>, <code class="language-plaintext highlighter-rouge">{open: [...]}</code>, <code class="language-plaintext highlighter-rouge">{close: [...]}</code>, <code class="language-plaintext highlighter-rouge">{wait: 5 min}</code> or <code class="language-plaintext highlighter-rouge">{wait: [2 min, 15 min]}</code> (random).</li>
 </ul>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">vacation</span><span class="pi">:</span>
@@ -954,7 +953,7 @@
 
 <ul>
   <li>A step runs only while the alarm is in one of <code class="language-plaintext highlighter-rouge">vacation.when</code>’s states. Disarmed, in a countdown or while the alarm goes off, it is skipped; the next steps run as planned.</li>
-  <li>The silent alarm and visits don’t stop it: a cleaner inside sees the house as on any evening.</li>
+  <li>Visits don’t stop it: a cleaner inside sees the house as on any evening.</li>
   <li>A restart never runs a step twice. A step due while HA was down is not caught up.</li>
   <li>A light it turns on is never taken for an intruder’s.</li>
   <li>Test: <code class="language-plaintext highlighter-rouge">vigie_alarm.vacation_run</code> with <code class="language-plaintext highlighter-rouge">scenario</code> runs one now, whatever the alarm state.</li>
@@ -984,12 +983,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

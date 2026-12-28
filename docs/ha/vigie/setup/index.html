@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -656,7 +656,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li class="active"><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -715,12 +715,12 @@
       <td><a href="#google-assistant">Google Assistant</a></td>
       <td>“Hey Google, disarm the alarm” starts a visit</td>
       <td>Free, needs HA’s Google Assistant integration</td>
-      <td><code class="language-plaintext highlighter-rouge">google_assistant:</code></td>
+      <td><code class="language-plaintext highlighter-rouge">access</code> (<code class="language-plaintext highlighter-rouge">type: google</code>)</td>
     </tr>
   </tbody>
 </table>
 
-<p>Secrets go in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> and are referenced with <code class="language-plaintext highlighter-rouge">!secret</code>. The sections below go in the configuration (<strong>Vigie tools › Settings</strong>: turn the section on in the form, or paste it in the YAML); save, then press <a href="/ha/vigie/configuration/#editing-the-configuration"><strong>Apply now</strong></a>.</p>
+<p>The examples keep secrets in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, referenced with <code class="language-plaintext highlighter-rouge">!secret</code>; only the vision model’s key has to be (<a href="/ha/vigie/configuration/#editing-the-configuration">Secrets</a>). The sections below go in the configuration (<strong>Vigie tools › Settings</strong>: turn the section on in the form, or paste it in the YAML); then press <a href="/ha/vigie/configuration/#editing-the-configuration"><strong>Save and apply</strong></a>.</p>
 
 <h2 id="gemini-vision-model">Gemini (vision model)</h2>
 
@@ -739,7 +739,7 @@
   <tbody>
     <tr>
       <td>A camera’s person detection while armed away</td>
-      <td>Depends on the sensor’s <code class="language-plaintext highlighter-rouge">check:</code> (below)</td>
+      <td>Depends on the sensor’s <code class="language-plaintext highlighter-rouge">check</code> (below)</td>
       <td>Its pictures go to a fast model, then to a strong one if the first says “human” or is unsure. A confirmed person starts the alarm’s countdown.</td>
     </tr>
     <tr>
@@ -760,41 +760,7 @@
   </tbody>
 </table>
 
-<p>A zone sensor’s <code class="language-plaintext highlighter-rouge">check:</code> chooses what a detection does while armed:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th><code class="language-plaintext highlighter-rouge">check:</code></th>
-      <th>While armed away (the garden: also at night)</th>
-      <th>Needs Gemini</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">true</code></td>
-      <td>LLM check, as above</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">trust</code></td>
-      <td>The detection is believed: the alarm’s countdown indoors, the garden watch outside. Cheap cameras’ detections fire on shadows, rain and pets, so expect false alarms.</td>
-      <td>no</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">record</code></td>
-      <td>Pictures and a notification, never an alarm</td>
-      <td>no</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">false</code> (default)</td>
-      <td>Only a mark on the zone’s timeline</td>
-      <td>no</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>While the countdown or the alarm runs, a <code class="language-plaintext highlighter-rouge">kind: person</code> sensor is always trusted (it keeps the sirens on).</p>
+<p>What a detection does is each sensor’s <code class="language-plaintext highlighter-rouge">check</code>: <code class="language-plaintext highlighter-rouge">ai</code> asks the vision model, <code class="language-plaintext highlighter-rouge">trust</code> and <code class="language-plaintext highlighter-rouge">record</code> work without one (<a href="/ha/vigie/configuration/#presence-sensors">Presence sensors</a>, and <a href="/ha/vigie/how-it-works/#the-person-check">what each does in each state</a>).</p>
 
 <h3 id="setting-it-up">Setting it up</h3>
 
@@ -813,7 +779,7 @@
     <p>Each list is a fallback chain: if a model fails (quota, overload, timeout), the next one is tried.</p>
   </li>
   <li>Optional: tell Gemini about your home with <code class="language-plaintext highlighter-rouge">prompts.household</code> (who may come in, pets, the entry delay). It is used in the summaries.</li>
-  <li>Save, press <strong>Apply now</strong>, then test from <strong>Vigie tools › Tests</strong>: under <strong>Do the cameras see?</strong>, “Ask the AI” on a camera’s row runs its person check, and on the <strong>All cameras</strong> row one real check of every camera. The result is in the journal, and every call is in <strong>Vigie tools › Monitoring › LLM calls</strong>.</li>
+  <li>Press <strong>Save and apply</strong>, then test from <strong>Vigie tools › Tests</strong>: under <strong>Do the cameras see?</strong>, “Ask the AI” on a camera’s row runs its person check, and on the <strong>All cameras</strong> row one real check of every camera. The result is in the journal, and every call is in <strong>Vigie tools › Monitoring › AI requests</strong>.</li>
 </ol>
 
 <p>Today’s calls, tokens and errors per model are shown in <strong>Vigie tools › Monitoring</strong>.</p>
@@ -832,7 +798,7 @@
 <ul>
   <li><strong>The model must see images and follow a JSON schema</strong> (<code class="language-plaintext highlighter-rouge">response_format: json_schema</code>). Most current vision models served by Ollama, vLLM, OpenAI and OpenRouter do. Vigie asks for temperature 0: a model that refuses it (some reasoning models do) fails every call, so pick a non-reasoning vision model and check its first calls.</li>
   <li><strong>A local model keeps every picture at home</strong>, but it needs a GPU to answer in a few seconds: the camera checks give each call up to 30 s, the person check up to 40 s. When a model fails or is too slow, the next one of the chain is tried. When they all fail, a person check notifies you (“LLM unavailable”, with the photo) and <strong>does not set the alarm off</strong>, and a camera check during an alarm is skipped for that round. So an unreliable local server weakens the alarm.</li>
-  <li><strong>Test before you rely on it.</strong> Run <strong>Vigie tools › Tests › All cameras › Ask the AI</strong> and an alarm rehearsal, then read the answers in <strong>Vigie tools › Monitoring › LLM calls</strong>. A model that misses people or sees burglars in every shadow is worse than <code class="language-plaintext highlighter-rouge">check: trust</code>.</li>
+  <li><strong>Test before you rely on it.</strong> Run <strong>Vigie tools › Tests › All cameras › Ask the AI</strong> and a <a href="/ha/vigie/modes/#test-alarm">test alarm</a>, then read the answers in <strong>Vigie tools › Monitoring › AI requests</strong>. A model that misses people or sees burglars in every shadow is worse than <code class="language-plaintext highlighter-rouge">check: trust</code>.</li>
   <li>Chains can mix nothing: all models of the section go to the same <code class="language-plaintext highlighter-rouge">url</code>. To fall back from a local model to a cloud one, use a router that does it (OpenRouter, LiteLLM).</li>
 </ul>
 
@@ -870,10 +836,10 @@
   <span class="na">credentials</span><span class="pi">:</span> <span class="s">/config/drive-credentials.json</span>
   <span class="na">folder</span><span class="pi">:</span> <span class="s">FOLDER_ID</span>
   <span class="na">backfill</span><span class="pi">:</span> <span class="m">1800</span>     <span class="c1"># s before the countdown sent with the incident (0: none)</span>
-  <span class="na">cleanup</span><span class="pi">:</span> <span class="kc">false</span>     <span class="c1"># true: incident folders go to Drive's bin after retention.keep (45 days)</span>
+  <span class="na">cleanup</span><span class="pi">:</span> <span class="kc">false</span>     <span class="c1"># true: every day at cleanup_at (04:10), old folders go to Drive's bin: incidents after retention.keep (45 days), the rest after retention.thin_until</span>
 </code></pre></div>    </div>
   </li>
-  <li>Save, press <strong>Apply now</strong>, then run <strong>Vigie tools › Tests › All cameras › Drive upload</strong>: a small file appears in the folder’s <code class="language-plaintext highlighter-rouge">tests</code> sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.</li>
+  <li>Press <strong>Save and apply</strong>, then run <strong>Vigie tools › Tests › All cameras › Drive upload</strong>: a small file appears in the folder’s <code class="language-plaintext highlighter-rouge">tests</code> sub-folder. Vigie runs this test every day at 12:00 and notifies you if the token stops working.</li>
 </ol>
 
 <h2 id="whatsapp-alert-groups-and-visitor-chats">WhatsApp (alert groups and visitor chats)</h2>
@@ -881,9 +847,9 @@
 <p>Vigie talks on WhatsApp through <a href="https://waha.devlike.pro/">WAHA</a>, a self-hosted WhatsApp HTTP API linked to a WhatsApp account of its own, like WhatsApp Web.</p>
 
 <ul>
-  <li><strong>Alert groups</strong> (<code class="language-plaintext highlighter-rouge">alert_chats</code>): family, friends, neighbours. They are told when the alarm has been going off for 30 s while you’re away (<code class="language-plaintext highlighter-rouge">start_after</code>), then get every summary with its pictures. <strong>Anyone in the group can answer “stop” to disarm</strong> once they’ve been told. Nothing is posted at night, for a countdown, or while the sirens are muted (“Sounds” off).</li>
+  <li><strong>Alert groups</strong> (<code class="language-plaintext highlighter-rouge">alert_chats</code>): family, friends, neighbours. They are told when the alarm has been going off for 30 s while you’re away (<code class="language-plaintext highlighter-rouge">start_after</code>), then get every summary with its pictures. <strong>Anyone in the group can answer “stop” to disarm</strong> once they’ve been told. Nothing is posted at night, for a countdown, or in <a href="/ha/vigie/modes/#test-mode">test mode</a>.</li>
   <li><strong>Visitor chats</strong> (<code class="language-plaintext highlighter-rouge">visitor_chats</code>): a cleaner, guests. “visit” (or “visit 2h”) starts a visit (only while armed), “end” ends it, “status” and “help” answer.</li>
-  <li><strong>Test chat</strong> (<code class="language-plaintext highlighter-rouge">test_chat</code>): your own chat with Vigie’s number. Every command works there, and it gets what the alert groups would have got while they are held (sounds off, a rehearsal).</li>
+  <li><strong>Test chat</strong> (<code class="language-plaintext highlighter-rouge">test_chat</code>): your own chat with Vigie’s number. Every command works there, and it gets what the alert groups would have got while they are held (test mode, a test alarm).</li>
 </ul>
 
 <p>Being in a chat is the permission. Keep each group’s “only admins can add members” setting on. You’re notified of every command, with the sender’s name and the last digits of their number.</p>
@@ -891,7 +857,7 @@
 <p><strong>WAHA uses the WhatsApp Web protocol, which is unofficial.</strong> The account could be banned; the risk is low at this volume. Use a dedicated number, for example a landline or a cheap prepaid SIM registered in the WhatsApp Business app. The phone holding that account must open the app at least every ~14 days, or the linked devices (WAHA) are logged out. Vigie checks WAHA’s session daily and notifies you on your phone if it is down.</p>
 
 <ol>
-  <li><strong>Keys.</strong> Generate four random strings (<code class="language-plaintext highlighter-rouge">openssl rand -hex 24</code>) and put them in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>:
+  <li><strong>Keys.</strong> Generate four random strings (<code class="language-plaintext highlighter-rouge">openssl rand -hex 24</code>) and put them in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (or write them in the configuration as they are):
     <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">waha_api_key</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
 <span class="na">waha_dashboard_password</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
 <span class="na">waha_hmac_key</span><span class="pi">:</span> <span class="s2">"</span><span class="s">..."</span>
@@ -921,14 +887,14 @@
   <span class="na">home</span><span class="pi">:</span> <span class="s2">"</span><span class="s">the</span><span class="nv"> </span><span class="s">Martins'"</span>    <span class="c1"># "The alarm at the Martins' has been going off…"</span>
 </code></pre></div>    </div>
   </li>
-  <li>Save and press <strong>Apply now</strong>. Send “help” from your phone to Vigie’s number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). <strong>Vigie tools › Tests › Will I be told? › WhatsApp</strong> checks the connection and sends a test message to your test chat; under <strong>Advanced</strong>, another tests the visitor chats, and “Replay to my chat” sends what the alert groups would have got from a past alarm to your test chat.</li>
+  <li>Press <strong>Save and apply</strong>. Send “help” from your phone to Vigie’s number: it answers in the test chat. If not, the journal says why (unknown chat, bad signature). <strong>Vigie tools › Tests › Will I be told? › WhatsApp</strong> checks the connection and sends a test message to your test chat; under <strong>Advanced</strong>, another tests the visitor chats, and “Replay to my chat” sends what the alert groups would have got from a past alarm to your test chat.</li>
 </ol>
 
 <p>Command words follow <code class="language-plaintext highlighter-rouge">language</code> (English: disarm/stop, status, help, visit, end).</p>
 
 <h2 id="google-assistant">Google Assistant</h2>
 
-<p>With a <code class="language-plaintext highlighter-rouge">google_assistant:</code> section, Vigie creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, a mirror of the alarm (<code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>) meant to be exposed to Google instead of the alarm itself:</p>
+<p>With an entry of type <code class="language-plaintext highlighter-rouge">google</code> in <a href="/ha/vigie/configuration/#who-can-come-in"><code class="language-plaintext highlighter-rouge">access</code></a>, Vigie creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, a mirror of the alarm (<code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>) meant to be exposed to Google instead of the alarm itself:</p>
 
 <ul>
   <li>“Disarm the alarm”, with the PIN, <strong>starts a visit</strong>: it never disarms the alarm, doors and people are recorded and never set it off; it ends 20 min after the last movement.</li>
@@ -938,23 +904,26 @@
 <ol>
   <li>Set up HA’s <a href="https://www.home-assistant.io/integrations/google_assistant/">Google Assistant integration</a> with a <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>, and expose <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code> (not <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>).</li>
   <li>Put the PIN in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, in quotes (without them, YAML reads it as a number, and another one when it starts with 0), use it for <code class="language-plaintext highlighter-rouge">secure_devices_pin</code>, and name it in the configuration:
-    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">google_assistant</span><span class="pi">:</span>
-  <span class="na">pin_secret</span><span class="pi">:</span> <span class="s">google_alarm_pin</span>   <span class="c1"># the secrets.yaml key</span>
-</code></pre></div>    </div>
-    <p>Optional: add <code class="language-plaintext highlighter-rouge">{name: Google, google: true}</code> to <code class="language-plaintext highlighter-rouge">alarm.codes</code> so the journal names “Google” as who started the visit. That code works only through Google, never at the keypad.</p>
+```yaml
+access:
+    <ul>
+      <li>{name: Google, type: google, code: !secret google_alarm_pin}
+```
+The journal shows its <code class="language-plaintext highlighter-rouge">name</code> as who started the visit. The PIN works only through Google, never at the keypad.</li>
+    </ul>
   </li>
-  <li>Restart Home Assistant: its own check of the PIN is only read then. To change the PIN later, edit it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and the log says why.</li>
+  <li>Restart Home Assistant: its own check of the PIN is only read then. To change the PIN later, edit it in <code class="language-plaintext highlighter-rouge">secrets.yaml</code>, then restart. It must be 4 to 8 digits and not a keypad code: otherwise the Google entity refuses every command, and a warning says why.</li>
 </ol>
 
 <h2 id="the-visitor-card-optional">The visitor card (optional)</h2>
 
-<p><code class="language-plaintext highlighter-rouge">visitors: {card: true}</code> makes the HA event <code class="language-plaintext highlighter-rouge">vigie_nfc_visitor</code> start a visit. A phone left in the entrance can fire it when an NFC card is tapped, with an iOS Shortcuts or Android automation running the Home Assistant app’s “Fire event”. <strong>Anyone who can fire that event silences the house</strong>: any HA user, and anyone who can use that phone. You are notified each time.</p>
+<p><code class="language-plaintext highlighter-rouge">visits: {card: true}</code> makes the HA event <code class="language-plaintext highlighter-rouge">vigie_nfc_visitor</code> start a visit. A phone left in the entrance can fire it when an NFC card is tapped, with an iOS Shortcuts or Android automation running the Home Assistant app’s “Fire event”. <strong>Anyone who can fire that event silences the house</strong>: any HA user, and anyone who can use that phone. You are notified each time.</p>
 
 
             <footer class="ha-doc-footer" data-pagefind-ignore>
                 <nav class="ha-doc-prevnext">
                     
-                    <a class="prev" href="/ha/vigie/modes/"><small>Previous</small>Modes, visits and rehearsals</a>
+                    <a class="prev" href="/ha/vigie/modes/"><small>Previous</small>Modes, visits and test alarms</a>
                     
                     
                     <a class="next" href="/ha/vigie/frigate/"><small>Next</small>Vigie with Frigate</a>
@@ -974,12 +943,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

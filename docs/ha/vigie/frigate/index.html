@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -652,7 +652,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -708,7 +708,7 @@
     </tr>
     <tr>
       <td><strong>Incident footage kept</strong></td>
-      <td>Each incident’s video, kept as long as the incident. If <a href="/ha/vigie/setup/#google-drive-off-site-copies">Drive</a> is set up, Frigate’s files go there during the incident, with those of the 30 min before it, then clips of 5 min once it is over</td>
+      <td>Each incident’s video, kept as long as the incident. If <a href="/ha/vigie/setup/#google-drive-off-site-copies">Drive</a> is set up, it goes there during the incident, with that of the 30 min before it</td>
       <td><code class="language-plaintext highlighter-rouge">frigate.copy</code> (on by default), <code class="language-plaintext highlighter-rouge">frigate.files</code></td>
     </tr>
     <tr>
@@ -734,7 +734,7 @@
     <tr>
       <td><strong>Live video in the panel</strong></td>
       <td>The camera’s live stream instead of Vigie’s images</td>
-      <td><code class="language-plaintext highlighter-rouge">live: image</code></td>
+      <td>By default when <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s</td>
     </tr>
     <tr>
       <td><strong>Detections that set off the alarm</strong></td>
@@ -823,14 +823,13 @@
     <span class="na">camera</span><span class="pi">:</span>
       <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room</span>            <span class="c1"># Frigate's camera entity</span>
       <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>            <span class="c1"># optional: HD frames, from the camera's own integration</span>
-      <span class="na">separate_queues</span><span class="pi">:</span> <span class="kc">true</span>                <span class="c1"># with `hd` reading the camera: still images don't wait for it</span>
       <span class="na">frigate</span><span class="pi">:</span> <span class="kc">true</span>                        <span class="c1"># its footage, from the Frigate camera behind `image`</span>
-      <span class="na">live</span><span class="pi">:</span> <span class="s">image</span>                          <span class="c1"># optional: live video in the panel</span>
 </code></pre></div></div>
 
 <ul>
   <li><strong><code class="language-plaintext highlighter-rouge">frigate: true</code></strong> finds the Frigate camera from the <code class="language-plaintext highlighter-rouge">image</code> entity. When <code class="language-plaintext highlighter-rouge">image</code> comes from elsewhere, name it: <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code>.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">hd</code></strong> is optional. It gives sharper pictures for the checks and the evidence, at the price of one more connection to the camera. Leave out <code class="language-plaintext highlighter-rouge">separate_queues</code> without it.</li>
+  <li><strong>The live video</strong> in the panel is Frigate’s. <code class="language-plaintext highlighter-rouge">live: captures</code> shows Vigie’s images instead.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">hd</code></strong> is optional. It gives sharper pictures for the checks and the evidence, at the price of one more connection to the camera. The still images, which come from Frigate, don’t wait for it.</li>
   <li><strong>Before saving, read <a href="#recording-and-privacy">Recording and privacy</a>:</strong> by default, Frigate doesn’t record while the alarm is disarmed.</li>
 </ul>
 
@@ -838,7 +837,7 @@
 
 <h3 id="4-check-it">4. Check it</h3>
 
-<p>After <strong>Save</strong> and <strong>Apply now</strong>:</p>
+<p>After <strong>Save and apply</strong>:</p>
 
 <ol>
   <li><strong>Vigie tools › Overview</strong> says if a zone’s Frigate camera isn’t found (<a href="#troubleshooting">Troubleshooting</a>).</li>
@@ -849,7 +848,7 @@
 
 <h2 id="recording-and-privacy">Recording and privacy</h2>
 
-<p>Vigie’s <a href="/ha/vigie/how-it-works/#camera-privacy">camera privacy</a> applies to Frigate’s recording too. House privacy is on by default, and a camera is then <strong>private while the alarm is disarmed</strong> (and at night in a zone set to <code class="language-plaintext highlighter-rouge">night: off</code>). Vigie turns the camera’s Frigate recordings switch off for that time, so the footage covers only the time the camera watches. It also turns the switch back on if you switch it off while the camera watches.</p>
+<p>Vigie’s <a href="/ha/vigie/how-it-works/#camera-privacy">camera privacy</a> applies to Frigate’s recording too. House privacy is on by default, and a camera is then <strong>private while the alarm is disarmed</strong> (and at night in a zone set to <code class="language-plaintext highlighter-rouge">night: "off"</code>). Vigie turns the camera’s Frigate recordings switch off for that time, so the footage covers only the time the camera watches. It also turns the switch back on if you switch it off while the camera watches.</p>
 
 <p>For round-the-clock recording, pick one:</p>
 
@@ -863,7 +862,7 @@
   <tbody>
     <tr>
       <td>Vigie to watch and Frigate to record this camera all the time (a street, a garden)</td>
-      <td><code class="language-plaintext highlighter-rouge">privacy: {watch_during: [disarmed, night, away, vacation, visit, triggered]}</code></td>
+      <td><code class="language-plaintext highlighter-rouge">privacy: {watch_during: [disarmed, home_and_night, away, vacation, visit]}</code></td>
     </tr>
     <tr>
       <td>Vigie private while disarmed, Frigate recording all the same</td>
@@ -916,10 +915,10 @@
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
   <span class="na">living_room</span><span class="pi">:</span>
     <span class="na">sensors</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person_occupancy</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">true</span><span class="pi">}</span>
+      <span class="pi">-</span> <span class="pi">{</span><span class="nv">entity</span><span class="pi">:</span> <span class="nv">binary_sensor.living_room_person_occupancy</span><span class="pi">,</span> <span class="nv">kind</span><span class="pi">:</span> <span class="nv">person</span><span class="pi">,</span> <span class="nv">check</span><span class="pi">:</span> <span class="nv">ai</span><span class="pi">}</span>
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">check: true</code> needs a <a href="/ha/vigie/setup/#gemini-vision-model">vision model</a>, which confirms the detection before the countdown. With <code class="language-plaintext highlighter-rouge">trust</code>, Frigate’s word is enough. With <code class="language-plaintext highlighter-rouge">record</code>, you get pictures and a notification, never an alarm.</p>
+<p><code class="language-plaintext highlighter-rouge">check: ai</code> needs a <a href="/ha/vigie/setup/#gemini-vision-model">vision model</a>. The other values: <a href="/ha/vigie/configuration/#presence-sensors">Presence sensors</a>.</p>
 
 <h3 id="on-the-timeline-to-look-back">On the timeline, to look back</h3>
 
@@ -939,7 +938,7 @@
   <tbody>
     <tr>
       <td>Frigate only records; Vigie captures from the camera itself</td>
-      <td>Keep <code class="language-plaintext highlighter-rouge">image:</code> on the camera’s integration, set <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code>, leave <code class="language-plaintext highlighter-rouge">separate_queues</code> off</td>
+      <td>Keep <code class="language-plaintext highlighter-rouge">image:</code> on the camera’s integration, set <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code></td>
     </tr>
     <tr>
       <td>A doorbell that uploads its own clips and is also recorded</td>
@@ -951,7 +950,7 @@
     </tr>
     <tr>
       <td>Frigate’s recordings are elsewhere than <code class="language-plaintext highlighter-rouge">/media/frigate/recordings</code></td>
-      <td><code class="language-plaintext highlighter-rouge">frigate: {files: /media/nvr/recordings}</code>, the folder as Home Assistant sees it. On another machine: nothing to set, the video comes as clips after the incident</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {files: /media/nvr/recordings}</code>, the folder as Home Assistant sees it. On another machine: nothing to set, the video comes once the incident is over, as clips of 5 min</td>
     </tr>
     <tr>
       <td>No copy of incident footage</td>
@@ -959,7 +958,7 @@
     </tr>
     <tr>
       <td>A longer or shorter copy</td>
-      <td><code class="language-plaintext highlighter-rouge">frigate: {before: 120, max: 3600}</code> (seconds)</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {before: 2 min, max: 1 h}</code></td>
     </tr>
   </tbody>
 </table>
@@ -1035,12 +1034,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

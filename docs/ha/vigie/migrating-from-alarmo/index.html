@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -656,7 +656,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -703,11 +703,11 @@
     </tr>
     <tr>
       <td>Entry time</td>
-      <td><code class="language-plaintext highlighter-rouge">alarm.entry</code> (default 120 s). Only a door with <code class="language-plaintext highlighter-rouge">main: true</code> gets the countdown when away; any other contact triggers at once. At night every contact gets the countdown.</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.entry</code> (default 2 min). Only a door with <code class="language-plaintext highlighter-rouge">main: true</code> gets the countdown when away; any other contact triggers at once. At night every contact gets the countdown.</td>
     </tr>
     <tr>
       <td>Trigger time, then back to armed</td>
-      <td><code class="language-plaintext highlighter-rouge">alarm.trigger_time</code> (default 1800 s); Vigie returns to the armed mode, or to disarmed when <a href="/ha/vigie/how-it-works/#set-off-by-an-automation">an automation set the alarm off</a> while disarmed</td>
+      <td><code class="language-plaintext highlighter-rouge">alarm.trigger_time</code> (default 30 min); Vigie returns to the armed mode, or to disarmed when <a href="/ha/vigie/how-it-works/#set-off-by-an-automation">an automation set the alarm off</a> while disarmed</td>
     </tr>
     <tr>
       <td>Sensors</td>
@@ -719,11 +719,11 @@
     </tr>
     <tr>
       <td>Users and their codes</td>
-      <td><code class="language-plaintext highlighter-rouge">alarm.codes: [{name, code}]</code>, codes in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (4 to 8 digits). Alarmo stores its codes hashed: type them again</td>
+      <td><code class="language-plaintext highlighter-rouge">access: [{name, type: resident, code}]</code>, codes in <code class="language-plaintext highlighter-rouge">secrets.yaml</code> (4 to 8 digits). Alarmo stores its codes hashed: type them again</td>
     </tr>
     <tr>
       <td>A guest’s code</td>
-      <td><code class="language-plaintext highlighter-rouge">{name: Guest, code: !secret guest_code, visitor: true}</code>: “disarm” with it starts a visit (the house records, nothing rings) instead of disarming</td>
+      <td><code class="language-plaintext highlighter-rouge">{name: Guest, type: visitor, code: !secret guest_code}</code>: “disarm” with it starts a visit (the house records, nothing rings) instead of disarming</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">code_arm_required</code></td>
@@ -746,24 +746,24 @@
   <li><strong>Plan the configuration</strong>, to write in <strong>Vigie tools › Settings › YAML</strong> at step 2 (start from <a href="/ha/vigie/configuration/#a-minimal-configuration">a minimal configuration</a>):
     <ul>
       <li>one zone per room, with its contacts (the entrance door <code class="language-plaintext highlighter-rouge">main: true</code>), sirens and speakers;</li>
-      <li><code class="language-plaintext highlighter-rouge">alarm:</code> with your delays and codes;</li>
-      <li><code class="language-plaintext highlighter-rouge">arming.residents</code> and <code class="language-plaintext highlighter-rouge">night.at</code> if you used automations to arm Alarmo by presence or by time: Vigie does both itself.</li>
+      <li><code class="language-plaintext highlighter-rouge">alarm:</code> with your delays, and <code class="language-plaintext highlighter-rouge">access:</code> with who has a code;</li>
+      <li>each resident’s <code class="language-plaintext highlighter-rouge">presence</code> in <code class="language-plaintext highlighter-rouge">access</code>, and <code class="language-plaintext highlighter-rouge">night.at</code>, if you used automations to arm Alarmo by presence or by time: Vigie does both itself.</li>
     </ul>
   </li>
-  <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong>, save it, then press <strong>Start Vigie</strong>. Vigie saves and starts only a configuration it accepts: an error names the setting to fix.</li>
+  <li><strong>Add the Vigie integration</strong> (Settings › Devices &amp; services), write the configuration in <strong>Vigie tools › Settings › YAML</strong>, then press <strong>Save and start</strong>. Vigie saves and starts only a configuration it accepts: an error names the setting to fix.</li>
   <li><strong>Replace the entity everywhere:</strong> <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarmo</code> (or your area’s entity) → <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code>, in dashboards, automations, scripts and voice assistants. Replace <code class="language-plaintext highlighter-rouge">alarmo-card</code> with Vigie’s <a href="/ha/vigie/panel/#keypad">keypad card</a>.
     <ul>
       <li>Automations that called <code class="language-plaintext highlighter-rouge">alarmo.arm</code> with <code class="language-plaintext highlighter-rouge">force</code> or <code class="language-plaintext highlighter-rouge">skip_delay</code> use the standard <code class="language-plaintext highlighter-rouge">alarm_control_panel.alarm_arm_away</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_home</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_night</code> / <code class="language-plaintext highlighter-rouge">alarm_arm_vacation</code>.</li>
       <li>Automations that read Alarmo’s attributes: Vigie’s entity has <code class="language-plaintext highlighter-rouge">arm_mode</code>, <code class="language-plaintext highlighter-rouge">delay</code>, <code class="language-plaintext highlighter-rouge">open_sensors</code>, <code class="language-plaintext highlighter-rouge">bypassed_sensors</code> and <code class="language-plaintext highlighter-rouge">changed_by</code> too; <code class="language-plaintext highlighter-rouge">binary_sensor.vigie_contacts_open</code> lists the open contacts before arming.</li>
     </ul>
   </li>
-  <li><strong>Test without noise.</strong> The sirens start muted (“Sounds” off in <strong>Vigie tools</strong>). Arm, open the main door, disarm with your code; then try a wrong code and a window. The journal in the <strong>Vigie</strong> panel shows each step.</li>
-  <li><strong>Remove Alarmo:</strong> delete its integration entry, then the files (HACS) and the <code class="language-plaintext highlighter-rouge">alarmo-card</code> resource. Turn <strong>Sounds</strong> on in Vigie tools.</li>
+  <li><strong>Test without noise.</strong> Vigie starts in <a href="/ha/vigie/modes/#test-mode">test mode</a>, the sirens muted. Arm, open the main door, disarm with your code; then try a wrong code and a window. The journal in the <strong>Vigie</strong> panel shows each step.</li>
+  <li><strong>Remove Alarmo:</strong> delete its integration entry, then the files (HACS) and the <code class="language-plaintext highlighter-rouge">alarmo-card</code> resource. Turn <strong>Test mode</strong> off in Vigie tools › Settings.</li>
 </ol>
 
 <h2 id="google-assistant">Google Assistant</h2>
 
-<p>Do not expose <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> to Google. Add a <code class="language-plaintext highlighter-rouge">google_assistant:</code> section: Vigie then creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, on which “disarm” starts a visit and never disarms (<a href="/ha/vigie/setup/#google-assistant">setup</a>).</p>
+<p>Do not expose <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie</code> to Google. Add an entry of type <code class="language-plaintext highlighter-rouge">google</code> to <code class="language-plaintext highlighter-rouge">access</code>: Vigie then creates <code class="language-plaintext highlighter-rouge">alarm_control_panel.vigie_google</code>, on which “disarm” starts a visit and never disarms (<a href="/ha/vigie/setup/#google-assistant">setup</a>).</p>
 
 
             <footer class="ha-doc-footer" data-pagefind-ignore>
@@ -789,12 +789,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

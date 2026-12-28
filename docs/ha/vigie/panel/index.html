@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798464531">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -656,7 +656,7 @@
                 
                 <li><a href="/ha/vigie/configuration/">Configuration</a></li>
                 
-                <li><a href="/ha/vigie/modes/">Modes, visits and rehearsals</a></li>
+                <li><a href="/ha/vigie/modes/">Modes, visits and test alarms</a></li>
                 
                 <li><a href="/ha/vigie/setup/">External services</a></li>
                 
@@ -727,11 +727,11 @@
   <tbody>
     <tr>
       <td><strong>Top bar</strong></td>
-      <td>The alarm state (a click opens <a href="#the-alarm-at-hand">the keypad</a>), who is home, the internet (with an internet ping configured; with a second link, whether it works by the other one). While they apply: a visit, the silent alarm, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in <a href="#the-alarm-at-hand">a band below</a>, which takes the place of the alarm state while it says it. <strong>?</strong> opens this documentation</td>
+      <td>The alarm state (a click opens <a href="#the-alarm-at-hand">the keypad</a>), who is home, the internet (with <a href="/ha/vigie/configuration/#internet"><code class="language-plaintext highlighter-rouge">internet.ping</code></a>; with a second link, whether it works by the other one). While they apply: test mode, a visit, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in <a href="#the-alarm-at-hand">a band below</a>, which takes the place of the alarm state while it says it. <strong>?</strong> opens this documentation</td>
     </tr>
     <tr>
       <td><strong>Period bar</strong></td>
-      <td>The time shown: live by default (the last <code class="language-plaintext highlighter-rouge">panel.timeline_hours</code>). Its calendar button <a href="#going-to-a-date-and-a-time">goes to a date and a time</a>. The <strong>Pin timeline</strong> button of the top bar keeps it in sight while you scroll (not on a phone held sideways, too low for it)</td>
+      <td>The time shown, live by default (the last <code class="language-plaintext highlighter-rouge">panel.timeline_hours</code>), as <a href="#timelines">a timeline</a> of every zone together. Its calendar button <a href="#going-to-a-date-and-a-time">goes to a date and a time</a>. The <strong>Pin timeline</strong> button of the top bar keeps it in sight while you scroll (not on a phone held sideways, too low for it)</td>
     </tr>
     <tr>
       <td><strong>Cameras</strong></td>
@@ -756,7 +756,41 @@
   <li><strong>Bottom right:</strong> the event’s LLM check, images and clip, or “not answering” (at once for a camera whose ping fails; its dot is then grey), or “backup image” when its usual image fails or is frozen (<code class="language-plaintext highlighter-rouge">camera.fallback</code>).</li>
 </ul>
 
-<p><strong>◀ and ▶</strong> step through its events, or every capture image (the arrows button of the top bar). Hold one to step again and again, on a card or in the viewer.</p>
+<p><strong>To step through the past,</strong> on a card or in the viewer:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Where</th>
+      <th>Goes to</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>◀ ▶</td>
+      <td>On the picture</td>
+      <td>The previous or next picture: the capture’s, SD and HD. For a camera that isn’t captured, its events’</td>
+    </tr>
+    <tr>
+      <td>⏮ ⏭</td>
+      <td>On the two ends of the timeline, when there is such an event</td>
+      <td>The previous or next event of that timeline</td>
+    </tr>
+    <tr>
+      <td>← →</td>
+      <td>Keyboard</td>
+      <td>The picture; with <strong>Shift</strong>, the event</td>
+    </tr>
+    <tr>
+      <td>Swipe</td>
+      <td>On the picture</td>
+      <td>The picture, as ◀ ▶</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Hold a button to step again and again. With ⏮ ⏭, the timelines slide to keep the event in sight. In the viewer, an event’s own pictures come first, and ⏮ ⏭ skip the events that have none.</p>
 
 <p><strong>A camera that stopped answering</strong> shows the last picture it took, dimmed, with its time and when it was lost. A click opens it in the viewer, where ← goes back through the ones before. If it was lost while armed, that picture stays on its “Camera unreachable” event in the journal, as long as the journal is kept (<code class="language-plaintext highlighter-rouge">retention.keep</code>). A private camera shows nothing.</p>
 
@@ -803,7 +837,11 @@
 
 <h4 id="timelines">Timelines</h4>
 
-<p>A timeline shows the zone’s events: person checks coloured by verdict, doors, presence sensors, tampering, Vigie’s actions. Hover it for the time; drag along it, with the mouse or a finger, to see the moments under the pointer.</p>
+<p>A timeline shows the zone’s events: person checks coloured by verdict, doors, tampering, Vigie’s actions. Hover it for the time.</p>
+
+<p>The grey curve along the bottom is the activity of its presence sensors: the higher, the more detections; the darker, the busier the moments around. Every zone has the same scale, up to the busiest moment shown (at least 4 detections), so a quiet zone, or a quiet night, looks quiet. Hover it for the sensors and their detections at that time, click it for the first of them.</p>
+
+<p>The period bar shows every zone’s events together, and the activity of all their presence sensors, on its own scale: hover it for the zones that moved. Where events are too close to tell apart, the most serious is on top, and its tooltip names the others. In a camera’s viewer, the bar becomes that zone’s timeline.</p>
 
 <p>An arm session is a band, on the period bar and on every timeline. Where something happened in it, that part of the band takes its colour, icon and name.</p>
 
@@ -834,6 +872,37 @@
 
 <p>Hover a line for the details. Under a hatched part, a line means the camera was failing; without one, it was private or Vigie wasn’t running. The whole history is in <a href="#camera-health">Camera health</a>.</p>
 
+<p><strong>Moving in time,</strong> the same on the period bar, on a camera’s timeline and in the viewer:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Do this</th>
+      <th>To</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Click or drag on the timeline, with the mouse or a finger</td>
+      <td>See that moment: on its camera, or from the period bar on every camera</td>
+    </tr>
+    <tr>
+      <td>Drag the hours under it, or scroll sideways (⇧ + wheel)</td>
+      <td>Slide the period</td>
+    </tr>
+    <tr>
+      <td>Ctrl + wheel, a trackpad’s pinch, or two fingers</td>
+      <td>Zoom in or out around the pointer, from 5 min to 48 h. On the period bar zoomed out, only what is around the period changes, up to 48 h too</td>
+    </tr>
+    <tr>
+      <td>The zoom-out button of the period bar</td>
+      <td>See more before and after the period: a tenth of the bar on each side at each of the first four presses, then twice as much time, up to 24 h. The period becomes a window: drag it, or its handles. The zoom-in button goes back, a step at a time</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>While the period bar is dragged, the cameras show Vigie’s own images. Frigate’s come once you let go.</p>
+
 <p><strong>Clicking:</strong></p>
 
 <table>
@@ -845,19 +914,19 @@
   </thead>
   <tbody>
     <tr>
-      <td>A timeline</td>
-      <td>The capture at that moment</td>
+      <td>An event on a timeline</td>
+      <td>The event on its camera, or in the viewer when it is open. Again: back to live</td>
     </tr>
     <tr>
       <td>A camera’s picture</td>
       <td>The viewer: the event’s pictures, its clip’s file and the vision model’s answer</td>
     </tr>
     <tr>
-      <td>A session’s band, or its journal entry</td>
-      <td>The whole session: its events, and every timeline set to it</td>
+      <td>A session’s name on a timeline (a band too narrow for one: the band), or its journal entry</td>
+      <td>The whole session: its events, and every timeline set to it, with a little room before and after so that the ⏮ ⏭ buttons don’t cover its ends</td>
     </tr>
     <tr>
-      <td>A part of a band (a countdown, the alarm…), or its journal entry</td>
+      <td>The name of a part of it (a countdown, the alarm…), or its journal entry</td>
       <td>That part alone</td>
     </tr>
   </tbody>
@@ -946,7 +1015,8 @@
   <li><strong>Every camera together:</strong> with <strong>Keep cursors in sync</strong> on, they all play on the same clock.</li>
   <li><strong>To move while playing,</strong> use the card’s timeline (below).</li>
   <li><strong>Without footage,</strong> a camera shows its capture images, at any speed. In a gap in Frigate’s footage, its latest one stays, tagged “no footage”, until the video comes back.</li>
-  <li><strong>Empty stretches,</strong> where no camera playing has anything, are skipped. If nothing comes after one in the period, playing goes on through it.</li>
+  <li><strong>Empty stretches,</strong> where no camera playing has anything, are skipped. If nothing comes after one, playing goes on through it.</li>
+  <li><strong>The selected period is no limit,</strong> a session’s or not: playing, dragging and skipping go past its ends, up to now, and the period moves along, keeping its length.</li>
 </ul>
 
 <p><strong>In the viewer:</strong> a click on a playing card opens it there, still playing, with the same controls, over the picture. Click the video to pause, and use the bar’s live button to go back to live.</p>
@@ -958,18 +1028,18 @@
 <ul>
   <li><strong>The moment played stays in the middle.</strong> The timeline slides under it, and shows 1.5 min of playing at the speed chosen: 1.5 min at 1×, 3 min at 2×, 45 min at 30×.</li>
   <li><strong>Drag the timeline</strong> to move in time: the picture follows, held until you let go. A click brings that moment to the middle; a click on an event opens it.</li>
-  <li><strong>↺ and ↻,</strong> at its ends, go back or forward by 5 s of playing: 5 s at 1×, 10 s at 2×, 2 min 30 s at 30×. They work while paused, and going back skips empty stretches too.</li>
+  <li><strong>↺ and ↻,</strong> at its ends, go back or forward by 5 s of playing: 5 s at 1×, 10 s at 2×, 2 min 30 s at 30×. They work while paused, and going back skips empty stretches too. The <strong>← →</strong> keys do the same. They take the place of ⏮ ⏭, which come back after ■, as ◀ ▶ and swipes do.</li>
   <li><strong>To move further,</strong> the zoom button (beside ↻ on a card, or the bar’s) shows the whole period: click or drag there, and zoom back in.</li>
 </ul>
 
 <h4 id="live-video">Live video</h4>
 
-<p>With <code class="language-plaintext highlighter-rouge">camera.live: image</code> or <code class="language-plaintext highlighter-rouge">hd</code>, the card plays that camera entity’s video instead of Vigie’s images. A click opens it in the viewer.</p>
+<p>With <code class="language-plaintext highlighter-rouge">camera.live: image</code> (the default for a camera whose <code class="language-plaintext highlighter-rouge">image</code> is Frigate’s) or <code class="language-plaintext highlighter-rouge">hd</code>, the card plays that camera entity’s video instead of Vigie’s images. A click opens it in the viewer.</p>
 
 <ul>
-  <li><strong>Only while you watch:</strong> the video runs while its card is on screen or open in the viewer. It stops when the card shows a past moment, and at once when the camera goes private.</li>
+  <li><strong>Only while you watch:</strong> the video runs while its card is on screen, open in the viewer, or heard. It stops when the card shows a past moment, and at once when the camera goes private.</li>
   <li><strong>Never blank:</strong> while the video connects or is down, the card shows Vigie’s images. “No live video” says why when you hover it, and the panel keeps trying.</li>
-  <li><strong>The HD button</strong> changes Vigie’s images, not the video.</li>
+  <li><strong>Sound:</strong> off until you tap the sound button, at the bottom right of the card or of the viewer. One camera at a time, a past moment playing included: the last one you asked for. It goes on when you scroll the page, and stops with the live view: a past moment, privacy, the page hidden, or another camera opened in the viewer. Greyed: this video has no sound.</li>
 </ul>
 
 <p>The panel reads the video through Home Assistant’s camera API (WebRTC, else HLS).</p>
@@ -1063,7 +1133,7 @@
       <td><strong>Disarm</strong> (a code)</td>
     </tr>
     <tr>
-      <td>The alarm: how long it has lasted, what set it off, the sirens and their time left (or why nothing sounds: the silent alarm, the mute), the cameras lost or tampering, the last summary’s burglary likelihood. Its tooltip has the summary, the last camera check and the capture</td>
+      <td>The alarm: how long it has lasted, what set it off, the sirens and their time left (or why nothing sounds: test mode), the cameras lost or tampering, the last summary’s burglary likelihood. Its tooltip has the summary, the last camera check and the capture</td>
       <td><strong>Disarm</strong> (a code)</td>
     </tr>
     <tr>
@@ -1071,13 +1141,13 @@
       <td><strong>Disarm</strong> (a code)</td>
     </tr>
     <tr>
-      <td>A <a href="/ha/vigie/modes/#rehearsal">rehearsal</a>, with the time left. The alarm state stays in the top bar: disarmed</td>
+      <td>A <a href="/ha/vigie/modes/#test-alarm">test alarm</a>, with the time left. The alarm state stays in the top bar: disarmed</td>
       <td><strong>Stop</strong></td>
     </tr>
   </tbody>
 </table>
 
-<p><strong>The keypad</strong> opens from these buttons, or from the alarm’s state in the top bar the rest of the time. It is the dashboards’ <a href="#keypad">keypad card</a>, with the same rules and the four modes; the keyboard types the code too (Enter disarms). It closes once the alarm is armed or disarmed.</p>
+<p><strong>The keypad</strong> opens from these buttons, or from the alarm’s state in the top bar the rest of the time. It is the dashboards’ <a href="#keypad">keypad card</a>, with the same rules and the four modes; the keyboard types the code too (Enter disarms). While armed, <strong>Start a visit</strong> under it starts a <a href="/ha/vigie/modes/#visits">visit</a> of 1 h, longer while there is activity; <strong>End the visit</strong> ends it. It closes once the alarm is armed or disarmed.</p>
 
 <h3 id="vigie-tools-checking-setting-testing">Vigie tools: checking, setting, testing</h3>
 
@@ -1090,7 +1160,8 @@
 <p><img src="/ha/vigie/assets/overview.png" alt="Vigie tools › Overview: the house, then a card per zone with what each part does in the mode picked" /></p>
 
 <ul>
-  <li><strong>Health:</strong> what is wrong now (an entity missing or unavailable, a contact open, the sounds off, the silent alarm or a visit on, a hazard nobody is told of), and what the configuration leaves out (a camera without a ping, a zone without a siren, no main door, no residents…).</li>
+  <li><strong>Is everything working?</strong> What is wrong now (a fire or a leak, a camera, siren or contact that doesn’t answer, an entity missing, a sensor with a <a href="/ha/vigie/configuration/#sensor-health">low battery, an open case or no sign of life</a>…). Monitoring shows the same list.</li>
+  <li><strong>What the configuration lacks</strong> (a camera without a ping, a zone without a siren, a siren whose full alarm was never tested, no main door, no residents…).</li>
   <li><strong>The house:</strong> residents and whether they’re home, the delays, the night times, the entry and garden zones, the vision model, notifications, WhatsApp, Drive, the codes (by name), the smoke and leak detectors with what they shut off, the presence simulation.</li>
   <li><strong>A card per zone:</strong> its camera, contacts, presence sensors, smoke and leak detectors, sirens and speakers, each with its live state. Pick a mode (away, a countdown, night, home): each part then says what it would do, a door starting the countdown, a window ringing at once, a sensor asking the vision model, a leak detector starting the voice after a minute. The answer comes from Vigie’s own rules, so it can’t be wrong about them.</li>
 </ul>
@@ -1100,19 +1171,21 @@
 <h4 id="settings">Settings</h4>
 
 <ul>
-  <li><strong>At the top, the switches:</strong> sounds, the loud camera alarm sound, house privacy (on by default; while it is off, an open-eye pill in the header says the cameras keep capturing), the silent alarm, visitor mode. Hover a title for what it does. <a href="/ha/vigie/modes/">Modes</a></li>
+  <li><strong>At the top, the switches:</strong> <a href="/ha/vigie/modes/#test-mode">test mode</a> and its noise, house privacy (on by default; while it is off, an open-eye pill in the header says the cameras keep capturing). Hover a title for what it does. <a href="/ha/vigie/modes/">Modes</a></li>
   <li><strong>Below, the configuration editor</strong>, as a form or as YAML. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a>
     <ul>
-      <li><strong>The form’s sections</strong> are grouped by subject: the house, arming and daily life, the alarm going off, messages, the vision model, pictures and storage, general.</li>
-      <li><strong>YAML</strong>, on a section, a zone or a hazard, edits that part alone as YAML. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a></li>
-      <li><strong>Apply now:</strong> shows while something saved isn’t used yet. Vigie starts again on it, without a restart of Home Assistant.</li>
+      <li><strong>The form’s sections</strong> are grouped by subject: the house, people and access, arming and modes, the alarm going off, messages, the vision model, pictures and storage, general.</li>
+      <li><strong>YAML</strong>, on an open section, zone or hazard, edits that part alone as YAML. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a></li>
+      <li><strong>Save,</strong> or <strong>Save and apply:</strong> Vigie starts again on what is saved, without a restart of Home Assistant, while armed too (<a href="/ha/vigie/configuration/#editing-the-configuration">when it can’t</a>).</li>
+      <li><strong>Names:</strong> hover a setting’s name (tap it on a phone) for its code name, the one of the YAML and of this documentation, and its limits. In a zone or a list, an underlined name has a few words of help there too.</li>
+      <li><strong>Advanced</strong> unfolds a section’s rarely used settings. One you changed stays with the others.</li>
       <li><strong>To change in the configuration:</strong> after an update, a card at the top lists the old forms and the values to fix. <a href="/ha/vigie/upgrading/">Upgrading</a></li>
-      <li><strong>Search:</strong> keeps the settings whose name or help match the words typed; <code class="language-plaintext highlighter-rouge">required</code> keeps those that must be set.</li>
-      <li><strong>Changed:</strong> shows only what you changed and haven’t saved. A dot marks each card holding such a change.</li>
+      <li><strong>Search:</strong> keeps the settings whose name, code name, help or choices match the words typed, folded ones too; <code class="language-plaintext highlighter-rouge">required</code> keeps those that must be set.</li>
+      <li><strong>Save</strong> and <strong>Undo</strong> appear once something is changed. <strong>Changed</strong> shows only what you changed and haven’t saved. A dot marks each card holding such a change.</li>
       <li><strong>Lists</strong> (codes, phones, chats…) are edited item by item.</li>
       <li><strong>Optional sections</strong> (garden, WhatsApp, the vision model, Drive…) are turned on and off with their button.</li>
       <li><strong>Zones</strong> are edited one at a time. Pick the zone’s area first: its entities are listed first, and <strong>From the area</strong> adds every one that fits.</li>
-      <li><strong>Hazards</strong> (fire, leaks, your own): the voice and the sirens each have a switch. A situation (home, night, away) follows the default until you tick <strong>its own</strong>, which starts with both off; the words beside it sum it up (“Voice after 120 s”).</li>
+      <li><strong>Hazards</strong> (fire, leaks, your own): the voice and the sirens each have a switch. A situation (home, night, away) follows the default until you tick <strong>its own</strong>, which starts with both off; the words beside it sum it up (“Voice after 2 min”).</li>
       <li><strong>Spoken messages and notifications</strong> are each a table of every kind, by subject. <a href="/ha/vigie/configuration/#spoken-messages-and-notifications">Spoken messages and notifications</a></li>
     </ul>
   </li>
@@ -1123,7 +1196,7 @@
 <p>From the answer to the details:</p>
 
 <ul>
-  <li><strong>Is everything working?</strong> What is wrong now, armed or not (a fire or a leak, a camera, siren or contact that doesn’t answer, the sounds off…), and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model’s checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine’s stages, the models’ calls and tokens, WhatsApp’s chats, what Vigie keeps on the disk, by category, and for how long.</li>
+  <li><strong>Is everything working?</strong> The Overview’s list of what is wrong now, armed or not, and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model’s checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine’s stages, the models’ calls and tokens, WhatsApp’s chats, what Vigie keeps on the disk, by category, and for how long.</li>
   <li><strong>Camera health:</strong> <a href="#camera-health">below</a>.</li>
   <li><strong>Activity:</strong> what happened, in plain words, newest first, each row with the type of its <a href="/ha/vigie/automations/#events">events</a> (on a narrow screen, once the row is open). Open a row for its picture, what the vision model saw, and each event as automations get it: its fields, the context, and a trigger to copy.
     <ul>
@@ -1277,11 +1350,11 @@
   <tbody>
     <tr>
       <td>Does it all work together?</td>
-      <td>The <a href="/ha/vigie/modes/#rehearsal">rehearsal</a>: a whole alarm, without the noise</td>
+      <td>The <a href="/ha/vigie/modes/#test-alarm">test alarm</a>: a whole alarm, with the noise you choose. Only in <a href="/ha/vigie/modes/#test-mode">test mode</a></td>
     </tr>
     <tr>
       <td>Can I hear it?</td>
-      <td>For each zone: the chime, the voice, the alarm sound, at a low volume</td>
+      <td>For each zone: the chime, the voice, the cameras’ alarm sound, and each siren’s full alarm</td>
     </tr>
     <tr>
       <td>Will I be told?</td>
@@ -1294,7 +1367,15 @@
   </tbody>
 </table>
 
-<p><strong>Advanced</strong>, folded: simulated events, any message on any speaker, an incident summary, WhatsApp replays, camera privacy. Tests for what isn’t set up are left out, and each one asks before it runs.</p>
+<p><strong>Full alarm</strong> sounds a siren for 3 s exactly as the alarm would, at <strong>full volume</strong>, and stops it. Vigie keeps the date of the last success: the siren said it was sounding. Only your ears can tell that it did. It is refused unless the alarm is disarmed, and an alarm that starts meanwhile takes the siren over.</p>
+
+<p><strong>Advanced</strong>, folded: <a href="/ha/vigie/modes/#simulated-events">simulated events</a> (only in test mode), any message on any speaker, an incident summary, WhatsApp replays, camera privacy. Tests for what isn’t set up are left out, and each one asks before it runs.</p>
+
+<h2 id="repairs-and-diagnostics">Repairs and diagnostics</h2>
+
+<p><strong>Repairs</strong> (Home Assistant’s <strong>Settings › System › Repairs</strong>) lists what stays wrong until someone acts: a configuration Vigie refuses (the alarm is off), an entity that doesn’t exist or has been unavailable for more than a day, pings that can’t be sent, a Frigate camera not found, a low battery, an open case, a sensor not heard from. Vigie looks every 10 minutes, for the first time 10 minutes after Home Assistant starts, and removes what is solved.</p>
+
+<p><strong>Diagnostics</strong> (<strong>Settings › Devices &amp; services › Vigie › ⋮ › Download diagnostics</strong>) is a file to attach to a bug report: the configuration, the Overview’s problems, the engine’s state, the entities’ states, the last losses. Codes, keys, phones, chats, residents, addresses and what you wrote to the vision model are left out. Your entities’ and zones’ names stay: read it before you post it.</p>
 
 <h2 id="dashboard-cards">Dashboard cards</h2>
 
@@ -1401,7 +1482,7 @@
 
 <h3 id="sensors">Sensors</h3>
 
-<p><code class="language-plaintext highlighter-rouge">custom:vigie-alarm-sensors-card</code>: a row per zone with an icon per contact, orange when open, dashed when bypassed, red when unavailable (a tap opens it), and in words what is open and what doesn’t answer. A fire or a leak shows above. Then the health: cameras and sirens reachable, the internet, sounds off.</p>
+<p><code class="language-plaintext highlighter-rouge">custom:vigie-alarm-sensors-card</code>: a row per zone with an icon per contact, orange when open, dashed when bypassed, red when unavailable (a tap opens it), and in words what is open and what doesn’t answer. A fire or a leak shows above. Then the health: cameras and sirens reachable, the internet, the sirens muted by test mode.</p>
 
 <table>
   <thead>
@@ -1442,7 +1523,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">sensor.vigie_level</code></td>
-      <td>0 quiet, 1 countdown, 2 garden watch, 3 alarm. Attributes: incident, sirens, sustain end, garden level, lost cameras, <code class="language-plaintext highlighter-rouge">internet_up</code> (the main link), <code class="language-plaintext highlighter-rouge">online</code> (any link), sounds</td>
+      <td>0 quiet, 1 countdown, 2 garden watch, 3 alarm. Attributes: incident, sirens, sustain end, garden level, lost cameras, <code class="language-plaintext highlighter-rouge">internet_up</code> (the main link), <code class="language-plaintext highlighter-rouge">online</code> (any link), <code class="language-plaintext highlighter-rouge">sounds_on</code>, <code class="language-plaintext highlighter-rouge">test_mode</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_sirens</code></td>
@@ -1477,12 +1558,8 @@
       <td>A contact of the configuration is open. Attributes <code class="language-plaintext highlighter-rouge">open</code>, <code class="language-plaintext highlighter-rouge">labels</code>, <code class="language-plaintext highlighter-rouge">zones</code> (for the sensors card). Arming is never blocked: open contacts are bypassed</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_silent_alarm</code></td>
-      <td>The silent alarm is on, visits included. Attributes <code class="language-plaintext highlighter-rouge">until</code>, <code class="language-plaintext highlighter-rouge">visitor</code></td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_lockdown</code></td>
-      <td>The house must not respond: an away or vacation alarm going off, not silent (a rehearsal counts)</td>
+      <td>The house must not respond: an away or vacation alarm going off (a test alarm counts)</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">binary_sensor.vigie_problem</code></td>
@@ -1501,8 +1578,8 @@
       <td>A camera without a shutter, kept private by Vigie: on while private</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">switch.vigie_sounds</code>, <code class="language-plaintext highlighter-rouge">switch.vigie_silent_alarm</code></td>
-      <td>The panel’s sounds and silent alarm switches, for automations. Admins and automations only</td>
+      <td><code class="language-plaintext highlighter-rouge">switch.vigie_test_mode</code></td>
+      <td><a href="/ha/vigie/modes/#test-mode">Test mode</a>. Attribute <code class="language-plaintext highlighter-rouge">noise</code>. Admins and automations only</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">event.vigie</code></td>
@@ -1530,7 +1607,7 @@
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.test_sounds</code></td>
-      <td>Plays chimes, messages and the speakers’ alarm sound (<code class="language-plaintext highlighter-rouge">targets</code>) once, <strong>ignoring the mute</strong>. Run it before turning the sounds on</td>
+      <td>Plays chimes, messages, the speakers’ alarm sound and 3 s of a siren’s full alarm (<code class="language-plaintext highlighter-rouge">siren_&lt;siren&gt;</code>, loud, only while disarmed) (<code class="language-plaintext highlighter-rouge">targets</code>) once, <strong>even in test mode</strong>. Run it before leaving test mode</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.test_message</code></td>
@@ -1558,23 +1635,23 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.simulate</code></td>
-      <td>Injects an event (<code class="language-plaintext highlighter-rouge">scenario</code>: <code class="language-plaintext highlighter-rouge">contact_open</code>, <code class="language-plaintext highlighter-rouge">person_detected</code>, <code class="language-plaintext highlighter-rouge">human_seen</code>, <code class="language-plaintext highlighter-rouge">garden_person</code>, <code class="language-plaintext highlighter-rouge">camera_lost</code>, <code class="language-plaintext highlighter-rouge">internet_lost</code>, <code class="language-plaintext highlighter-rouge">main_link_lost</code>, <code class="language-plaintext highlighter-rouge">light_on</code>…). <strong>Vigie reacts as to the real thing</strong>, alarm included</td>
+      <td>Only in <a href="/ha/vigie/modes/#simulated-events">test mode</a>. Injects an event (<code class="language-plaintext highlighter-rouge">scenario</code>: <code class="language-plaintext highlighter-rouge">contact_open</code>, <code class="language-plaintext highlighter-rouge">person_detected</code>, <code class="language-plaintext highlighter-rouge">human_seen</code>, <code class="language-plaintext highlighter-rouge">garden_person</code>, <code class="language-plaintext highlighter-rouge">camera_lost</code>, <code class="language-plaintext highlighter-rouge">internet_lost</code>, <code class="language-plaintext highlighter-rouge">main_link_lost</code>, <code class="language-plaintext highlighter-rouge">light_on</code>…). <strong>Vigie reacts as to the real thing</strong>, alarm included</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.drill</code></td>
-      <td>Starts (<code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">cheap</code>) or stops the <a href="/ha/vigie/modes/#rehearsal">rehearsal</a></td>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.test_alarm</code></td>
+      <td>Only in test mode. Starts (<code class="language-plaintext highlighter-rouge">minutes</code>, <code class="language-plaintext highlighter-rouge">cheap</code>) or stops the <a href="/ha/vigie/modes/#test-alarm">test alarm</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.visit</code></td>
       <td>Starts (<code class="language-plaintext highlighter-rouge">action: start</code>, optional <code class="language-plaintext highlighter-rouge">minutes</code>) or ends (<code class="language-plaintext highlighter-rouge">action: end</code>, through the exit delay unless <code class="language-plaintext highlighter-rouge">exit_delay: false</code>) a <a href="/ha/vigie/modes/#visits">visit</a>, named <code class="language-plaintext highlighter-rouge">source</code> in the journal and the notifications. For an automation: a wall button, say</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.silent</code></td>
-      <td>The <a href="/ha/vigie/modes/#silent-alarm">silent alarm</a> on (<code class="language-plaintext highlighter-rouge">action: on</code>, optional <code class="language-plaintext highlighter-rouge">minutes</code>) or off, named <code class="language-plaintext highlighter-rouge">source</code>. Never ends or replaces a visit</td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.trigger</code></td>
       <td>Sets off a <strong>real alarm</strong>, in any state, disarmed included, for a <code class="language-plaintext highlighter-rouge">reason</code> shown in the notification, the journal and the alert groups’ message (<a href="/ha/vigie/how-it-works/#set-off-by-an-automation">what it does</a>). Ends a visit first</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.duress</code></td>
+      <td>A <strong>silent call for help</strong> (<a href="/ha/vigie/how-it-works/#a-silent-call-for-help">what follows</a>): those of <code class="language-plaintext highlighter-rouge">duress.to</code> are told, with the <code class="language-plaintext highlighter-rouge">reason</code>. <code class="language-plaintext highlighter-rouge">action</code>: <code class="language-plaintext highlighter-rouge">start</code> (the default), <code class="language-plaintext highlighter-rouge">stop</code>, or <code class="language-plaintext highlighter-rouge">test</code> (a message marked 🧪, nothing else)</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.privacy</code></td>
@@ -1587,6 +1664,10 @@
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.capture_test</code></td>
       <td>Sends some cameras’ capture to Drive for <code class="language-plaintext highlighter-rouge">seconds</code>, as during an incident; <code class="language-plaintext highlighter-rouge">backfill</code> minutes adds the archives</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.incident_report</code></td>
+      <td>Builds an incident’s report (<code class="language-plaintext highlighter-rouge">incident.html</code>) in its Drive folder now, for a past one: <code class="language-plaintext highlighter-rouge">folder</code>, e.g. <code class="language-plaintext highlighter-rouge">incident_20261129_171237</code>. Vigie does it by itself every minute while an incident goes on</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.drive_test</code></td>
@@ -1639,12 +1720,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798464531"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798464531"></script>
+<script defer src="/assets/js/main.js?v=1798472818"></script>
 
 
   </body>

@@ -53,7 +53,7 @@ INTEGRATIONS = {
         "index": "README.md",
         "pages": [
             ("custom_components/vigie_alarm/docs/configuration.md", "Configuration"),
-            ("custom_components/vigie_alarm/docs/modes.md", "Modes, visits and rehearsals"),
+            ("custom_components/vigie_alarm/docs/modes.md", "Modes, visits and test alarms"),
             ("custom_components/vigie_alarm/docs/setup.md", "External services"),
             ("custom_components/vigie_alarm/docs/frigate.md", "Vigie with Frigate"),
             ("custom_components/vigie_alarm/docs/panel.md", "The panel and the cards"),
