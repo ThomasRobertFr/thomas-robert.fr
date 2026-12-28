@@ -6,7 +6,7 @@ integration: "ambiance"
 source: "https://github.com/ThomasRobertFr/homeassistant_ambiance/blob/main/README.md"
 ---
 
-[![HACS: custom repository](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
+[![HACS: default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Validate](https://github.com/ThomasRobertFr/homeassistant_ambiance/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/homeassistant_ambiance/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/homeassistant_ambiance)](https://github.com/ThomasRobertFr/homeassistant_ambiance/blob/main/LICENSE)
 
@@ -74,7 +74,7 @@ An **Ambiance** panel in the sidebar draws each room's day with the real engine.
 
 [![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ThomasRobertFr&repository=homeassistant_ambiance&category=integration)
 
-- **HACS:** search for **Ambiance** in HACS (or use the button above) and install it, then restart Home Assistant. If HACS doesn't list it yet, add `https://github.com/ThomasRobertFr/homeassistant_ambiance` as a custom repository (type *Integration*) first.
+- **HACS:** Ambiance is in the HACS default repositories. Use the button above, or search for **Ambiance** in HACS. Install it, then restart Home Assistant.
 - **By hand:** copy `custom_components/ambiance/` into your config's `custom_components/` folder, then restart.
 
 ## Quick start

@@ -90,7 +90,7 @@ on a chart.
 
 | Service | Fields | Effect |
 |---|---|---|
-| `climate_cruise_pid.reload` | none | Re-read the YAML blocks and apply changes, with no restart. Rooms managed in the UI are not affected (saving **Configure** reloads them) |
+| `climate_cruise_pid.reload` | none | Re-read the YAML blocks and apply changes, with no restart. Rooms managed in the UI are not affected (saving **Configure** reloads them). Admin users only |
 | `climate_cruise_pid.set_integral` | `value`, `mode` (default: active) | Force the integral, clamped to the mode's limits |
 | `climate_cruise_pid.reset_integral` | `mode` (default: all) | Set it to zero |
 | `climate_cruise_pid.clear_hold` | `mode` (default: all) | Drop an outstanding target-change hold |

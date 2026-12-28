@@ -965,7 +965,7 @@ function renderLampTable(kf) {
           ${caps.col || !caps.known ? `<option value="rgb" ${mode === "rgb" ? "selected" : ""}>Colour</option>` : ""}
           ${caps.effects.length || mode === "fx" ? `<option value="fx" ${mode === "fx" ? "selected" : ""}>Effect</option>` : ""}</select>`;
       }
-      if (mode === "k") ctl += ` <input class="k" type="range" min="${caps.kmin}" max="${caps.kmax}" step="10" value="${esc(obj.k)}" data-l="${esc(lamp)}" data-f="k"> <span class="small">${esc(obj.k)} K</span>`;
+      if (mode === "k") ctl += ` <input class="k" type="range" min="${esc(caps.kmin)}" max="${esc(caps.kmax)}" step="10" value="${esc(obj.k)}" data-l="${esc(lamp)}" data-f="k"> <span class="small">${esc(obj.k)} K</span>`;
       if (mode === "rgb") ctl += ` <input type="color" value="${toHex(obj.rgb)}" data-l="${esc(lamp)}" data-f="rgb">`;
       if (mode === "fx") {
         const list = caps.effects.includes(obj.effect) || !obj.effect ? caps.effects : [obj.effect, ...caps.effects];

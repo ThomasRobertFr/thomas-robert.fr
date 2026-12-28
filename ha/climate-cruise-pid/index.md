@@ -7,7 +7,7 @@ source: "https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/blob
 ---
 
 [![Release](https://img.shields.io/github/v/release/ThomasRobertFr/homeassistant_climate_cruise_pid)](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/releases)
-[![HACS: custom repository](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
+[![HACS: default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Validate](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/actions/workflows/validate.yml/badge.svg)](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/ThomasRobertFr/homeassistant_climate_cruise_pid)](https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid/blob/main/LICENSE)
 
@@ -55,16 +55,17 @@ Reports from other units are welcome in the
 
 [![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ThomasRobertFr&repository=homeassistant_climate_cruise_pid&category=integration)
 
-**HACS:** use the button above, or add
-`https://github.com/ThomasRobertFr/homeassistant_climate_cruise_pid` as a custom
-repository (type *Integration*). Install **Climate Cruise PID**, then restart.
+**HACS:** Climate Cruise PID is in the HACS default repositories. Use the button
+above, or search for **Climate Cruise PID** in HACS. Install it, then restart.
 
 **Manually:** copy `custom_components/climate_cruise_pid/` into your
 `config/custom_components/`, then restart.
 
 ## Configuration
 
-**In the UI:** Settings › Devices & services › Add integration › Climate Cruise PID.
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=climate_cruise_pid)
+
+**In the UI:** use the button above, or go to Settings › Devices & services › Add integration › Climate Cruise PID.
 Fill in the form (the AC, the room sensor, then tick **Heating** and/or **Cooling**:
 empty gains start at usual values) or paste a YAML block. Edit the room later with
 **Configure**.
