@@ -33,10 +33,10 @@ flowchart LR
 | `core/prompts.py`, `core/summary.py` | The vision model's prompts, schemas and answers; the incident summary. |
 | `core/capture_plan.py`, `core/capstore.py`, `core/camqueue.py`, `core/retention.py` | The capture's timing, its files and index, one camera's request queues, how long things are kept. |
 | `core/cam_metrics.py` | The cameras' health: per camera and minute, their requests, capture slots, pings, signal and missing Frigate footage; the day files and their bins. |
-| `core/cam_ping.py` | Vigie's own pings: a camera's address, and when it counts as down. |
+| `core/cam_ping.py` | Vigie's own pings: when a camera counts as down. |
 | `core/clients.py` | The vision model's and Google Drive's HTTP clients. |
 | `core/sessions.py`, `core/area.py` | Arm sessions, event statuses, the panel's glow; which zone timeline an event goes on. |
-| `core/visit.py`, `core/presence.py`, `core/vacation.py`, `core/doors.py`, `core/recordings.py`, `core/frigate.py`, `core/whatsapp.py` | The rules of each feature, apart from their HA side. |
+| `core/visit.py`, `core/presence.py`, `core/vacation.py`, `core/doors.py`, `core/recordings.py`, `core/moving.py` (the files follow `storage.root`), `core/frigate.py`, `core/whatsapp.py` | The rules of each feature, apart from their HA side. |
 | `core/offline.py` | Without internet: which person detections to believe (the rules of `offline`). The engine feeds it and decides what follows |
 | `core/outage.py`, `outage.py` | Once the internet is back: what is still to check, and the notification; the checks, and an outage kept over a restart |
 | `core/hazards.py` | Fire, leaks and the house's own hazards: a state machine of its own, beside the engine's. `hazards.py` feeds it, runs its commands, and keeps the sirens, the capture and the privacy it shares with the alarm from ending with the other's. |

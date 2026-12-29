@@ -47,7 +47,7 @@ What a detection does is each sensor's `check`: `ai` asks the vision model, `tru
      strong: [gemini-3.5-flash]         # double checks, alarm checks, summaries
    ```
    Each list is a fallback chain: if a model fails (quota, overload, timeout), the next one is tried.
-4. Optional: tell Gemini about your home with `prompts.household` (who may come in, pets, the entry delay). It is used in the summaries.
+4. Optional: tell Gemini about your home with `prompts.household` (who may come in, pets, the entry delay). It is told at every check and summary.
 5. Press **Save and apply**, then test from **Vigie tools › Tests**: under **Do the cameras see?**, "Ask the AI" on a camera's row runs its person check, and on the **All cameras** row one real check of every camera. The result is in the journal, and every call is in **Vigie tools › Monitoring › AI requests**.
 
 Today's calls, tokens and errors per model are shown in **Vigie tools › Monitoring**.

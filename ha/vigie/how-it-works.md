@@ -96,7 +96,7 @@ Tampering never sets the alarm off on its own. During a [visit](/ha/vigie/modes/
 
 Contacts are listed per zone; `main: true` marks a door you come in through.
 
-- **A main door** starts the entry countdown. The entry zone's speakers greet whoever came in, with a chime; then each `entry_warning` (`messages.entry_warning.before`: by default one minute and 30 seconds before the end) is said, with the chime again.
+- **A main door** starts the entry countdown. The speakers of the entry zone (`entry.zone`; without it, the main doors' zone) greet whoever came in, with a chime; then each `entry_warning` (`messages.entry_warning.before`: by default one minute and 30 seconds before the end) is said, with the chime again.
 - **Someone indoors, no main door opened** (a broken window: confirmed by [the person check](#the-person-check) while away): they didn't come in like someone who lives here. The countdown is only `alarm.entry_no_door` (20 s, at most `alarm.entry`), and every speaker says `no_door` instead of the welcome. The full delay applies when a main door is open or bypassed, or when none is configured.
 - **Any other contact**, while away, sets the alarm off at once, even during a main door's countdown.
 - **At night, every contact** starts the countdown (you may be the one opening a window), and the night zone's speakers, if one is set, say which one opened.
@@ -143,6 +143,7 @@ flowchart TD
 - **Thresholds:** `escalate_threshold` (0.3) sends the answer to the strong model, `confirm_threshold` (0.5) confirms a person.
 - **No answer from any model:** "⚠️ Camera &lt;zone&gt; – LLM unavailable" with the picture; the alarm is not set off. No picture at all: "⚠️ Camera &lt;zone&gt; – no image".
 - **The garden floodlight** (`garden.light`) comes on at any garden detection while armed, before any check.
+- **What the model is told** (`prompts`): Vigie's own instructions, for this check, the alarm's camera checks and the summaries, with what `prompts.household` says of the house (who may come in, pets). Each can be rewritten ([how](/ha/vigie/configuration/#other-settings)).
 
 ## Without internet
 
@@ -207,10 +208,10 @@ stateDiagram-v2
 
 | | Away, vacation | Night and home mode |
 |---|---|---|
-| Sirens | every zone's | every zone's; at night only zones with `night: full` |
+| Sirens ([how each kind sounds](/ha/vigie/configuration/#sirens)) | every zone's | every zone's; at night only zones with `night: full` |
 | Sirens stop | `triggered.sustain` (5 min) after the last sign, twice that after a strong one | after `home_and_night.sirens_for` (3 min) |
 | Blinds (`blinds`) | closed | untouched: people may need to get out |
-| Lights | every light off, and turned off again if switched on | untouched |
+| Lights (`lights`) | every light off, and turned off again if switched on, which is a sign. Left alone and never a sign: the lights of `lights.exclude`. Not turned off again nor a sign: a light switched on by an automation of `lights.ignore_automations` | untouched |
 | Voice | `intrusion` on every zone's speakers, every `triggered.message_every` (45 s); `person_seen` the first time a camera check sees someone in a zone, instead of the next `intrusion` | `home_and_night_intrusion` once, in the bedroom (home mode: in the entry zone) |
 | Tampering | `tamper` on every zone's speakers | `tamper` in the bedroom (home mode: in the entry zone) |
 | WhatsApp alert groups | told after `whatsapp.start_after` | told by the notifications' button only |

@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798541842">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -707,6 +707,7 @@
       <li><a href="#what-else-behaves-differently">What else behaves differently</a></li>
     </ul>
   </li>
+  <li><a href="#after-250">After 2.5.0</a></li>
   <li><a href="#how-long-old-forms-are-accepted">How long old forms are accepted</a></li>
 </ul>
 
@@ -1260,6 +1261,25 @@
   <li><strong>A silent call for help is new</strong> (<code class="language-plaintext highlighter-rouge">duress</code>, <code class="language-plaintext highlighter-rouge">access[].duress_code</code>, <code class="language-plaintext highlighter-rouge">vigie_alarm.duress</code>): off until you say who is told (<a href="/ha/vigie/configuration/#a-silent-call-for-help">how to set it up</a>).</li>
 </ul>
 
+<h2 id="after-250">After 2.5.0</h2>
+
+<ul>
+  <li><strong>Vigie asks Frigate itself, no longer with the login of Frigate’s integration.</strong> If a camera has <code class="language-plaintext highlighter-rouge">frigate</code>, set <a href="/ha/vigie/frigate/#3-configure-vigie">Frigate’s address</a>: <strong>Vigie tools › Settings › Pictures and storage › Frigate</strong>, the same as the integration’s (with the add-on, <code class="language-plaintext highlighter-rouge">http://ccab4aaf-frigate:5000</code>). Until then, the Overview and Repairs say so, and these are missing: stills of the footage, <code class="language-plaintext highlighter-rouge">frigate.events</code>, the missing footage in camera health, and the clips of a Frigate on another machine. The video plays, incidents keep their files and recording pauses in privacy as before.</li>
+  <li><strong>Set each camera’s address</strong> (<code class="language-plaintext highlighter-rouge">camera.host</code>): <strong>Vigie tools › Settings</strong>, in its zone. Vigie used to look for it in the settings of the camera’s integration, and no longer does. Until then, Vigie doesn’t ping the camera: <strong>its loss isn’t noticed</strong> (the Overview and Repairs say so), unless <code class="language-plaintext highlighter-rouge">camera.ping</code> names a sensor. With such a sensor, only the ping times are missing from the camera’s health.</li>
+  <li><strong>With several Frigates,</strong> Vigie asks one of them only (<a href="/ha/vigie/frigate/#variations">Variations</a>).</li>
+  <li><strong>The purge only deletes the files Vigie wrote.</strong> It used to delete every old file in <code class="language-plaintext highlighter-rouge">storage.root</code>. If something else puts files there, clean them up yourself from now on.</li>
+  <li><strong>The default picture folder is <code class="language-plaintext highlighter-rouge">/media/vigie_alarm</code>,</strong> for a new installation. Yours doesn’t change: if you had left the default, <code class="language-plaintext highlighter-rouge">/media/cameras</code> is now written in your settings (<code class="language-plaintext highlighter-rouge">storage.root</code>).</li>
+  <li><strong>Changing <code class="language-plaintext highlighter-rouge">storage.root</code> moves Vigie’s files</strong> to the new folder, on the same disk (<a href="/ha/vigie/configuration/#disk-use">Disk use</a>). They used to stay in the old one, out of the panel.</li>
+  <li><strong>The pictures of person checks and door openings are in <code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/events/&lt;day&gt;/</code>.</strong> They were loose in the folder; those there are moved at the first start.</li>
+  <li><strong>A camera’s own clips (<code class="language-plaintext highlighter-rouge">camera.recordings</code>) are copied into Vigie’s folder,</strong> <code class="language-plaintext highlighter-rouge">&lt;storage.root&gt;/clips/</code>, and the camera’s files are no longer touched. <code class="language-plaintext highlighter-rouge">reindex: true</code> only rewrites Vigie’s copy.
+    <ul>
+      <li><strong>If the camera uploads inside <code class="language-plaintext highlighter-rouge">storage.root</code>,</strong> the purge deleted its clips. It no longer does, so that folder grows. Repairs asks you to choose: <code class="language-plaintext highlighter-rouge">files: move</code>, and Vigie takes each new clip and deletes it after <code class="language-plaintext highlighter-rouge">retention.recordings</code>; or <code class="language-plaintext highlighter-rouge">files: copy</code>, and you clean the folder up (<a href="/ha/vigie/configuration/#cameras">Cameras</a>).</li>
+      <li><strong>The clips already there</strong> stay in the camera’s folder in both cases. Vigie copies those it still shows, an incident’s older ones included, a minute after it starts. Once the journal says so (“copied into Vigie’s folder”), you can delete everything that was in the camera’s folder.</li>
+    </ul>
+  </li>
+  <li><strong>“Mark closed” is gone,</strong> from the panel and as the action <code class="language-plaintext highlighter-rouge">vigie_alarm.mark_closed</code>: remove it from your automations. It showed as closed a door whose “closed” message was lost, but Vigie could then miss its next opening. Instead, open and close the door once: its sensor reports both again.</li>
+</ul>
+
 <h2 id="how-long-old-forms-are-accepted">How long old forms are accepted</h2>
 
 <p>An old form, or a value now refused in a save, is accepted at a start for at least <strong>6 months</strong> after the release that replaces it. It is dropped only in a major version (3.0, 4.0…), and this page then says what to change before updating.</p>
@@ -1288,12 +1308,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798541842"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798472818"></script>
+<script defer src="/assets/js/main.js?v=1798541842"></script>
 
 
   </body>

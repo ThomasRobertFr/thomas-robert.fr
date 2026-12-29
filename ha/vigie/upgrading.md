@@ -25,6 +25,7 @@ What to do after an update, and what changes in your configuration.
   - [Test mode](#test-mode)
   - [The entrance light](#the-entrance-light)
   - [What else behaves differently](#what-else-behaves-differently)
+- [After 2.5.0](#after-250)
 - [How long old forms are accepted](#how-long-old-forms-are-accepted)
 
 ## In short
@@ -322,6 +323,20 @@ Vigie no longer turns a light on when a main door opens after dark: `entrance_li
 - **The `tamper` event has a new `what`:** `case`, a contact's case opened (`lost: true`) or closed.
 - **Vigie has entries in Home Assistant's Repairs,** and a [diagnostics download](/ha/vigie/panel/#repairs-and-diagnostics).
 - **A silent call for help is new** (`duress`, `access[].duress_code`, `vigie_alarm.duress`): off until you say who is told ([how to set it up](/ha/vigie/configuration/#a-silent-call-for-help)).
+
+## After 2.5.0
+
+- **Vigie asks Frigate itself, no longer with the login of Frigate's integration.** If a camera has `frigate`, set [Frigate's address](/ha/vigie/frigate/#3-configure-vigie): **Vigie tools › Settings › Pictures and storage › Frigate**, the same as the integration's (with the add-on, `http://ccab4aaf-frigate:5000`). Until then, the Overview and Repairs say so, and these are missing: stills of the footage, `frigate.events`, the missing footage in camera health, and the clips of a Frigate on another machine. The video plays, incidents keep their files and recording pauses in privacy as before.
+- **Set each camera's address** (`camera.host`): **Vigie tools › Settings**, in its zone. Vigie used to look for it in the settings of the camera's integration, and no longer does. Until then, Vigie doesn't ping the camera: **its loss isn't noticed** (the Overview and Repairs say so), unless `camera.ping` names a sensor. With such a sensor, only the ping times are missing from the camera's health.
+- **With several Frigates,** Vigie asks one of them only ([Variations](/ha/vigie/frigate/#variations)).
+- **The purge only deletes the files Vigie wrote.** It used to delete every old file in `storage.root`. If something else puts files there, clean them up yourself from now on.
+- **The default picture folder is `/media/vigie_alarm`,** for a new installation. Yours doesn't change: if you had left the default, `/media/cameras` is now written in your settings (`storage.root`).
+- **Changing `storage.root` moves Vigie's files** to the new folder, on the same disk ([Disk use](/ha/vigie/configuration/#disk-use)). They used to stay in the old one, out of the panel.
+- **The pictures of person checks and door openings are in `<storage.root>/events/<day>/`.** They were loose in the folder; those there are moved at the first start.
+- **A camera's own clips (`camera.recordings`) are copied into Vigie's folder,** `<storage.root>/clips/`, and the camera's files are no longer touched. `reindex: true` only rewrites Vigie's copy.
+  - **If the camera uploads inside `storage.root`,** the purge deleted its clips. It no longer does, so that folder grows. Repairs asks you to choose: `files: move`, and Vigie takes each new clip and deletes it after `retention.recordings`; or `files: copy`, and you clean the folder up ([Cameras](/ha/vigie/configuration/#cameras)).
+  - **The clips already there** stay in the camera's folder in both cases. Vigie copies those it still shows, an incident's older ones included, a minute after it starts. Once the journal says so ("copied into Vigie's folder"), you can delete everything that was in the camera's folder.
+- **"Mark closed" is gone,** from the panel and as the action `vigie_alarm.mark_closed`: remove it from your automations. It showed as closed a door whose "closed" message was lost, but Vigie could then miss its next opening. Instead, open and close the door once: its sensor reports both again.
 
 ## How long old forms are accepted
 

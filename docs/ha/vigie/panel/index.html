@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798541842">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -727,7 +727,7 @@
   <tbody>
     <tr>
       <td><strong>Top bar</strong></td>
-      <td>The alarm state (a click opens <a href="#the-alarm-at-hand">the keypad</a>), who is home, the internet (with <a href="/ha/vigie/configuration/#internet"><code class="language-plaintext highlighter-rouge">internet.ping</code></a>; with a second link, whether it works by the other one). While they apply: test mode, a visit, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in <a href="#the-alarm-at-hand">a band below</a>, which takes the place of the alarm state while it says it. <strong>?</strong> opens this documentation</td>
+      <td>The alarm state (a click opens <a href="#the-alarm-at-hand">the keypad</a>), who is home, the internet (with <a href="/ha/vigie/configuration/#internet"><code class="language-plaintext highlighter-rouge">internet.ping</code></a>; with a second link, whether it works by the other one; with <a href="/ha/vigie/configuration/#showing-the-connections-details"><code class="language-plaintext highlighter-rouge">internet.status</code></a>, its details). While they apply: test mode, a visit, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in <a href="#the-alarm-at-hand">a band below</a>, which takes the place of the alarm state while it says it. <strong>?</strong> opens this documentation</td>
     </tr>
     <tr>
       <td><strong>Period bar</strong></td>
@@ -770,7 +770,7 @@
     <tr>
       <td>◀ ▶</td>
       <td>On the picture</td>
-      <td>The previous or next picture: the capture’s, SD and HD. For a camera that isn’t captured, its events’</td>
+      <td>What comes just before or after: a picture of the capture, SD or HD, or an event. For a camera that isn’t captured, its events only</td>
     </tr>
     <tr>
       <td>⏮ ⏭</td>
@@ -780,17 +780,17 @@
     <tr>
       <td>← →</td>
       <td>Keyboard</td>
-      <td>The picture; with <strong>Shift</strong>, the event</td>
+      <td>As ◀ ▶; with <strong>Shift</strong>, as ⏮ ⏭</td>
     </tr>
     <tr>
       <td>Swipe</td>
       <td>On the picture</td>
-      <td>The picture, as ◀ ▶</td>
+      <td>As ◀ ▶</td>
     </tr>
   </tbody>
 </table>
 
-<p>Hold a button to step again and again. With ⏮ ⏭, the timelines slide to keep the event in sight. In the viewer, an event’s own pictures come first, and ⏮ ⏭ skip the events that have none.</p>
+<p>Hold a button to step again and again. With ⏮ ⏭, the timelines slide to keep the event in sight. In the viewer, ◀ ▶ go through each of an event’s own pictures, and the events that have none are skipped.</p>
 
 <p><strong>A camera that stopped answering</strong> shows the last picture it took, dimmed, with its time and when it was lost. A click opens it in the viewer, where ← goes back through the ones before. If it was lost while armed, that picture stays on its “Camera unreachable” event in the journal, as long as the journal is kept (<code class="language-plaintext highlighter-rouge">retention.keep</code>). A private camera shows nothing.</p>
 
@@ -833,13 +833,13 @@
 
 <p>With more than 3 sensors in a group, those that look the same are drawn as a small stack of dots, followed by their number. The ones in trouble come first.</p>
 
-<p><strong>A click opens the zone’s list:</strong> each sensor by its name, its state and since when. From there, mark an open contact closed (for one whose “closed” message was lost; it asks first), or open any sensor in Home Assistant: its device’s page, or its own window when it has no device. With a mouse, hovering a dot names its sensors.</p>
+<p><strong>A click opens the zone’s list:</strong> each sensor by its name, its state and since when. From there, open any sensor in Home Assistant: its device’s page, or its own window when it has no device. With a mouse, hovering a dot names its sensors.</p>
 
 <h4 id="timelines">Timelines</h4>
 
 <p>A timeline shows the zone’s events: person checks coloured by verdict, doors, tampering, Vigie’s actions. Hover it for the time.</p>
 
-<p>The grey curve along the bottom is the activity of its presence sensors: the higher, the more detections; the darker, the busier the moments around. Every zone has the same scale, up to the busiest moment shown (at least 4 detections), so a quiet zone, or a quiet night, looks quiet. Hover it for the sensors and their detections at that time, click it for the first of them.</p>
+<p>The grey curve along the bottom is the activity of its presence sensors: the higher, the more detections; the darker, the busier the moments around (a lone detection is faint, but never invisible). Every zone has the same scale, up to the busiest moment shown (at least 4 detections), so a quiet zone, or a quiet night, looks quiet. Hover it for the sensors and their detections at that time, click it for the first of them.</p>
 
 <p>The period bar shows every zone’s events together, and the activity of all their presence sensors, on its own scale: hover it for the zones that moved. Where events are too close to tell apart, the most serious is on top, and its tooltip names the others. In a camera’s viewer, the bar becomes that zone’s timeline.</p>
 
@@ -964,7 +964,7 @@
   <li><strong>Frigate’s detections</strong> are on the timeline too with <code class="language-plaintext highlighter-rouge">frigate.events</code> (“Frigate · person”). One that Vigie checked is a single event with its verdict (<a href="/ha/vigie/frigate/#on-the-timeline-to-look-back">how</a>).</li>
 </ul>
 
-<p>In the viewer, ← → move by 10 s through Frigate’s frames.</p>
+<p>In the viewer, ← → move by 10 s through Frigate’s frames, and stop at the events on the way.</p>
 
 <h4 id="cameras-that-upload-their-own-clips">Cameras that upload their own clips</h4>
 
@@ -1175,6 +1175,7 @@
   <li><strong>Below, the configuration editor</strong>, as a form or as YAML. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a>
     <ul>
       <li><strong>The form’s sections</strong> are grouped by subject: the house, people and access, arming and modes, the alarm going off, messages, the vision model, pictures and storage, general.</li>
+      <li><strong>?</strong>, on each section, opens the part of this documentation that says what it does, in a new tab (in the browser, from Home Assistant’s Android app).</li>
       <li><strong>YAML</strong>, on an open section, zone or hazard, edits that part alone as YAML. <a href="/ha/vigie/configuration/#editing-the-configuration">Editing the configuration</a></li>
       <li><strong>Save,</strong> or <strong>Save and apply:</strong> Vigie starts again on what is saved, without a restart of Home Assistant, while armed too (<a href="/ha/vigie/configuration/#editing-the-configuration">when it can’t</a>).</li>
       <li><strong>Names:</strong> hover a setting’s name (tap it on a phone) for its code name, the one of the YAML and of this documentation, and its limits. In a zone or a list, an underlined name has a few words of help there too.</li>
@@ -1196,7 +1197,7 @@
 <p>From the answer to the details:</p>
 
 <ul>
-  <li><strong>Is everything working?</strong> The Overview’s list of what is wrong now, armed or not, and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model’s checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine’s stages, the models’ calls and tokens, WhatsApp’s chats, what Vigie keeps on the disk, by category, and for how long.</li>
+  <li><strong>Is everything working?</strong> The Overview’s list of what is wrong now, armed or not, and the cameras to watch over the period shown. Under it, the key facts: cameras online, <a href="/ha/vigie/configuration/#showing-the-connections-details">the connection’s details</a>, the alarm engine, the vision model’s checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine’s stages, the models’ calls and tokens, WhatsApp’s chats, what Vigie keeps on the disk, by category, and for how long.</li>
   <li><strong>Camera health:</strong> <a href="#camera-health">below</a>.</li>
   <li><strong>Activity:</strong> what happened, in plain words, newest first, each row with the type of its <a href="/ha/vigie/automations/#events">events</a> (on a narrow screen, once the row is open). Open a row for its picture, what the vision model saw, and each event as automations get it: its fields, the context, and a trigger to copy.
     <ul>
@@ -1373,7 +1374,7 @@
 
 <h2 id="repairs-and-diagnostics">Repairs and diagnostics</h2>
 
-<p><strong>Repairs</strong> (Home Assistant’s <strong>Settings › System › Repairs</strong>) lists what stays wrong until someone acts: a configuration Vigie refuses (the alarm is off), an entity that doesn’t exist or has been unavailable for more than a day, pings that can’t be sent, a Frigate camera not found, a low battery, an open case, a sensor not heard from. Vigie looks every 10 minutes, for the first time 10 minutes after Home Assistant starts, and removes what is solved.</p>
+<p><strong>Repairs</strong> (Home Assistant’s <strong>Settings › System › Repairs</strong>) lists what stays wrong until someone acts: a configuration Vigie refuses (the alarm is off), an entity that doesn’t exist or has been unavailable for more than a day, pings that can’t be sent, a camera without an address to ping, a Frigate camera not found, a camera’s clips that nobody deletes, a low battery, an open case, a sensor not heard from. Vigie looks every 10 minutes, for the first time 10 minutes after Home Assistant starts, and removes what is solved.</p>
 
 <p><strong>Diagnostics</strong> (<strong>Settings › Devices &amp; services › Vigie › ⋮ › Download diagnostics</strong>) is a file to attach to a bug report: the configuration, the Overview’s problems, the engine’s state, the entities’ states, the last losses. Codes, keys, phones, chats, residents, addresses and what you wrote to the vision model are left out. Your entities’ and zones’ names stay: read it before you post it.</p>
 
@@ -1658,10 +1659,6 @@
       <td>Camera privacy on or off by hand, until the situation next changes (<code class="language-plaintext highlighter-rouge">on</code>; <code class="language-plaintext highlighter-rouge">rooms</code>, <code class="language-plaintext highlighter-rouge">all</code>, or neither: every camera Vigie drives)</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">vigie_alarm.mark_closed</code></td>
-      <td>Sets back to closed a contact whose “closed” message was lost (its next real opening still counts)</td>
-    </tr>
-    <tr>
       <td><code class="language-plaintext highlighter-rouge">vigie_alarm.capture_test</code></td>
       <td>Sends some cameras’ capture to Drive for <code class="language-plaintext highlighter-rouge">seconds</code>, as during an incident; <code class="language-plaintext highlighter-rouge">backfill</code> minutes adds the archives</td>
     </tr>
@@ -1720,12 +1717,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798541842"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798472818"></script>
+<script defer src="/assets/js/main.js?v=1798541842"></script>
 
 
   </body>

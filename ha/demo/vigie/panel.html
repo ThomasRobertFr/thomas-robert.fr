@@ -133,7 +133,7 @@
   .cf-line > .cf-row { display: inline-flex; flex-direction: column; align-items: stretch; gap: 3px; margin: 0 14px 0 0; border: 0; padding: 6px 4px; }
   .cf-line > .cf-row.beside > :is(.cf-about, .cf-input) { flex: none; margin: 0; }
   @media (max-width: 760px) {  /* a phone: a card's name alone while closed, a short control still beside its name, the bar on fewer lines */
-    .cfg-sec > summary .cf-sum { visibility: hidden; }
+    .cfg-sec > summary { gap: 8px; } .cfg-sec > summary .cf-sum { display: none; }
     .cf-row.beside:not(:has(> .cf-input:is([data-kind=text], [data-kind=entity]))) { flex-wrap: nowrap; } .cf-row.beside > .cf-about { flex-basis: 0; }
     .cf-row.beside:has(> .cf-input:is([data-kind=text], [data-kind=entity])) > .cf-about { flex-basis: 100%; }
     .cf-row.beside > .cf-input:is([data-kind=duration], [data-kind=time], [data-kind=int], [data-kind=float], [data-kind=decimal]) { width: 96px; flex: none; }
@@ -264,8 +264,12 @@
   .cf-yaml { margin: 8px 0; } .cf-yaml.changed > .ye { border-color: var(--accent); } .cf-yaml.bad > .ye { border-color: var(--bad); }
   .as-yaml > :not(summary, .cf-yaml) { display: none !important; }
   .cf-yamlbtn { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 12px; margin-left: auto; align-self: center; }
-  .cf-yamlbtn + .cf-toggle, .cf-yamlbtn + .cf-unset { margin-left: 0 !important; }
+  [open] > summary > .cf-yamlbtn + .cf-toggle, .cf-yamlbtn + .cf-unset { margin-left: 0 !important; }
   details:not([open]) > summary > .cf-yamlbtn { display: none; }
+  .cf-doc { display: inline-flex; padding: 7px 8px; font-size: 12px; color: inherit; background: var(--soft); border-radius: var(--r-chip); } .cf-doc:hover { background: var(--soft2); }
+  .cfg-sec > summary { position: relative; padding-right: 42px; }  /* the ? at its end, in line with the others' whatever comes before it */
+  .cfg-sec > summary > .cf-doc { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  h2 > .cf-doc { margin: -4px 12px -4px auto; }  /* over the cards' */
   textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
   .sess.more .ico { background: none; }
   header h1 { font-size: 18px; font-weight: 600; margin: 0 8px 0 2px; display: flex; align-items: center; gap: 8px; }
@@ -507,11 +511,6 @@
   #sensors-dlg li > .mdi { width: 18px; height: 18px; color: var(--muted); }
   #sensors-dlg li > .dot { width: 11px; height: 11px; flex: none; }
   #sensors-dlg li button { flex: none; }
-  @media (max-width: 460px) {  /* "Mark closed" under the name: beside it, the two buttons would squeeze it */
-    #sensors-dlg li:has([data-closed]) { flex-wrap: wrap; row-gap: 4px; padding-block: 8px; }
-    #sensors-dlg li:has([data-closed]) .sn-t { flex-basis: calc(100% - 120px); }
-    #sensors-dlg [data-closed] { order: 1; margin-left: 53px; }
-  }
   .sn-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; overflow-wrap: anywhere; } .sn-t b { font-weight: 500; }
   .dot.incident.lostnow { box-shadow: 0 0 0 2px var(--panel), 0 0 10px 4px var(--glow-lost); }
   .cam h3 .doors { display: inline-flex; gap: 10px; align-items: center; }
@@ -1249,7 +1248,7 @@
     <label class="tg-row"><span class="tg-ic"><span data-ic="eye-off-outline"></span></span>
       <span class="tg-t" data-tip="On: each camera watches only in the situations of its Privacy settings, and during an alarm, a fire or a leak. The rest of the time, Vigie takes no image of it and Frigate doesn't record it. Off: every camera watches all the time."><b>House privacy</b><span class="muted small">Cameras are private while you're home</span></span><input type="checkbox" class="switch" id="h-privacy"></label>
   </div>
-  <h2>Configuration</h2>
+  <h2>Configuration <a class="cf-doc" href="https://www.thomas-robert.fr/ha/vigie/configuration/#editing-the-configuration" target="_blank" rel="noopener" aria-label="Documentation"><span data-ic="help-circle-outline"></span></a></h2>
   <div id="cfg-editor"><span class="muted small">Loading the configuration…</span></div>
   </section>
 
@@ -1543,7 +1542,7 @@ const FR = {
   "The house is being warned": "La maison est prévenue",
   "TEST ALARM": "ALARME DE TEST",
   "Nothing sounds.": "Rien ne sonne.",
-  "The voice only: the sirens are muted.": "La voix seulement : les sirènes sont coupées.",
+  "The voice only: the sirens are muted.": "Annonces vocales seulement : les sirènes sont coupées.",
   "Everything sounds, the cameras' alarm sound being the quiet one.": "Tout sonne, avec le son d'alarme discret sur les caméras.",
   "Not a real alarm": "Pas une vraie alarme",
   "Open: {0}": "Ouvert : {0}",
@@ -1569,7 +1568,6 @@ const FR = {
   "Contact's case closed: {0}": "Boîtier de contact refermé : {0}",
   "no answer": "ne répond pas",
   "Its page in Home Assistant": "Sa page dans Home Assistant",
-  "Mark closed": "Marquer fermé",
   "{0}: its sensors": "{0} : ses capteurs",
   "{0} speaker · alarm sound": "Enceinte {0} · son d'alarme",
   "{0} siren{1}": "Sirène {0}{1}",
@@ -1597,8 +1595,6 @@ const FR = {
   "Make the {0} camera private? It stops watching until the alarm's situation next changes.": "Rendre privée la caméra {0} ? Elle ne surveille plus jusqu'au prochain changement d'état de l'alarme.",
   "{0} private": "{0} : privée",
   "{0} active": "{0} : active",
-  "Mark {0} closed? Only if it really is: its \"closed\" message was lost. Vigie takes it as closed until it next opens.": "Marquer {0} fermé ? Seulement si c'est vrai : son message « fermé » s'est perdu. Vigie le considère fermé jusqu'à sa prochaine ouverture.",
-  "{0} marked closed": "{0} marqué fermé",
   // timeline.js, period_bar.js
   "now": "maint.",
   "Garden watch: siren": "Surveillance du jardin : sirène",
@@ -1827,6 +1823,7 @@ const FR = {
   "Cameras to watch ({0})": "Caméras à surveiller ({0})",
   "What the configuration lacks": "Ce qui manque dans la configuration",
   "Cameras": "Caméras",
+  "No details": "Pas de détails",
   "{0} of {1} online": "{0} sur {1} en ligne",
   "Alarm engine": "Moteur de l'alarme",
   "AI checks today": "Vérifications IA du jour",
@@ -1975,7 +1972,7 @@ const FR = {
   "It is heard OUTDOORS (neighbours, street).": "Il s'entend DEHORS (voisins, rue).",
   "Chime{0}": "Carillon{0}",
   "Play the chime (1 s, low) in {0}?": "Jouer le carillon (1 s, faible) : {0} ?",
-  "Voice": "Voix",
+  "Voice": "Synthèse vocale",  // the settings' section (tts)
   "Play a test message on the {0} speaker?": "Dire un message de test sur l'enceinte {0} ?",
   "Garden warning": "Avertissement du jardin",
   "Play the garden warning on the {0} camera?": "Jouer l'avertissement du jardin sur la caméra {0} ?",
@@ -2149,7 +2146,7 @@ const FR = {
   "Automatic: {0}": "Automatique : {0}",
   "on when image is Frigate's": "activé si l'image vient de Frigate",
   "at once": "tout de suite",
-  "voice": "voix",
+  "voice": "annonces vocales",
   "sirens": "sirènes",
   "Notifications only": "Notifications seulement",
   "on": "activé",
@@ -2334,7 +2331,7 @@ const FR = {
   "{e} is unavailable (its camera is in privacy mode)": "{e} est indisponible (sa caméra est privée)",
   "{e} is unavailable since Home Assistant started: if it only reports detections (some cameras do), it comes back at the first one (set event_only on the sensor to stop the warnings); otherwise check its integration": "{e} est indisponible depuis le démarrage de Home Assistant : s'il ne signale que des détections (certaines caméras), il revient à la première (event_only sur le capteur arrête ces avertissements) ; sinon, vérifiez son intégration",
   "{l} is open: it will be bypassed if you arm now": "{l} est ouvert : il sera ignoré si vous activez maintenant",
-  "{z}: Vigie doesn't know the camera's address, so its loss can't be noticed (tampering): set its host": "{z} : Vigie ne connaît pas l'adresse de la caméra, sa perte passerait donc inaperçue (sabotage) : réglez son host",
+  "{z}: Vigie has no address to ping this camera, so its loss can't be noticed (tampering): set its host (or ping: false for a camera that sleeps)": "{z} : Vigie n'a pas d'adresse pour joindre cette caméra, sa perte passerait donc inaperçue (sabotage) : réglez son host (ou ping: false pour une caméra qui se met en veille)",
   "Vigie can't send pings: a camera's loss can't be noticed (see Home Assistant's log)": "Vigie ne peut pas envoyer de pings : la perte d'une caméra passerait inaperçue (voir le journal de Home Assistant)",
   "{z}: no sensor starts the camera's person check: the camera only records": "{z} : aucun capteur ne lance la vérification de la caméra : elle ne fait qu'enregistrer",
   "{z}: no siren here (the others still ring)": "{z} : pas de sirène ici (les autres sonnent quand même)",
@@ -2343,7 +2340,7 @@ const FR = {
   "No zone rings at night (every zone has night: silent or off)": "Aucune zone ne sonne la nuit (toutes ont night: silent ou off)",
   "A silent call for help only tells the residents who are out: with everyone home, nobody": "Un appel à l'aide silencieux ne prévient que les habitants sortis : si tout le monde est là, personne",
   "No residents: Vigie never arms or disarms by itself": "Aucun habitant : Vigie n'active ni ne désactive jamais seul",
-  "No internet address to ping (internet): a cut line can't be noticed": "Pas d'adresse Internet à contacter (internet) : une coupure passerait inaperçue",
+  "Nothing says whether the internet works (internet): a cut line can't be noticed": "Rien ne dit si Internet fonctionne (internet) : une coupure passerait inaperçue",
   "A visit is going on: nothing sets the alarm off": "Une visite est en cours : rien ne déclenche l'alarme",
   "{z}: camera.frigate is set, but Frigate's integration isn't loaded (or doesn't have this camera's Frigate): no footage": "{z} : camera.frigate est réglé, mais l'intégration Frigate n'est pas chargée (ou n'a pas le Frigate de cette caméra) : pas de vidéo",
   "{z}: camera.frigate is set without a camera name, and the image entity isn't Frigate's: set frigate.camera": "{z} : camera.frigate est réglé sans nom de caméra, et l'image ne vient pas de Frigate : réglez frigate.camera",
@@ -2439,7 +2436,7 @@ const FR = {
   // panel.html
   "The alarm works, but the alert groups aren't told": "L'alarme fonctionne, mais les groupes d'alerte ne sont pas prévenus",
   "Cameras are private while you're home": "Les caméras sont privées quand vous êtes là",
-  "For a new installation, or to try something. Sirens and voices make only the noise you choose, for a fire or a leak too. It allows a test alarm and simulated events (Tests). It never ends by itself.": "Pour une nouvelle installation, ou pour essayer quelque chose. Les sirènes et les voix ne font que le bruit choisi, pour un incendie ou une fuite aussi. Permet l'alarme de test et les événements simulés (Tests). Il ne s'arrête jamais tout seul.",
+  "For a new installation, or to try something. Sirens and voices make only the noise you choose, for a fire or a leak too. It allows a test alarm and simulated events (Tests). It never ends by itself.": "Pour une nouvelle installation, ou pour essayer quelque chose. Les sirènes et les annonces vocales ne font que le bruit choisi, pour un incendie ou une fuite aussi. Permet l'alarme de test et les événements simulés (Tests). Il ne s'arrête jamais tout seul.",
   "On: each camera watches only in the situations of its Privacy settings, and during an alarm, a fire or a leak. The rest of the time, Vigie takes no image of it and Frigate doesn't record it. Off: every camera watches all the time.": "Activée : chaque caméra ne filme que dans les situations de ses réglages de confidentialité, et pendant une alarme, un incendie ou une fuite. Le reste du temps, Vigie n'en prend aucune image et Frigate ne l'enregistre pas. Désactivée : toutes les caméras filment en permanence.",
   "Overview": "Aperçu",
   "Settings": "Réglages",
@@ -2447,6 +2444,7 @@ const FR = {
   "Pin timeline": "Épingler la chronologie",
   "Keep cursors in sync": "Garder les curseurs synchronisés",
   "Documentation": "Documentation",
+  "Documentation: {0}": "Documentation : {0}",
   "Live: the last 3 h": "Direct : les 3 dernières heures",
   "Go to a date and time": "Aller à une date et une heure",
   "Earlier month": "Mois précédent",
@@ -2460,7 +2458,7 @@ const FR = {
   "Test mode": "Mode test",
   "Noise in test mode": "Bruit en mode test",
   "No noise": "Aucun bruit",
-  "Voice only": "La voix seulement",
+  "Voice only": "Annonces vocales seulement",
   "Everything, cameras quiet": "Tout, caméras discrètes",
   "House privacy": "Confidentialité de la maison",
   "Configuration": "Configuration",
@@ -2630,8 +2628,8 @@ const FR = {
   "Tries, at most": "Nombre maximal d'essais",
   "Tried again every": "Nouvel essai toutes les",
   "Cameras recorded for": "Caméras enregistrées pendant",
-  "Text-to-speech": "Synthèse vocale",
-  "Voice options": "Options de la voix",
+  "Text-to-speech": "Moteur",
+  "Voice options": "Options",
   "Given up after": "Abandonner après",
   "Blinds": "Volets",
   "Siren sounds": "Sons des sirènes",
@@ -2683,12 +2681,13 @@ const FR = {
   "Light inside": "Lumière intérieure",
   "That light's name": "Nom de cette lumière",
   "Volume of the warning": "Volume de l'avertissement",
+  "Connection details": "Détails de la connexion",
   "Lost after": "Considéré comme perdu après",
   "One notification for": "Une seule notification pendant",
   "When the cameras restart": "Quand les caméras redémarrent",
   "Internet connection": "Connexion Internet",
-  "Test address": "Adresse de test",
-  "Test address of the main connection": "Adresse de test de la connexion principale",
+  "Internet access check": "Test de l'accès à Internet",
+  "Main connection check": "Test de la connexion principale",
   "Sensor health": "État des capteurs",
   "Low battery under": "Pile faible sous",
   "Not heard for": "Sans nouvelles depuis",
@@ -2766,7 +2765,7 @@ const FR = {
   "While there is no event, no picture and nothing open or detected.": "Tant qu'il n'y a ni événement, ni image, ni rien d'ouvert ou de détecté.",
   "What the camera sees, and who is normal there.": "Ce que voit la caméra, et qui s'y trouve normalement.",
   "The camera entity that answers fastest.": "L'entité caméra qui répond le plus vite.",
-  "Its IP address or name, to notice when it stops answering. Empty: its integration's, when possible.": "Son adresse IP ou son nom, pour remarquer quand elle ne répond plus. Vide : celle de son intégration, si possible.",
+  "Its IP address, one that doesn't change, or its name: Vigie pings it to notice when it stops answering.": "Son adresse IP, qui ne doit pas changer, ou son nom : Vigie la teste (ping) pour remarquer quand elle ne répond plus.",
   "Says whether the camera answers, instead of Vigie's ping. Off: never checked, for a camera on battery.": "Dit si la caméra répond, à la place du ping de Vigie. Désactivé : jamais vérifiée, pour une caméra sur batterie.",
   "Shown in the camera's health.": "Affiché dans la santé de la caméra.",
   "The full-resolution camera entity. Optional.": "L'entité caméra en pleine résolution. Facultative.",
@@ -2784,7 +2783,7 @@ const FR = {
   "Off: Vigie never changes it, even during an alarm.": "Désactivé : Vigie n'y touche jamais, même pendant une alarme.",
   "The selector of the camera's positions, if it can move.": "Le sélecteur des positions de la caméra, si elle peut bouger.",
   "Empty: it doesn't move.": "Vide : elle ne bouge pas.",
-  "Shown on the timeline. A folder, or more settings described in the documentation.": "Affichés sur la chronologie. Un dossier, ou d'autres réglages décrits dans la documentation.",
+  "Shown on the timeline. A folder, or more settings described in the documentation. Vigie copies the clips, or moves them if you say so.": "Affichés sur la chronologie. Un dossier, ou d'autres réglages décrits dans la documentation. Vigie copie les clips, ou les déplace si vous le demandez.",
   "Its continuous video, played in Vigie and kept with each incident.": "Sa vidéo en continu, lue dans Vigie et gardée avec chaque incident.",
   "Empty: the still images' camera, when it is Frigate's.": "Vide : la caméra des images fixes, si elle vient de Frigate.",
   "By Vigie and on Drive, as long as the incident.": "Par Vigie et sur Drive, aussi longtemps que l'incident.",
@@ -2845,7 +2844,7 @@ const FR = {
   "Then deleted, except those of an incident or an event.": "Ensuite supprimées, sauf celles d'un incident ou d'un événement.",
   "Not longer than the incidents and journal.": "Pas plus longtemps que les incidents et le journal.",
   "Shown in Monitoring.": "Affichée dans Suivi.",
-  "Under /media, for Vigie alone: everything in it ends up deleted.": "Sous /media, réservé à Vigie : tout ce qu'il contient finit par être supprimé.",
+  "Under /media, for Vigie alone. Vigie only deletes its own files.": "Sous /media, réservé à Vigie. Vigie n'y supprime que ses propres fichiers.",
   "Someone in the garden while armed: light, warning, then the alarm.": "Quelqu'un dans le jardin, alarme activée : lumière, avertissement, puis alarme.",
   "On while someone is there.": "Allumé tant que quelqu'un est là.",
   "If someone is still there. In the garden only.": "Si quelqu'un est toujours là. Dans le jardin seulement.",
@@ -2857,8 +2856,9 @@ const FR = {
   "Losses within this time update the same notification. 0: one for each.": "Les pertes pendant ce temps mettent à jour la même notification. 0 : une pour chacune.",
   "A camera lost at that time is only reported if it doesn't come back.": "Une caméra perdue à ce moment n'est signalée que si elle ne revient pas.",
   "To notice that the line is cut, and do without the AI.": "Pour remarquer que la ligne est coupée, et se passer de l'IA.",
-  "Pinged by Vigie, e.g. 8.8.8.8, or a binary_sensor. Empty: a cut line goes unnoticed.": "Vigie y envoie un ping, par exemple 8.8.8.8, ou un binary_sensor. Vide : une coupure passe inaperçue.",
-  "Only with a backup connection, e.g. 4G: an address your router sends through the main one alone.": "Seulement avec une connexion de secours, par exemple 4G : une adresse que votre routeur envoie par la principale seule.",
+  "An address Vigie pings, e.g. 8.8.8.8, or a binary_sensor that is on while the internet works. Empty: a cut line goes unnoticed.": "Une adresse à laquelle Vigie envoie un ping, par exemple 8.8.8.8, ou un binary_sensor activé quand Internet fonctionne. Vide : une coupure passe inaperçue.",
+  "A sensor whose text the panel shows, e.g. the connection in use. It changes nothing in the alarm.": "Un capteur dont le panneau affiche le texte, par exemple la connexion utilisée. Il ne change rien à l'alarme.",
+  "Only with a backup connection, e.g. 4G: an address your router sends through the main one alone, or a binary_sensor that is on while the main one works.": "Seulement avec une connexion de secours, par exemple 4G : une adresse que votre routeur envoie par la principale seule, ou un binary_sensor activé quand elle fonctionne.",
   "With a backup connection: longer than the switch to it.": "Avec une connexion de secours : plus long que le passage à celle-ci.",
   "Low battery, open case, or nothing heard for long.": "Pile faible, boîtier ouvert, ou plus de nouvelles depuis longtemps.",
   "0: only the sensors that say so themselves.": "0 : seulement les capteurs qui le disent eux-mêmes.",
@@ -2887,6 +2887,19 @@ const FR = {
   "Who lives here, who may come in, your pets.": "Qui vit ici, qui peut entrer, vos animaux.",
   "Copies kept outside the house.": "Des copies gardées hors de la maison.",
   "The OAuth file, under /config.": "Le fichier OAuth, sous /config.",
+  "{z}: Vigie doesn't know Frigate's address (frigate.url): no still images from its footage, no detections, no missing footage": "{z} : Vigie n'a pas l'adresse de Frigate (frigate.url) : pas d'images fixes tirées de sa vidéo, pas de détections, pas de vidéo manquante",
+  "{z}: nobody deletes the clips the camera puts in {l}. Choose in its recordings: files: move (Vigie takes the new ones, and deletes them) or files: copy (you clean them up)": "{z} : personne ne supprime les clips que la caméra dépose dans {l}. Choisissez dans ses recordings : files: move (Vigie prend les nouveaux et les supprime) ou files: copy (vous faites le ménage)",
+  "{z}: there are several Frigates, and frigate.url isn't this camera's (frigate.instance says whose it is)": "{z} : il y a plusieurs Frigate, et frigate.url n'est pas celui de cette caméra (frigate.instance dit duquel il s'agit)",
+  "Frigate": "Frigate",
+  "Username": "Identifiant",
+  "Password": "Mot de passe",
+  "Check its certificate": "Vérifier son certificat",
+  "Which Frigate": "Quel Frigate",
+  "The video recorder. Vigie asks it for stills, its detections and what it missed.": "L'enregistreur vidéo. Vigie lui demande des images fixes, ses détections et ce qu'il a manqué.",
+  "With the add-on: http://ccab4aaf-frigate:5000.": "Avec l'add-on : http://ccab4aaf-frigate:5000.",
+  "Only for the address with a login (port 8971).": "Seulement pour l'adresse avec connexion (port 8971).",
+  "Off for Frigate's own certificate (https on port 8971).": "Désactivé pour le certificat de Frigate lui-même (https sur le port 8971).",
+  "With several Frigates only: the mqtt.client_id of the one at this address.": "Avec plusieurs Frigate seulement : le mqtt.client_id de celui qui est à cette adresse.",
   "Its identifier: the end of its address in Drive.": "Son identifiant : la fin de son adresse sur Drive.",
   "0: none.": "0 : aucune.",
   "Old folders go to Drive's bin.": "Les anciens dossiers vont à la corbeille de Drive.",
@@ -3039,7 +3052,7 @@ const FR = {
   "Still someone in the garden: the outdoor siren.": "Toujours quelqu'un dans le jardin : la sirène extérieure.",
   "Nobody left in the garden: the watch is over.": "Plus personne dans le jardin : la surveillance est terminée.",
   "Who gets it and its level are set in “Fire, leaks and other dangers”.": "Qui la reçoit et son niveau se règlent dans « Incendie, fuites et autres dangers ».",
-  "The voice and the sirens ended and nobody has seen it. To the same phones.": "La voix et les sirènes sont terminées et personne ne l'a vu. Aux mêmes téléphones.",
+  "The voice and the sirens ended and nobody has seen it. To the same phones.": "Les annonces vocales et les sirènes sont terminées et personne ne l'a vu. Aux mêmes téléphones.",
   "The cameras' recording ended, with its Drive link.": "L'enregistrement des caméras est terminé, avec son lien Drive.",
   "What should have been shut off didn't answer.": "Ce qui devait être coupé n'a pas répondu.",
   "A smoke, leak… detector is unavailable for a while, in any alarm state.": "Un détecteur de fumée, de fuite… est indisponible depuis un moment, dans tous les états de l'alarme.",
@@ -3219,6 +3232,19 @@ function haNavigate(path) {
   w.history.pushState(null, "", path);
   w.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
 }
+// Home Assistant's Android app has no new tabs: a link asking for one goes to the whole page instead, which this iframe's
+// sandbox forbids, so nothing happens. There, HA's own page follows the link: the app opens it outside, in the browser.
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest?.('a[target="_blank"][href]');
+  if (!a) return;
+  try {
+    const w = window.parent;
+    if (w === window || !(w.externalApp || w.externalAppV2)) return;
+    const link = Object.assign(w.document.createElement("a"), { href: a.href, target: "_top", rel: "noopener" });  // a target: not for HA's router
+    w.document.body.append(link); link.click(); link.remove();
+  } catch (_) { return; }
+  ev.preventDefault();
+}, true);
 // An entity's place in HA: its device's page; without a device (or not in the registry), its own window, over this page.
 async function openEntity(entity) {
   let device = null;
@@ -3261,6 +3287,8 @@ document.body.classList.add("view-" + VIEW);
 const view = {};  // room -> {t: event time or 0 for live}
 const viewOf = (room) => view[room] || (view[room] = { t: 0, img: 0 });
 
+// internet.status: the text of the owner's sensor, null when it says nothing
+const internetText = () => { const t = S.internet_status?.state; return !t || ["unavailable", "unknown", "missing"].includes(t) ? null : t; };
 // The main internet link is down, a second one works (internet.main_link, internet.ping)
 const onOtherLink = () => S.internet?.state === "off" && S.online?.state === "on";
 
@@ -3612,7 +3640,7 @@ function render() {
     + ((S.person?.visitors || []).length ? `\n${$t`Visitors on the Wi-Fi: ${vis.join(", ") || $t("none")}`}${S.person?.visitor_wifi ? $t(" (visitor mode from the Wi-Fi)") : ""}` : "");
   const link = S.internet || S.online, inet = link?.state;
   $("h-internet").hidden = !link;  // no internet ping configured: nothing to say
-  $("h-internet").dataset.tip = `${{ on: $t("Internet up"), off: onOtherLink() ? $t("Main internet link down, the other one works") : $t("Internet down") }[inet] || $t`Internet unknown (its ping is ${inet})`}${link?.since ? $t` since ${when(link.since)}` : ""}`;
+  $("h-internet").dataset.tip = `${{ on: $t("Internet up"), off: onOtherLink() ? $t("Main internet link down, the other one works") : $t("Internet down") }[inet] || $t`Internet unknown (its ping is ${inet})`}${link?.since ? $t` since ${when(link.since)}` : ""}${internetText() ? `\n${internetText()}` : ""}`;
   $("h-internet").className = "pill ico-only " + (inet === "on" ? "ok" : "bad");
   $("h-internet").innerHTML = ic(inet === "on" ? "web" : "web-off");
   renderFlags();
@@ -3801,11 +3829,10 @@ $("alarm-dlg").addEventListener("keydown", (ev) => {
 });
 // ---- A zone's sensors, at the right of its card's heading: its camera (ping), sirens and speakers, contacts, smoke and leak
 // detectors. An icon per group, then its dots; one line whatever their number. A click on them opens the zone's list:
-// each by its name, its state and since when, and what can be done (a contact marked closed), then the way to its page in Home Assistant.
+// each by its name, its state and since when, then the way to its page in Home Assistant.
 //
-// A sensor here: {look: its dot's classes (colour and glow), name, state: in words, since, byp: bypassed, entity: its page's,
-// act: the list's other button}. The dots, up to DOTS_MAX of a group: one each. More: one per look, drawn as a small
-// stack, then how many share it, the worst first, so one in trouble is never hidden in a number.
+// A sensor here: {look: its dot's classes (colour and glow), name, state: in words, since, byp: bypassed, entity: its page's}.
+// The dots, up to DOTS_MAX of a group: one each. More: one per look, drawn as a small stack, then how many share it, the worst first, so one in trouble is never hidden in a number.
 const DOTS_MAX = 3;
 const lookRank = (look) => (/\bbad\b/.test(look) ? 0 : /\bwarn\b/.test(look) ? 2 : /\bok\b/.test(look) ? 6 : 4) + (/\bincident\b/.test(look) ? 0 : 1);  // no answer or detecting, open, bypassed, closed; what just happened before the rest
 function dotGroups(items) {  // [{look, items}]: the dots to draw
@@ -3832,14 +3859,12 @@ function sirenItems(c) {
       state: down ? $t("unreachable") : $t("reachable") };
   });
 }
-// Green: closed, yellow: open, red: unavailable, grey: bypassed (the alarm ignores it, whatever its state). An open one can be marked
-// closed (its "closed" message was lost).
+// Green: closed, yellow: open, red: unavailable, grey: bypassed (the alarm ignores it, whatever its state).
 function doorItems(c) {
   return S.contacts.filter((d) => d.area === c.room).map((d) => {
     const open = d.state === "on", byp = isBypassed(d), cls = byp ? "byp" : open ? "warn" : d.state === "off" ? "ok" : "bad";
     const glow = recentOf("contacts", d.entity).length ? " incident" : contactTrigger(d) ? " armed" : "";
-    return { look: cls + glow, name: d.label, state: open ? $t("open") : d.state === "off" ? $t("closed") : $t(d.state), since: d.since, byp, entity: d.entity,
-      act: open ? `<button data-closed="${esc(d.entity)}">${$t("Mark closed")}</button>` : "" };
+    return { look: cls + glow, name: d.label, state: open ? $t("open") : d.state === "off" ? $t("closed") : $t(d.state), since: d.since, byp, entity: d.entity };
   });
 }
 // Smoke, leak… detectors, a group per hazard. Green: nothing; red and glowing: on now; red alone: it doesn't answer.
@@ -3876,7 +3901,7 @@ function sensorsOpen(room) {
 function sensorsPaint() {  // with the cards (renderCams)
   const c = sensorsRoom && cardOf(sensorsRoom);
   if (!c) return;
-  const row = (g) => (x) => `<li>${g.icon}<span class="dot ${x.look}"></span><span class="sn-t"><b>${esc(x.name)}</b><span class="muted small">${esc(sensorState(x))}</span></span>${x.act || ""}`
+  const row = (g) => (x) => `<li>${g.icon}<span class="dot ${x.look}"></span><span class="sn-t"><b>${esc(x.name)}</b><span class="muted small">${esc(sensorState(x))}</span></span>`
     + `${x.entity ? `<button data-haentity="${esc(x.entity)}" aria-label="${$t("Its page in Home Assistant")}">${ic("open-in-new")}</button>` : ""}</li>`;
   const html = `<div class="sheet-h"><b>${esc(roomName(c.room))}</b><button class="dlg-close sheet-x" aria-label="${$t("Close")}">${ic("close")}</button></div>`
     + `<ul>${sensorGroups(c).map((g) => g.items.map(row(g)).join("")).join("")}</ul>`;
@@ -4090,8 +4115,8 @@ ${sensorLine(c)}</h3>
         <span class="ttop">${ev || v.cap ? `<span class="tag">${tag}${gap ? ` · <span class="nofoot-t">${ic("alert-outline")} ${$t("no footage")}</span>` : ""}</span>` : livePill(c, priv, stale, tag)}${v.cap ? "" : ev ? evStatusPill(ev) : livePills(det)}</span>
         ${(() => { const b = v.cap ? "" : ev ? evMediaPill(ev) : (stale ? `<span class="evpill warn">${lastPic && c.ping?.state === "off" ? $t`lost at ${esc(when(c.ping.since))}` : $t("not answering")}</span>` : "") + backupPill(c) + lvPill(c.room); return b ? `<span class="evpills">${b}</span>` : ""; })()}
         ${playControls(c, v, ev)}
-        ${canSkip(c.room) ? "" /* playing: ↺ ↻ instead */ : v.cap ? `<button class="step prev" data-nav="${c.room}" data-dir="1" ${capL?.length ? "" : "disabled"}>${ic("chevron-left")}</button>
-        <button class="step next" data-nav="${c.room}" data-dir="-1" ${capL?.length ? "" : "disabled"}>${ic("chevron-right")}</button>`
+        ${canSkip(c.room) ? "" /* playing: ↺ ↻ instead */ : v.cap ? `<button class="step prev" data-nav="${c.room}" data-dir="1" ${capL?.length || hist.length ? "" : "disabled"}>${ic("chevron-left")}</button>
+        <button class="step next" data-nav="${c.room}" data-dir="-1" ${capL?.length || hist.length ? "" : "disabled"}>${ic("chevron-right")}</button>`
         : `<button class="step prev" data-nav="${c.room}" data-dir="1" ${idx >= hist.length && !c.capture ? "disabled" : ""}>${ic("chevron-left")}</button>
         <button class="step next" data-nav="${c.room}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>${ic("chevron-right")}</button>`}
         ${idx || v.cap ? `<button class="tolive" data-nav="${c.room}" data-dir="live" aria-label="${$t("back to live")}">${ic("broadcast")}</button>` : ""}</div>
@@ -4398,7 +4423,7 @@ function houseTrack(t0, t1, width, { cursor = null, over = "", bands = {}, out }
 // smoothed over the bar's neighbours (a busy stretch darkens as a whole). The zones share one scale: the same height means as much on each.
 const ACT_STEPS = [5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 21600], ACT_PX = 4;  // s a bar covers; its least width
 const ACT_FULL = 4;  // the full height is the busiest bar shown, and never fewer pulses than this: a lone one stays low when nothing else moved
-const ACT_DARK = 85, ACT_NEAR = [3, 2, 1];  // the opacity (%) of the darkest; how much a bar, the next ones and the ones after count in its opacity
+const ACT_LIGHT = 10, ACT_DARK = 85, ACT_NEAR = [3, 2, 1];  // the opacity (%) of the lightest (a lone pulse stays visible) and of the darkest; how much a bar, the next ones and the ones after count in its opacity
 const allZones = () => [...S.cameras, ...(S.zones || [])];
 function activityBins(zones, t0, t1, width) {  // [{t, n, by: {room: {person, motion}}, pts: [{t, s: the sensor}]}], in time order, the seconds each covers, and the range
   const step = ACT_STEPS.find((x) => x / (t1 - t0) * width >= ACT_PX) || ACT_STEPS.at(-1), bins = new Map();  // at round times: they stay the same while the period slides
@@ -4414,7 +4439,7 @@ function actPoints({ step, bins }, max) {  // the curve's points, at the middle 
   return [...new Set(bins.flatMap((b) => [b.t - step, b.t, b.t + step]))].sort((p, q) => p - q).map((t) => {
     const near = ACT_NEAR.reduce((sum, w, i) => sum + w * (i ? at(t - i * step) + at(t + i * step) : at(t)), 0);
     return { t: t + step / 2, h: at(t) ? 20 + 80 * Math.sqrt(at(t) / max) : 0,
-      o: ACT_DARK * Math.min(1, near / (2 * ACT_NEAR[0] * max)) };  // the darkest: a peak whose neighbours are half as busy
+      o: ACT_LIGHT + (ACT_DARK - ACT_LIGHT) * Math.min(1, near / (2 * ACT_NEAR[0] * max)) };  // the darkest: a peak whose neighbours are half as busy
   });
 }
 function activityHtml(A, max, id, tip, pick = () => "") {  // id: its gradient's; tip(b): a bar's tooltip, after its hours; pick(b): what a click on it opens
@@ -4762,7 +4787,7 @@ function footAttach() {  // after the cards are drawn: each video back in its ca
   }
   playPaint();
 }
-const FOOT_STEP = 10;  // the viewer's ← → on Frigate's frames (viewer.js)
+const FOOT_STEP = 10;  // s: the viewer's ← → on Frigate's frames (viewer.js)
 
 // ---- An incident opened (journal.js openSpan): each camera with footage shows its start on its card (its
 // capture image or Frigate's frame), its ▶ playing the incident from there.
@@ -5018,17 +5043,26 @@ function capWin(key, at) {  // the window if it holds `at`
   const W = capImgs[key];
   return W && at >= W.since && at <= W.until ? W : null;
 }
-async function capStep(key, room, cur, d) {
-  // The capture image d steps (+1 newer, -1 older) from cur ({at, i}) in window `key`, fetching the next window past
-  // an end: {at, i} of the image, or null (none further).
-  const W = capWin(key, cur.at);
-  if (!W || !W.L.length) return null;
-  const i = cur.i + d;
-  if (i >= 0 && i < W.L.length) return { at: W.L[i].t, i };
-  const edge = d < 0 ? W.L[0].t : W.L[W.L.length - 1].t;
-  const W2 = await loadCapImages(room, d < 0 ? edge - 0.001 : edge + 0.001, key);
-  const j = d < 0 ? W2.L.findLastIndex((x) => x.t < edge) : W2.L.findIndex((x) => x.t > edge);
-  return j >= 0 ? { at: W2.L[j].t, i: j } : null;
+async function capBeside(key, room, at, d, fresh) {
+  // The capture image just after (d: +1) or before (-1) the moment `at`, in window `key`: {at, i}, or null (none further). The next
+  // window is fetched past an end (fresh: at once, the window may be older than `at`), or the next stretch of images' (its card's captures).
+  const find = (W) => { const i = !W ? -1 : d < 0 ? W.L.findLastIndex((x) => x.t < at) : W.L.findIndex((x) => x.t > at); return i < 0 ? null : { at: W.L[i].t, i }; };
+  const near = (fresh ? null : find(capWin(key, at))) || find(await loadCapImages(room, at, key));
+  if (near) return near;
+  const ends = (cardOf(room)?.captures || []).map((k) => (d < 0 ? k.t1 ?? nowS() : k.t0)).filter((t) => (d < 0 ? t < at : t > at));
+  return ends.length ? find(await loadCapImages(room, d < 0 ? Math.max(...ends) : Math.min(...ends), key)) : null;
+}
+const capShownAt = (key, cap) => capWin(key, cap.at)?.L[cap.i]?.t ?? cap.at;  // the time of the capture image shown for a moment picked ({at, i})
+// What ◀ ▶ and ← → go to from the moment `at`: the nearest of the capture's images and of the events (hist(): newest first), as
+// {cap: {at, i}} or {ev}, or null. on: what is shown there, an "image", an "event", a "frame" of Frigate's, or "live" (every event is
+// before it). An image and an event of the same moment: the image, then the event.
+const SAME = 0.0005;  // s
+async function stepBeside(key, room, at, d, hist, on) {
+  const cap = await capBeside(key, room, on === "event" && d < 0 ? at + SAME : at, d, on !== "image");
+  const from = on === "live" ? Infinity : on === "image" && d > 0 ? at - SAME : at;
+  const ev = d < 0 ? hist().find((e) => e.t < from) : hist().findLast((e) => e.t > from);
+  if (ev && !(cap && (d < 0 ? cap.at > ev.t : cap.at <= ev.t))) return { ev };
+  return cap && { cap };
 }
 function capNearest(L, at) {
   let best = 0;
@@ -6525,17 +6559,17 @@ document.addEventListener("change", (ev) => {
 // keeps refreshing), a journal picture or an LLM call's image (the pictures next to it). ← → or the thumbnails browse.
 // From a camera (an event or live), the period bar (#pbar) comes along, in its own box above the picture, the header's
 // play and speed in its title; it is the zone's timeline there, with the gestures of the others (tracks.js): an event opens
-// here, a click or a drag elsewhere shows the capture's image at that moment. ← → past an event's first or last picture go on to the
-// capture's images before or after it (swipes too, on a phone), ⏮ ⏭ at the bar's ends (Shift + ← →) to the older or newer event. An event or a capture image outside the period moves the period to
+// here, a click or a drag elsewhere shows the capture's image at that moment. ← → go through the capture's images and the events with
+// pictures, in the order of time, an event's own pictures one by one (swipes too, on a phone), ⏮ ⏭ at the bar's ends (Shift + ← →) to the older or newer event. An event or a capture image outside the period moves the period to
 // it (same length). Its controls play this camera here (playback.js: the period bar is where playing moves), as the
 // card's do: a camera's own clip is played so too, from its event, whose title then links to the file. A clip ▶ can't play
 // (its span not known yet, no picture beside it) stays an item with its own controls (play, time, seek, sound, full screen).
-const Z0 = () => ({ items: [], idx: 0, room: null, live: false, cap: [], pills: "", tail: "", evT: 0, capt: null, foot: 0, follow: false, tok: 0 });
+const Z0 = () => ({ items: [], idx: 0, room: null, live: false, cap: [], pills: "", tail: "", evT: 0, capt: null, foot: 0, frames: false, follow: false, tok: 0 });  // frames: an event ← → met between two Frigate frames
 let Z = Z0();
 const pbarAnchor = document.createComment("pbar");
 $("pbar").before(pbarAnchor);
 function zoomBarRoom() { return $("zoom").open && $("pbar").closest("#zoom") ? Z.room : null; }  // the camera whose viewer holds the period bar (hoisted: playback.js asks at load)
-const zoomCaptured = () => !!Z.room && capRooms().includes(Z.room);  // ← → through the capture's images
+const zoomCaptured = () => !!Z.room && capRooms().includes(Z.room);  // ← → through the capture's images and the events
 function adjEventAt(room, t, d) {  // the nearest event with pictures before (d < 0) or after (d > 0) the moment t
   const hist = camHist(room).filter(hasMedia);  // newest first
   return d < 0 ? hist.find((h) => h.t < t) : hist.findLast((h) => h.t > t);
@@ -6566,7 +6600,7 @@ function openViewer(items, idx = 0, { room = null, live = false, cap = [], pills
   // foot: the second of a Frigate frame shown (footage.js)
   if (Z.follow && PLAY.on) playStop();  // another picture asked for: playing stops
   zoomHost(null);
-  Z = { ...Z, items, idx: Math.max(0, Math.min(idx, items.length - 1)), room, live, cap, pills, tail, evT, capt, foot, follow: false };
+  Z = { ...Z, items, idx: Math.max(0, Math.min(idx, items.length - 1)), room, live, cap, pills, tail, evT, capt, foot, frames: false, follow: false };
   if (!live) lvHost(null);  // a live video shown there goes back to its card
   $("zoom-note").innerHTML = note; $("zoom-note").classList.remove("open");
   if (room && recRooms().includes(room)) lastRoom = room;  // ▶ and Space play this camera
@@ -6671,7 +6705,7 @@ function zoomScrub(t) {
   }, DRAG_EVERY));
 }
 async function openFootage(room, at, orElse = null) {  // the viewer on Frigate's frame of second `at` (full size, loaded before
-  // it replaces the picture shown); ← → step FOOT_STEP s. No frame: orElse() (the nearest capture image), or "nothing here"
+  // it replaces the picture shown); ← → step FOOT_STEP s, and stop at the events between. No frame: orElse() (the nearest capture image), or "nothing here"
   const tok = ++Z.tok, t = Math.round(at);
   const r = await ws({ type: "vigie_alarm/frigate_still", room, t }).catch(() => null);
   const url = r?.url ? await new Promise((ok) => { const im = new Image(); im.onload = () => ok(r.url); im.onerror = () => ok(null); im.src = r.url; }) : null;
@@ -6707,7 +6741,7 @@ function showZoom() {
   const ev = Z.room && !Z.live;  // a camera's past moment
   $("ev-prev").hidden = !Z.room || !zoomAdj(-1); $("ev-next").hidden = !ev || !zoomAdj(1);
   if (filmable()) { $("zoom-prev").hidden = $("zoom-next").hidden = true; return; }  // playing: ↺ ↻ instead (film_bar.js)
-  if (Z.foot || zoomCaptured()) { $("zoom-prev").hidden = false; $("zoom-next").hidden = Z.live; return; }  // a Frigate frame: FOOT_STEP s older / newer; else the capture's images (live: its latest)
+  if (Z.foot || Z.frames || zoomCaptured()) { $("zoom-prev").hidden = false; $("zoom-next").hidden = Z.live; return; }  // a Frigate frame: FOOT_STEP s older / newer; else the capture's images and the events (live: the latest)
   $("zoom-prev").hidden = !(Z.items.length > 1 || (Z.room && zoomAdj(-1)));
   $("zoom-next").hidden = !(ev ? Z.idx < Z.items.length - 1 || zoomAdj(1) : Z.items.length > 1);
 }
@@ -6727,31 +6761,33 @@ for (const el of [$("zoom-img"), $("zoom-vid")])  // only the item still shown (
 const zoomShown = () => ($("zoom-pz").hidden ? Promise.resolve(true) : $("zoom-img").decode().catch(() => {}).then(() => true));
 async function stepZoom(d) {  // the previous or next picture; a promise, settled once it is shown; false: none further (hold.js)
   if (Z.follow && PLAY.on) playStop();  // ← → during the film: it stops on the image shown, then steps
-  if (Z.room && Z.foot) {
-    const at = Math.min(nowS() - 15, Z.foot + d * FOOT_STEP);
-    if (d > 0 && at <= Z.foot) return false;
-    await openFootage(Z.room, at);
-    return zoomShown();
-  }  // a Frigate frame
   if (!Z.room) {  // the pictures next to it, round and round
     if (Z.items.length < 2) return false;
     Z.idx = (Z.idx + d + Z.items.length) % Z.items.length; showZoom();
     return zoomShown();
   }
-  const room = Z.room, tok = Z.tok, j = Z.idx + d;
-  if (Z.capt) {  // a capture image: the older / newer one
-    const n = await capStep("z:" + room, room, Z.capt, d);
-    if (!n || tok !== Z.tok) return false;
-    await openCapture(room, n);
+  const room = Z.room, tok = Z.tok, j = Z.idx + d, side = d < 0 ? "last" : "first";
+  if (!Z.live && j >= 0 && j < Z.items.length) { Z.idx = j; showZoom(); return zoomShown(); }  // an event's own pictures
+  const foot = Z.foot || (Z.frames ? Z.evT : 0);
+  if (foot) {  // a Frigate frame, or an event met between two of them: FOOT_STEP s further, or the event before that
+    const to = foot + d * FOOT_STEP, ev = adjEventAt(room, foot, d), at = Math.min(nowS() - 15, to);
+    if (ev && (d < 0 ? ev.t >= to : ev.t <= to)) {
+      const shown = await zoomToEvent(room, ev, side);
+      if (Z.evT === ev.t) { Z.frames = true; showZoom(); }
+      return shown;
+    }
+    if (d > 0 && at <= foot) return false;
+    await openFootage(room, at);
     return zoomShown();
   }
-  if (!Z.live && j >= 0 && j < Z.items.length) { Z.idx = j; showZoom(); return zoomShown(); }  // an event's own pictures
-  if (!zoomCaptured()) return zoomEvent(d, d < 0 ? "last" : "first");  // only events have pictures
+  if (!zoomCaptured()) return zoomEvent(d, side);  // only events have pictures
   if (Z.live && d > 0) return false;
-  const at = Z.live ? nowS() : Z.evT;  // an event or live: the capture image just before / after that moment
-  const W = await loadCapImages(room, at, "z:" + room), i = d < 0 ? W.L.findLastIndex((x) => x.t < at) : W.L.findIndex((x) => x.t > at);
-  if (tok !== Z.tok || i < 0) return false;
-  await openCapture(room, { at: W.L[i].t, i });
+  // the capture's images and the events with pictures, in the order of time
+  const at = Z.live ? nowS() : Z.capt ? capShownAt("z:" + room, Z.capt) : Z.evT, on = Z.live ? "live" : Z.capt ? "image" : "event";
+  const n = await stepBeside("z:" + room, room, at, d, () => camHist(room).filter(hasMedia), on);
+  if (!n || tok !== Z.tok) return false;
+  if (n.ev) return zoomToEvent(room, n.ev, side);
+  await openCapture(room, n.cap);
   return zoomShown();
 }
 async function zoomEvent(d, at = "def") {  // ⏮ ⏭ at the bar's ends, Shift + ← →: the event with pictures before / after the moment shown (at: openEvent's). As stepZoom
@@ -6759,8 +6795,11 @@ async function zoomEvent(d, at = "def") {  // ⏮ ⏭ at the bar's ends, Shift +
   if (Z.follow && PLAY.on) playStop();
   const room = Z.room, nb = zoomAdj(d);
   if (!nb) return d < 0 && camHist(room).length <= 25 ? load().then(() => Z.room === room && !!zoomAdj(d)) : false;  // the oldest one loaded: fetch the older events
-  periodFollow(nb.t);
-  await openEvent(room, nb, at);
+  return zoomToEvent(room, nb, at);
+}
+async function zoomToEvent(room, ev, at) {  // the viewer on an event, the timelines along
+  periodFollow(ev.t);
+  await openEvent(room, ev, at);
   return zoomShown();
 }
 function zoomFollow(room) {  // the viewer on a camera playing (a click on its card): it follows the playing
@@ -7221,11 +7260,6 @@ document.addEventListener("click", async (ev) => {
   } else if (b.dataset.svc) {
     if (b.dataset.confirm && !await sure(b.dataset.confirm, b.dataset.yes)) return;
     runSvc(b);
-  } else if (b.dataset.closed) {
-    const name = label(b.dataset.closed);
-    if (!await sure($t`Mark ${name} closed? Only if it really is: its "closed" message was lost. Vigie takes it as closed until it next opens.`, $t("Mark closed"))) return;
-    sheetClose("sensors-dlg");  // what comes of it is said on the page
-    run($t`${name} marked closed`, () => svc("mark_closed", { entity: b.dataset.closed }));
   }
 });
 
@@ -7237,36 +7271,38 @@ function cardEvent(room, t) {  // an event picked on a timeline, shown on its ca
 }
 
 // A card's ◀ (dir 1: older) or ▶ (-1): the previous or next picture, by a click, ← →, a swipe, and again and again while held
-// (hold.js): the capture's images, from an event or live the one just before or after that moment. A camera the capture doesn't
-// take has only its events' pictures. A promise, settled once the picture is shown; false: none further.
+// (hold.js): the capture's images and the events, in the order of time. A camera the capture doesn't take has only its events'
+// pictures. A promise, settled once the picture is shown; false: none further.
+const eventsOf = (room) => [...(cardOf(room)?.history || [])].reverse();  // newest first
 async function stepCard(room, dir) {
-  const v = viewOf(room), older = dir > 0;
+  const v = viewOf(room), { t, cap } = v;
   if (!capRooms().includes(room)) return stepEvent(room, dir);
   lastRoom = room;
-  if (!v.cap) {
-    const t0 = v.t, at = t0 || lastPictureAt(room) || nowS();
-    if (!t0 && !older) return false;
-    const W = await loadCapImages(room, at), i = older ? W.L.findLastIndex((x) => x.t < at) : W.L.findIndex((x) => x.t > at);
-    if (i < 0 || v.t !== t0 || v.cap) return false;  // none, or the card moved meanwhile
-    v.t = 0; v.img = 0; v.imgSet = false; v.cap = { at: W.L[i].t, i };
-  } else {
-    const cap = v.cap, n = await capStep(room, room, { at: cap.at, i: cap.i ?? 0 }, -dir);
-    if (!n || v.cap !== cap) return false;
-    cap.at = n.at; cap.i = n.i;
-    if (PLAY.on && PLAY.rooms.includes(room)) PLAY.at = n.at;
-  }
+  if (!t && !cap && dir < 0) return false;
+  const frame = cap && showsStill(cardOf(room), capWin(room, cap.at)?.L, cap.at);
+  const on = t ? "event" : !cap ? "live" : frame ? "frame" : "image";
+  const at = t || (!cap ? lastPictureAt(room) || nowS() : frame ? cap.at : capShownAt(room, cap));
+  const n = await stepBeside(room, room, at, -dir, () => eventsOf(room), on);
+  if (!n || v.t !== t || v.cap !== cap) return false;  // none, or the card moved meanwhile
+  if (n.ev) return cardToEvent(room, n.ev);
+  v.t = 0; v.img = 0; v.imgSet = false; v.cap = n.cap;
+  if (PLAY.on) { if (PLAY.rooms.includes(room)) PLAY.at = n.cap.at; } else periodHold(n.cap.at);  // out of the period: it moves there, with its events
   renderCams(); syncOthers(room);
   return cardShown(room);
 }
 // ⏮ (dir 1) or ⏭ (-1), Shift + ← →: the event before or after the moment the card shows; past the newest one, live. As stepCard.
 async function stepEvent(room, dir) {
-  const v = viewOf(room), at = v.t || v.cap?.at || 0, events = () => [...(cardOf(room)?.history || [])].reverse(), hist = events();  // newest first
+  const v = viewOf(room), at = v.t || v.cap?.at || 0, hist = eventsOf(room);
   const older = (list) => list.find((e) => !at || e.t < at), nb = dir > 0 ? older(hist) : at ? hist.findLast((e) => e.t > at) : null;
-  if (!nb && dir > 0) return hist.length <= 25 ? load().then(() => !!older(events())) : false;  // the oldest one loaded: fetch the older events
+  if (!nb && dir > 0) return hist.length <= 25 ? load().then(() => !!older(eventsOf(room))) : false;  // the oldest one loaded: fetch the older events
   if (!nb && !at) return false;
-  if (nb) { v.t = nb.t; v.cap = null; v.img = 0; v.imgSet = false; } else toLive(room);
-  if (nb && hist.length <= 25) load();
-  periodFollow(nb ? nb.t : nowS());
+  return cardToEvent(room, nb);
+}
+function cardToEvent(room, e) {  // the card on an event (none: live), the timelines along; settled once its picture is shown
+  const v = viewOf(room);
+  if (e) { v.t = e.t; v.cap = null; v.img = 0; v.imgSet = false; } else toLive(room);
+  if (e && eventsOf(room).length <= 25) load();
+  periodFollow(e ? e.t : nowS());
   renderCams(); syncOthers(room);
   return cardShown(room);
 }
@@ -8842,9 +8878,32 @@ const CFG_GROUPS = [
     notifications: "bell-ring-outline", notify: "cellphone-message", whatsapp: "whatsapp" } },
   { title: () => $t("Vision model"), icons: { person_check: "account-search-outline", offline: "web-off", gemini: "creation",
     openai: "brain", prompts: "text-box-edit-outline", summary: "clipboard-text-outline" } },
-  { title: () => $t("Pictures and storage"), icons: { capture: "camera-outline", storage: "harddisk", retention: "calendar-clock", drive: "google-drive" } },
+  { title: () => $t("Pictures and storage"), icons: { capture: "camera-outline", storage: "harddisk", retention: "calendar-clock", drive: "google-drive", frigate: "video-outline" } },
   { title: () => $t("General"), icons: { language: "translate", panel: "monitor-dashboard" } },
 ];
+// Each section's part of the documentation: a page of the site and its heading, where it says what the section does (and links
+// to how to set it, when that is elsewhere). test_panel_js.py checks them against docs/.
+const DOCS_SITE = "https://www.thomas-robert.fr/ha/vigie/";
+const CFG_DOCS = {
+  zones: "configuration/#zones", garden: "how-it-works/#the-garden", hazards: "how-it-works/#fire-and-leaks", tamper: "how-it-works/#tampering",
+  internet: "configuration/#internet", sensor_health: "configuration/#sensor-health",
+  access: "configuration/#who-can-come-in", visits: "modes/#visits", duress: "how-it-works/#a-silent-call-for-help",
+  alarm: "how-it-works/#alarm-states", arming: "how-it-works/#arming-and-disarming", entry: "how-it-works/#doors-and-windows",
+  night: "configuration/#night-mode", vacation: "modes/#presence-simulation",
+  triggered: "how-it-works/#the-alarm-going-off", home_and_night: "how-it-works/#the-alarm-going-off", sounds: "configuration/#sirens",
+  lights: "how-it-works/#the-alarm-going-off", blinds: "how-it-works/#the-alarm-going-off",
+  messages: "configuration/#spoken-messages", tts: "configuration/#spoken-messages-and-notifications", notifications: "configuration/#notifications-1",
+  notify: "configuration/#notifications", whatsapp: "whatsapp/",
+  person_check: "how-it-works/#the-person-check", offline: "how-it-works/#without-internet", gemini: "setup/#what-it-changes",
+  openai: "setup/#an-openai-compatible-or-local-model", prompts: "how-it-works/#the-person-check", summary: "how-it-works/#sirens-and-signs",
+  capture: "configuration/#disk-use", storage: "configuration/#disk-use", retention: "configuration/#disk-use", drive: "setup/#google-drive-off-site-copies",
+  frigate: "frigate/#3-configure-vigie",
+  language: "configuration/#other-settings", panel: "configuration/#other-settings",
+};
+const cfgDocBtn = (n) => {
+  const what = $t`Documentation: ${n.name ? $t(n.name) : n.key}`;
+  return `<a class="cf-doc" href="${DOCS_SITE}${CFG_DOCS[n.key] || "configuration/#other-settings"}" target="_blank" rel="noopener" aria-label="${esc(what)}">${ic("help-circle-outline")}</a>`;
+};
 const cfgSecIcon = (key) => `<span class="cf-ic">${ic(CFG_GROUPS.find((g) => g.icons[key])?.icons[key] || "cog")}</span>`;
 function cfgForm() {
   const left = new Map(CFG.schema.map((n) => [n.key, n]));
@@ -8858,7 +8917,7 @@ function cfgForm() {
 function cfgSection(n, top) {
   if (n.kind !== "section") {  // a top-level value (language, zones…): a card of its own
     return top ? `<details class="cfg-sec card" data-sec="${esc(n.path)}"><summary>${ic("chevron-right")}${cfgSecIcon(n.key)}${cfgLabel(n, "b")}`
-      + `<span class="muted small cf-sum">${esc(cfgHint(n))}</span>${n.kind === "yaml" ? cfgYamlBtn() : ""}</summary>${cfgHintBox(n)}${cfgField(n, true)}</details>`
+      + `<span class="muted small cf-sum">${esc(cfgHint(n))}</span>${n.kind === "yaml" ? cfgYamlBtn() : ""}${cfgDocBtn(n)}</summary>${cfgHintBox(n)}${cfgField(n, true)}</details>`
       : cfgField(n);
   }
   // An optional section is on while present; a nullable one is off while null (absent: its defaults).
@@ -8872,7 +8931,7 @@ function cfgSection(n, top) {
       + `${on ? "" : ` <span class="pill">${$t("off")}</span>`} ${toggle}</legend>${cfgHintBox(n)}${on ? body : ""}</fieldset>`;
   }
   return `<details class="cfg-sec card${on ? "" : " off"}" data-sec="${esc(n.path)}"><summary>${ic("chevron-right")}${cfgSecIcon(n.key)}${cfgLabel(n, "b")}`
-    + `<span class="muted small cf-sum">${esc(cfgHint(n))}</span>${n.optional && !on ? `<span class="pill">${$t("off")}</span>` : ""}${on ? cfgYamlBtn() : ""}${toggle}</summary>`
+    + `<span class="muted small cf-sum">${esc(cfgHint(n))}</span>${n.optional && !on ? `<span class="pill">${$t("off")}</span>` : ""}${on ? cfgYamlBtn() : ""}${toggle}${cfgDocBtn(n)}</summary>`
     + cfgHintBox(n)
     + (on ? body : `<p class="muted small">${$t("Turn it on to fill its settings.")}</p>`) + `</details>`;
 }
@@ -9671,7 +9730,7 @@ const ISSUE = {  // core/setup.py's issue codes -> words; {e}: the entity, {z}: 
   unavailable_private: $t("{e} is unavailable (its camera is in privacy mode)"),
   unavailable_since_start: $t("{e} is unavailable since Home Assistant started: if it only reports detections (some cameras do), it comes back at the first one (set event_only on the sensor to stop the warnings); otherwise check its integration"),
   open: $t("{l} is open: it will be bypassed if you arm now"),
-  no_ping: $t("{z}: Vigie doesn't know the camera's address, so its loss can't be noticed (tampering): set its host"),
+  no_ping: $t("{z}: Vigie has no address to ping this camera, so its loss can't be noticed (tampering): set its host (or ping: false for a camera that sleeps)"),
   ping_failing: $t("Vigie can't send pings: a camera's loss can't be noticed (see Home Assistant's log)"),
   no_check: $t("{z}: no sensor starts the camera's person check: the camera only records"),
   zone_silent: $t("{z}: no siren here (the others still ring)"),
@@ -9680,7 +9739,7 @@ const ISSUE = {  // core/setup.py's issue codes -> words; {e}: the entity, {z}: 
   night_silent: $t("No zone rings at night (every zone has night: silent or off)"),
   no_residents: $t("No residents: Vigie never arms or disarms by itself"),
   duress_residents_only: $t("A silent call for help only tells the residents who are out: with everyone home, nobody"),
-  no_internet_ping: $t("No internet address to ping (internet): a cut line can't be noticed"),
+  no_internet_ping: $t("Nothing says whether the internet works (internet): a cut line can't be noticed"),
   quiet_visit: $t("A visit is going on: nothing sets the alarm off"),
   frigate_no_frigate: $t("{z}: camera.frigate is set, but Frigate's integration isn't loaded (or doesn't have this camera's Frigate): no footage"),
   frigate_not_frigate: $t("{z}: camera.frigate is set without a camera name, and the image entity isn't Frigate's: set frigate.camera"),
@@ -9692,11 +9751,14 @@ const ISSUE = {  // core/setup.py's issue codes -> words; {e}: the entity, {z}: 
   unheard: $t("{e}: no sign of it for {v} days (its battery, its network?)"),
   still: $t("{e}: nothing it reports has changed for {v} days. Try it: it may be dead"),
   siren_untested: $t("{e}: its full alarm was never tested (Tests › Can I hear it?)"),
+  frigate_no_url: $t("{z}: Vigie doesn't know Frigate's address (frigate.url): no still images from its footage, no detections, no missing footage"),
+  frigate_other_url: $t("{z}: there are several Frigates, and frigate.url isn't this camera's (frigate.instance says whose it is)"),
+  clips_kept: $t("{z}: nobody deletes the clips the camera puts in {l}. Choose in its recordings: files: move (Vigie takes the new ones, and deletes them) or files: copy (you clean them up)"),
   frigate_which_frigate: $t("{z}: camera.frigate names a camera, but there are several Frigates and the image entity isn't one of theirs"),
 };
 // What the configuration lacks: in the Overview only. The others are wrong now, in both tabs (monitor.js nowHtml).
 const LACKS = new Set(["no_ping", "no_check", "zone_silent", "no_main_door", "no_sirens", "night_silent", "no_residents", "duress_residents_only",
-  "no_internet_ping", "frigate_not_frigate", "frigate_which_frigate", "hazard_untold", "hazard_unused", "siren_untested"]);
+  "no_internet_ping", "frigate_not_frigate", "frigate_which_frigate", "frigate_no_url", "frigate_other_url", "clips_kept", "hazard_untold", "hazard_unused", "siren_untested"]);
 function issueText(i) {
   const zoneName = (k) => SETUP.zones.find((z) => z.key === k)?.name || k;
   return (i.entity && i.zone ? `<a class="zlink" data-zone="${esc(i.zone)}">${esc(zoneName(i.zone))}</a> · ` : "") + esc(ISSUE[i.code] || i.code)
@@ -9853,11 +9915,12 @@ function hearRows() {
   const OUT = ` ${$t("It is heard OUTDOORS (neighbours, street).")}`, zs = S.zone_info || [];
   const gardenSpk = (S.tests?.speakers || []).includes("garden"), gz = zs.find((z) => z.outdoors);
   const snd = (target, icon, text, label, ask) => svcBtn("test_sounds", { targets: [target] }, icon, text, { ask, label });
+  const voice = $t("voice").replace(/^./, (x) => x.toUpperCase());
   const rows = zs.map((z) => {
     const out = z.outdoors ? OUT : "", acts = [], last = [];
     z.chimes.forEach((k, i) => { const n = $t`Chime${z.chimes.length > 1 ? ` ${i + 1}` : ""}`;
       acts.push(snd(`chime_${k}`, "bell-ring", n, `${z.name} · ${n}`, $t`Play the chime (1 s, low) in ${z.name}?` + out)); });
-    if (z.say) acts.push(snd(`say_${z.key}`, "account-voice", $t("Voice"), `${z.name} · ${$t("Voice")}`, $t`Play a test message on the ${z.name} speaker?` + out));
+    if (z.say) acts.push(snd(`say_${z.key}`, "account-voice", voice, `${z.name} · ${voice}`, $t`Play a test message on the ${z.name} speaker?` + out));
     if (z.outdoors && gardenSpk) acts.push(snd("say_garden", "tree", $t("Garden warning"), $t("Garden warning"), $t`Play the garden warning on the ${z.name} camera?` + OUT));
     z.chimes.forEach((k, i) => { const n = $t`Full alarm${z.chimes.length > 1 ? ` ${i + 1}` : ""}`;
       last.push(` <span class="tres" id="tsir-${k}"></span>`); acts.push(snd(`siren_${k}`, "alarm-light", n, `${z.name} · ${n}`,
@@ -10321,6 +10384,7 @@ function renderFacts(e) {
   const [level] = LEVEL[e.level] || ["?"];
   const html = [
     cams.length ? tile("", "cctv", $t("Cameras"), $t`${up} of ${cams.length} online`, up < cams.length ? "bad" : "") : "",
+    S.internet_status ? tile("", "web", "Internet", internetText() ? esc(internetText()) : $t("No details"), !internetText() || onOtherLink() ? "warn" : (S.internet || S.online || { state: "on" }).state === "on" ? "" : "bad") : "",
     tile("engine", "shield-check-outline", $t("Alarm engine"), level[0].toUpperCase() + level.slice(1), e.level === 3 ? "bad" : e.level ? "warn" : ""),
     S.config?.llm === false ? "" : tile("cloud", "robot-outline", $t("AI checks today"), sum("calls") ? `${sum("calls")}, ${sum("errors") ? $n(sum("errors"), "# failed", "# failed ones") : $t("none failed")}` : $t("None"), sum("errors") ? "warn" : ""),
     S.drive ? tile("cloud", "cloud-upload-outline", "Drive", U.last_ok ? $t`Sent ${ago(U.last_ok)}` : $t("Nothing sent yet")) : "",

@@ -37,7 +37,7 @@ The live images and Frigate's frames they show are refused to other users too.
 
 | Part | Shows |
 |---|---|
-| **Top bar** | The alarm state (a click opens [the keypad](#the-alarm-at-hand)), who is home, the internet (with [`internet.ping`](/ha/vigie/configuration/#internet); with a second link, whether it works by the other one). While they apply: test mode, a visit, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in [a band below](#the-alarm-at-hand), which takes the place of the alarm state while it says it. **?** opens this documentation |
+| **Top bar** | The alarm state (a click opens [the keypad](#the-alarm-at-hand)), who is home, the internet (with [`internet.ping`](/ha/vigie/configuration/#internet); with a second link, whether it works by the other one; with [`internet.status`](/ha/vigie/configuration/#showing-the-connections-details), its details). While they apply: test mode, a visit, house privacy off, bypassed contacts, lost cameras, sirens not answering. What is going on now is in [a band below](#the-alarm-at-hand), which takes the place of the alarm state while it says it. **?** opens this documentation |
 | **Period bar** | The time shown, live by default (the last `panel.timeline_hours`), as [a timeline](#timelines) of every zone together. Its calendar button [goes to a date and a time](#going-to-a-date-and-a-time). The **Pin timeline** button of the top bar keeps it in sight while you scroll (not on a phone held sideways, too low for it) |
 | **Cameras** | One card per zone: its picture, [its sensors](#a-zones-sensors), and a timeline of its events. A zone without a camera has a barred camera in place of the picture; an event picked on its timeline is described there. A zone with [`hide_empty`](/ha/vigie/configuration/#zones) shows only while it has something to show |
 | **Journal** | One entry per arm session (its mode, times and counts), each followed by its parts: a countdown, the alarm, the garden watch, a visit. A fire or a leak has an entry of its own: the detectors, whether someone has seen it, what didn't shut off |
@@ -53,12 +53,12 @@ The live images and Frigate's frames they show are refused to other users too.
 
 | | Where | Goes to |
 |---|---|---|
-| ◀ ▶ | On the picture | The previous or next picture: the capture's, SD and HD. For a camera that isn't captured, its events' |
+| ◀ ▶ | On the picture | What comes just before or after: a picture of the capture, SD or HD, or an event. For a camera that isn't captured, its events only |
 | ⏮ ⏭ | On the two ends of the timeline, when there is such an event | The previous or next event of that timeline |
-| ← → | Keyboard | The picture; with **Shift**, the event |
-| Swipe | On the picture | The picture, as ◀ ▶ |
+| ← → | Keyboard | As ◀ ▶; with **Shift**, as ⏮ ⏭ |
+| Swipe | On the picture | As ◀ ▶ |
 
-Hold a button to step again and again. With ⏮ ⏭, the timelines slide to keep the event in sight. In the viewer, an event's own pictures come first, and ⏮ ⏭ skip the events that have none.
+Hold a button to step again and again. With ⏮ ⏭, the timelines slide to keep the event in sight. In the viewer, ◀ ▶ go through each of an event's own pictures, and the events that have none are skipped.
 
 **A camera that stopped answering** shows the last picture it took, dimmed, with its time and when it was lost. A click opens it in the viewer, where ← goes back through the ones before. If it was lost while armed, that picture stays on its "Camera unreachable" event in the journal, as long as the journal is kept (`retention.keep`). A private camera shows nothing.
 
@@ -81,13 +81,13 @@ At the right of a zone's name: its camera, its sirens and speakers, its contacts
 
 With more than 3 sensors in a group, those that look the same are drawn as a small stack of dots, followed by their number. The ones in trouble come first.
 
-**A click opens the zone's list:** each sensor by its name, its state and since when. From there, mark an open contact closed (for one whose "closed" message was lost; it asks first), or open any sensor in Home Assistant: its device's page, or its own window when it has no device. With a mouse, hovering a dot names its sensors.
+**A click opens the zone's list:** each sensor by its name, its state and since when. From there, open any sensor in Home Assistant: its device's page, or its own window when it has no device. With a mouse, hovering a dot names its sensors.
 
 #### Timelines
 
 A timeline shows the zone's events: person checks coloured by verdict, doors, tampering, Vigie's actions. Hover it for the time.
 
-The grey curve along the bottom is the activity of its presence sensors: the higher, the more detections; the darker, the busier the moments around. Every zone has the same scale, up to the busiest moment shown (at least 4 detections), so a quiet zone, or a quiet night, looks quiet. Hover it for the sensors and their detections at that time, click it for the first of them.
+The grey curve along the bottom is the activity of its presence sensors: the higher, the more detections; the darker, the busier the moments around (a lone detection is faint, but never invisible). Every zone has the same scale, up to the busiest moment shown (at least 4 detections), so a quiet zone, or a quiet night, looks quiet. Hover it for the sensors and their detections at that time, click it for the first of them.
 
 The period bar shows every zone's events together, and the activity of all their presence sensors, on its own scale: hover it for the zones that moved. Where events are too close to tell apart, the most serious is on top, and its tooltip names the others. In a camera's viewer, the bar becomes that zone's timeline.
 
@@ -151,7 +151,7 @@ With `camera.frigate` set ([Vigie with Frigate](/ha/vigie/frigate/)), Frigate's 
 - **Opening an alarm** in the journal puts these cameras on its start.
 - **Frigate's detections** are on the timeline too with `frigate.events` ("Frigate · person"). One that Vigie checked is a single event with its verdict ([how](/ha/vigie/frigate/#on-the-timeline-to-look-back)).
 
-In the viewer, ← → move by 10 s through Frigate's frames.
+In the viewer, ← → move by 10 s through Frigate's frames, and stop at the events on the way.
 
 #### Cameras that upload their own clips
 
@@ -263,6 +263,7 @@ Each card's ⚙ opens its settings; **Add a zone** adds one. A click on a name o
 - **At the top, the switches:** [test mode](/ha/vigie/modes/#test-mode) and its noise, house privacy (on by default; while it is off, an open-eye pill in the header says the cameras keep capturing). Hover a title for what it does. [Modes](/ha/vigie/modes/)
 - **Below, the configuration editor**, as a form or as YAML. [Editing the configuration](/ha/vigie/configuration/#editing-the-configuration)
   - **The form's sections** are grouped by subject: the house, people and access, arming and modes, the alarm going off, messages, the vision model, pictures and storage, general.
+  - **?**, on each section, opens the part of this documentation that says what it does, in a new tab (in the browser, from Home Assistant's Android app).
   - **YAML**, on an open section, zone or hazard, edits that part alone as YAML. [Editing the configuration](/ha/vigie/configuration/#editing-the-configuration)
   - **Save,** or **Save and apply:** Vigie starts again on what is saved, without a restart of Home Assistant, while armed too ([when it can't](/ha/vigie/configuration/#editing-the-configuration)).
   - **Names:** hover a setting's name (tap it on a phone) for its code name, the one of the YAML and of this documentation, and its limits. In a zone or a list, an underlined name has a few words of help there too.
@@ -280,7 +281,7 @@ Each card's ⚙ opens its settings; **Add a zone** adds one. A click on a name o
 
 From the answer to the details:
 
-- **Is everything working?** The Overview's list of what is wrong now, armed or not, and the cameras to watch over the period shown. Under it, the key facts: cameras online, the alarm engine, the vision model's checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine's stages, the models' calls and tokens, WhatsApp's chats, what Vigie keeps on the disk, by category, and for how long.
+- **Is everything working?** The Overview's list of what is wrong now, armed or not, and the cameras to watch over the period shown. Under it, the key facts: cameras online, [the connection's details](/ha/vigie/configuration/#showing-the-connections-details), the alarm engine, the vision model's checks, Drive, WhatsApp, the disk (used and free). Click one for its details: the engine's stages, the models' calls and tokens, WhatsApp's chats, what Vigie keeps on the disk, by category, and for how long.
 - **Camera health:** [below](#camera-health).
 - **Activity:** what happened, in plain words, newest first, each row with the type of its [events](/ha/vigie/automations/#events) (on a narrow screen, once the row is open). Open a row for its picture, what the vision model saw, and each event as automations get it: its fields, the context, and a trigger to copy.
   - **AI requests:** the last 60 calls to the vision model. Open one for its pictures, prompt and answer.
@@ -357,7 +358,7 @@ What to check before relying on the alarm, by question:
 
 ## Repairs and diagnostics
 
-**Repairs** (Home Assistant's **Settings › System › Repairs**) lists what stays wrong until someone acts: a configuration Vigie refuses (the alarm is off), an entity that doesn't exist or has been unavailable for more than a day, pings that can't be sent, a Frigate camera not found, a low battery, an open case, a sensor not heard from. Vigie looks every 10 minutes, for the first time 10 minutes after Home Assistant starts, and removes what is solved.
+**Repairs** (Home Assistant's **Settings › System › Repairs**) lists what stays wrong until someone acts: a configuration Vigie refuses (the alarm is off), an entity that doesn't exist or has been unavailable for more than a day, pings that can't be sent, a camera without an address to ping, a Frigate camera not found, a camera's clips that nobody deletes, a low battery, an open case, a sensor not heard from. Vigie looks every 10 minutes, for the first time 10 minutes after Home Assistant starts, and removes what is solved.
 
 **Diagnostics** (**Settings › Devices & services › Vigie › ⋮ › Download diagnostics**) is a file to attach to a bug report: the configuration, the Overview's problems, the engine's state, the entities' states, the last losses. Codes, keys, phones, chats, residents, addresses and what you wrote to the vision model are left out. Your entities' and zones' names stay: read it before you post it.
 
@@ -459,7 +460,6 @@ Entity ids are the same in every language. What automations can use, and Vigie's
 | `vigie_alarm.trigger` | Sets off a **real alarm**, in any state, disarmed included, for a `reason` shown in the notification, the journal and the alert groups' message ([what it does](/ha/vigie/how-it-works/#set-off-by-an-automation)). Ends a visit first |
 | `vigie_alarm.duress` | A **silent call for help** ([what follows](/ha/vigie/how-it-works/#a-silent-call-for-help)): those of `duress.to` are told, with the `reason`. `action`: `start` (the default), `stop`, or `test` (a message marked 🧪, nothing else) |
 | `vigie_alarm.privacy` | Camera privacy on or off by hand, until the situation next changes (`on`; `rooms`, `all`, or neither: every camera Vigie drives) |
-| `vigie_alarm.mark_closed` | Sets back to closed a contact whose "closed" message was lost (its next real opening still counts) |
 | `vigie_alarm.capture_test` | Sends some cameras' capture to Drive for `seconds`, as during an incident; `backfill` minutes adds the archives |
 | `vigie_alarm.incident_report` | Builds an incident's report (`incident.html`) in its Drive folder now, for a past one: `folder`, e.g. `incident_20261129_171237`. Vigie does it by itself every minute while an incident goes on |
 | `vigie_alarm.drive_test` | Uploads a tiny file to Drive and notifies the result |

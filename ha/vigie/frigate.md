@@ -38,12 +38,12 @@ source: "https://github.com/ThomasRobertFr/homeassistant_vigie/blob/main/custom_
 ```mermaid
 flowchart LR
   C["Cameras"] -- "video stream" --> F["Frigate<br/>records, detects"]
-  F -- "camera entities, sensors,<br/>footage" --> V["Vigie<br/>alarm, checks, evidence"]
+  F -- "camera entities, sensors<br/>(its integration), footage" --> V["Vigie<br/>alarm, checks, evidence"]
   V -- "recording on / off (privacy)" --> F
   C -. "HD frames (optional)" .-> V
 ```
 
-Vigie talks to Frigate through [Frigate's Home Assistant integration](https://github.com/blakeblackshear/frigate-hass-integration). Frigate keeps its footage for as long as its own configuration says. Vigie never deletes Frigate's files.
+Vigie uses the entities of [Frigate's Home Assistant integration](https://github.com/blakeblackshear/frigate-hass-integration), and the panel plays the video through it. For the rest (stills of the footage, detections, missing footage, clips), Vigie asks Frigate itself, at [the address you give it](#3-configure-vigie). It never uses the integration's login. Frigate keeps its footage for as long as its own configuration says. Vigie never deletes Frigate's files.
 
 ## The standard setup
 
@@ -96,17 +96,22 @@ Frigate's own docs cover [camera streams](https://docs.frigate.video/configurati
 
 ### 3. Configure Vigie
 
-In **Vigie tools › Settings**, on each zone whose camera Frigate records:
+In **Vigie tools › Settings**, give Frigate's address (**Pictures and storage › Frigate**), then set each zone whose camera Frigate records:
 
 ```yaml
+frigate:
+  url: http://ccab4aaf-frigate:5000        # the add-on's address
+
 zones:
   living_room:
     camera:
       image: camera.living_room            # Frigate's camera entity
       hd: camera.living_room_hd            # optional: HD frames, from the camera's own integration
+      host: 192.168.1.40                   # the camera's own address, not Frigate's: Vigie pings it
       frigate: true                        # its footage, from the Frigate camera behind `image`
 ```
 
+- **`frigate.url`** is the one you gave Frigate's integration. Port 5000 has no login: Frigate keeps it for the machine and its containers. For a Frigate elsewhere, use port 8971 with a login: [Variations](#variations). A login of a reverse proxy in front of Frigate isn't supported.
 - **`frigate: true`** finds the Frigate camera from the `image` entity. When `image` comes from elsewhere, name it: `frigate: {camera: living_room}`.
 - **The live video** in the panel is Frigate's. `live: captures` shows Vigie's images instead.
 - **`hd`** is optional. It gives sharper pictures for the checks and the evidence, at the price of one more connection to the camera. The still images, which come from Frigate, don't wait for it.
@@ -190,6 +195,8 @@ With `frigate: {events: true}`, each of Frigate's review items shows on the came
 |---|---|
 | Frigate only records; Vigie captures from the camera itself | Keep `image:` on the camera's integration, set `frigate: {camera: living_room}` |
 | A doorbell that uploads its own clips and is also recorded | `recordings:` and `frigate:` on the same camera |
+| Frigate on another machine | `frigate: {url: "https://192.168.1.20:8971", username: vigie, password: !secret frigate_password, verify_ssl: false}`, with a Frigate user made for Vigie (the role `viewer` is enough). `verify_ssl: false` is for the certificate that Frigate makes itself |
+| Several Frigates | `frigate.url` is one of them; `frigate.instance` is its `mqtt.client_id`. The cameras of the others play in the panel and keep their incidents' files, but have no stills of the footage, no detections and no missing footage |
 | Only some cameras in Frigate | `frigate:` only on those zones: the others work as usual |
 | Frigate's recordings are elsewhere than `/media/frigate/recordings` | `frigate: {files: /media/nvr/recordings}`, the folder as Home Assistant sees it. On another machine: nothing to set, the video comes once the incident is over, as clips of 5 min |
 | No copy of incident footage | `frigate: {copy: false}`. Frigate's retention then decides how long the video lasts |
@@ -202,6 +209,9 @@ With `frigate: {events: true}`, each of Frigate's review items shows on the came
 | What you see | Do |
 |---|---|
 | Overview: "Frigate's integration isn't loaded" | Check that the integration is added in **Settings › Devices & services** and that Frigate is running |
+| Overview: "Vigie doesn't know Frigate's address" | Set `frigate.url` ([Configure Vigie](#3-configure-vigie)) |
+| Overview: "frigate.url isn't this camera's" | Set `frigate.instance` ([Variations](#variations)) |
+| "Frigate hasn't answered" though it runs | Home Assistant's log says so when Frigate refuses the username or the password. Else check `frigate.url` |
 | Overview: "the image entity isn't Frigate's" | Name the camera: `frigate: {camera: living_room}` |
 | Overview: "there are several Frigates" | Point `image` at a camera entity of the Frigate that records this camera |
 | No footage while disarmed | Expected with house privacy: [Recording and privacy](#recording-and-privacy) |

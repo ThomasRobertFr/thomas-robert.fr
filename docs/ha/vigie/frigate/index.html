@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798541842">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -755,12 +755,12 @@
 
 <pre><code class="language-mermaid">flowchart LR
   C["Cameras"] -- "video stream" --&gt; F["Frigate&lt;br/&gt;records, detects"]
-  F -- "camera entities, sensors,&lt;br/&gt;footage" --&gt; V["Vigie&lt;br/&gt;alarm, checks, evidence"]
+  F -- "camera entities, sensors&lt;br/&gt;(its integration), footage" --&gt; V["Vigie&lt;br/&gt;alarm, checks, evidence"]
   V -- "recording on / off (privacy)" --&gt; F
   C -. "HD frames (optional)" .-&gt; V
 </code></pre>
 
-<p>Vigie talks to Frigate through <a href="https://github.com/blakeblackshear/frigate-hass-integration">Frigate’s Home Assistant integration</a>. Frigate keeps its footage for as long as its own configuration says. Vigie never deletes Frigate’s files.</p>
+<p>Vigie uses the entities of <a href="https://github.com/blakeblackshear/frigate-hass-integration">Frigate’s Home Assistant integration</a>, and the panel plays the video through it. For the rest (stills of the footage, detections, missing footage, clips), Vigie asks Frigate itself, at <a href="#3-configure-vigie">the address you give it</a>. It never uses the integration’s login. Frigate keeps its footage for as long as its own configuration says. Vigie never deletes Frigate’s files.</p>
 
 <h2 id="the-standard-setup">The standard setup</h2>
 
@@ -816,17 +816,22 @@
 
 <h3 id="3-configure-vigie">3. Configure Vigie</h3>
 
-<p>In <strong>Vigie tools › Settings</strong>, on each zone whose camera Frigate records:</p>
+<p>In <strong>Vigie tools › Settings</strong>, give Frigate’s address (<strong>Pictures and storage › Frigate</strong>), then set each zone whose camera Frigate records:</p>
 
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">zones</span><span class="pi">:</span>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">frigate</span><span class="pi">:</span>
+  <span class="na">url</span><span class="pi">:</span> <span class="s">http://ccab4aaf-frigate:5000</span>        <span class="c1"># the add-on's address</span>
+
+<span class="na">zones</span><span class="pi">:</span>
   <span class="na">living_room</span><span class="pi">:</span>
     <span class="na">camera</span><span class="pi">:</span>
       <span class="na">image</span><span class="pi">:</span> <span class="s">camera.living_room</span>            <span class="c1"># Frigate's camera entity</span>
       <span class="na">hd</span><span class="pi">:</span> <span class="s">camera.living_room_hd</span>            <span class="c1"># optional: HD frames, from the camera's own integration</span>
+      <span class="na">host</span><span class="pi">:</span> <span class="s">192.168.1.40</span>                   <span class="c1"># the camera's own address, not Frigate's: Vigie pings it</span>
       <span class="na">frigate</span><span class="pi">:</span> <span class="kc">true</span>                        <span class="c1"># its footage, from the Frigate camera behind `image`</span>
 </code></pre></div></div>
 
 <ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">frigate.url</code></strong> is the one you gave Frigate’s integration. Port 5000 has no login: Frigate keeps it for the machine and its containers. For a Frigate elsewhere, use port 8971 with a login: <a href="#variations">Variations</a>. A login of a reverse proxy in front of Frigate isn’t supported.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">frigate: true</code></strong> finds the Frigate camera from the <code class="language-plaintext highlighter-rouge">image</code> entity. When <code class="language-plaintext highlighter-rouge">image</code> comes from elsewhere, name it: <code class="language-plaintext highlighter-rouge">frigate: {camera: living_room}</code>.</li>
   <li><strong>The live video</strong> in the panel is Frigate’s. <code class="language-plaintext highlighter-rouge">live: captures</code> shows Vigie’s images instead.</li>
   <li><strong><code class="language-plaintext highlighter-rouge">hd</code></strong> is optional. It gives sharper pictures for the checks and the evidence, at the price of one more connection to the camera. The still images, which come from Frigate, don’t wait for it.</li>
@@ -945,6 +950,14 @@
       <td><code class="language-plaintext highlighter-rouge">recordings:</code> and <code class="language-plaintext highlighter-rouge">frigate:</code> on the same camera</td>
     </tr>
     <tr>
+      <td>Frigate on another machine</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate: {url: "https://192.168.1.20:8971", username: vigie, password: !secret frigate_password, verify_ssl: false}</code>, with a Frigate user made for Vigie (the role <code class="language-plaintext highlighter-rouge">viewer</code> is enough). <code class="language-plaintext highlighter-rouge">verify_ssl: false</code> is for the certificate that Frigate makes itself</td>
+    </tr>
+    <tr>
+      <td>Several Frigates</td>
+      <td><code class="language-plaintext highlighter-rouge">frigate.url</code> is one of them; <code class="language-plaintext highlighter-rouge">frigate.instance</code> is its <code class="language-plaintext highlighter-rouge">mqtt.client_id</code>. The cameras of the others play in the panel and keep their incidents’ files, but have no stills of the footage, no detections and no missing footage</td>
+    </tr>
+    <tr>
       <td>Only some cameras in Frigate</td>
       <td><code class="language-plaintext highlighter-rouge">frigate:</code> only on those zones: the others work as usual</td>
     </tr>
@@ -978,6 +991,18 @@
     <tr>
       <td>Overview: “Frigate’s integration isn’t loaded”</td>
       <td>Check that the integration is added in <strong>Settings › Devices &amp; services</strong> and that Frigate is running</td>
+    </tr>
+    <tr>
+      <td>Overview: “Vigie doesn’t know Frigate’s address”</td>
+      <td>Set <code class="language-plaintext highlighter-rouge">frigate.url</code> (<a href="#3-configure-vigie">Configure Vigie</a>)</td>
+    </tr>
+    <tr>
+      <td>Overview: “frigate.url isn’t this camera’s”</td>
+      <td>Set <code class="language-plaintext highlighter-rouge">frigate.instance</code> (<a href="#variations">Variations</a>)</td>
+    </tr>
+    <tr>
+      <td>“Frigate hasn’t answered” though it runs</td>
+      <td>Home Assistant’s log says so when Frigate refuses the username or the password. Else check <code class="language-plaintext highlighter-rouge">frigate.url</code></td>
     </tr>
     <tr>
       <td>Overview: “the image entity isn’t Frigate’s”</td>
@@ -1034,12 +1059,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798541842"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798472818"></script>
+<script defer src="/assets/js/main.js?v=1798541842"></script>
 
 
   </body>

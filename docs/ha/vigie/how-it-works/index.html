@@ -40,7 +40,7 @@
 
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/chakra-petch-300-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798472818">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798541842">
   <link rel="alternate" type="application/rss+xml" title="Thomas Robert" href="https://www.thomas-robert.fr/feed.xml">
 
   <link rel="icon" href="/data/images/favicon.ico" sizes="any">
@@ -891,7 +891,7 @@
 <p>Contacts are listed per zone; <code class="language-plaintext highlighter-rouge">main: true</code> marks a door you come in through.</p>
 
 <ul>
-  <li><strong>A main door</strong> starts the entry countdown. The entry zone’s speakers greet whoever came in, with a chime; then each <code class="language-plaintext highlighter-rouge">entry_warning</code> (<code class="language-plaintext highlighter-rouge">messages.entry_warning.before</code>: by default one minute and 30 seconds before the end) is said, with the chime again.</li>
+  <li><strong>A main door</strong> starts the entry countdown. The speakers of the entry zone (<code class="language-plaintext highlighter-rouge">entry.zone</code>; without it, the main doors’ zone) greet whoever came in, with a chime; then each <code class="language-plaintext highlighter-rouge">entry_warning</code> (<code class="language-plaintext highlighter-rouge">messages.entry_warning.before</code>: by default one minute and 30 seconds before the end) is said, with the chime again.</li>
   <li><strong>Someone indoors, no main door opened</strong> (a broken window: confirmed by <a href="#the-person-check">the person check</a> while away): they didn’t come in like someone who lives here. The countdown is only <code class="language-plaintext highlighter-rouge">alarm.entry_no_door</code> (20 s, at most <code class="language-plaintext highlighter-rouge">alarm.entry</code>), and every speaker says <code class="language-plaintext highlighter-rouge">no_door</code> instead of the welcome. The full delay applies when a main door is open or bypassed, or when none is configured.</li>
   <li><strong>Any other contact</strong>, while away, sets the alarm off at once, even during a main door’s countdown.</li>
   <li><strong>At night, every contact</strong> starts the countdown (you may be the one opening a window), and the night zone’s speakers, if one is set, say which one opened.</li>
@@ -969,6 +969,7 @@
   <li><strong>Thresholds:</strong> <code class="language-plaintext highlighter-rouge">escalate_threshold</code> (0.3) sends the answer to the strong model, <code class="language-plaintext highlighter-rouge">confirm_threshold</code> (0.5) confirms a person.</li>
   <li><strong>No answer from any model:</strong> “⚠️ Camera &lt;zone&gt; – LLM unavailable” with the picture; the alarm is not set off. No picture at all: “⚠️ Camera &lt;zone&gt; – no image”.</li>
   <li><strong>The garden floodlight</strong> (<code class="language-plaintext highlighter-rouge">garden.light</code>) comes on at any garden detection while armed, before any check.</li>
+  <li><strong>What the model is told</strong> (<code class="language-plaintext highlighter-rouge">prompts</code>): Vigie’s own instructions, for this check, the alarm’s camera checks and the summaries, with what <code class="language-plaintext highlighter-rouge">prompts.household</code> says of the house (who may come in, pets). Each can be rewritten (<a href="/ha/vigie/configuration/#other-settings">how</a>).</li>
 </ul>
 
 <h2 id="without-internet">Without internet</h2>
@@ -1069,7 +1070,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>Sirens</td>
+      <td>Sirens (<a href="/ha/vigie/configuration/#sirens">how each kind sounds</a>)</td>
       <td>every zone’s</td>
       <td>every zone’s; at night only zones with <code class="language-plaintext highlighter-rouge">night: full</code></td>
     </tr>
@@ -1084,8 +1085,8 @@
       <td>untouched: people may need to get out</td>
     </tr>
     <tr>
-      <td>Lights</td>
-      <td>every light off, and turned off again if switched on</td>
+      <td>Lights (<code class="language-plaintext highlighter-rouge">lights</code>)</td>
+      <td>every light off, and turned off again if switched on, which is a sign. Left alone and never a sign: the lights of <code class="language-plaintext highlighter-rouge">lights.exclude</code>. Not turned off again nor a sign: a light switched on by an automation of <code class="language-plaintext highlighter-rouge">lights.ignore_automations</code></td>
       <td>untouched</td>
     </tr>
     <tr>
@@ -1488,12 +1489,12 @@
 </div>
 
 <script defer src="/pagefind/pagefind-ui.js"></script>
-<script defer src="/assets/js/ha-docs.js?v=1798472818"></script>
+<script defer src="/assets/js/ha-docs.js?v=1798541842"></script>
 
     </main>
 
     <script defer src="/assets/js/trianglify.min.js"></script>
-<script defer src="/assets/js/main.js?v=1798472818"></script>
+<script defer src="/assets/js/main.js?v=1798541842"></script>
 
 
   </body>

@@ -117,7 +117,7 @@ A fuller example: [`vigie.example.yaml`](https://github.com/ThomasRobertFr/homea
 
 ## Zones
 
-A zone is a place in the house, usually a room. Everything Vigie watches or controls belongs to a zone:
+A zone is a place in the house, usually a room. Everything Vigie watches or controls belongs to a zone. What then happens there, in each alarm state: [What each event does](/ha/vigie/how-it-works/#what-each-event-does).
 
 | In a zone | What for |
 |---|---|
@@ -141,12 +141,13 @@ zones:
     camera:
       image: camera.living_room_snapshot        # a fast still image: any camera.* entity
       hd: camera.living_room_hd                 # optional: one HD frame from the stream
+      host: 192.168.1.40                        # its address, to notice when it goes offline
       signal: sensor.living_room_cam_rssi       # optional: its Wi-Fi signal (dBm), shown in its health
 ```
 
-- Only `image` is required. Without `hd`, the checks and the evidence use the still images.
-- **Its address:** Vigie pings each camera every 5 s, to notice it going offline ([Tampering](/ha/vigie/how-it-works/#tampering)) and to measure its network. It takes the address from the camera's own integration. Set `host: 192.168.1.40` when there is none to take: a camera behind a video recorder, or an integration without an address. Vigie's settings page notes the cameras it can't ping.
-- **Another liveness sensor:** `ping: binary_sensor.…` decides whether the camera is reachable, instead of Vigie's ping (which still measures the times).
+- Only `image` is required, and `host` is advised. Without `hd`, the checks and the evidence use the still images.
+- **Its address:** Vigie pings each camera every 5 s, to notice it going offline ([Tampering](/ha/vigie/how-it-works/#tampering)) and to measure its network. Give its IP address or its name in `host`: the camera's own, not a video recorder's. Reserve the IP address in your router (DHCP), so that it doesn't change; if it does, change `host` too. Without `host`, Vigie doesn't ping the camera; the Overview and Repairs say so, unless `ping` (below) is set.
+- **Another liveness sensor:** `ping: binary_sensor.…` decides whether the camera is reachable, instead of Vigie's ping (which still measures the times, if `host` is set).
 - **A camera that sleeps** (on battery) or never answers pings: `ping: false`. Vigie doesn't ping it, and doesn't tell when it stops answering.
 - **Slow or fast camera:** the timeouts suit Tapo cameras (a still image in about 0.2 s, an HD frame in about 2.5 s). Change them with `timeouts: {direct, hd, hd_hold}`.
 - **A camera captured more or less often than the others:** `every` and `hd_every` replace the global `capture.every` and `capture.hd_every` for that camera. `every` is at most 30 s, and `hd_every` at least `every`: when you raise `every` above the global `capture.hd_every`, set `hd_every` too.
@@ -156,13 +157,19 @@ zones:
 - **Frozen images:** a video recorder that lost a camera keeps serving its last image. When `image` is Frigate's, Vigie refuses a still image that stays the same for 5 s. `frozen: true` does it for another recorder, `frozen: false` never.
 - **A live video in the panel** instead of Vigie's images: `live: image` plays the video of the `image` entity (e.g. a video recorder's restream), `live: hd` that of the `hd` entity. The panel opens it through Home Assistant's camera API (WebRTC, else HLS), only while the camera is on screen or heard (its sound button); Vigie's images go on underneath and show whenever the video is down. `hd` opens one more stream on the camera for as long as it is watched, which may slow its HD frames. `image` is the default when `image` is Frigate's, `captures` for the others. With `captures`, or a `live` naming an entity the camera doesn't have, Vigie's images only. Details: [the panel](/ha/vigie/panel/#vigie-watching-the-house).
 - **A camera that uploads its own clips by FTP** (a doorbell): `recordings: /media/doorbell` reads a Reolink layout; `recordings: {path, folders, time}` describes another one. Each clip is an event by default (`events` below). The panel plays them ([how](/ha/vigie/panel/#cameras-that-upload-their-own-clips)). The time in a clip's name must be that of its first second.
+  - `files`, beside `path`: what Vigie does with the camera's files.
+    - `copy` (the default): it never changes, moves or deletes them, and keeps its own copy for `retention.recordings` (7 days). On the same disk, the copy takes no room while the original exists: both are the same data (a hard link), and each can be deleted without the other. So deleting yours doesn't delete Vigie's, nor free the room before its time. On another disk, it is a real copy. The camera's folder keeps growing unless you, or another tool, clean it up.
+    - `move`: Vigie takes them away once uploaded, and deletes them after `retention.recordings`. Choose it if nothing else needs them. It only takes away the clips that come from then on: those already there are yours to clean up.
+    - Either way, the first time Vigie looks at the folder, it copies the clips of the last `retention.recordings` that are already there: they are on the timeline at once, and you can delete the originals.
+    - Left out, it is `copy`, and [Repairs](/ha/vigie/panel/#repairs-and-diagnostics) asks you to choose: write either, the notice goes.
+  - `folders` and `time` say where the date is, with `%Y` (or `%y`), `%m`, `%d`, `%H`, `%M`, `%S`: `folders` for the day's sub-folder (`"%Y/%m/%d"` by default, `""` for none), `time` for the file's name (`"%Y%m%d%H%M%S"` by default), wherever it is in it. The name needs the hour, minute and second; the date can be in either. For `2026-12-29/14-30-05.mp4`: `folders: "%Y-%m-%d"`, `time: "%H-%M-%S"`. Only `.mp4`, `.jpg` and `.jpeg` files are read.
   - `events`, beside `path`: what each upload becomes.
     - `true` (the default): an event of the camera, "Recording".
     - `person` or `motion`: the same event, labelled with that type. It is only a label: clips come about a minute after they end, too late for an alarm. To check a detection or set off the alarm, use the zone's [sensors](#presence-sensors).
     - `false`: footage only. The clip plays on the camera's timeline (a thin line shows where), with no event: nothing for ⏮ ⏭, the arm session or the incident report. It still goes to the incident's Drive folder, its picture can still be used by an incident's summaries, and it is deleted after `retention.recordings`. A picture sent without a clip isn't shown. Without Home Assistant's `ffmpeg`, or when Frigate records the camera too, these clips aren't shown either.
     - A change applies to new uploads; those already there keep their type.
   - `reindex: true`, beside `path` (off by default): Vigie rewrites each new clip with its index first, so it opens faster in the panel, mostly from outside. Nothing is re-encoded, and the camera's file is replaced only once the copy is proven to hold the same video and sound. It takes no more room, but writes each clip to the disk again. Useful for a camera whose clips have no index (a Reolink); `ffmpeg` does it.
-- **A camera recorded all the time by [Frigate](https://frigate.video)** (through Frigate's Home Assistant integration): `frigate: true`, or `frigate: {camera: living_room}` to name its Frigate camera. The whole setup, step by step: [Vigie with Frigate](/ha/vigie/frigate/). With `true` (or `{}`), the name is that of the `image` entity when that entity is Frigate's; otherwise the Overview tab says what is missing. Absent, empty or `false`: off.
+- **A camera recorded all the time by [Frigate](https://frigate.video)** (its Home Assistant integration is needed, and its address in the section `frigate`): `frigate: true`, or `frigate: {camera: living_room}` to name its Frigate camera. The whole setup, step by step: [Vigie with Frigate](/ha/vigie/frigate/). With `true` (or `{}`), the name is that of the `image` entity when that entity is Frigate's; otherwise the Overview tab says what is missing. Absent, empty or `false`: off.
   - During an incident, Vigie keeps Frigate's own files (about 10 s each, `<zone>_<date>_<time>_seg.mp4`) in `<storage.root>/footage/<incident>/` as Frigate writes them, 15 to 45 s after the fact: from `before` (1 min) before its start to its end, at most `max` (30 min). They are kept and deleted with the incident (`retention.keep`), whatever Frigate's own retention. They are hard links: no extra room until Frigate deletes its own, then about 1.3 MB a minute for a sub-stream. `copy: false`: none are kept.
   - With Drive, each one also goes to the incident's Drive folder at once, and those of the last `drive.backfill` before it as archives.
   - Vigie reads them from `files` (`/media/frigate/recordings`, the Frigate add-on's folder) and asks Frigate nothing. For a camera whose files it can't read there (Frigate on another machine), it asks Frigate for the same footage once the incident is over, in clips of 5 min.
@@ -271,11 +278,15 @@ zones:
 
 ## Sirens
 
+The sirens sound when the alarm goes off ([when they start and stop](/ha/vigie/how-it-works/#sirens-and-signs)), and for [a fire or a leak](#fire-and-leaks). Those of the entry zone also chime during a countdown while away.
+
 A zone's `sirens` can be:
 
 - **`siren.*` entities** (the simplest): any Home Assistant siren. Their tone, volume and duration are in `sounds.alarm.siren`.
 - **Zigbee2MQTT sirens** exposed as separate entities: the NEO NAS-AB02B2 is found from `switch.<id>_alarm`. For another model, name its entities: `{entity: switch.…, duration: number.…, melody: select.…, volume: select.…}`.
 - **A speaker playing an alarm sound** (`media_player.*`), with the sound files that ship with Vigie. Useful for a camera with a speaker, whose own siren often can't be held on.
+
+**How each kind sounds** is in `sounds`: `sounds.alarm` for the alarm, `sounds.chime` for the entry chime. Each has the Zigbee sirens' melody and volume, the speakers' sound files and the other sirens' own data. By default, only the Zigbee sirens chime.
 
 ## Fire and leaks
 
@@ -455,6 +466,17 @@ template:
 - **`ping` unknown** (a sensor that is unavailable): `main_link` decides alone. Vigie refuses the same address or sensor in both.
 - **To try Vigie's side:** in [test mode](/ha/vigie/modes/#test-mode), `vigie_alarm.simulate` with `main_link_lost` cuts the main link only, `internet_lost` both. `internet_back` ends either one: don't forget it, the pings say nothing until then.
 
+### Showing the connection's details
+
+If your router, or a script, says more than up or down (the link in use, a signal), give Vigie a sensor with that text. The panel shows it as it is, under the internet's icon and in Monitoring. **It decides nothing:** the alert and the detections go by `ping` and `main_link` only.
+
+```yaml
+internet:
+  status: sensor.internet_status      # e.g. "Fibre OK, 4G ready (-73 dBm)"
+```
+
+To write that text from several entities, make [a template sensor](https://www.home-assistant.io/integrations/template/).
+
 ## Sensor health
 
 A contact with a flat battery stays "closed" for ever, and a window it watches no longer sets anything off. Vigie looks at what your contacts, detectors, presence sensors and sirens say of themselves. There is nothing to configure: it finds their battery, their tamper switch and their `last_seen` on their device in Home Assistant, as long as those entities are enabled.
@@ -552,6 +574,7 @@ notifications:
 - **Placeholders:** each kind lists its own; any other is refused. A literal brace is doubled: `{{`. A spoken message takes the name alone (`{seconds_left}`); a notification's `title` or `message` may format it (`{likelihood:.0%}`).
 - **Timed kinds** (`entry_warning`, `arming`, `visit_ending`) take `before`: a list of durations, or of `{before, text}` for a text of its own. A time that doesn't fit (a 1 min warning in a 45 s countdown) is skipped. For none at all, turn the kind off (`enabled: false`).
 - **Without internet:** the messages whose words are known in advance are generated when Vigie starts or applies its settings, so a cloud voice still says them.
+- **The voice** (`tts`) is one of Home Assistant's text-to-speech engines, `tts.entity`; its `options` choose the voice, for an engine that has several. A message not said within `tts.timeout` (10 s) is given up.
 - **A spoken message turned off** is a mute of its own. The filters apply in this order: the [test alarm](/ha/vigie/modes/#test-alarm), [visits](/ha/vigie/modes/#visits), the message's own `enabled`, [test mode](/ha/vigie/modes/#test-mode)'s noise. The visit's own messages (`visit_start`, `visit_ending`, `visit_over`) are said during the visit.
 - **A return follows its loss:** `camera_lost`, `camera_blind`, `siren_lost`, `contacts_lost`, `frigate_down`, `drive_failed` and `whatsapp_down` each decide for the notification that says it is over too: the same phones, and none when the loss is off. Its level is `info`, its words are Vigie's.
 
@@ -585,6 +608,8 @@ notifications:
 | `test` | The Tests tab's test message. | the speaker picked | – | on |
 
 ### Notifications
+
+Those that repeat, replace one another or carry buttons: [how they behave](/ha/vigie/how-it-works/#notifications).
 
 The level shown is the one Vigie gives. Seven kinds vary, their highest is shown: `hazard` and `hazard_unseen` (set, with who gets them, in [`hazards`](#fire-and-leaks) only), `summary` (`alarm` from a 40 % likelihood, else `important`), `person_detected` (`info` from a sensor with `check: record`), `disarmed` (`important` after a countdown or an alarm, else `info`), `armed_problems` (`important` when a contact is open or doesn't answer, else `info`) and `whatsapp_visit` (`important` when the end is postponed, else `info`).
 
@@ -646,7 +671,7 @@ night:
   zone: bedroom      # optional: where someone sleeps
 ```
 
-At night every contact starts the countdown, since you may be the one opening a window.
+At night every contact starts the countdown, since you may be the one opening a window, and nobody moving indoors sets anything off ([what each event does](/ha/vigie/how-it-works/#what-each-event-does)).
 
 - **`night.zone`** is where the night messages are said ("Kitchen window open, night alarm"), on its speakers. Without one, nobody hears a warning at night: the phones still get the countdown notification.
 - **A zone's `night`** decides whether its sirens ring at night: `"off"` where someone sleeps.
@@ -663,8 +688,23 @@ The cameras are captured all the time, so an incident has the pictures from befo
 | Events and incidents | their pictures, 45 days (`retention.keep`) | depends on how many |
 | Visits | their capture, 15 days | |
 | Camera health | a file per day, 30 days (`retention.metrics`) | about 1 MB a day, 0.3 MB more with Frigate cameras |
+| The cameras' own clips (`camera.recordings`) | 7 days (`retention.recordings`) | their size; with `files: copy`, none more while the original is there, on the same disk |
 | Frigate footage (`camera.frigate`) | each incident's and of the 30 min before it, with the incident (45 days) | about 1.3 MB a minute per camera |
 
+- **Where:** in `storage.root`, `/media/vigie_alarm` by default. Give Vigie a folder of its own: a save refuses a new one that already holds other files. When you change it, Vigie moves its files there as the change is applied, and leaves the others where they are. It only does so on the same disk: from or to a network drive, its files stay in the old folder, still shown in the panel but no longer deleted by Vigie. The journal says which.
+- **What is in it:**
+
+  | Folder | What |
+  |---|---|
+  | `capture/<day>/<zone>/` | The images captured all the time |
+  | `events/<day>/` | The pictures of person checks and door openings |
+  | `clips/<zone>/<day>/` | The clips a camera uploads itself (`camera.recordings`) |
+  | `footage/<incident>/` | Frigate's video of an incident |
+  | `frigate/<day>/` | The thumbnails of Frigate's detections |
+  | `incident_…`, `drill_…`, `test_…`, `garden_…` | The pictures of the checks made during an alarm, a test or a garden watch |
+  | `metrics/` | The cameras' health |
+  | `tmp/`, `tests/` | What is being sent to Drive, for a moment |
+- **Vigie only deletes the files it wrote,** which it knows by their folder and their name. Any other file in `storage.root` is left alone.
 - **More costs disk fast:** a day of every image (`retention.full: 1 d`) is about 1.2 GB per camera.
 - **To use less:** shorten `retention`, or capture less often (`capture`).
 - **To stop capturing a camera at some moments,** use its privacy ([Camera privacy](#camera-privacy)): a private camera isn't captured.
@@ -677,25 +717,25 @@ Each one has its default in the editor. Unknown keys are refused, and so is a ke
 
 | Section | What it sets | More |
 |---|---|---|
-| `alarm` | Exit and entry delays, how long the alarm rings | [Arming](/ha/vigie/how-it-works/#arming-and-disarming) |
+| `alarm` | Exit and entry delays, how long the alarm rings | [Alarm states](/ha/vigie/how-it-works/#alarm-states) |
 | `language` | `en` or `fr`: notifications, WhatsApp, entity names, the journal, the spoken messages' defaults | |
 | `messages`, `notifications` | Each spoken message and notification: on or off, its words, where it goes | [Spoken messages and notifications](#spoken-messages-and-notifications) |
-| `entry` | The entry zone: its speakers say the countdown's messages, its sirens chime. Left out: the zone of the main doors | |
+| `entry` | The entry zone: its speakers say the countdown's messages, its sirens chime. Left out: the zone of the main doors | [Doors and windows](/ha/vigie/how-it-works/#doors-and-windows) |
 | `home_and_night` | How long the sirens sound with people home | [Night mode](#night-mode) |
 | `sounds` | How each kind of siren sounds for the alarm (`alarm`), and the entry chime (`chime`: the entry zone's sirens; `chime.zigbee: null`: the Zigbee ones don't chime). A `siren.*` takes `siren.turn_on`'s own data | [Sirens](#sirens) |
-| `tts` | The voice: the `tts.*` entity, the `options` passed to `tts.speak`. A message not said within `timeout` (10 s) is given up | |
+| `tts` | The voice: the `tts.*` entity, the `options` passed to `tts.speak`. A message not said within `timeout` (10 s) is given up | [Spoken messages and notifications](#spoken-messages-and-notifications) |
 | `triggered` | The alarm going off: how long the sirens last after the last sign, the voice message's rhythm | [The alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off) |
 | `hazards` | Smoke, leaks and dangers of your own: how people are warned, who is told, what is shut off | [Fire and leaks](#fire-and-leaks) |
 | `duress` | A silent call for help: who is told, how often, how long the cameras are recorded | [A silent call for help](#a-silent-call-for-help) |
-| `blinds` | A cover closed when the alarm goes off while away | |
+| `blinds` | A cover closed when the alarm goes off while away | [The alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off) |
 | `access` | Who can come in: residents, visitors and Google, their codes, what says they are here | [Who can come in](#who-can-come-in) |
 | `arming` | How long after the last resident left the house is armed | [Arming](/ha/vigie/how-it-works/#arming-and-disarming) |
 | `visits` | How long a visit lasts (`idle`, `max`), the visitor card | [Visits](/ha/vigie/modes/#visits) |
 | `garden` | The garden watch: its zone, floodlight and delays. No section, no garden watch | [The garden](/ha/vigie/how-it-works/#the-garden) |
-| `lights` | `exclude`: lights never turned off during an alarm (floodlights, decorations), as entities or `"*<suffix>"`. `ignore_automations`: automations that may switch lights | |
-| `prompts` | What the vision model is told: `household` (who may come in, pets), and Vigie's own instructions if you want to rewrite them (`person`, `camera_check`, `summary`, `garden_note`), with `{household}`, `{language}` and `{garden_note}` filled in; `person` must keep `{frames}` | |
+| `lights` | `exclude`: lights never turned off during an alarm (floodlights, decorations), as entities or `"*<suffix>"`. `ignore_automations`: automations that may switch lights | [The alarm going off](/ha/vigie/how-it-works/#the-alarm-going-off) |
+| `prompts` | What the vision model is told: `household` (who may come in, pets), and Vigie's own instructions if you want to rewrite them (`person`, `camera_check`, `summary`, `garden_note`), with `{household}`, `{language}` and `{garden_note}` filled in; `person` must keep `{frames}` | [The person check](/ha/vigie/how-it-works/#the-person-check) |
 | `gemini` or `openai` | The vision model | [Setup](/ha/vigie/setup/#gemini-vision-model) |
-| `person_check`, `summary` | How sure the vision model must be, and how often the incident summaries come | [The person check](/ha/vigie/how-it-works/#the-person-check) |
+| `person_check`, `summary` | How sure the vision model must be, and how often the incident summaries come | [The person check](/ha/vigie/how-it-works/#the-person-check), [the summaries](/ha/vigie/how-it-works/#sirens-and-signs) |
 | `drive` | Off-site copies on Google Drive | [Setup](/ha/vigie/setup/#google-drive-off-site-copies) |
 | `whatsapp` | Alert groups and visitor chats | [WhatsApp](/ha/vigie/whatsapp/) |
 | `vacation` | The presence simulation | [Presence simulation](/ha/vigie/modes/#presence-simulation) |
@@ -704,4 +744,5 @@ Each one has its default in the editor. Unknown keys are refused, and so is a ke
 | `tamper` | When a lost camera or siren counts as tampering | [Tampering](/ha/vigie/how-it-works/#tampering) |
 | `sensor_health` | When a sensor's battery is low, and after how long without a sign of it Vigie says so | [Sensor health](#sensor-health) |
 | `capture`, `retention`, `storage` | How often cameras are captured, how long pictures are kept, where | [Disk use](#disk-use) |
+| `frigate` | The Frigate video recorder's address, and its login if it has one | [Vigie with Frigate](/ha/vigie/frigate/#3-configure-vigie) |
 | `panel` | The timelines' default length (`timeline_hours`); `on_save`, an action called with `{message}` after each save, e.g. a git commit | |
