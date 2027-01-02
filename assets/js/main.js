@@ -406,22 +406,23 @@ function initTimelineControls() {
 }
 
 // LANGUAGE: pages offered in both languages (the Home Assistant docs, English only) have no
-// translation to go to: their flags switch the menu language in place, and the choice is
+// translation to go to: their language list switches the menu language in place, and the choice is
 // remembered from the pages that do have a language.
 function initLanguage() {
   var KEY = "site-lang", stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
-  var flags = $all("[data-set-lang]");
-  if (!flags.length) {
+  var links = $all("[data-set-lang]");
+  if (!links.length) {
     try { localStorage.setItem(KEY, document.documentElement.lang); } catch (e) {}
     return;
   }
   function apply(lang) {
     $all("[data-nav-lang]").forEach(function (li) { li.hidden = li.getAttribute("data-nav-lang") !== lang; });
-    flags.forEach(function (a) { a.classList.toggle("current-lang", a.getAttribute("data-set-lang") === lang); });
+    links.forEach(function (a) { a.classList.toggle("current", a.getAttribute("data-set-lang") === lang); });
+    $all("[data-flag-lang]").forEach(function (flag) { flag.hidden = flag.getAttribute("data-flag-lang") !== lang; });
     $all("[data-href-" + lang + "]").forEach(function (a) { a.href = a.getAttribute("data-href-" + lang); });
   }
-  flags.forEach(function (a) {
+  links.forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
       var lang = a.getAttribute("data-set-lang");
@@ -456,17 +457,22 @@ function initTheme() {
   buttons.forEach(function (b) {
     b.addEventListener("click", function () { apply(b.getAttribute("data-theme-choice"), true); });
   });
-  // the drop-down: the round button opens it, a choice / a click elsewhere / Escape closes it
-  var switches = $all(".theme-switch");
+  system.addEventListener("change", function () { if (root.dataset.themeChoice === "auto") apply("auto", false); });
+  apply(root.dataset.themeChoice || "auto", false);
+}
+
+// LANGUAGE AND THEME DROP-DOWNS: the round button opens the list, a choice / a click elsewhere / Escape closes it
+function initNavSwitches() {
+  var switches = $all(".nav-switch");
   function closeMenus(except) {
     switches.forEach(function (sw) {
       if (sw === except) return;
-      sw.querySelector(".theme-menu").hidden = true;
-      sw.querySelector(".theme-current").setAttribute("aria-expanded", "false");
+      sw.querySelector(".switch-menu").hidden = true;
+      sw.querySelector(".switch-current").setAttribute("aria-expanded", "false");
     });
   }
   switches.forEach(function (sw) {
-    var menu = sw.querySelector(".theme-menu"), trigger = sw.querySelector(".theme-current");
+    var menu = sw.querySelector(".switch-menu"), trigger = sw.querySelector(".switch-current");
     trigger.addEventListener("click", function (e) {
       e.stopPropagation();
       closeMenus(sw);
@@ -477,11 +483,10 @@ function initTheme() {
   });
   document.addEventListener("click", function () { closeMenus(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
-  system.addEventListener("change", function () { if (root.dataset.themeChoice === "auto") apply("auto", false); });
-  apply(root.dataset.themeChoice || "auto", false);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  initNavSwitches();
   initTheme();
   initLanguage();
   initTooltips();

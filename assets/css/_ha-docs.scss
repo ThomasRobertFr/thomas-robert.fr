@@ -126,6 +126,8 @@ $ha-border: #e6e9ee;
     padding: 32px 0 60px;
     font-size: 17px;
     line-height: 1.65;
+    code { overflow-wrap: anywhere; } // a long path or entity id must not widen the page on phones, nor the fixed bar with it
+    pre code { overflow-wrap: normal; }
     color: #2b2f36;
 
     h1.ha-doc-title {

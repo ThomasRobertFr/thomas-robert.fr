@@ -45,45 +45,13 @@
 		height: 65px;
 		padding-left: 12px;
 		transition: height 0.2s ease-in-out 0;
-		>a {
-			padding: 0; // not the menu links' padding, which would push the flags apart
-			line-height: 0;
-		}
 	}
 }
-// Language flags: in the menu on desktop, right of the burger on mobile so they stay one tap away
+// Language and theme buttons: in the menu on desktop, right of the burger on mobile so they stay one tap away
 .navbar-default .lang-selector {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	>a {
-		display: block;
-		padding: 0;
-		line-height: 0;
-	}
-	.flag {
-		display: block;
-		width: 20px;
-		height: 20px;
-		border-radius: 50%;
-		box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-		opacity: 0.5;
-		filter: grayscale(60%);
-		transition: opacity $transition-time, filter $transition-time, box-shadow $transition-time;
-	}
-	>a:hover .flag {
-		opacity: 1;
-		filter: none;
-	}
-	>a.current-lang .flag {
-		opacity: 1;
-		filter: none;
-		box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px $color-2;
-	}
-	>a.no-translation .flag, >a.no-translation:hover .flag {
-		opacity: 0.35;
-		filter: grayscale(100%) contrast(60%);
-	}
+	gap: 14px;
 }
 .navbar-default .lang-selector-header {
 	display: none;
@@ -138,8 +106,8 @@ body.scrolled .navbar-default .navbar-brand .brand-more {
 		padding-top: 8px;
 	}
 }
-// Tablet and narrow phones: a smaller name once opened, so it shares the bar with the menu or the burger and flags
-@media (min-width: 768px) and (max-width: 991px), (max-width: 374px) {
+// Tablet and narrow phones: a smaller name once opened, so it shares the bar with the menu or the burger and the language and theme buttons
+@media (min-width: 768px) and (max-width: 991px), (max-width: 389px) {
 	// Keep the T and R initials at full size, shrink only the letters that slide in
 	.navbar-default .navbar-brand .brand-more {
 		font-size: 22px;
@@ -147,10 +115,13 @@ body.scrolled .navbar-default .navbar-brand .brand-more {
 		top: 2px; // centered in the same 40px line, so its baseline sits 2px above the initials'
 	}
 }
-@media (max-width: 374px) {
-	.navbar-default .navbar-brand .brand-more {
-		font-size: 20px;
-		top: 3px;
+@media (max-width: 349px) {
+	.navbar-default .navbar-brand {
+		padding-right: 5px;
+		.brand-more {
+			font-size: 20px;
+			top: 3px;
+		}
 	}
 }
 // Tablet: full-width bar, so the menu stays on one line
@@ -201,7 +172,7 @@ body.scrolled .navbar-default .navbar-brand .brand-more {
 			}
 		}
 	}
-	// Same 55px bar as on tablet: name, then the burger and the flags on the right
+	// Same 55px bar as on tablet: name, then the burger and the language and theme buttons on the right
 	.navbar-default .lang-selector-header {
 		display: flex;
 		float: right;

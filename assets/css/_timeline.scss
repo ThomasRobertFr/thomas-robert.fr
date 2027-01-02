@@ -6,6 +6,8 @@
 .cd-container::after { content: ''; display: table; clear: both; } /* clearfix */
 #cd-timeline { position: relative; padding: 30px 0; }
 #cd-timeline::before { content: ''; position: absolute; top: 0; left: 18px; height: 100%; width: 4px; background: #B7C4CC; } /* line */
+/* the entries slide in from the side: clipped by the full-width section, or they widen the page on phones, and the fixed bar with it */
+.onepage-block:has(#cd-timeline) { overflow-x: clip; }
 
 .cd-timeline-dot { position: relative; height: 8px; margin-top: 8px; }
 .cd-timeline-dot::before { content: ''; position: absolute; top: 0; left: 18px; height: 8px; width: 4px; background: #B7C4CC; } /* line */
